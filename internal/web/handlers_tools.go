@@ -98,6 +98,7 @@ func (s *Server) handleSearchReplace(w http.ResponseWriter, r *http.Request) {
 	}
 	s.triggerToast(w, fmt.Sprintf("Replaced %d occurrence(s)", replaced))
 	s.renderPartial(w, "search_results", map[string]any{
+		"DidReplace":    true,
 		"ReplacedCount": replaced,
 		"Query":         opts.Query,
 		"Replacement":   opts.Replacement,

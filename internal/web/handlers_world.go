@@ -616,7 +616,7 @@ func (s *Server) handleExplorerItem(w http.ResponseWriter, r *http.Request) {
 	switch kind {
 	case "architecture":
 		if it, err := service.NewArchitectureService(s.mgr).Get(ctx, rawID); err == nil {
-			title = strings.Title(it.Type)
+			title = capitalizeFirst(it.Type)
 			sections = append(sections, explorerSection{HTML: it.HTML})
 		}
 	case "strand":

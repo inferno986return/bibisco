@@ -144,6 +144,9 @@ func (s *ProjectService) Create(ctx context.Context, name, author, language stri
 
 // Open opens an existing project by UUID and sets it as the active project.
 func (s *ProjectService) Open(ctx context.Context, projectID string) (*model.ProjectMeta, error) {
+	if err := validateProjectID(projectID); err != nil {
+		return nil, err
+	}
 	root, err := s.mgr.ProjectsRoot(ctx)
 	if err != nil || root == "" {
 		return nil, errors.New("projects directory is not configured")
@@ -177,6 +180,9 @@ func (s *ProjectService) Open(ctx context.Context, projectID string) (*model.Pro
 
 // Delete deletes a project from both bibisgo.db and disk.
 func (s *ProjectService) Delete(ctx context.Context, projectID string) error {
+	if err := validateProjectID(projectID); err != nil {
+		return err
+	}
 	if s.mgr.ActiveProjectID() == projectID {
 		_ = s.mgr.CloseActiveProject()
 	}
@@ -184,12 +190,25 @@ func (s *ProjectService) Delete(ctx context.Context, projectID string) error {
 	if err != nil {
 		return err
 	}
-	if root != "" && projectID != "" {
-		if err := os.RemoveAll(filepath.Join(root, filepath.Base(projectID))); err != nil {
+	if root != "" {
+		cleanRoot := filepath.Clean(root)
+		targetDir := filepath.Join(cleanRoot, projectID)
+		if filepath.Dir(targetDir) != cleanRoot {
+			return fmt.Errorf("invalid project id %q", projectID)
+		}
+		if err := os.RemoveAll(targetDir); err != nil {
 			return err
 		}
 	}
 	return s.mgr.Global().DeleteProject(ctx, projectID)
+}
+
+func validateProjectID(projectID string) error {
+	if projectID == "" || projectID == "." || projectID == ".." ||
+		strings.ContainsAny(projectID, `/\`) || filepath.Base(projectID) != projectID {
+		return fmt.Errorf("invalid project id %q", projectID)
+	}
+	return nil
 }
 
 func (s *ProjectService) UpdateMeta(ctx context.Context, name, author, language string) (*model.ProjectMeta, error) {

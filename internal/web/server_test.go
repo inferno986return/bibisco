@@ -211,6 +211,16 @@ func TestEndToEndHTTPAndHTMXWorkflow(t *testing.T) {
 		t.Fatalf("POST /search/replace failed: %d %s", rec.Code, rec.Body.String())
 	}
 
+	// 10b. Zero-match replace renders feedback instead of blank panel
+	rec = doReq("POST", "/search/replace", url.Values{
+		"query":       {"NonexistentPatternXYZ"},
+		"replacement": {"Anything"},
+		"only_scenes": {"on"},
+	}, true)
+	if rec.Code != http.StatusOK || !strings.Contains(rec.Body.String(), "Replaced <strong>0</strong>") {
+		t.Fatalf("POST /search/replace (0 matches) failed: %d %s", rec.Code, rec.Body.String())
+	}
+
 	// 11. Spellcheck API (Add custom project word)
 	addReq := httptest.NewRequest("POST", "/api/spellcheck/add-word", strings.NewReader(`{"word":"Harborstone"}`))
 	addRec := httptest.NewRecorder()
@@ -237,11 +247,48 @@ func TestEndToEndHTTPAndHTMXWorkflow(t *testing.T) {
 		}
 	}
 
-	// 13. Settings & Info pages
-	if rec := doReq("GET", "/settings", nil, false); rec.Code != http.StatusOK {
-		t.Fatalf("GET /settings failed: %d", rec.Code)
+	// 13. Settings & Info pages (verify localized labels and full settings preservation)
+	if rec := doReq("GET", "/settings", nil, false); rec.Code != http.StatusOK || strings.Contains(rec.Body.String(), "common_settings") {
+		t.Fatalf("GET /settings failed or has raw i18n key: %d", rec.Code)
 	}
-	if rec := doReq("GET", "/info", nil, false); rec.Code != http.StatusOK {
-		t.Fatalf("GET /info failed: %d", rec.Code)
+	rec = doReq("POST", "/settings", url.Values{
+		"locale":                 {"en"},
+		"theme":                  {"dark"},
+		"zoomLevel":              {"115"},
+		"font":                   {"baskerville"},
+		"font-size":              {"big"},
+		"linespacing":            {"15"},
+		"paragraphspacing":       {"large"},
+		"indentParagraphEnabled": {"on"},
+		"spellCheckEnabled":      {"on"},
+		"autoSaveEnabled":        {"on"},
+		"autocapitalizeEnabled":  {"on"},
+		"maxBackupNumber":        {"5"},
+		"autoBackupOnExit":       {"on"},
+		"autoBackupFrequency":    {"ONE_HOUR"},
+		"sceneseparator":         {"three_asterisks"},
+		"chaptertitleformat":     {"labelnumber"},
+		"chaptertitleposition":   {"center"},
+		"exportfontsize":         {"14"},
+		"pagenumberposition":     {"header"},
+		"pagenumberalignment":    {"right"},
+		"showfirstpagenumber":    {"on"},
+	}, false)
+	if rec.Code != http.StatusSeeOther {
+		t.Fatalf("POST /settings failed: %d", rec.Code)
+	}
+	props, _ := mgr.Global().GetAllProperties(httptest.NewRequest("GET", "/", nil).Context())
+	if props["autoBackupFrequency"] != "ONE_HOUR" || props["chaptertitleposition"] != "center" ||
+		props["pagenumberposition"] != "header" || props["showfirstpagenumber"] != "true" ||
+		props["autocapitalizeEnabled"] != "true" {
+		t.Fatalf("settings not persisted properly: %+v", props)
+	}
+	if rec := doReq("GET", "/chapters/1/scenes/1/tags", nil, false); rec.Code != http.StatusOK ||
+		strings.Contains(rec.Body.String(), "jsp.scene.tags.pointOfView") ||
+		!strings.Contains(rec.Body.String(), "First person") {
+		t.Fatalf("GET scene tags missing localized POV labels: %d", rec.Code)
+	}
+	if rec := doReq("GET", "/info", nil, false); rec.Code != http.StatusOK || strings.Contains(rec.Body.String(), "common_info") {
+		t.Fatalf("GET /info failed or has raw i18n key: %d", rec.Code)
 	}
 }

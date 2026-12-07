@@ -1,7 +1,7 @@
 {{ define "content" }}
 {{ $p := .Data.Props }}
 <div class="page-header">
-  <h2>{{ t .Locale "common_settings" }}</h2>
+  <h2>{{ title (t .Locale "jsp.start.button.settings") }}</h2>
 </div>
 
 {{ if .ErrorMsg }}<div class="alert alert-error">{{ .ErrorMsg }}</div>{{ end }}
@@ -82,6 +82,7 @@
         <label class="checkbox-row"><input type="checkbox" name="indentParagraphEnabled" {{ if ne (index $p "indentParagraphEnabled") "false" }}checked{{ end }}> Indent first line of paragraphs</label>
         <label class="checkbox-row"><input type="checkbox" name="autoSaveEnabled" {{ if ne (index $p "autoSaveEnabled") "false" }}checked{{ end }}> Auto-save every 60 seconds</label>
         <label class="checkbox-row"><input type="checkbox" name="spellCheckEnabled" {{ if ne (index $p "spellCheckEnabled") "false" }}checked{{ end }}> Enable spellcheck</label>
+        <label class="checkbox-row"><input type="checkbox" name="autocapitalizeEnabled" {{ if ne (index $p "autocapitalizeEnabled") "false" }}checked{{ end }}> Auto-capitalize sentences</label>
       </div>
     </div>
 
@@ -106,6 +107,16 @@
         <input type="number" name="maxBackupNumber" min="0" max="100" value="{{ index $p "maxBackupNumber" }}">
       </div>
       <div class="form-group">
+        <label>Auto-Backup Frequency</label>
+        <select name="autoBackupFrequency">
+          <option value="THIRTY_MINUTES" {{ if eq (index $p "autoBackupFrequency") "THIRTY_MINUTES" }}selected{{ end }}>Every 30 minutes</option>
+          <option value="ONE_HOUR" {{ if eq (index $p "autoBackupFrequency") "ONE_HOUR" }}selected{{ end }}>Every 1 hour</option>
+          <option value="TWO_HOURS" {{ if or (eq (index $p "autoBackupFrequency") "TWO_HOURS") (eq (index $p "autoBackupFrequency") "") }}selected{{ end }}>Every 2 hours</option>
+          <option value="FOUR_HOURS" {{ if eq (index $p "autoBackupFrequency") "FOUR_HOURS" }}selected{{ end }}>Every 4 hours</option>
+          <option value="NEVER" {{ if eq (index $p "autoBackupFrequency") "NEVER" }}selected{{ end }}>Never (manual only)</option>
+        </select>
+      </div>
+      <div class="form-group">
         <label class="checkbox-row"><input type="checkbox" name="autoBackupOnExit" {{ if ne (index $p "autoBackupOnExit") "false" }}checked{{ end }}> Auto-backup on project/app close</label>
       </div>
     </div>
@@ -119,6 +130,13 @@
           <option value="labelnumber" {{ if eq (index $p "chaptertitleformat") "labelnumber" }}selected{{ end }}>Chapter 1</option>
           <option value="number" {{ if eq (index $p "chaptertitleformat") "number" }}selected{{ end }}>1</option>
           <option value="title" {{ if eq (index $p "chaptertitleformat") "title" }}selected{{ end }}>Title only</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Chapter Title Alignment</label>
+        <select name="chaptertitleposition">
+          <option value="left" {{ if or (eq (index $p "chaptertitleposition") "left") (eq (index $p "chaptertitleposition") "") }}selected{{ end }}>Left</option>
+          <option value="center" {{ if eq (index $p "chaptertitleposition") "center" }}selected{{ end }}>Center</option>
         </select>
       </div>
       <div class="form-group">
@@ -138,8 +156,25 @@
         </select>
       </div>
       <div class="form-group">
+        <label>DOCX Page Number Position</label>
+        <select name="pagenumberposition">
+          <option value="footer" {{ if or (eq (index $p "pagenumberposition") "footer") (eq (index $p "pagenumberposition") "") }}selected{{ end }}>Footer</option>
+          <option value="header" {{ if eq (index $p "pagenumberposition") "header" }}selected{{ end }}>Header</option>
+          <option value="none" {{ if eq (index $p "pagenumberposition") "none" }}selected{{ end }}>None</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>DOCX Page Number Alignment</label>
+        <select name="pagenumberalignment">
+          <option value="left" {{ if eq (index $p "pagenumberalignment") "left" }}selected{{ end }}>Left</option>
+          <option value="center" {{ if or (eq (index $p "pagenumberalignment") "center") (eq (index $p "pagenumberalignment") "") }}selected{{ end }}>Center</option>
+          <option value="right" {{ if eq (index $p "pagenumberalignment") "right" }}selected{{ end }}>Right</option>
+        </select>
+      </div>
+      <div class="form-group">
         <label class="checkbox-row"><input type="checkbox" name="exportscenetitle" {{ if eq (index $p "exportscenetitle") "true" }}checked{{ end }}> Include scene titles in manuscript export</label>
         <label class="checkbox-row"><input type="checkbox" name="exporthighlightedtext" {{ if eq (index $p "exporthighlightedtext") "true" }}checked{{ end }}> Keep highlighted text colors in DOCX</label>
+        <label class="checkbox-row"><input type="checkbox" name="showfirstpagenumber" {{ if eq (index $p "showfirstpagenumber") "true" }}checked{{ end }}> Show page number on first page (DOCX)</label>
       </div>
     </div>
   </div>

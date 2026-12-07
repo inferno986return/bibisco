@@ -159,7 +159,10 @@ func (s *BackupService) BackupIfChanged(ctx context.Context, minDelta time.Durat
 	err = ps.DB().QueryRowContext(ctx, `SELECT created_at FROM backups ORDER BY id DESC LIMIT 1`).Scan(&lastBackupStr)
 	if err == nil && lastBackupStr != "" {
 		if lastBackup, perr := time.Parse(time.RFC3339, lastBackupStr); perr == nil {
-			if updatedAt.Sub(lastBackup) <= minDelta {
+			if !updatedAt.After(lastBackup) {
+				return "", nil
+			}
+			if minDelta > 0 && time.Since(lastBackup) < minDelta {
 				return "", nil
 			}
 		}
@@ -208,7 +211,10 @@ func (s *BackupService) pruneOldest(ctx context.Context, backupDir string, maxBa
 
 	excess := len(all) - maxBackups
 	for i := 0; i < excess; i++ {
-		_ = os.Remove(filepath.Join(backupDir, all[i].Filename))
+		fname := filepath.Base(all[i].Filename)
+		if fname != "" && fname != "." && fname != ".." {
+			_ = os.Remove(filepath.Join(backupDir, fname))
+		}
 		_, _ = ps.DB().ExecContext(ctx, `DELETE FROM backups WHERE id = ?`, all[i].ID)
 	}
 }

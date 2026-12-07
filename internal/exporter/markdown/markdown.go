@@ -26,9 +26,17 @@ func Render(doc *exporter.Document) string {
 	}
 
 	numIdx := 0
+	inList := false
+	endList := func() {
+		if inList {
+			b.WriteString("\n")
+			inList = false
+		}
+	}
 	for _, blk := range doc.Blocks {
 		switch blk.Kind {
 		case "heading":
+			endList()
 			numIdx = 0
 			lvl := blk.Level + 1
 			if lvl < 2 {
@@ -39,15 +47,19 @@ func Render(doc *exporter.Document) string {
 			}
 			b.WriteString(strings.Repeat("#", lvl) + " " + renderRuns(blk.Runs, false) + "\n\n")
 		case "separator":
+			endList()
 			numIdx = 0
 			b.WriteString("---\n\n")
 		case "bullet_item":
 			numIdx = 0
+			inList = true
 			b.WriteString("- " + renderRuns(blk.Runs, true) + "\n")
 		case "number_item":
 			numIdx++
+			inList = true
 			b.WriteString(fmt.Sprintf("%d. %s\n", numIdx, renderRuns(blk.Runs, true)))
 		default:
+			endList()
 			numIdx = 0
 			txt := strings.TrimSpace(renderRuns(blk.Runs, true))
 			if txt != "" {
@@ -67,16 +79,22 @@ func renderRuns(runs []exporter.Run, styled bool) string {
 		}
 		t := r.Text
 		if styled && strings.TrimSpace(t) != "" {
+			trimmed := strings.TrimSpace(t)
+			leadIdx := strings.Index(t, trimmed)
+			lead := t[:leadIdx]
+			trail := t[leadIdx+len(trimmed):]
+			core := trimmed
 			if r.Strike {
-				t = "~~" + t + "~~"
+				core = "~~" + core + "~~"
 			}
 			if r.Bold && r.Italic {
-				t = "***" + t + "***"
+				core = "***" + core + "***"
 			} else if r.Bold {
-				t = "**" + t + "**"
+				core = "**" + core + "**"
 			} else if r.Italic {
-				t = "*" + t + "*"
+				core = "*" + core + "*"
 			}
+			t = lead + core + trail
 		}
 		b.WriteString(t)
 	}

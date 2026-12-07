@@ -144,7 +144,7 @@ func (s *Server) handleProjectClose(w http.ResponseWriter, r *http.Request) {
 	ctx := r.Context()
 	props, _ := s.mgr.Global().GetAllProperties(ctx)
 	if props["autoBackupOnExit"] != "false" {
-		_, _ = service.NewBackupService(s.mgr).BackupIfChanged(ctx, 1000*1000*1000)
+		_, _ = service.NewBackupService(s.mgr).BackupIfChanged(ctx, 0)
 	}
 	_ = s.mgr.CloseActiveProject()
 	http.Redirect(w, r, "/start", http.StatusSeeOther)

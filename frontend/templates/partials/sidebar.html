@@ -16,23 +16,23 @@
       <li><a href="/chapters" class="{{ if eq .ActiveNav "chapters" }}active{{ end }}">📑 {{ t .Locale "common_chapters" }}</a></li>
       <li><a href="/characters" class="{{ if eq .ActiveNav "characters" }}active{{ end }}">👤 {{ t .Locale "common_characters" }}</a></li>
       <li><a href="/locations" class="{{ if eq .ActiveNav "locations" }}active{{ end }}">📍 {{ t .Locale "common_locations" }}</a></li>
-      <li><a href="/analysis" class="{{ if eq .ActiveNav "analysis" }}active{{ end }}">📊 {{ t .Locale "common_analysis" }}</a></li>
-      <li><a href="/search" class="{{ if eq .ActiveNav "search" }}active{{ end }}">🔎 {{ t .Locale "common_search" }} (Regex)</a></li>
+      <li><a href="/analysis" class="{{ if eq .ActiveNav "analysis" }}active{{ end }}">📊 {{ title (t .Locale "jsp.menu.analysis") }}</a></li>
+      <li><a href="/search" class="{{ if eq .ActiveNav "search" }}active{{ end }}">🔎 {{ t .Locale "search_title" }} (Regex)</a></li>
       <li><a href="/export" class="{{ if eq .ActiveNav "export" }}active{{ end }}">📤 {{ t .Locale "common_export" }}</a></li>
       <li class="sidebar-divider"></li>
       <li>
         <form method="POST" action="/projects/close" style="margin:0;">
-          <button type="submit">↩️ {{ t .Locale "common_close_project" }}</button>
+          <button type="submit">↩️ {{ t .Locale "jsp.project.a.exitProject" }}</button>
         </form>
       </li>
     {{ else }}
-      <li><a href="/start" class="{{ if eq .ActiveNav "start" }}active{{ end }}">🏠 {{ t .Locale "common_projects" }}</a></li>
+      <li><a href="/start" class="{{ if eq .ActiveNav "start" }}active{{ end }}">🏠 {{ t .Locale "jsp.projects.h1" }}</a></li>
       <li><a href="/projects/new">➕ {{ t .Locale "jsp.start.button.createProject" }}</a></li>
       <li><a href="/import">📥 Import (.bibisco2 / .scriv)</a></li>
     {{ end }}
     <li class="sidebar-divider"></li>
-    <li><a href="/settings" class="{{ if eq .ActiveNav "settings" }}active{{ end }}">⚙️ {{ t .Locale "common_settings" }}</a></li>
-    <li><a href="/info" class="{{ if eq .ActiveNav "info" }}active{{ end }}">ℹ️ {{ t .Locale "common_info" }}</a></li>
+    <li><a href="/settings" class="{{ if eq .ActiveNav "settings" }}active{{ end }}">⚙️ {{ title (t .Locale "jsp.start.button.settings") }}</a></li>
+    <li><a href="/info" class="{{ if eq .ActiveNav "info" }}active{{ end }}">ℹ️ {{ title (t .Locale "jsp.menu.info") }}</a></li>
   </ul>
 
   <div class="sidebar-footer">

@@ -3,7 +3,7 @@
 {{ $tab := .Data.Tab }}
 <div class="page-header">
   <div>
-    <h2>{{ t .Locale "common_analysis" }}</h2>
+    <h2>{{ title (t .Locale "jsp.menu.analysis") }}</h2>
     <div class="breadcrumb">{{ len $rep.Chapters }} chapter(s) · {{ $rep.TotalWords }} words · {{ $rep.TotalCharacters }} characters</div>
   </div>
 </div>

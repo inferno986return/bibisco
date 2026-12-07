@@ -122,3 +122,27 @@ func TestAllExportersAndLegacyRoundTrip(t *testing.T) {
 		t.Fatalf("round-trip mismatch: %+v", rep)
 	}
 }
+
+func TestMarkdownFormattingEdgeCases(t *testing.T) {
+	doc := &exporter.Document{
+		Blocks: []exporter.Block{
+			{
+				Kind: "paragraph",
+				Runs: []exporter.Run{
+					{Text: "Hello ", Bold: true},
+					{Text: "world"},
+				},
+			},
+			{Kind: "bullet_item", Runs: []exporter.Run{{Text: "One"}}},
+			{Kind: "bullet_item", Runs: []exporter.Run{{Text: "Two"}}},
+			{Kind: "paragraph", Runs: []exporter.Run{{Text: "After list."}}},
+		},
+	}
+	out := markdown.Render(doc)
+	if !strings.Contains(out, "**Hello** world") {
+		t.Fatalf("expected trailing space outside bold markers, got:\n%s", out)
+	}
+	if !strings.Contains(out, "- Two\n\nAfter list.") {
+		t.Fatalf("expected blank line separating list from following paragraph, got:\n%s", out)
+	}
+}

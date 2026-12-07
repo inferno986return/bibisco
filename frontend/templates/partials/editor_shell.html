@@ -31,7 +31,7 @@
           <option value="done" {{ if eq .Status "done" }}selected{{ end }}>{{ statusLabel .View.Locale "done" }}</option>
         </select>
       {{ end }}
-      <button type="submit" class="btn btn-primary btn-sm" data-editor-save-btn>💾 {{ t .View.Locale "common_save" }}</button>
+      <button type="submit" class="btn btn-primary btn-sm" data-editor-save-btn>💾 {{ title (t .View.Locale "jsp.common.button.save") }}</button>
     </div>
   </div>
 

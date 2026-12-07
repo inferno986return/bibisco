@@ -1,10 +1,10 @@
 {{ define "search_results" }}
 {{ if .Error }}
   <div class="alert alert-error">{{ .Error }}</div>
-{{ else if .ReplacedCount }}
+{{ else if .DidReplace }}
   <div class="alert alert-success">
     Replaced <strong>{{ .ReplacedCount }}</strong> occurrence(s) of <code>{{ .Query }}</code> with <code>{{ .Replacement }}</code>.
-    (Automatic pre-replace backup saved if backup directory is configured.)
+    {{ if gt .ReplacedCount 0 }}(Automatic pre-replace backup saved if backup directory is configured.){{ end }}
   </div>
 {{ else if .Report }}
   <div style="margin-bottom:0.85rem;font-size:0.92rem;">

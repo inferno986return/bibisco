@@ -37,7 +37,7 @@ func (s *Server) handleArchitectureEdit(w http.ResponseWriter, r *http.Request) 
 		http.NotFound(w, r)
 		return
 	}
-	vd := s.buildViewData(ctx, strings.Title(archType), "architecture", map[string]any{
+	vd := s.buildViewData(ctx, capitalizeFirst(archType), "architecture", map[string]any{
 		"Item":    item,
 		"SaveURL": "/architecture/" + archType,
 		"BackURL": "/architecture",

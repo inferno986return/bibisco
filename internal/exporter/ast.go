@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"strconv"
 	"strings"
+	"unicode"
 
 	"golang.org/x/net/html"
 	"golang.org/x/net/html/atom"
@@ -194,7 +195,7 @@ func BuildProjectDocument(ctx context.Context, mgr *service.Manager, cfg Config,
 		if strings.TrimSpace(it.HTML) == "" {
 			continue
 		}
-		addH(2, strings.Title(it.Type), false)
+		addH(2, capitalizeFirst(it.Type), false)
 		addHTML(it.HTML)
 	}
 
@@ -244,15 +245,15 @@ func BuildProjectDocument(ctx context.Context, mgr *service.Manager, cfg Config,
 				}
 			}
 			if strings.TrimSpace(full.LifeBeforeHTML) != "" {
-				addH(3, t("common_lifebeforestorybeginning", "Life Before Story"), false)
+				addH(3, t("common_characters_lifebeforestorybeginning", "Life Before Story"), false)
 				addHTML(full.LifeBeforeHTML)
 			}
 			if strings.TrimSpace(full.ConflictHTML) != "" {
-				addH(3, t("common_conflict", "Conflict"), false)
+				addH(3, t("common_characters_conflict", "Conflict"), false)
 				addHTML(full.ConflictHTML)
 			}
 			if strings.TrimSpace(full.EvolutionHTML) != "" {
-				addH(3, t("common_evolutionduringthestory", "Evolution"), false)
+				addH(3, t("common_characters_evolutionduringthestory", "Evolution"), false)
 				addHTML(full.EvolutionHTML)
 			}
 		}
@@ -470,4 +471,13 @@ func nonEmpty(val, fallback string) string {
 		return fallback
 	}
 	return val
+}
+
+func capitalizeFirst(s string) string {
+	r := []rune(s)
+	if len(r) == 0 {
+		return ""
+	}
+	r[0] = unicode.ToUpper(r[0])
+	return string(r)
 }

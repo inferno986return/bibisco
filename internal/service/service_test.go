@@ -6,6 +6,7 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+	"time"
 
 	"bibisgo/internal/config"
 	"bibisgo/internal/db"
@@ -196,5 +197,59 @@ func TestFullDomainWorkflowAnalysisSearchAndBackup(t *testing.T) {
 	dict, _ := projSvc.GetProjectDictionary(ctx)
 	if len(dict) != 1 || dict[0] != "Pendelton" {
 		t.Fatalf("unexpected project dictionary: %+v", dict)
+	}
+}
+
+func TestProjectIDPathTraversalRejected(t *testing.T) {
+	ctx := context.Background()
+	mgr := setupTestManager(t)
+	projSvc := NewProjectService(mgr)
+
+	for _, bad := range []string{"", ".", "..", "../escape", "a/b", `a\b`} {
+		if _, err := projSvc.Open(ctx, bad); err == nil {
+			t.Fatalf("expected Open(%q) to fail", bad)
+		}
+		if err := projSvc.Delete(ctx, bad); err == nil {
+			t.Fatalf("expected Delete(%q) to fail", bad)
+		}
+	}
+}
+
+func TestBackupIfChangedRespectsScheduleAndEdits(t *testing.T) {
+	ctx := context.Background()
+	mgr := setupTestManager(t)
+	projSvc := NewProjectService(mgr)
+	backupSvc := NewBackupService(mgr)
+
+	if _, err := projSvc.Create(ctx, "Backup Timing", "Author", "en-us"); err != nil {
+		t.Fatalf("Create: %v", err)
+	}
+	ps, err := mgr.ActiveProject()
+	if err != nil {
+		t.Fatalf("ActiveProject: %v", err)
+	}
+
+	// Simulate last backup 3 hours ago and an edit 2 hours ago (1h after backup).
+	// On a 2-hour schedule, time.Since(lastBackup) >= 2h AND updatedAt > lastBackup => MUST back up.
+	now := time.Now().UTC()
+	lastBackup := now.Add(-3 * time.Hour).Format(time.RFC3339)
+	editedAt := now.Add(-2 * time.Hour).Format(time.RFC3339)
+
+	if _, err := ps.DB().ExecContext(ctx, `INSERT INTO backups (filename, created_at) VALUES ('old.bibisgo', ?)`, lastBackup); err != nil {
+		t.Fatalf("insert backup: %v", err)
+	}
+	if _, err := ps.DB().ExecContext(ctx, `UPDATE project_meta SET updated_at = ? WHERE id = 1`, editedAt); err != nil {
+		t.Fatalf("update meta: %v", err)
+	}
+
+	path, err := backupSvc.BackupIfChanged(ctx, 2*time.Hour)
+	if err != nil || path == "" {
+		t.Fatalf("expected periodic backup to fire, got path=%q err=%v", path, err)
+	}
+
+	// Immediately calling again with no newer edit must skip even with minDelta=0.
+	path2, err := backupSvc.BackupIfChanged(ctx, 0)
+	if err != nil || path2 != "" {
+		t.Fatalf("expected no-op backup when unchanged, got path=%q err=%v", path2, err)
 	}
 }

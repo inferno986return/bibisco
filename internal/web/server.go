@@ -10,6 +10,7 @@ import (
 	"net/http"
 	"strconv"
 	"strings"
+	"unicode"
 
 	"bibisgo/frontend"
 	"bibisgo/internal/config"
@@ -125,11 +126,11 @@ func (s *Server) parseTemplates() error {
 		"statusLabel": func(locale, st string) string {
 			switch st {
 			case model.StatusDone:
-				return s.i18n.T(locale, "common_completed")
+				return s.i18n.T(locale, "tag.bibiscothumbnail.taskstatus.completed.description")
 			case model.StatusToComplete:
-				return s.i18n.T(locale, "common_tocomplete")
+				return s.i18n.T(locale, "tag.bibiscothumbnail.taskstatus.tocomplete.description")
 			default:
-				return s.i18n.T(locale, "common_todo")
+				return s.i18n.T(locale, "tag.bibiscothumbnail.taskstatus.todo.description")
 			}
 		},
 		"hasInt64": func(list []int64, target int64) bool {
@@ -183,11 +184,11 @@ func (s *Server) parseTemplates() error {
 			case "ideas":
 				return "common_ideas"
 			case "lifebeforestorybeginning":
-				return "common_lifebeforestorybeginning"
+				return "common_characters_lifebeforestorybeginning"
 			case "conflict":
-				return "common_conflict"
+				return "common_characters_conflict"
 			case "evolutionduringthestory":
-				return "common_evolutionduringthestory"
+				return "common_characters_evolutionduringthestory"
 			default:
 				return section
 			}
@@ -195,28 +196,23 @@ func (s *Server) parseTemplates() error {
 		"povLabel": func(locale, pov string) string {
 			switch pov {
 			case "1stOnMajor":
-				return s.i18n.T(locale, "jsp.scene.tags.pointOfView.1stOnMajor")
+				return s.i18n.T(locale, "common_pointOfView_1stOnMajor")
 			case "1stOnMinor":
-				return s.i18n.T(locale, "jsp.scene.tags.pointOfView.1stOnMinor")
+				return s.i18n.T(locale, "common_pointOfView_1stOnMinor")
 			case "3rdLimited":
-				return s.i18n.T(locale, "jsp.scene.tags.pointOfView.3rdLimited")
+				return s.i18n.T(locale, "common_pointOfView_3rdLimited")
 			case "3rdOmniscient":
-				return s.i18n.T(locale, "jsp.scene.tags.pointOfView.3rdOmniscient")
+				return s.i18n.T(locale, "common_pointOfView_3rdOmniscient")
 			case "3rdObjective":
-				return s.i18n.T(locale, "jsp.scene.tags.pointOfView.3rdObjective")
+				return s.i18n.T(locale, "common_pointOfView_3rdObjective")
 			case "2nd":
-				return s.i18n.T(locale, "jsp.scene.tags.pointOfView.2nd")
+				return s.i18n.T(locale, "common_pointOfView_2nd")
 			default:
 				return pov
 			}
 		},
 		"upper": strings.ToUpper,
-		"title": func(s string) string {
-			if s == "" {
-				return ""
-			}
-			return strings.ToUpper(s[:1]) + s[1:]
-		},
+		"title": capitalizeFirst,
 	}
 
 	// Parse shared partials
@@ -486,4 +482,13 @@ func orDefault(v, d string) string {
 		return d
 	}
 	return v
+}
+
+func capitalizeFirst(s string) string {
+	r := []rune(s)
+	if len(r) == 0 {
+		return ""
+	}
+	r[0] = unicode.ToUpper(r[0])
+	return string(r)
 }

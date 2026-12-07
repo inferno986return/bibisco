@@ -271,8 +271,9 @@ func ImportArchive(ctx context.Context, mgr *service.Manager, archivePath string
 	if err != nil {
 		return nil, err
 	}
+	cleanup := true
 	defer func() {
-		if err != nil {
+		if cleanup {
 			_ = ps.Close()
 			_ = os.RemoveAll(projectDir)
 		}
@@ -491,6 +492,16 @@ func ImportArchive(ctx context.Context, mgr *service.Manager, archivePath string
 		_, _ = tx.ExecContext(ctx, `UPDATE main_characters SET status = ?, words = ?, characters = ? WHERE id = ?`,
 			model.ComputeRollupStatus(statuses), totalWords, totalChars, newID)
 
+		if lbClean != "" {
+			_ = db.UpsertSearchIndex(ctx, tx, "main_character", newID, "lifebeforestorybeginning", mc.Name, lbClean)
+		}
+		if cfClean != "" {
+			_ = db.UpsertSearchIndex(ctx, tx, "main_character", newID, "conflict", mc.Name, cfClean)
+		}
+		if evClean != "" {
+			_ = db.UpsertSearchIndex(ctx, tx, "main_character", newID, "evolutionduringthestory", mc.Name, evClean)
+		}
+
 		for iIdx, img := range mc.Images {
 			if img.Filename != "" {
 				_, _ = tx.ExecContext(ctx, `
@@ -707,6 +718,7 @@ func ImportArchive(ctx context.Context, mgr *service.Manager, archivePath string
 	}); err != nil {
 		return nil, err
 	}
+	cleanup = false
 	_, _ = projSvc.Open(ctx, projectID)
 	return report, nil
 }

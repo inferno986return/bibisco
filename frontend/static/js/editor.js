@@ -244,8 +244,9 @@
       if (regexChk && regexChk.checked && re) {
         rep = m.match.replace(new RegExp(re.source, re.flags.replace('g', '')), rInput.value);
       }
+      const fmt = quill.getFormat(m.index, 1);
       quill.deleteText(m.index, m.length, 'user');
-      quill.insertText(m.index, rep, 'user');
+      quill.insertText(m.index, rep, fmt, 'user');
       syncToForm();
       computeMatches();
       if (matches.length) selectMatch(currentIdx);
@@ -264,8 +265,9 @@
         if (regexChk && regexChk.checked && singleRe) {
           rep = m.match.replace(singleRe, rInput.value);
         }
+        const fmt = quill.getFormat(m.index, 1);
         quill.deleteText(m.index, m.length, 'user');
-        quill.insertText(m.index, rep, 'user');
+        quill.insertText(m.index, rep, fmt, 'user');
       }
       syncToForm();
       computeMatches();
@@ -329,7 +331,15 @@
       function addItem(label, shortcut, handler) {
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.innerHTML = `<span>${label}</span>${shortcut ? `<small style="opacity:.6">${shortcut}</small>` : ''}`;
+        const span = document.createElement('span');
+        span.textContent = label;
+        btn.appendChild(span);
+        if (shortcut) {
+          const sm = document.createElement('small');
+          sm.style.opacity = '0.6';
+          sm.textContent = shortcut;
+          btn.appendChild(sm);
+        }
         btn.addEventListener('click', function () {
           menu.classList.add('hidden');
           handler();

@@ -34,7 +34,7 @@ func (a *App) beforeClose(ctx context.Context) (prevent bool) {
 	if a.mgr.ActiveProjectID() != "" {
 		props, _ := a.mgr.Global().GetAllProperties(ctx)
 		if props["autoBackupOnExit"] != "false" {
-			if path, err := service.NewBackupService(a.mgr).BackupIfChanged(ctx, time.Second); err == nil && path != "" {
+			if path, err := service.NewBackupService(a.mgr).BackupIfChanged(ctx, 0); err == nil && path != "" {
 				a.mgr.Logger().Info("auto-backup on exit completed", "path", path)
 			}
 		}
