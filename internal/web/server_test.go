@@ -314,4 +314,51 @@ func TestEndToEndHTTPAndHTMXWorkflow(t *testing.T) {
 		!strings.Contains(rec.Body.String(), ".docx,.odt,.pages") {
 		t.Fatalf("GET /import missing expected file/folder pickers: %d", rec.Code)
 	}
+
+	// 17. Browser favicon endpoints
+	if rec := doReq("GET", "/favicon.ico", nil, false); rec.Code != http.StatusOK || rec.Body.Len() == 0 {
+		t.Fatalf("GET /favicon.ico failed: %d", rec.Code)
+	}
+	if rec := doReq("GET", "/static/favicon.png", nil, false); rec.Code != http.StatusOK || rec.Body.Len() == 0 {
+		t.Fatalf("GET /static/favicon.png failed: %d", rec.Code)
+	}
+
+	// 18. Samples Gallery + Dracula install
+	if rec := doReq("GET", "/samples", nil, false); rec.Code != http.StatusOK ||
+		!strings.Contains(rec.Body.String(), "Carmilla") ||
+		!strings.Contains(rec.Body.String(), "Macbeth") ||
+		!strings.Contains(rec.Body.String(), "The Aeneid") ||
+		!strings.Contains(rec.Body.String(), "The Gospel of Matthew") {
+		t.Fatalf("GET /samples missing expected catalog entries: %d", rec.Code)
+	}
+	if rec := doReq("POST", "/samples/dracula/install", nil, false); rec.Code != http.StatusSeeOther || rec.Header().Get("Location") != "/project" {
+		t.Fatalf("POST /samples/dracula/install failed: %d", rec.Code)
+	}
+
+	// Verify Vim mode is disabled by default on scene editor
+	if rec := doReq("GET", "/chapters/1/scenes/1", nil, false); rec.Code != http.StatusOK ||
+		!strings.Contains(rec.Body.String(), `data-vim-mode="false"`) ||
+		strings.Contains(rec.Body.String(), "data-vim-mode-badge") {
+		t.Fatalf("expected Vim mode disabled by default: %d", rec.Code)
+	}
+
+	// 19. Dracula theme + Esperanto localization + optional Vim mode enabled
+	rec = doReq("POST", "/settings", url.Values{
+		"locale":         {"eo"},
+		"theme":          {"dracula"},
+		"vimModeEnabled": {"on"},
+	}, false)
+	if rec.Code != http.StatusSeeOther {
+		t.Fatalf("POST /settings (eo/dracula/vim) failed: %d", rec.Code)
+	}
+	if rec := doReq("GET", "/project", nil, false); rec.Code != http.StatusOK ||
+		!strings.Contains(rec.Body.String(), `lang="eo" data-theme="dracula"`) ||
+		!strings.Contains(rec.Body.String(), "Ĉapitroj") {
+		t.Fatalf("Esperanto + Dracula theme not applied: %d", rec.Code)
+	}
+	if rec := doReq("GET", "/chapters/1/scenes/1", nil, false); rec.Code != http.StatusOK ||
+		!strings.Contains(rec.Body.String(), `data-vim-mode="true"`) ||
+		!strings.Contains(rec.Body.String(), "-- NORMAL --") {
+		t.Fatalf("expected Vim mode enabled after setting toggle: %d", rec.Code)
+	}
 }

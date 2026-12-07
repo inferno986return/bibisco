@@ -75,3 +75,43 @@ func TestInstallBartlebySample(t *testing.T) {
 			len(arep.Chapters), len(arep.POVDistribution), len(arep.StrandDistribution))
 	}
 }
+
+func TestInstallAllSixSamples(t *testing.T) {
+	ctx := context.Background()
+	tmp := t.TempDir()
+	t.Setenv("BIBISGO_DATA_DIR", filepath.Join(tmp, "appdata"))
+	paths, _ := config.ResolvePaths()
+	gs, _ := db.OpenGlobalStore(paths.GlobalDBPath)
+	defer gs.Close()
+
+	mgr := service.NewManager(paths, gs, nil)
+	defer mgr.CloseActiveProject()
+	_ = mgr.ConfigureDirectories(ctx, filepath.Join(tmp, "projects"), filepath.Join(tmp, "backups"))
+
+	cat := sample.Catalog()
+	if len(cat) != 6 {
+		t.Fatalf("expected 6 samples in catalog, got %d", len(cat))
+	}
+
+	expectedMinChapters := map[string]int{
+		"bartleby": 6,
+		"dracula":  5,
+		"carmilla": 17,
+		"macbeth":  5,
+		"matthew":  28,
+		"aeneid":   12,
+	}
+	for _, info := range cat {
+		meta, err := sample.Install(ctx, mgr, info.ID)
+		if err != nil {
+			t.Fatalf("Install(%s): %v", info.ID, err)
+		}
+		sum, err := service.NewProjectService(mgr).GetSummary(ctx)
+		if err != nil {
+			t.Fatalf("GetSummary(%s): %v", info.ID, err)
+		}
+		if sum.ChaptersCount < expectedMinChapters[info.ID] || sum.TotalWords == 0 {
+			t.Fatalf("sample %s (%s) unexpected summary: %+v", info.ID, meta.Name, sum)
+		}
+	}
+}

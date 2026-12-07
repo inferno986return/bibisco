@@ -133,6 +133,11 @@
 
       // Custom Right-Click Context Menu (Go .bibidic Spellcheck + Add to Dictionary + Formatting)
       initEditorContextMenu(shell, quill);
+
+      // Optional Vim Modal Keybindings (disabled by default; enabled via Settings)
+      if (shell.dataset.vimMode === 'true') {
+        initVimMode(shell, quill, form);
+      }
     });
   }
 
@@ -414,6 +419,588 @@
       menu.style.top = y + 'px';
       menu.classList.remove('hidden');
     });
+  }
+
+  function initVimMode(shell, quill, form) {
+    const modeBadge = shell.querySelector('[data-vim-mode-badge]');
+    const pendingEl = shell.querySelector('[data-vim-pending]');
+    const cmdBar = shell.querySelector('[data-vim-cmd-bar]');
+    const cmdInput = shell.querySelector('[data-vim-cmd-input]');
+
+    let mode = 'normal'; // 'normal' | 'insert' | 'visual' | 'visual-line'
+    let pendingOp = '';  // '' | 'd' | 'c' | 'y' | 'g'
+    let countStr = '';
+    let visualAnchor = 0;
+    let yankReg = '';
+    let yankLinewise = false;
+
+    function maxEditableIdx(text) {
+      return Math.max(0, text.length - 1);
+    }
+
+    function clampIdx(text, idx) {
+      const m = maxEditableIdx(text);
+      return Math.max(0, Math.min(m, idx));
+    }
+
+    function curIndex() {
+      const sel = quill.getSelection(true);
+      return sel ? sel.index : 0;
+    }
+
+    function lineBounds(text, idx) {
+      const m = maxEditableIdx(text);
+      const pos = Math.max(0, Math.min(m, idx));
+      let start = pos;
+      while (start > 0 && text[start - 1] !== '\n') start--;
+      let end = pos;
+      while (end < m && text[end] !== '\n') end++;
+      return { start, end };
+    }
+
+    function firstNonBlank(text, start, end) {
+      let i = start;
+      while (i < end && (text[i] === ' ' || text[i] === '\t')) i++;
+      return i;
+    }
+
+    function isWordCh(ch) {
+      return /[\p{L}\p{N}_]/u.test(ch);
+    }
+
+    function nextWordStart(text, idx) {
+      const m = maxEditableIdx(text);
+      let i = clampIdx(text, idx);
+      if (i >= m) return m;
+      if (isWordCh(text[i])) {
+        while (i < m && isWordCh(text[i])) i++;
+      } else if (!/\s/.test(text[i])) {
+        while (i < m && !isWordCh(text[i]) && !/\s/.test(text[i])) i++;
+      }
+      while (i < m && /\s/.test(text[i])) i++;
+      return i;
+    }
+
+    function prevWordStart(text, idx) {
+      let i = clampIdx(text, idx);
+      if (i === 0) return 0;
+      i--;
+      while (i > 0 && /\s/.test(text[i])) i--;
+      if (isWordCh(text[i])) {
+        while (i > 0 && isWordCh(text[i - 1])) i--;
+      } else {
+        while (i > 0 && !isWordCh(text[i - 1]) && !/\s/.test(text[i - 1])) i--;
+      }
+      return i;
+    }
+
+    function wordEnd(text, idx) {
+      const m = maxEditableIdx(text);
+      let i = clampIdx(text, idx);
+      if (i >= m) return m;
+      i++;
+      while (i < m && /\s/.test(text[i])) i++;
+      if (i < m && isWordCh(text[i])) {
+        while (i + 1 < m && isWordCh(text[i + 1])) i++;
+      } else {
+        while (i + 1 < m && !isWordCh(text[i + 1]) && !/\s/.test(text[i + 1])) i++;
+      }
+      return Math.min(m, i);
+    }
+
+    function moveVertical(text, idx, delta) {
+      const cur = lineBounds(text, idx);
+      const col = idx - cur.start;
+      let target = idx;
+      if (delta > 0) {
+        let end = cur.end;
+        for (let step = 0; step < delta; step++) {
+          if (end >= maxEditableIdx(text)) break;
+          const next = lineBounds(text, end + 1);
+          target = Math.min(next.end, next.start + col);
+          end = next.end;
+        }
+      } else if (delta < 0) {
+        let start = cur.start;
+        for (let step = 0; step < -delta; step++) {
+          if (start <= 0) break;
+          const prev = lineBounds(text, start - 1);
+          target = Math.min(prev.end, prev.start + col);
+          start = prev.start;
+        }
+      }
+      return target;
+    }
+
+    function nextParagraph(text, idx) {
+      const m = maxEditableIdx(text);
+      let b = lineBounds(text, idx);
+      if (b.end < m) {
+        return lineBounds(text, b.end + 1).start;
+      }
+      return m;
+    }
+
+    function prevParagraph(text, idx) {
+      let b = lineBounds(text, idx);
+      if (b.start > 0) {
+        return lineBounds(text, b.start - 1).start;
+      }
+      return 0;
+    }
+
+    function updateUI() {
+      shell.classList.remove('vim-mode-normal', 'vim-mode-insert', 'vim-mode-visual');
+      if (mode === 'insert') {
+        shell.classList.add('vim-mode-insert');
+        if (modeBadge) {
+          modeBadge.textContent = '-- INSERT --';
+          modeBadge.className = 'vim-badge vim-badge-insert';
+        }
+      } else if (mode === 'visual' || mode === 'visual-line') {
+        shell.classList.add('vim-mode-visual');
+        if (modeBadge) {
+          modeBadge.textContent = mode === 'visual-line' ? '-- VISUAL LINE --' : '-- VISUAL --';
+          modeBadge.className = 'vim-badge vim-badge-visual';
+        }
+      } else {
+        shell.classList.add('vim-mode-normal');
+        if (modeBadge) {
+          modeBadge.textContent = '-- NORMAL --';
+          modeBadge.className = 'vim-badge vim-badge-normal';
+        }
+      }
+      if (pendingEl) {
+        pendingEl.textContent = countStr + pendingOp;
+      }
+    }
+
+    function clearPending() {
+      pendingOp = '';
+      countStr = '';
+      updateUI();
+    }
+
+    function setMode(nextMode) {
+      mode = nextMode;
+      pendingOp = '';
+      countStr = '';
+      updateUI();
+    }
+
+    function setVisualHead(text, head) {
+      head = clampIdx(text, head);
+      if (mode === 'visual-line') {
+        const a = lineBounds(text, Math.min(visualAnchor, head));
+        const b = lineBounds(text, Math.max(visualAnchor, head));
+        const end = b.end < text.length - 1 ? b.end + 1 : b.end;
+        quill.setSelection(a.start, Math.max(1, end - a.start), 'user');
+      } else {
+        const lo = Math.min(visualAnchor, head);
+        const hi = Math.max(visualAnchor, head);
+        quill.setSelection(lo, Math.max(1, hi - lo + 1), 'user');
+      }
+    }
+
+    function applyOperatorRange(op, start, end, linewise) {
+      const text = quill.getText();
+      const m = maxEditableIdx(text);
+      start = Math.max(0, Math.min(m, start));
+      end = Math.max(start, Math.min(text.length - 1, end));
+      if (linewise && end < text.length && text[end] === '\n') {
+        end++;
+      }
+      const len = end - start;
+      if (len <= 0) {
+        if (op === 'c') setMode('insert');
+        else clearPending();
+        return;
+      }
+      yankReg = text.slice(start, end);
+      yankLinewise = !!linewise;
+
+      if (op === 'y') {
+        quill.setSelection(start, 0, 'user');
+        if (window.BibisgoToast) window.BibisgoToast('Yanked');
+        setMode('normal');
+      } else if (op === 'd') {
+        quill.deleteText(start, len, 'user');
+        quill.setSelection(clampIdx(quill.getText(), start), 0, 'user');
+        setMode('normal');
+      } else if (op === 'c') {
+        if (linewise && yankReg.endsWith('\n')) {
+          quill.deleteText(start, Math.max(0, len - 1), 'user');
+        } else {
+          quill.deleteText(start, len, 'user');
+        }
+        quill.setSelection(start, 0, 'user');
+        setMode('insert');
+      }
+    }
+
+    function openCommandBar() {
+      if (!cmdBar || !cmdInput) return;
+      cmdBar.classList.remove('hidden');
+      cmdInput.value = '';
+      cmdInput.focus();
+    }
+
+    function closeCommandBar() {
+      if (!cmdBar || !cmdInput) return;
+      cmdBar.classList.add('hidden');
+      cmdInput.value = '';
+      quill.focus();
+    }
+
+    if (cmdInput) {
+      cmdInput.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          e.stopPropagation();
+          closeCommandBar();
+        } else if (e.key === 'Enter') {
+          e.preventDefault();
+          e.stopPropagation();
+          const cmd = cmdInput.value.trim();
+          closeCommandBar();
+          if (cmd === 'w' || cmd === 'write' || cmd === 'wq' || cmd === 'x') {
+            const saveBtn = form ? form.querySelector('[data-editor-save-btn]') : null;
+            if (saveBtn) saveBtn.click();
+            if ((cmd === 'wq' || cmd === 'x') && document.body.classList.contains('editor-fullscreen')) {
+              window.BibisgoToggleFullscreen();
+            }
+          } else if (cmd === 'q' || cmd === 'q!') {
+            if (document.body.classList.contains('editor-fullscreen')) {
+              window.BibisgoToggleFullscreen();
+            } else if (window.BibisgoToast) {
+              window.BibisgoToast('Use sidebar or Back button to leave this page');
+            }
+          } else if (cmd) {
+            if (window.BibisgoToast) window.BibisgoToast('Unknown Vim command: :' + cmd);
+          }
+        }
+      });
+    }
+
+    // Track visual head when moving in Visual mode
+    let visualHead = 0;
+
+    quill.root.addEventListener('keydown', function (e) {
+      // Allow browser/app modifier shortcuts except Ctrl+[ (Esc) and Ctrl+r (Redo)
+      if ((e.ctrlKey && e.key === '[') || e.key === 'Escape') {
+        if (mode !== 'normal' || pendingOp !== '' || countStr !== '') {
+          e.preventDefault();
+          e.stopPropagation();
+          const sel = quill.getSelection();
+          if (mode === 'insert' && sel && sel.index > 0) {
+            quill.setSelection(sel.index - 1, 0, 'user');
+          } else if (sel) {
+            quill.setSelection(sel.index, 0, 'user');
+          }
+          setMode('normal');
+        }
+        return;
+      }
+
+      if (mode === 'insert') {
+        return; // Normal typing in Insert mode
+      }
+
+      if (e.ctrlKey && !e.metaKey && !e.altKey && e.key.toLowerCase() === 'r') {
+        e.preventDefault();
+        quill.history.redo();
+        return;
+      }
+
+      if (e.ctrlKey || e.metaKey || e.altKey) {
+        return; // Keep Ctrl+S, Ctrl+F, Ctrl+B/I/U, etc.
+      }
+
+      const key = e.key;
+      if (key === 'Shift' || key === 'Control' || key === 'Alt' || key === 'Meta' || key === 'CapsLock' || key === 'Tab' || key.startsWith('F')) {
+        return;
+      }
+
+      // Intercept all editing keys in Normal & Visual modes
+      e.preventDefault();
+      const text = quill.getText();
+      const idx = (mode === 'visual' || mode === 'visual-line') ? visualHead : curIndex();
+      const count = countStr ? Math.max(1, parseInt(countStr, 10)) : 1;
+
+      // Numeric count prefix (1-9, or 0 when already accumulating count)
+      if (/^[1-9]$/.test(key) || (key === '0' && countStr !== '')) {
+        countStr += key;
+        updateUI();
+        return;
+      }
+
+      // Handle 'g' prefix (gg -> start of document)
+      if (pendingOp === 'g') {
+        if (key === 'g') {
+          if (mode === 'visual' || mode === 'visual-line') {
+            visualHead = 0;
+            setVisualHead(text, visualHead);
+          } else {
+            quill.setSelection(0, 0, 'user');
+          }
+        }
+        clearPending();
+        return;
+      }
+
+      // Visual mode operators
+      if (mode === 'visual' || mode === 'visual-line') {
+        const sel = quill.getSelection();
+        if (key === 'd' || key === 'x') {
+          if (sel) applyOperatorRange('d', sel.index, sel.index + sel.length, mode === 'visual-line');
+          return;
+        }
+        if (key === 'y') {
+          if (sel) applyOperatorRange('y', sel.index, sel.index + sel.length, mode === 'visual-line');
+          return;
+        }
+        if (key === 'c') {
+          if (sel) applyOperatorRange('c', sel.index, sel.index + sel.length, mode === 'visual-line');
+          return;
+        }
+        if (key === 'v' && mode === 'visual') {
+          quill.setSelection(idx, 0, 'user');
+          setMode('normal');
+          return;
+        }
+        if (key === 'V' && mode === 'visual-line') {
+          quill.setSelection(idx, 0, 'user');
+          setMode('normal');
+          return;
+        }
+      }
+
+      // Linewise doubled operators: dd, cc, yy
+      if ((pendingOp === 'd' || pendingOp === 'c' || pendingOp === 'y') && key === pendingOp) {
+        const b = lineBounds(text, idx);
+        let end = b.end;
+        for (let step = 1; step < count; step++) {
+          if (end < maxEditableIdx(text)) {
+            end = lineBounds(text, end + 1).end;
+          }
+        }
+        applyOperatorRange(pendingOp, b.start, end, true);
+        return;
+      }
+
+      // Compute motion target for motions (used both for cursor movement and d/c/y + motion)
+      let target = null;
+      let inclusive = false;
+      switch (key) {
+        case 'h':
+        case 'ArrowLeft':
+          target = clampIdx(text, idx - count);
+          break;
+        case 'l':
+        case 'ArrowRight':
+          target = clampIdx(text, idx + count);
+          break;
+        case 'j':
+        case 'ArrowDown':
+          target = moveVertical(text, idx, count);
+          break;
+        case 'k':
+        case 'ArrowUp':
+          target = moveVertical(text, idx, -count);
+          break;
+        case 'w':
+          target = idx;
+          for (let k = 0; k < count; k++) target = nextWordStart(text, target);
+          break;
+        case 'b':
+          target = idx;
+          for (let k = 0; k < count; k++) target = prevWordStart(text, target);
+          break;
+        case 'e':
+          target = idx;
+          for (let k = 0; k < count; k++) target = wordEnd(text, target);
+          inclusive = true;
+          break;
+        case '0':
+          target = lineBounds(text, idx).start;
+          break;
+        case '^': {
+          const b = lineBounds(text, idx);
+          target = firstNonBlank(text, b.start, b.end);
+          break;
+        }
+        case '$':
+          target = lineBounds(text, idx).end;
+          inclusive = true;
+          break;
+        case 'G':
+          target = maxEditableIdx(text);
+          break;
+        case '}':
+          target = idx;
+          for (let k = 0; k < count; k++) target = nextParagraph(text, target);
+          break;
+        case '{':
+          target = idx;
+          for (let k = 0; k < count; k++) target = prevParagraph(text, target);
+          break;
+      }
+
+      if (target !== null) {
+        if (pendingOp === 'd' || pendingOp === 'c' || pendingOp === 'y') {
+          let lo = Math.min(idx, target);
+          let hi = Math.max(idx, target);
+          if (inclusive && hi < maxEditableIdx(text)) hi++;
+          applyOperatorRange(pendingOp, lo, hi, false);
+        } else if (mode === 'visual' || mode === 'visual-line') {
+          visualHead = target;
+          setVisualHead(text, visualHead);
+          countStr = '';
+          updateUI();
+        } else {
+          quill.setSelection(target, 0, 'user');
+          clearPending();
+        }
+        return;
+      }
+
+      // If an operator was pending and key wasn't a recognized motion, cancel
+      if (pendingOp !== '') {
+        clearPending();
+        return;
+      }
+
+      // Normal-mode commands
+      switch (key) {
+        case 'i':
+          setMode('insert');
+          break;
+        case 'I': {
+          const b = lineBounds(text, idx);
+          quill.setSelection(firstNonBlank(text, b.start, b.end), 0, 'user');
+          setMode('insert');
+          break;
+        }
+        case 'a':
+          quill.setSelection(clampIdx(text, idx + 1), 0, 'user');
+          setMode('insert');
+          break;
+        case 'A':
+          quill.setSelection(lineBounds(text, idx).end, 0, 'user');
+          setMode('insert');
+          break;
+        case 'o': {
+          const b = lineBounds(text, idx);
+          quill.insertText(b.end, '\n', 'user');
+          quill.setSelection(b.end + 1, 0, 'user');
+          setMode('insert');
+          break;
+        }
+        case 'O': {
+          const b = lineBounds(text, idx);
+          quill.insertText(b.start, '\n', 'user');
+          quill.setSelection(b.start, 0, 'user');
+          setMode('insert');
+          break;
+        }
+        case 'v':
+          visualAnchor = idx;
+          visualHead = idx;
+          setMode('visual');
+          setVisualHead(text, idx);
+          break;
+        case 'V':
+          visualAnchor = idx;
+          visualHead = idx;
+          setMode('visual-line');
+          setVisualHead(text, idx);
+          break;
+        case 'd':
+        case 'c':
+        case 'y':
+        case 'g':
+          pendingOp = key;
+          updateUI();
+          break;
+        case 'D':
+          applyOperatorRange('d', idx, lineBounds(text, idx).end, false);
+          break;
+        case 'C':
+          applyOperatorRange('c', idx, lineBounds(text, idx).end, false);
+          break;
+        case 's':
+          applyOperatorRange('c', idx, Math.min(maxEditableIdx(text), idx + count), false);
+          break;
+        case 'x':
+          applyOperatorRange('d', idx, Math.min(maxEditableIdx(text), idx + count), false);
+          break;
+        case 'X':
+          if (idx > 0) applyOperatorRange('d', Math.max(0, idx - count), idx, false);
+          break;
+        case 'p':
+          if (yankReg) {
+            if (yankLinewise) {
+              const b = lineBounds(text, idx);
+              const payload = yankReg.endsWith('\n') ? yankReg.slice(0, -1) : yankReg;
+              quill.insertText(b.end, '\n' + payload, 'user');
+              quill.setSelection(b.end + 1, 0, 'user');
+            } else {
+              const ins = clampIdx(text, idx + 1);
+              quill.insertText(ins, yankReg, 'user');
+              quill.setSelection(ins + yankReg.length - 1, 0, 'user');
+            }
+          }
+          clearPending();
+          break;
+        case 'P':
+          if (yankReg) {
+            if (yankLinewise) {
+              const b = lineBounds(text, idx);
+              const payload = yankReg.endsWith('\n') ? yankReg : yankReg + '\n';
+              quill.insertText(b.start, payload, 'user');
+              quill.setSelection(b.start, 0, 'user');
+            } else {
+              quill.insertText(idx, yankReg, 'user');
+              quill.setSelection(idx + yankReg.length - 1, 0, 'user');
+            }
+          }
+          clearPending();
+          break;
+        case 'J': {
+          const b = lineBounds(text, idx);
+          if (b.end < maxEditableIdx(text)) {
+            quill.deleteText(b.end, 1, 'user');
+            quill.insertText(b.end, ' ', 'user');
+            quill.setSelection(b.end, 0, 'user');
+          }
+          clearPending();
+          break;
+        }
+        case 'u':
+          quill.history.undo();
+          clearPending();
+          break;
+        case '/': {
+          const findBar = shell.querySelector('[data-find-bar]');
+          const qInput = findBar ? findBar.querySelector('[data-find-query]') : null;
+          if (findBar && qInput) {
+            findBar.classList.remove('hidden');
+            qInput.focus();
+            qInput.select();
+          }
+          clearPending();
+          break;
+        }
+        case ':':
+          openCommandBar();
+          clearPending();
+          break;
+        default:
+          clearPending();
+      }
+    });
+
+    updateUI();
   }
 
   document.addEventListener('DOMContentLoaded', () => initQuillEditors(document));

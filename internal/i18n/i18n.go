@@ -13,12 +13,13 @@ type LocaleInfo struct {
 	Name string
 }
 
-// UILocales lists the 16 full UI locales ported from original bibisco.
+// UILocales lists the 17 full UI locales supported by Bibis-go (including Esperanto).
 var UILocales = []LocaleInfo{
 	{Code: "en", Name: "English (UK)"},
 	{Code: "en-us", Name: "English (US)"},
 	{Code: "cs", Name: "Čeština"},
 	{Code: "de", Name: "Deutsch"},
+	{Code: "eo", Name: "Esperanto"},
 	{Code: "es", Name: "Español"},
 	{Code: "fr", Name: "Français"},
 	{Code: "it", Name: "Italiano"},

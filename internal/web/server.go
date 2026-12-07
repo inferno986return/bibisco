@@ -48,6 +48,7 @@ type ViewData struct {
 	AutoSave      bool
 	SpellCheck    bool
 	AutoCap       bool
+	VimMode       bool
 	WordCountMode string
 	AppVersion    string
 	Project       *model.ProjectMeta
@@ -245,14 +246,17 @@ func (s *Server) parseTemplates() error {
 }
 
 func (s *Server) registerRoutes() {
-	// Static assets
+	// Static assets & browser favicon
 	s.mux.Handle("GET /static/", s.staticSrv)
+	s.mux.HandleFunc("GET /favicon.ico", s.handleFavicon)
 
 	// Entry & Project Lifecycle
 	s.mux.HandleFunc("GET /", s.handleRoot)
 	s.mux.HandleFunc("GET /welcome", s.handleWelcome)
 	s.mux.HandleFunc("POST /welcome", s.handleWelcomeSubmit)
 	s.mux.HandleFunc("GET /start", s.handleStart)
+	s.mux.HandleFunc("GET /samples", s.handleSamplesPage)
+	s.mux.HandleFunc("POST /samples/{id}/install", s.handleSampleInstall)
 	s.mux.HandleFunc("GET /projects/new", s.handleProjectCreatePage)
 	s.mux.HandleFunc("POST /projects", s.handleProjectCreate)
 	s.mux.HandleFunc("POST /projects/sample/bartleby", s.handleInstallBartlebySample)
@@ -376,6 +380,7 @@ func (s *Server) buildViewData(ctx context.Context, title, activeNav string, dat
 		AutoSave:      props["autoSaveEnabled"] != "false",
 		SpellCheck:    props["spellCheckEnabled"] != "false",
 		AutoCap:       props["autocapitalizeEnabled"] != "false",
+		VimMode:       props["vimModeEnabled"] == "true",
 		WordCountMode: s.mgr.ActiveWordCountMode(),
 		AppVersion:    config.AppVersion,
 		ProjectID:     s.mgr.ActiveProjectID(),

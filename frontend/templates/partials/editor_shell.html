@@ -4,6 +4,7 @@
      data-word-count-mode="{{ .View.WordCountMode }}"
      data-autosave="{{ if .View.AutoSave }}true{{ else }}false{{ end }}"
      data-spellcheck="{{ if .View.SpellCheck }}true{{ else }}false{{ end }}"
+     data-vim-mode="{{ if .View.VimMode }}true{{ else }}false{{ end }}"
      data-lang="{{ if .View.Project }}{{ .View.Project.Language }}{{ else }}en-us{{ end }}">
 
   <input type="hidden" name="html" value="{{ toQuill .HTML }}">
@@ -92,10 +93,23 @@
   <!-- Quill Editor Surface -->
   <div class="quill-mount"></div>
 
+  {{ if .View.VimMode }}
+  <div class="vim-command-bar hidden" data-vim-cmd-bar>
+    <span class="vim-cmd-prefix">:</span>
+    <input type="text" data-vim-cmd-input placeholder="w (save), wq, q" autocomplete="off" spellcheck="false">
+  </div>
+  {{ end }}
+
   <div class="editor-footer">
-    <div>
-      Words: <strong data-live-words>{{ .Words }}</strong> ·
-      Characters: <strong data-live-chars>{{ .Chars }}</strong>
+    <div style="display:flex;align-items:center;gap:0.65rem;flex-wrap:wrap;">
+      {{ if .View.VimMode }}
+        <span class="vim-badge vim-badge-normal" data-vim-mode-badge title="Vim mode enabled (Settings → Rich-Text Editor). Motions: h/j/k/l, w/b/e, 0/^/$, gg/G, {/}. Insert: i/I/a/A/o/O, Esc. Edit: x/dd/dw/D/cc/cw/C/yy/yw/p/P/J/u/Ctrl+r. Visual: v/V. Search: /. Save: :w">-- NORMAL --</span>
+        <span class="vim-pending" data-vim-pending></span>
+      {{ end }}
+      <span>
+        Words: <strong data-live-words>{{ .Words }}</strong> ·
+        Characters: <strong data-live-chars>{{ .Chars }}</strong>
+      </span>
     </div>
     <div id="save-status-indicator">
       <span data-dirty-indicator>Ready</span>

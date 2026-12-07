@@ -22,18 +22,28 @@ html[data-theme="classic"] {
   --surface-alt: #f1efe9;
   --sidebar-bg: #273238;
   --sidebar-text: #dbe2e6;
+  --sidebar-heading: #ffffff;
   --sidebar-active: #39a275;
+  --sidebar-active-text: #ffffff;
+  --sidebar-hover-bg: rgba(255, 255, 255, 0.06);
+  --sidebar-active-bg: rgba(255, 255, 255, 0.1);
+  --sidebar-divider: rgba(255, 255, 255, 0.1);
+  --sidebar-muted: rgba(255, 255, 255, 0.55);
   --border: #ddd9d0;
   --text: #1f2428;
   --text-muted: #5f6971;
   --accent: #2c8a62;
   --accent-hover: #226f4e;
   --accent-soft: rgba(44, 138, 98, 0.12);
+  --btn-primary-text: #ffffff;
   --danger: #c63939;
   --danger-hover: #a12a2a;
   --todo: #d9534f;
   --tocomplete: #d99026;
   --done: #2e8b57;
+  --badge-text: #ffffff;
+  --toast-bg: #273238;
+  --toast-text: #ffffff;
   --shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
 }
 
@@ -64,19 +74,89 @@ html[data-theme="darkhc"] {
   --surface-alt: #181818;
   --sidebar-bg: #000000;
   --sidebar-text: #ffffff;
+  --sidebar-heading: #ffffff;
   --sidebar-active: #00e5a0;
+  --sidebar-active-text: #ffffff;
   --border: #7a7a7a;
   --text: #ffffff;
   --text-muted: #d0d0d0;
   --accent: #00e5a0;
   --accent-hover: #00c488;
   --accent-soft: rgba(0, 229, 160, 0.22);
+  --btn-primary-text: #000000;
   --danger: #ff5c5c;
   --danger-hover: #ff3333;
   --todo: #ff6666;
   --tocomplete: #ffd24d;
   --done: #33ff99;
+  --badge-text: #000000;
+  --toast-bg: #181818;
+  --toast-text: #ffffff;
   --shadow: none;
+}
+
+/* Official Dracula Classic palette (https://draculatheme.com/spec) */
+html[data-theme="dracula"] {
+  --bg: #282A36;
+  --surface: #343746;
+  --surface-alt: #21222C;
+  --sidebar-bg: #191A21;
+  --sidebar-text: #F8F8F2;
+  --sidebar-heading: #BD93F9;
+  --sidebar-active: #FF79C6;
+  --sidebar-active-text: #F8F8F2;
+  --sidebar-hover-bg: rgba(68, 71, 90, 0.55);
+  --sidebar-active-bg: #44475A;
+  --sidebar-divider: #44475A;
+  --sidebar-muted: #6272A4;
+  --border: #44475A;
+  --text: #F8F8F2;
+  --text-muted: #98A3C7;
+  --accent: #BD93F9;
+  --accent-hover: #D6ACFF;
+  --accent-soft: rgba(189, 147, 249, 0.2);
+  --btn-primary-text: #191A21;
+  --danger: #FF5555;
+  --danger-hover: #FF6E6E;
+  --todo: #FF5555;
+  --tocomplete: #FFB86C;
+  --done: #50FA7B;
+  --badge-text: #282A36;
+  --toast-bg: #21222C;
+  --toast-text: #F8F8F2;
+  --shadow: 0 2px 10px rgba(25, 26, 33, 0.45);
+}
+
+/* Official Alucard Classic light palette (https://draculatheme.com/spec) */
+html[data-theme="alucard"] {
+  --bg: #FFFBEB;
+  --surface: #EFEDDC;
+  --surface-alt: #ECE9DF;
+  --sidebar-bg: #DEDCCF;
+  --sidebar-text: #1F1F1F;
+  --sidebar-heading: #644AC9;
+  --sidebar-active: #644AC9;
+  --sidebar-active-text: #1F1F1F;
+  --sidebar-hover-bg: rgba(100, 74, 201, 0.1);
+  --sidebar-active-bg: #CFCFDE;
+  --sidebar-divider: #BCBAB3;
+  --sidebar-muted: #6C664B;
+  --border: #CFCFDE;
+  --text: #1F1F1F;
+  --text-muted: #6C664B;
+  --accent: #644AC9;
+  --accent-hover: #7862D0;
+  --accent-soft: rgba(100, 74, 201, 0.14);
+  --btn-primary-text: #FFFBEB;
+  --danger: #CB3A2A;
+  --danger-hover: #D74C3D;
+  --todo: #CB3A2A;
+  --tocomplete: #A34D14;
+  --done: #14710A;
+  --badge-text: #FFFBEB;
+  --toast-bg: #1F1F1F;
+  --toast-text: #FFFBEB;
+  --shadow: 0 2px 8px rgba(108, 102, 75, 0.12);
 }
 
 html { font-size: 15px; }
@@ -120,14 +200,22 @@ a:hover { text-decoration: underline; }
 
 .sidebar-brand {
   padding: 1.15rem 1.2rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid var(--sidebar-divider);
 }
 .sidebar-brand h1 {
   margin: 0;
   font-size: 1.25rem;
   font-weight: 700;
   letter-spacing: 0.02em;
-  color: #ffffff;
+  color: var(--sidebar-heading);
+}
+.sidebar-brand-link {
+  color: var(--sidebar-heading);
+  text-decoration: none;
+}
+.sidebar-brand-link:hover {
+  text-decoration: none;
+  opacity: 0.9;
 }
 .sidebar-brand .project-pill {
   margin-top: 0.35rem;
@@ -162,25 +250,25 @@ a:hover { text-decoration: underline; }
 }
 .sidebar-nav li a:hover,
 .sidebar-nav li button:hover {
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--sidebar-hover-bg);
   text-decoration: none;
-  color: #ffffff;
+  color: var(--sidebar-active-text);
 }
 .sidebar-nav li a.active {
-  background: rgba(255, 255, 255, 0.1);
+  background: var(--sidebar-active-bg);
   border-left-color: var(--sidebar-active);
-  color: #ffffff;
+  color: var(--sidebar-active-text);
   font-weight: 600;
 }
 .sidebar-divider {
   margin: 0.5rem 1.2rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-top: 1px solid var(--sidebar-divider);
 }
 .sidebar-footer {
   padding: 0.75rem 1.2rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 1px solid var(--sidebar-divider);
   font-size: 0.78rem;
-  color: rgba(255, 255, 255, 0.55);
+  color: var(--sidebar-muted);
 }
 
 .main-content {
@@ -311,7 +399,7 @@ body.editor-fullscreen .editor-shell {
   border-radius: 999px;
   font-size: 0.74rem;
   font-weight: 600;
-  color: #fff;
+  color: var(--badge-text);
   white-space: nowrap;
 }
 .badge-todo { background: var(--todo); }
@@ -337,8 +425,8 @@ body.editor-fullscreen .editor-shell {
   transition: background 0.15s, border-color 0.15s;
 }
 .btn:hover { background: var(--surface-alt); text-decoration: none; }
-.btn-primary { background: var(--accent); color: #ffffff; border-color: var(--accent); }
-.btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: #ffffff; }
+.btn-primary { background: var(--accent); color: var(--btn-primary-text); border-color: var(--accent); }
+.btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: var(--btn-primary-text); }
 .btn-danger { background: var(--danger); color: #ffffff; border-color: var(--danger); }
 .btn-danger:hover { background: var(--danger-hover); border-color: var(--danger-hover); color: #ffffff; }
 .btn-sm { padding: 0.3rem 0.65rem; font-size: 0.8rem; }
@@ -436,13 +524,17 @@ body.editor-fullscreen .editor-shell {
   gap: 0.15rem;
 }
 html[data-theme="dark"] .ql-snow .ql-stroke,
-html[data-theme="darkhc"] .ql-snow .ql-stroke { stroke: var(--text); }
+html[data-theme="darkhc"] .ql-snow .ql-stroke,
+html[data-theme="dracula"] .ql-snow .ql-stroke { stroke: var(--text); }
 html[data-theme="dark"] .ql-snow .ql-fill,
-html[data-theme="darkhc"] .ql-snow .ql-fill { fill: var(--text); }
+html[data-theme="darkhc"] .ql-snow .ql-fill,
+html[data-theme="dracula"] .ql-snow .ql-fill { fill: var(--text); }
 html[data-theme="dark"] .ql-snow .ql-picker,
-html[data-theme="darkhc"] .ql-snow .ql-picker { color: var(--text); }
+html[data-theme="darkhc"] .ql-snow .ql-picker,
+html[data-theme="dracula"] .ql-snow .ql-picker { color: var(--text); }
 html[data-theme="dark"] .ql-snow .ql-picker-options,
-html[data-theme="darkhc"] .ql-snow .ql-picker-options {
+html[data-theme="darkhc"] .ql-snow .ql-picker-options,
+html[data-theme="dracula"] .ql-snow .ql-picker-options {
   background: var(--surface);
   border-color: var(--border);
 }
@@ -508,6 +600,46 @@ html[data-theme="darkhc"] .ql-snow .ql-picker-options {
   font-size: 0.84rem;
   color: var(--text-muted);
 }
+
+/* Optional Vim Keybindings Mode Indicator & Command Bar */
+.vim-badge {
+  display: inline-block;
+  padding: 0.12rem 0.5rem;
+  border-radius: 4px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+.vim-badge-normal { background: var(--accent); color: var(--btn-primary-text); }
+.vim-badge-insert { background: var(--done); color: var(--badge-text); }
+.vim-badge-visual { background: var(--tocomplete); color: var(--badge-text); }
+.vim-pending {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.8rem;
+  color: var(--accent);
+  font-weight: 600;
+}
+.vim-command-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.85rem;
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+.vim-command-bar.hidden { display: none; }
+.vim-cmd-prefix { font-weight: 700; color: var(--accent); }
+.vim-command-bar input {
+  border: none;
+  background: transparent;
+  padding: 0.15rem 0.25rem;
+  font-family: inherit;
+  font-size: 0.86rem;
+}
+.vim-command-bar input:focus { outline: none; }
+.editor-shell.vim-mode-normal .ql-editor { caret-color: var(--accent); }
 
 /* Custom Editor Context Menu (Spellcheck + Formatting) */
 .custom-context-menu {
@@ -625,8 +757,8 @@ table.data-table th { background: var(--surface-alt); font-weight: 650; }
   z-index: 10000;
 }
 .toast {
-  background: var(--sidebar-bg);
-  color: #ffffff;
+  background: var(--toast-bg);
+  color: var(--toast-text);
   padding: 0.6rem 1rem;
   border-radius: 6px;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);

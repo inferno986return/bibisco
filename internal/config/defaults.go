@@ -14,6 +14,7 @@ func DefaultProperties() map[string]string {
 		"spellCheckEnabled":        "true",
 		"autoSaveEnabled":          "true",
 		"autocapitalizeEnabled":    "true",
+		"vimModeEnabled":           "false",
 		"projectsDirectory":        "",
 		"backupDirectory":          "",
 		"maxBackupNumber":          "10",

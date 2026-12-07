@@ -1,14 +1,27 @@
 package web
 
 import (
+	"io/fs"
 	"net/http"
 	"path/filepath"
 	"strings"
 
+	"bibisgo/frontend"
 	"bibisgo/internal/i18n"
 	"bibisgo/internal/sample"
 	"bibisgo/internal/service"
 )
+
+func (s *Server) handleFavicon(w http.ResponseWriter, r *http.Request) {
+	data, err := fs.ReadFile(frontend.StaticFS, "static/favicon.ico")
+	if err != nil {
+		http.NotFound(w, r)
+		return
+	}
+	w.Header().Set("Content-Type", "image/x-icon")
+	w.Header().Set("Cache-Control", "public, max-age=86400")
+	_, _ = w.Write(data)
+}
 
 func (s *Server) handleRoot(w http.ResponseWriter, r *http.Request) {
 	if r.URL.Path != "/" {
@@ -114,6 +127,33 @@ func (s *Server) handleProjectCreate(w http.ResponseWriter, r *http.Request) {
 		})
 		vd.ErrorMsg = err.Error()
 		s.renderPage(w, r, "project_create", vd)
+		return
+	}
+	s.syncActiveSpellchecker(ctx)
+	http.Redirect(w, r, "/project", http.StatusSeeOther)
+}
+
+func (s *Server) handleSamplesPage(w http.ResponseWriter, r *http.Request) {
+	ctx := r.Context()
+	if !s.mgr.IsConfigured(ctx) {
+		http.Redirect(w, r, "/welcome", http.StatusSeeOther)
+		return
+	}
+	vd := s.buildViewData(ctx, "Samples & Templates", "samples", map[string]any{
+		"Samples": sample.Catalog(),
+	})
+	s.renderPage(w, r, "samples", vd)
+}
+
+func (s *Server) handleSampleInstall(w http.ResponseWriter, r *http.Request) {
+	ctx := r.Context()
+	if !s.mgr.IsConfigured(ctx) {
+		http.Redirect(w, r, "/welcome", http.StatusSeeOther)
+		return
+	}
+	id := r.PathValue("id")
+	if _, err := sample.Install(ctx, s.mgr, id); err != nil {
+		http.Error(w, "install sample project: "+err.Error(), http.StatusBadRequest)
 		return
 	}
 	s.syncActiveSpellchecker(ctx)
@@ -251,6 +291,7 @@ func (s *Server) handleSettingsSave(w http.ResponseWriter, r *http.Request) {
 		"spellCheckEnabled":        boolStr("spellCheckEnabled"),
 		"autoSaveEnabled":          boolStr("autoSaveEnabled"),
 		"autocapitalizeEnabled":    boolStr("autocapitalizeEnabled"),
+		"vimModeEnabled":           boolStr("vimModeEnabled"),
 		"maxBackupNumber":          orDefault(r.FormValue("maxBackupNumber"), "10"),
 		"autoBackupOnExit":         boolStr("autoBackupOnExit"),
 		"autoBackupFrequency":      orDefault(r.FormValue("autoBackupFrequency"), "TWO_HOURS"),

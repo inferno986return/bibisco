@@ -25,7 +25,13 @@
           <option value="classic" {{ if eq (index $p "theme") "classic" }}selected{{ end }}>Classic (Light Paper)</option>
           <option value="dark" {{ if eq (index $p "theme") "dark" }}selected{{ end }}>Dark</option>
           <option value="darkhc" {{ if eq (index $p "theme") "darkhc" }}selected{{ end }}>Dark High-Contrast</option>
+          <option value="dracula" {{ if eq (index $p "theme") "dracula" }}selected{{ end }}>Dracula Classic (Dark)</option>
+          <option value="alucard" {{ if eq (index $p "theme") "alucard" }}selected{{ end }}>Alucard Classic (Warm Light)</option>
         </select>
+        <div style="font-size:0.78rem;color:var(--text-muted);margin-top:0.35rem;">
+          Dracula &amp; Alucard follow the free <a href="#" onclick="window.BibisgoOpenExternal('https://draculatheme.com/spec');return false;">Dracula Theme spec</a>.
+          Love them? Consider supporting the creators with <a href="#" onclick="window.BibisgoOpenExternal('https://draculatheme.com/pro');return false;">Dracula Pro</a>!
+        </div>
       </div>
       <div class="form-group">
         <label>UI Zoom Level</label>
@@ -83,6 +89,7 @@
         <label class="checkbox-row"><input type="checkbox" name="autoSaveEnabled" {{ if ne (index $p "autoSaveEnabled") "false" }}checked{{ end }}> Auto-save every 60 seconds</label>
         <label class="checkbox-row"><input type="checkbox" name="spellCheckEnabled" {{ if ne (index $p "spellCheckEnabled") "false" }}checked{{ end }}> Enable spellcheck</label>
         <label class="checkbox-row"><input type="checkbox" name="autocapitalizeEnabled" {{ if ne (index $p "autocapitalizeEnabled") "false" }}checked{{ end }}> Auto-capitalize sentences</label>
+        <label class="checkbox-row"><input type="checkbox" name="vimModeEnabled" {{ if eq (index $p "vimModeEnabled") "true" }}checked{{ end }}> Enable Vim keybindings in editor (modal Normal / Insert / Visual)</label>
       </div>
     </div>
 

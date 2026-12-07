@@ -1,7 +1,7 @@
 {{ define "sidebar" }}
 <aside class="sidebar">
   <div class="sidebar-brand">
-    <h1><a href="{{ if .Project }}/project{{ else }}/start{{ end }}" style="color:#fff;text-decoration:none;">Bibis-go</a></h1>
+    <h1><a href="{{ if .Project }}/project{{ else }}/start{{ end }}" class="sidebar-brand-link">Bibis-go</a></h1>
     {{ if .Project }}
       <div class="project-pill" title="{{ .Project.Name }}">{{ .Project.Name }}</div>
     {{ else }}
@@ -27,6 +27,7 @@
       </li>
     {{ else }}
       <li><a href="/start" class="{{ if eq .ActiveNav "start" }}active{{ end }}">🏠 {{ t .Locale "jsp.projects.h1" }}</a></li>
+      <li><a href="/samples" class="{{ if eq .ActiveNav "samples" }}active{{ end }}">📚 Samples Gallery</a></li>
       <li><a href="/projects/new">➕ {{ t .Locale "jsp.start.button.createProject" }}</a></li>
       <li><a href="/import">📥 Import Project</a></li>
     {{ end }}
