@@ -1,44 +1,31 @@
-## What is bibisco?
+# Bibis-go
 
-bibisco is an open source application for **writing novels**.
+*Bibis-go* is an experimental fork of the free bibisco Community Edition to port the app from the Electron framework to the Go programming language with Wails, so I can learn how to make complex apps in Go using Google Gemini.
 
-bibisco is a personal project, made with love. 
+The goal of making a more lightweight application that uses substantially less system resources than the original bibisco which uses the Electron framework.
 
-We love books and we want to help writers to write beautiful novels.
+## Planned Features
 
-With bibisco you can organize chapters and scenes, manage revisions, export novel in pdf, docx, or txt and write with a fully featured text editor.
+I don't want to encroach on the original's feature set as the original developer didn't have to open-source the tool under GPLv3. I will look at the pull requests and any rejected planned features.
 
-You can create a novel structure, define premise, fabula, narrative strands and settings: geographic, temporal and social context.
+I do want find and replace with regular expressions, so I'll test for that.
 
-And, most of all, with bibisco you can **know everything about your characters**. Because your novel works only if its characters are believable, that is when you understand their human nature's complexity.
-
-bibisco has 2 versions: **Community Edition** and **Supporters Edition**; this is the repository of **bibisco Community Edition**.
-
-## Official website and blog
-
-You can find all information regarding bibisco **novel writing software** from the [official website](https://bibisco.com) and from [official blog](https://bibisco.com/blog).
-
+I am uninterested in automatic PDF/EPUB export, as I believe books should be typeset manually using Affinity Publisher (or Adobe InDesign) and my bespoke tool `ebookbuild`, respectively.
 
 ## Support
 
-You can support bibisco in various ways:
+Please support the original full-version of bibisco, the licence is a single payment of just £59 (€69, $?) for 2 years of updates.
 
-* report [bugs or ideas](https://github.com/andreafeccomandi/bibisco/issues).
-* translate bibisco in missing languages, write to info@bibisco.com to get more info.
-* star Github repository.
-* like [bibisco Facebook page](https://www.facebook.com/bibisco.official.page).
-* follow [bibisco Instagram profile](https://www.instagram.com/bibiscoapp/).
-* like [bibisco alternativeTo page](http://alternativeto.net/software/bibisco).
-* follow [bibisco Twitter account](https://twitter.com/bibiscotweet).
+Also, if Go + Wails really is better then I am happy for this project to be used by the original developer Andrea Feccomandi in a closed-source manner (as long as I get credit).
 
-## License
+Andrea Feccomandi has a Substack called *Notes on Writing a Novel*: https://bibisco.substack.com/
 
-bibisco is licensed under the terms of [GNU GPL License](https://www.gnu.org/licenses/gpl-3.0.en.html).
+## Licencing
 
+As a derivative project of the original bibisco, Bibis-go inherits the strong copyleft GNU General Public License v3. 
 
-## Contribution
+See LICENSE.md for more information. The Markdown format is courtesy of: https://github.com/IQAndreas/markdown-licenses/blob/master/gnu-gpl-v3.0.md
 
-To contribute to bibisco development you need to:
-* download [bibisco Individual Contributor Assignment Agreement](https://github.com/andreafeccomandi/bibisco/blob/master/bibisco-Individual-Contribution-Assignment-Agreement.pdf) or [bibisco Entity Contributor Assignment Agreement](https://github.com/andreafeccomandi/bibisco/blob/master/bibisco-Entity-Contribution-Assignment-Agreement.pdf)
-* sign the Agreement
-* email the signed agreement to info@bibisco.com
+## Contributions
+
+This is a hobby project for me so I don't plan on a formal agreement for contributions. 
