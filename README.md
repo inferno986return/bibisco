@@ -15,8 +15,8 @@ What's new:
 * Favicon in browser - the bibisco icon in the browser
 * 6 public-domain samples with a dedicated Samples section (like how Microsoft Office has templates): Bartleby, the Scrivener, Book of Matthew WEB, Carmilla, Dracula, Macbeth, The Aeneid
 * Dracula and Alucard colour schemes - the free ones on https://draculatheme.com/spec, but we recommend supporting them too by purchasing Dracula Pro
-* Esperanto localisation
-* Vim keybindings in text editor (make it an editor setting, disabled by default)
+* Started the Esperanto localisation
+* Vim keybindings in text editor (disabled by default in Settings - haven't tested it)
 
 ## Current known bugs
 
@@ -69,8 +69,11 @@ I am too impatient for `vim` but I appreciate that power users love them.
 
 ### For my next Antigravity run
 
-Fix the bugs!
-
+* Fix the bugs!
+* Move the save settings button to the top-right
+* The samples could do with being completed and with more detail within the character sheets
+* Move the font selector to the editor in addition to the universal default font.
+* 
 
 ### And for the Antigravity run after
 
@@ -102,7 +105,7 @@ There are 100 open issues right now that are full of ideas:
 ripetti - "An idea: bibisco would be able to create stats about most active working ours not only days of weeks and dates. It would be interesting."
 * **Motivation system** (https://github.com/andreafeccomandi/bibisco/issues/380) by ripetti
 - "An idea: Bibisco would motivate authors to write more. For instance show stars over dates based on planned word count has been achived or not. One-two-three stars. Also: Show a statistic about percentages of planned and realised written words. More also: Bibisco would send mails (or push messages whatever) to indicate to write daily word count Maybe I'm not the only one who has difficulty with starting to write day by day 😊"
-* [] **Vim keybindings** (https://github.com/andreafeccomandi/bibisco/issues/344) by oliver9345
+* [x] **Vim keybindings** (https://github.com/andreafeccomandi/bibisco/issues/344) by oliver9345
 - "The ability to set the text editor to have the basic vim keybindings would be nice."
 * [x] **[IDEA] Timeline/Event to .ical** (https://github.com/andreafeccomandi/bibisco/issues/310) by nitatemic - "I like to put my story timeline in a calendar (Google Calendar or Apple Calendar style) to better situate myself in the story. So it might be nice to have a button to export an event (or the whole timeline) into an .ical file that can be imported into a calendar. Not sure if this is useful for many people, but here is an idea I had."
 
