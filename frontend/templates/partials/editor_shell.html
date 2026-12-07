@@ -1,0 +1,104 @@
+{{ define "editor_shell" }}
+<div class="editor-shell editor-font-{{ .View.EditorFont }} editor-size-{{ .View.EditorSize }} editor-ls-{{ .View.LineSpacing }} editor-ps-{{ .View.ParaSpacing }} {{ if .View.IndentPara }}editor-indent{{ end }}"
+     data-quill-editor
+     data-word-count-mode="{{ .View.WordCountMode }}"
+     data-autosave="{{ if .View.AutoSave }}true{{ else }}false{{ end }}"
+     data-spellcheck="{{ if .View.SpellCheck }}true{{ else }}false{{ end }}"
+     data-lang="{{ if .View.Project }}{{ .View.Project.Language }}{{ else }}en-us{{ end }}">
+
+  <input type="hidden" name="html" value="{{ toQuill .HTML }}">
+
+  <div class="editor-topbar">
+    <div class="actions-row">
+      <button type="button" class="btn btn-sm" data-quill-undo title="Undo (Ctrl+Z)">↶</button>
+      <button type="button" class="btn btn-sm" data-quill-redo title="Redo (Ctrl+Y)">↷</button>
+      <button type="button" class="btn btn-sm" data-toggle-find title="Find & Replace with Regex (Ctrl+F)">🔎 Find/Regex</button>
+      <button type="button" class="btn btn-sm" onclick="window.BibisgoToggleFullscreen()" title="Distraction-Free Fullscreen (F11)">⛶ Fullscreen</button>
+      <button type="button" class="btn btn-sm" onclick="window.print()" title="Print">🖨️ Print</button>
+      <button type="button" class="btn btn-sm"
+              hx-get="/explorer"
+              hx-target="#explorer-drawer"
+              hx-swap="innerHTML"
+              onclick="document.getElementById('explorer-drawer').classList.toggle('hidden')">
+        📚 Explorer
+      </button>
+    </div>
+    <div class="actions-row">
+      {{ if .HasStatus }}
+        <select name="status" style="width:auto;padding:0.3rem 0.55rem;font-size:0.84rem;">
+          <option value="todo" {{ if eq .Status "todo" }}selected{{ end }}>{{ statusLabel .View.Locale "todo" }}</option>
+          <option value="tocomplete" {{ if eq .Status "tocomplete" }}selected{{ end }}>{{ statusLabel .View.Locale "tocomplete" }}</option>
+          <option value="done" {{ if eq .Status "done" }}selected{{ end }}>{{ statusLabel .View.Locale "done" }}</option>
+        </select>
+      {{ end }}
+      <button type="submit" class="btn btn-primary btn-sm" data-editor-save-btn>💾 {{ t .View.Locale "common_save" }}</button>
+    </div>
+  </div>
+
+  <!-- Custom Quill v2 Toolbar -->
+  <div class="quill-toolbar">
+    <span class="ql-formats">
+      <button class="ql-bold" title="Bold (Ctrl+B)"></button>
+      <button class="ql-italic" title="Italic (Ctrl+I)"></button>
+      <button class="ql-underline" title="Underline (Ctrl+U)"></button>
+      <button class="ql-strike" title="Strikethrough"></button>
+    </span>
+    <span class="ql-formats">
+      <select class="ql-align"></select>
+    </span>
+    <span class="ql-formats">
+      <button class="ql-list" value="ordered"></button>
+      <button class="ql-list" value="bullet"></button>
+    </span>
+    <span class="ql-formats">
+      <select class="ql-background" title="Highlight">
+        <option value="#ffff00"></option>
+        <option value="#00ff00"></option>
+        <option value="#00ffff"></option>
+        <option value="#ffa500"></option>
+        <option value="#ff85fa"></option>
+        <option value="#ff0000"></option>
+        <option selected></option>
+      </select>
+      <button class="ql-clean" title="Clear formatting"></button>
+    </span>
+    <span class="ql-formats" style="margin-left:auto;">
+      <button type="button" class="btn btn-sm" style="padding:0.1rem 0.35rem;" data-insert-char="—">—</button>
+      <button type="button" class="btn btn-sm" style="padding:0.1rem 0.35rem;" data-insert-char="–">–</button>
+      <button type="button" class="btn btn-sm" style="padding:0.1rem 0.35rem;" data-insert-char="“">“</button>
+      <button type="button" class="btn btn-sm" style="padding:0.1rem 0.35rem;" data-insert-char="”">”</button>
+      <button type="button" class="btn btn-sm" style="padding:0.1rem 0.35rem;" data-insert-char="«">«</button>
+      <button type="button" class="btn btn-sm" style="padding:0.1rem 0.35rem;" data-insert-char="»">»</button>
+      <button type="button" class="btn btn-sm" style="padding:0.1rem 0.35rem;" data-insert-char="…">…</button>
+    </span>
+  </div>
+
+  <!-- In-Editor Find & Replace Bar (Regex enabled) -->
+  <div class="find-bar hidden" data-find-bar>
+    <input type="text" placeholder="Find pattern…" data-find-query>
+    <input type="text" placeholder="Replace with…" data-find-replace>
+    <label class="checkbox-row" style="font-size:0.8rem;"><input type="checkbox" data-find-regex> Regex</label>
+    <label class="checkbox-row" style="font-size:0.8rem;"><input type="checkbox" data-find-case> Aa</label>
+    <label class="checkbox-row" style="font-size:0.8rem;"><input type="checkbox" data-find-whole> Word</label>
+    <span class="find-count" data-find-count></span>
+    <button type="button" class="btn btn-sm" data-find-prev>▲</button>
+    <button type="button" class="btn btn-sm" data-find-next>▼</button>
+    <button type="button" class="btn btn-sm" data-replace-one>Replace</button>
+    <button type="button" class="btn btn-sm" data-replace-all>Replace All</button>
+    <button type="button" class="btn btn-sm" data-find-close>✕</button>
+  </div>
+
+  <!-- Quill Editor Surface -->
+  <div class="quill-mount"></div>
+
+  <div class="editor-footer">
+    <div>
+      Words: <strong data-live-words>{{ .Words }}</strong> ·
+      Characters: <strong data-live-chars>{{ .Chars }}</strong>
+    </div>
+    <div id="save-status-indicator">
+      <span data-dirty-indicator>Ready</span>
+    </div>
+  </div>
+</div>
+{{ end }}

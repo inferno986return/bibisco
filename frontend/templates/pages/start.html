@@ -1,0 +1,45 @@
+{{ define "content" }}
+<div class="page-header">
+  <div>
+    <h2>{{ t .Locale "common_projects" }}</h2>
+  </div>
+  <div class="actions-row">
+    <a href="/projects/new" class="btn btn-primary">➕ {{ t .Locale "jsp.start.button.createProject" }}</a>
+    <a href="/import" class="btn">📥 Import (.bibisco2 / .scriv)</a>
+  </div>
+</div>
+
+{{ if not .Data.Projects }}
+  <div class="card" style="text-align:center;padding:2.5rem;">
+    <h3 style="margin-top:0;">Ready to write your novel?</h3>
+    <p style="color:var(--text-muted);max-width:480px;margin:0.5rem auto 1.4rem;">
+      Create a new SQLite project or import an existing Bibisco (<code>.bibisco2</code>) or Scrivener (<code>.scriv</code>) novel.
+    </p>
+    <div class="actions-row" style="justify-content:center;">
+      <a href="/projects/new" class="btn btn-primary">Create New Novel</a>
+      <a href="/import" class="btn">Import Project</a>
+    </div>
+  </div>
+{{ else }}
+  <div class="card-grid">
+    {{ range .Data.Projects }}
+      <div class="entity-card">
+        <div class="entity-card-head">
+          <div class="entity-card-title">{{ .Name }}</div>
+        </div>
+        <div class="entity-card-meta">
+          <span style="font-size:0.76rem;">ID: {{ .ID }}</span>
+        </div>
+        <div class="actions-row">
+          <form method="POST" action="/projects/{{ .ID }}/open" style="margin:0;">
+            <button type="submit" class="btn btn-primary btn-sm">Open</button>
+          </form>
+          <form method="POST" action="/projects/{{ .ID }}/delete" style="margin:0;" onsubmit="return confirm('Delete project {{ .Name }} permanently from disk?');">
+            <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+          </form>
+        </div>
+      </div>
+    {{ end }}
+  </div>
+{{ end }}
+{{ end }}

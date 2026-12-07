@@ -1,0 +1,66 @@
+{{ define "content" }}
+{{ $c := .Data.Character }}
+<div class="page-header">
+  <div style="display:flex;align-items:center;gap:0.9rem;">
+    {{ if $c.ProfileImage }}
+      <img class="avatar-thumb" style="width:56px;height:56px;" src="/projects/{{ .ProjectID }}/images/{{ $c.ProfileImage }}" alt="{{ $c.Name }}">
+    {{ end }}
+    <div>
+      <div class="breadcrumb"><a href="/characters">{{ t .Locale "common_characters" }}</a> / Main Character</div>
+      <h2>{{ $c.Name }} <span class="badge {{ statusClass $c.Status }}" style="vertical-align:middle;">{{ statusLabel .Locale $c.Status }}</span></h2>
+    </div>
+  </div>
+  <div class="actions-row">
+    <a href="/images/main_character/{{ $c.ID }}" class="btn btn-sm">🖼️ Images ({{ len $c.Images }})</a>
+    <form method="POST" action="/characters/main/{{ $c.ID }}/rename" class="actions-row" style="margin:0;">
+      <input type="text" name="name" value="{{ $c.Name }}" style="width:170px;" required>
+      <button type="submit" class="btn btn-sm">Rename</button>
+    </form>
+    <form method="POST" action="/characters/main/{{ $c.ID }}/delete" style="margin:0;" onsubmit="return confirm('Delete main character {{ $c.Name }}?');">
+      <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+    </form>
+    <a href="/characters" class="btn btn-sm">← Back</a>
+  </div>
+</div>
+
+<h3 style="margin-top:0;">Character Interviews (Q&amp;A or Free-Text)</h3>
+<div class="card-grid" style="margin-bottom:1.75rem;">
+  {{ range $c.Sections }}
+    <div class="entity-card">
+      <div class="entity-card-head">
+        <a href="/characters/main/{{ $c.ID }}/interview/{{ .SectionKey }}" class="entity-card-title">{{ t $.Locale (sectionTitleKey .SectionKey) }}</a>
+        <span class="badge {{ statusClass .Status }}">{{ statusLabel $.Locale .Status }}</span>
+      </div>
+      <div class="entity-card-meta">
+        <span>{{ if .FreeTextEnabled }}Free-text mode{{ else }}Interview ({{ len .Answers }} questions){{ end }}</span>
+        <a href="/characters/main/{{ $c.ID }}/interview/{{ .SectionKey }}" class="btn btn-sm">Open →</a>
+      </div>
+    </div>
+  {{ end }}
+</div>
+
+<h3>Character Arc</h3>
+<div class="card-grid">
+  <div class="entity-card">
+    <div class="entity-card-head">
+      <a href="/characters/main/{{ $c.ID }}/section/lifebeforestorybeginning" class="entity-card-title">{{ t .Locale "common_lifebeforestorybeginning" }}</a>
+      <span class="badge {{ statusClass $c.LifeBeforeStatus }}">{{ statusLabel .Locale $c.LifeBeforeStatus }}</span>
+    </div>
+    <div class="entity-card-meta"><span>{{ $c.LifeBeforeWords }} words</span><a href="/characters/main/{{ $c.ID }}/section/lifebeforestorybeginning" class="btn btn-sm">Edit →</a></div>
+  </div>
+  <div class="entity-card">
+    <div class="entity-card-head">
+      <a href="/characters/main/{{ $c.ID }}/section/conflict" class="entity-card-title">{{ t .Locale "common_conflict" }}</a>
+      <span class="badge {{ statusClass $c.ConflictStatus }}">{{ statusLabel .Locale $c.ConflictStatus }}</span>
+    </div>
+    <div class="entity-card-meta"><span>{{ $c.ConflictWords }} words</span><a href="/characters/main/{{ $c.ID }}/section/conflict" class="btn btn-sm">Edit →</a></div>
+  </div>
+  <div class="entity-card">
+    <div class="entity-card-head">
+      <a href="/characters/main/{{ $c.ID }}/section/evolutionduringthestory" class="entity-card-title">{{ t .Locale "common_evolutionduringthestory" }}</a>
+      <span class="badge {{ statusClass $c.EvolutionStatus }}">{{ statusLabel .Locale $c.EvolutionStatus }}</span>
+    </div>
+    <div class="entity-card-meta"><span>{{ $c.EvolutionWords }} words</span><a href="/characters/main/{{ $c.ID }}/section/evolutionduringthestory" class="btn btn-sm">Edit →</a></div>
+  </div>
+</div>
+{{ end }}

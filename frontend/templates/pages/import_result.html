@@ -1,0 +1,41 @@
+{{ define "content" }}
+<div class="page-header">
+  <h2>Import Complete</h2>
+  <a href="/project" class="btn btn-primary">Open Imported Project →</a>
+</div>
+
+{{ if .Data.BibiscoReport }}
+{{ $r := .Data.BibiscoReport }}
+<div class="card" style="max-width:680px;">
+  <h3 style="margin-top:0;">Imported "{{ $r.ProjectName }}"</h3>
+  <ul>
+    <li>Chapters: <strong>{{ $r.ChaptersImported }}</strong></li>
+    <li>Scenes: <strong>{{ $r.ScenesImported }}</strong></li>
+    <li>Main Characters: <strong>{{ $r.MainCharsImported }}</strong></li>
+    <li>Secondary Characters: <strong>{{ $r.SecCharsImported }}</strong></li>
+    <li>Locations: <strong>{{ $r.LocationsImported }}</strong></li>
+    <li>Narrative Strands: <strong>{{ $r.StrandsImported }}</strong></li>
+    <li>Images copied: <strong>{{ $r.ImagesImported }}</strong></li>
+  </ul>
+  {{ if $r.SkippedSECollections }}
+    <div class="alert alert-success" style="margin-top:0.75rem;">
+      Note: Paid Supporters Edition collections were skipped cleanly:
+      <code>{{ range $i, $s := $r.SkippedSECollections }}{{ if $i }}, {{ end }}{{ $s }}{{ end }}</code>
+    </div>
+  {{ end }}
+</div>
+{{ end }}
+
+{{ if .Data.ScrivReport }}
+{{ $r := .Data.ScrivReport }}
+<div class="card" style="max-width:680px;">
+  <h3 style="margin-top:0;">Imported Scrivener Project "{{ $r.ProjectName }}"</h3>
+  <ul>
+    <li>Chapters: <strong>{{ $r.ChaptersImported }}</strong></li>
+    <li>Scenes: <strong>{{ $r.ScenesImported }}</strong></li>
+    <li>Secondary Characters: <strong>{{ $r.CharactersImported }}</strong></li>
+    <li>Locations: <strong>{{ $r.LocationsImported }}</strong></li>
+  </ul>
+</div>
+{{ end }}
+{{ end }}

@@ -1,0 +1,64 @@
+{{ define "content" }}
+{{ $c := .Data.Character }}
+{{ $sec := .Data.Section }}
+<div class="page-header">
+  <div>
+    <div class="breadcrumb">
+      <a href="/characters">{{ t .Locale "common_characters" }}</a> /
+      <a href="/characters/main/{{ $c.ID }}">{{ $c.Name }}</a> /
+      {{ t .Locale (sectionTitleKey $sec.SectionKey) }}
+    </div>
+    <h2>{{ $c.Name }} — {{ t .Locale (sectionTitleKey $sec.SectionKey) }}</h2>
+  </div>
+  <div class="actions-row">
+    <form method="POST" action="/characters/main/{{ $c.ID }}/interview/{{ $sec.SectionKey }}/toggle" style="margin:0;">
+      <input type="hidden" name="freetext" value="{{ if $sec.FreeTextEnabled }}0{{ else }}1{{ end }}">
+      <button type="submit" class="btn btn-sm">
+        {{ if $sec.FreeTextEnabled }}Switch to Interview Q&amp;A{{ else }}Switch to Free-Text{{ end }}
+      </button>
+    </form>
+    <a href="/characters/main/{{ $c.ID }}" class="btn btn-sm">← Character</a>
+  </div>
+</div>
+
+<div class="workspace-split">
+  <div class="workspace-main">
+    {{ if $sec.FreeTextEnabled }}
+      <form hx-post="/characters/main/{{ $c.ID }}/interview/{{ $sec.SectionKey }}/freetext" hx-target="#save-status-indicator" hx-swap="innerHTML">
+        {{ template "editor_shell" (dict "View" . "HTML" $sec.FreeTextHTML "Status" $sec.Status "Words" $sec.FreeTextWords "Chars" $sec.FreeTextChars "HasStatus" true) }}
+      </form>
+    {{ else }}
+      {{ $qIdx := .Data.QuestionIndex }}
+      {{ $qCount := .Data.QuestionCount }}
+      {{ $ans := .Data.CurrentAnswer }}
+      <div class="card" style="margin-bottom:1rem;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;flex-wrap:wrap;margin-bottom:0.5rem;">
+          <span class="badge badge-muted">Question {{ add $qIdx 1 }} of {{ $qCount }}</span>
+          <div class="actions-row">
+            {{ if gt $qIdx 0 }}
+              <a href="/characters/main/{{ $c.ID }}/interview/{{ $sec.SectionKey }}?q={{ sub $qIdx 1 }}" class="btn btn-sm">← Prev</a>
+            {{ end }}
+            <select onchange="window.location='/characters/main/{{ $c.ID }}/interview/{{ $sec.SectionKey }}?q='+this.value" style="width:auto;padding:0.28rem 0.5rem;font-size:0.84rem;">
+              {{ range $i := seq $qCount }}
+                <option value="{{ $i }}" {{ if eq $i $qIdx }}selected{{ end }}>Q{{ add $i 1 }}</option>
+              {{ end }}
+            </select>
+            {{ if lt (add $qIdx 1) $qCount }}
+              <a href="/characters/main/{{ $c.ID }}/interview/{{ $sec.SectionKey }}?q={{ add $qIdx 1 }}" class="btn btn-sm">Next →</a>
+            {{ end }}
+          </div>
+        </div>
+        <div style="font-size:1.05rem;font-weight:600;">
+          {{ t .Locale (qKey $sec.SectionKey $qIdx) }}
+        </div>
+      </div>
+
+      <form hx-post="/characters/main/{{ $c.ID }}/interview/{{ $sec.SectionKey }}/answer" hx-target="#save-status-indicator" hx-swap="innerHTML">
+        <input type="hidden" name="question_index" value="{{ $qIdx }}">
+        {{ template "editor_shell" (dict "View" . "HTML" $ans.AnswerHTML "Status" $sec.Status "Words" $ans.Words "Chars" $ans.Characters "HasStatus" true) }}
+      </form>
+    {{ end }}
+  </div>
+  <aside id="explorer-drawer" class="explorer-drawer hidden"></aside>
+</div>
+{{ end }}

@@ -1,0 +1,53 @@
+{{ define "content" }}
+{{ $ch := .Data.Chapter }}
+{{ $sc := .Data.Scene }}
+{{ $rev := $sc.ActiveRevision }}
+<div class="page-header">
+  <div>
+    <div class="breadcrumb">
+      <a href="/chapters">{{ t .Locale "common_chapters" }}</a> /
+      <a href="/chapters/{{ $ch.ID }}">{{ $ch.Position }}. {{ $ch.Title }}</a> /
+      Scene {{ $sc.Position }}
+    </div>
+    <h2>{{ $sc.Title }}</h2>
+  </div>
+  <div class="actions-row">
+    <form method="POST" action="/chapters/{{ $ch.ID }}/scenes/{{ $sc.ID }}/revisions/switch" class="actions-row" style="margin:0;">
+      <select name="revision_no" onchange="this.form.submit()" style="width:auto;padding:0.32rem 0.55rem;font-size:0.84rem;" title="Active Revision">
+        {{ range $sc.Revisions }}
+          <option value="{{ .RevisionNo }}" {{ if eq .RevisionNo $sc.ActiveRevisionNo }}selected{{ end }}>Revision {{ .RevisionNo }} ({{ .Words }}w)</option>
+        {{ end }}
+      </select>
+    </form>
+    <form method="POST" action="/chapters/{{ $ch.ID }}/scenes/{{ $sc.ID }}/revisions" style="margin:0;">
+      <button type="submit" class="btn btn-sm" title="Clone active revision">+ New Rev</button>
+    </form>
+    {{ if gt (len $sc.Revisions) 1 }}
+      <form method="POST" action="/chapters/{{ $ch.ID }}/scenes/{{ $sc.ID }}/revisions/delete" style="margin:0;" onsubmit="return confirm('Delete active Revision {{ $sc.ActiveRevisionNo }}?');">
+        <button type="submit" class="btn btn-danger btn-sm">Del Rev</button>
+      </form>
+    {{ end }}
+    <a href="/chapters/{{ $ch.ID }}/scenes/{{ $sc.ID }}/tags" class="btn btn-sm">🏷️ Tags</a>
+    <a href="/chapters/{{ $ch.ID }}" class="btn btn-sm">← Chapter</a>
+  </div>
+</div>
+
+<div class="workspace-split">
+  <div class="workspace-main">
+    <form hx-post="/chapters/{{ $ch.ID }}/scenes/{{ $sc.ID }}" hx-target="#save-status-indicator" hx-swap="innerHTML">
+      {{ template "editor_shell" (dict "View" . "HTML" $rev.HTML "Status" $sc.Status "Words" $sc.Words "Chars" $sc.Characters "HasStatus" true) }}
+    </form>
+
+    <div class="card" style="margin-top:1rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.75rem;">
+      <form method="POST" action="/chapters/{{ $ch.ID }}/scenes/{{ $sc.ID }}/rename" class="actions-row" style="margin:0;">
+        <input type="text" name="title" value="{{ $sc.Title }}" style="width:240px;" required>
+        <button type="submit" class="btn btn-sm">Rename Scene</button>
+      </form>
+      <form method="POST" action="/chapters/{{ $ch.ID }}/scenes/{{ $sc.ID }}/delete" style="margin:0;" onsubmit="return confirm('Delete scene {{ $sc.Title }} permanently?');">
+        <button type="submit" class="btn btn-danger btn-sm">Delete Scene</button>
+      </form>
+    </div>
+  </div>
+  <aside id="explorer-drawer" class="explorer-drawer hidden"></aside>
+</div>
+{{ end }}

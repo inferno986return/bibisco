@@ -1,0 +1,72 @@
+{{ define "content" }}
+{{ $sum := .Data.Summary }}
+<div class="page-header">
+  <div>
+    <h2>{{ $sum.Meta.Name }}</h2>
+    {{ if $sum.Meta.Author }}<div class="breadcrumb">by {{ $sum.Meta.Author }} · {{ $sum.Meta.Language }}</div>{{ end }}
+  </div>
+  <div class="actions-row">
+    <button type="button" class="btn" hx-post="/backup/now" hx-swap="none">💾 Backup Now</button>
+    <a href="/chapters" class="btn btn-primary">✍️ Write Chapters</a>
+  </div>
+</div>
+
+<div class="stats-grid">
+  <div class="stat-card"><div class="stat-label">Words</div><div class="stat-value">{{ $sum.TotalWords }}</div></div>
+  <div class="stat-card"><div class="stat-label">Characters</div><div class="stat-value">{{ $sum.TotalCharacters }}</div></div>
+  <div class="stat-card"><div class="stat-label">Chapters</div><div class="stat-value">{{ $sum.ChaptersCount }}</div></div>
+  <div class="stat-card"><div class="stat-label">Scenes</div><div class="stat-value">{{ $sum.ScenesCount }}</div></div>
+  <div class="stat-card"><div class="stat-label">Main Chars</div><div class="stat-value">{{ $sum.MainCharactersCount }}</div></div>
+  <div class="stat-card"><div class="stat-label">Locations</div><div class="stat-value">{{ $sum.LocationsCount }}</div></div>
+</div>
+
+<div class="form-grid-2">
+  <div class="card">
+    <h3 style="margin-top:0;">Project Metadata</h3>
+    <form method="POST" action="/project/meta">
+      <div class="form-group">
+        <label for="meta-name">Title</label>
+        <input id="meta-name" type="text" name="name" value="{{ $sum.Meta.Name }}" required>
+      </div>
+      <div class="form-group">
+        <label for="meta-author">Author</label>
+        <input id="meta-author" type="text" name="author" value="{{ $sum.Meta.Author }}">
+      </div>
+      <div class="form-group">
+        <label for="meta-lang">Language</label>
+        <select id="meta-lang" name="language">
+          {{ range .Data.ProjectLanguages }}
+            <option value="{{ .Code }}" {{ if eq $sum.Meta.Language .Code }}selected{{ end }}>{{ .Name }}</option>
+          {{ end }}
+        </select>
+      </div>
+      <button type="submit" class="btn btn-primary btn-sm">Update Project</button>
+    </form>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0;">Recent Backups & Custom Dictionary</h3>
+    <p style="font-size:0.86rem;color:var(--text-muted);margin-top:0;">
+      SQLite database snapshots (.bibisgo) are created safely via <code>VACUUM INTO</code>.
+    </p>
+    {{ if .Data.Backups }}
+      <ul style="padding-left:1.1rem;font-size:0.85rem;max-height:140px;overflow-y:auto;">
+        {{ range .Data.Backups }}
+          <li><code>{{ .Filename }}</code></li>
+        {{ end }}
+      </ul>
+    {{ else }}
+      <p style="font-size:0.85rem;color:var(--text-muted);">No backups recorded yet.</p>
+    {{ end }}
+
+    {{ if .Data.DictionaryWords }}
+      <h4 style="margin-bottom:0.35rem;">Project Dictionary ({{ len .Data.DictionaryWords }})</h4>
+      <div style="display:flex;flex-wrap:wrap;gap:0.35rem;">
+        {{ range .Data.DictionaryWords }}
+          <span class="badge badge-muted">{{ . }}</span>
+        {{ end }}
+      </div>
+    {{ end }}
+  </div>
+</div>
+{{ end }}

@@ -1,0 +1,28 @@
+{{ define "content" }}
+{{ $st := .Data.Strand }}
+<div class="page-header">
+  <div>
+    <div class="breadcrumb"><a href="/architecture">{{ t .Locale "common_architecture" }}</a> / Strand</div>
+    <h2>{{ $st.Name }}</h2>
+  </div>
+  <div class="actions-row">
+    <form method="POST" action="/strands/{{ $st.ID }}/delete" style="margin:0;" onsubmit="return confirm('Delete this strand?');">
+      <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+    </form>
+    <a href="/architecture" class="btn">← Back</a>
+  </div>
+</div>
+
+<div class="workspace-split">
+  <div class="workspace-main">
+    <form hx-post="/strands/{{ $st.ID }}" hx-target="#save-status-indicator" hx-swap="innerHTML">
+      <div class="form-group" style="max-width:460px;">
+        <label for="strand-name">Strand Name</label>
+        <input id="strand-name" type="text" name="name" value="{{ $st.Name }}" required>
+      </div>
+      {{ template "editor_shell" (dict "View" . "HTML" $st.Description "Status" $st.Status "Words" $st.Words "Chars" $st.Characters "HasStatus" true) }}
+    </form>
+  </div>
+  <aside id="explorer-drawer" class="explorer-drawer hidden"></aside>
+</div>
+{{ end }}

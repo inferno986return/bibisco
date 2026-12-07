@@ -1,0 +1,200 @@
+{{ define "content" }}
+{{ $rep := .Data.Report }}
+{{ $tab := .Data.Tab }}
+<div class="page-header">
+  <div>
+    <h2>{{ t .Locale "common_analysis" }}</h2>
+    <div class="breadcrumb">{{ len $rep.Chapters }} chapter(s) · {{ $rep.TotalWords }} words · {{ $rep.TotalCharacters }} characters</div>
+  </div>
+</div>
+
+<div class="tabs">
+  <a href="/analysis?tab=chapters" class="tab-link {{ if eq $tab "chapters" }}active{{ end }}">Chapters Length</a>
+  <a href="/analysis?tab=characters" class="tab-link {{ if eq $tab "characters" }}active{{ end }}">Character Distribution</a>
+  <a href="/analysis?tab=appearances" class="tab-link {{ if eq $tab "appearances" }}active{{ end }}">Character Appearances</a>
+  <a href="/analysis?tab=locations" class="tab-link {{ if eq $tab "locations" }}active{{ end }}">Locations</a>
+  <a href="/analysis?tab=pov" class="tab-link {{ if eq $tab "pov" }}active{{ end }}">Point of View</a>
+  <a href="/analysis?tab=strands" class="tab-link {{ if eq $tab "strands" }}active{{ end }}">Narrative Strands</a>
+</div>
+
+{{ if eq $tab "chapters" }}
+  <div class="card" style="margin-bottom:1.25rem;">
+    <h3 style="margin-top:0;">Chapters Length (Words)</h3>
+    {{ if $rep.Chapters }}
+      {{ .Data.SVGChart }}
+    {{ else }}
+      <p style="color:var(--text-muted);">Create chapters and scenes to see word count analysis.</p>
+    {{ end }}
+  </div>
+
+  {{ if $rep.Chapters }}
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>#</th><th>Chapter</th><th>Words</th><th>Characters</th></tr></thead>
+      <tbody>
+        {{ range $rep.Chapters }}
+          <tr>
+            <td>{{ .Position }}</td>
+            <td><a href="/chapters/{{ .ChapterID }}">{{ .Title }}</a></td>
+            <td>{{ .Words }}</td>
+            <td>{{ .Characters }}</td>
+          </tr>
+        {{ end }}
+      </tbody>
+    </table>
+  </div>
+  {{ end }}
+
+{{ else if eq $tab "characters" }}
+  <div class="card">
+    <h3 style="margin-top:0;">Character Distribution Across Chapters</h3>
+    {{ if $rep.CharacterDistribution }}
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Character</th>
+            {{ range $rep.Chapters }}<th class="matrix-cell" title="{{ .Title }}">Ch {{ .Position }}</th>{{ end }}
+            <th>Coverage</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{ range $rep.CharacterDistribution }}
+            <tr>
+              <td>{{ .Label }} <span class="badge badge-muted">{{ .Kind }}</span></td>
+              {{ range .Presence }}
+                <td class="matrix-cell">{{ if . }}<span class="matrix-dot" title="Present"></span>{{ else }}<span class="matrix-empty">·</span>{{ end }}</td>
+              {{ end }}
+              <td><strong>{{ pct .Percentage }}</strong> ({{ .Count }})</td>
+            </tr>
+          {{ end }}
+        </tbody>
+      </table>
+    </div>
+    {{ else }}
+      <p style="color:var(--text-muted);">No characters found.</p>
+    {{ end }}
+  </div>
+
+{{ else if eq $tab "appearances" }}
+  {{ range $rep.CharacterAppearances }}
+    <div class="card" style="margin-bottom:1rem;">
+      <h3 style="margin-top:0;">{{ .CharacterName }} <span class="badge badge-muted">{{ .Kind }} · {{ len .Appearances }} scene(s)</span></h3>
+      {{ if .Appearances }}
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Chapter</th><th>Scene</th><th>Location</th><th>Scene Time</th></tr></thead>
+          <tbody>
+            {{ range .Appearances }}
+              <tr>
+                <td>{{ .ChapterPos }}. {{ .ChapterTitle }}</td>
+                <td><a href="/chapters/{{ .ChapterID }}/scenes/{{ .SceneID }}">{{ .SceneTitle }}</a></td>
+                <td>{{ .LocationName }}</td>
+                <td>{{ .SceneTime }}</td>
+              </tr>
+            {{ end }}
+          </tbody>
+        </table>
+      </div>
+      {{ else }}
+        <p style="color:var(--text-muted);margin:0;">Not tagged in any scenes yet.</p>
+      {{ end }}
+    </div>
+  {{ else }}
+    <div class="card" style="color:var(--text-muted);">No characters found.</div>
+  {{ end }}
+
+{{ else if eq $tab "locations" }}
+  <div class="card">
+    <h3 style="margin-top:0;">Location Distribution Across Chapters</h3>
+    {{ if $rep.LocationDistribution }}
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Location</th>
+            {{ range $rep.Chapters }}<th class="matrix-cell" title="{{ .Title }}">Ch {{ .Position }}</th>{{ end }}
+            <th>Coverage</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{ range $rep.LocationDistribution }}
+            <tr>
+              <td>{{ .Label }}</td>
+              {{ range .Presence }}
+                <td class="matrix-cell">{{ if . }}<span class="matrix-dot"></span>{{ else }}<span class="matrix-empty">·</span>{{ end }}</td>
+              {{ end }}
+              <td><strong>{{ pct .Percentage }}</strong> ({{ .Count }})</td>
+            </tr>
+          {{ end }}
+        </tbody>
+      </table>
+    </div>
+    {{ else }}
+      <p style="color:var(--text-muted);">No locations tagged in scenes yet.</p>
+    {{ end }}
+  </div>
+
+{{ else if eq $tab "pov" }}
+  <div class="card">
+    <h3 style="margin-top:0;">Point of View Distribution Across Chapters</h3>
+    {{ if $rep.POVDistribution }}
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Point of View</th>
+            {{ range $rep.Chapters }}<th class="matrix-cell" title="{{ .Title }}">Ch {{ .Position }}</th>{{ end }}
+            <th>Coverage</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{ range $rep.POVDistribution }}
+            <tr>
+              <td>{{ .Label }}</td>
+              {{ range .Presence }}
+                <td class="matrix-cell">{{ if . }}<span class="matrix-dot"></span>{{ else }}<span class="matrix-empty">·</span>{{ end }}</td>
+              {{ end }}
+              <td><strong>{{ pct .Percentage }}</strong> ({{ .Count }})</td>
+            </tr>
+          {{ end }}
+        </tbody>
+      </table>
+    </div>
+    {{ else }}
+      <p style="color:var(--text-muted);">No Points of View tagged on scenes yet.</p>
+    {{ end }}
+  </div>
+
+{{ else if eq $tab "strands" }}
+  <div class="card">
+    <h3 style="margin-top:0;">Narrative Strand Distribution Across Chapters</h3>
+    {{ if $rep.StrandDistribution }}
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Narrative Strand</th>
+            {{ range $rep.Chapters }}<th class="matrix-cell" title="{{ .Title }}">Ch {{ .Position }}</th>{{ end }}
+            <th>Coverage</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{ range $rep.StrandDistribution }}
+            <tr>
+              <td>{{ .Label }}</td>
+              {{ range .Presence }}
+                <td class="matrix-cell">{{ if . }}<span class="matrix-dot"></span>{{ else }}<span class="matrix-empty">·</span>{{ end }}</td>
+              {{ end }}
+              <td><strong>{{ pct .Percentage }}</strong> ({{ .Count }})</td>
+            </tr>
+          {{ end }}
+        </tbody>
+      </table>
+    </div>
+    {{ else }}
+      <p style="color:var(--text-muted);">No narrative strands created yet.</p>
+    {{ end }}
+  </div>
+{{ end }}
+{{ end }}

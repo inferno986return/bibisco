@@ -1,0 +1,19 @@
+{{ define "content" }}
+{{ $ch := .Data.Chapter }}
+<div class="page-header">
+  <div>
+    <div class="breadcrumb"><a href="/chapters">{{ t .Locale "common_chapters" }}</a> / <a href="/chapters/{{ $ch.ID }}">{{ $ch.Title }}</a> / {{ title .Data.Mode }}</div>
+    <h2>{{ $ch.Title }} — {{ title .Data.Mode }}</h2>
+  </div>
+  <a href="{{ .Data.BackURL }}" class="btn">← Back</a>
+</div>
+
+<div class="workspace-split">
+  <div class="workspace-main">
+    <form hx-post="{{ .Data.SaveURL }}" hx-target="#save-status-indicator" hx-swap="innerHTML">
+      {{ template "editor_shell" (dict "View" . "HTML" .Data.HTML "Status" .Data.Status "Words" .Data.Words "Chars" .Data.Chars "HasStatus" .Data.HasStatus) }}
+    </form>
+  </div>
+  <aside id="explorer-drawer" class="explorer-drawer hidden"></aside>
+</div>
+{{ end }}

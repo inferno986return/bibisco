@@ -1,0 +1,32 @@
+{{ define "content" }}
+<div class="page-header">
+  <div>
+    <h2>{{ t .Locale "common_chapters" }}</h2>
+    <div class="breadcrumb">{{ len .Data.Chapters }} chapter(s) · {{ .Data.TotalWords }} words · Drag cards to reorder</div>
+  </div>
+  <form method="POST" action="/chapters" class="actions-row" style="margin:0;">
+    <input type="text" name="title" placeholder="New chapter title…" style="width:230px;" required>
+    <button type="submit" class="btn btn-primary">➕ New Chapter</button>
+  </form>
+</div>
+
+<div class="card-grid" data-reorder-url="/chapters/reorder">
+  {{ range .Data.Chapters }}
+    <div class="entity-card" data-item-id="{{ .ID }}">
+      <div class="entity-card-head">
+        <a href="/chapters/{{ .ID }}" class="entity-card-title">{{ .Position }}. {{ .Title }}</a>
+        <span class="badge {{ statusClass .Status }}">{{ statusLabel $.Locale .Status }}</span>
+      </div>
+      <div style="font-size:0.84rem;color:var(--text-muted);">
+        {{ len .Scenes }} scene(s) · {{ .Words }} words
+      </div>
+      <div class="entity-card-meta">
+        <span>{{ .Characters }} chars</span>
+        <a href="/chapters/{{ .ID }}" class="btn btn-sm">Open →</a>
+      </div>
+    </div>
+  {{ else }}
+    <div class="card" style="color:var(--text-muted);">No chapters yet. Create Chapter 1 above to start writing.</div>
+  {{ end }}
+</div>
+{{ end }}

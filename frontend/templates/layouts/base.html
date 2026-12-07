@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="{{ .Locale }}" data-theme="{{ .Theme }}" data-zoom="{{ .Zoom }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ if .PageTitle }}{{ .PageTitle }} — {{ end }}Bibis-go</title>
+  <link rel="stylesheet" href="/static/vendor/quill/quill.snow.css">
+  <link rel="stylesheet" href="/static/css/bibisgo.css">
+  <script src="/static/vendor/htmx.min.js"></script>
+  <script src="/static/vendor/quill/quill.js"></script>
+</head>
+<body>
+  <div id="app-shell" class="app-shell">
+    {{ template "sidebar" . }}
+    <main id="main-content" class="main-content">
+      {{ block "content" . }}{{ end }}
+    </main>
+  </div>
+  <div id="modal-root"></div>
+  <div id="toast-root" class="toast-root" aria-live="polite"></div>
+  <script src="/static/js/app.js"></script>
+  <script src="/static/js/editor.js"></script>
+</body>
+</html>

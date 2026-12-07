@@ -1,0 +1,19 @@
+{{ define "content" }}
+{{ $c := .Data.Character }}
+<div class="page-header">
+  <div>
+    <div class="breadcrumb"><a href="/characters">{{ t .Locale "common_characters" }}</a> / <a href="/characters/main/{{ $c.ID }}">{{ $c.Name }}</a></div>
+    <h2>{{ $c.Name }} — {{ t .Locale (sectionTitleKey .Data.Section) }}</h2>
+  </div>
+  <a href="{{ .Data.BackURL }}" class="btn">← Back</a>
+</div>
+
+<div class="workspace-split">
+  <div class="workspace-main">
+    <form hx-post="{{ .Data.SaveURL }}" hx-target="#save-status-indicator" hx-swap="innerHTML">
+      {{ template "editor_shell" (dict "View" . "HTML" .Data.HTML "Status" .Data.Status "Words" .Data.Words "Chars" .Data.Chars "HasStatus" true) }}
+    </form>
+  </div>
+  <aside id="explorer-drawer" class="explorer-drawer hidden"></aside>
+</div>
+{{ end }}

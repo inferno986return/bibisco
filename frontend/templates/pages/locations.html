@@ -1,0 +1,44 @@
+{{ define "content" }}
+<div class="page-header">
+  <div>
+    <h2>{{ t .Locale "common_locations" }}</h2>
+    <div class="breadcrumb">Drag cards to reorder</div>
+  </div>
+</div>
+
+<div class="card" style="margin-bottom:1.4rem;">
+  <form method="POST" action="/locations" class="actions-row">
+    <input type="text" name="nation" list="nations-list" placeholder="Nation (optional)" style="width:160px;">
+    <input type="text" name="state" list="states-list" placeholder="State / Region" style="width:160px;">
+    <input type="text" name="city" list="cities-list" placeholder="City" style="width:160px;">
+    <input type="text" name="location" placeholder="Location name *" style="width:210px;" required>
+    <button type="submit" class="btn btn-primary btn-sm">➕ Add Location</button>
+  </form>
+  <datalist id="nations-list">{{ range .Data.Nations }}<option value="{{ . }}">{{ end }}</datalist>
+  <datalist id="states-list">{{ range .Data.States }}<option value="{{ . }}">{{ end }}</datalist>
+  <datalist id="cities-list">{{ range .Data.Cities }}<option value="{{ . }}">{{ end }}</datalist>
+</div>
+
+<div class="card-grid" data-reorder-url="/locations/reorder">
+  {{ range .Data.Locations }}
+    <div class="entity-card" data-item-id="{{ .ID }}">
+      <div class="entity-card-head">
+        <div style="display:flex;align-items:center;gap:0.65rem;">
+          {{ if .ProfileImage }}
+            <img class="avatar-thumb" src="/projects/{{ $.ProjectID }}/images/{{ .ProfileImage }}" alt="{{ .Location }}">
+          {{ end }}
+          <a href="/locations/{{ .ID }}" class="entity-card-title">{{ .FullName }}</a>
+        </div>
+        <span class="badge {{ statusClass .Status }}">{{ statusLabel $.Locale .Status }}</span>
+      </div>
+      <div style="font-size:0.84rem;color:var(--text-muted);">{{ plainExcerpt .Description 100 }}</div>
+      <div class="entity-card-meta">
+        <span>{{ .Words }} words</span>
+        <a href="/locations/{{ .ID }}" class="btn btn-sm">Edit →</a>
+      </div>
+    </div>
+  {{ else }}
+    <div class="card" style="color:var(--text-muted);">No locations yet. Add one above.</div>
+  {{ end }}
+</div>
+{{ end }}

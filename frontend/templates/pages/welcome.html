@@ -1,0 +1,42 @@
+{{ define "content" }}
+<div class="page-header">
+  <h2>Welcome to Bibis-go</h2>
+</div>
+
+{{ if .ErrorMsg }}<div class="alert alert-error">{{ .ErrorMsg }}</div>{{ end }}
+
+<div class="card" style="max-width:680px;">
+  <p style="margin-top:0;color:var(--text-muted);">
+    Choose your interface language and where Bibis-go should store your SQLite novel projects and automatic backups.
+  </p>
+
+  <form method="POST" action="/welcome">
+    <div class="form-group">
+      <label for="locale">Interface Language</label>
+      <select id="locale" name="locale">
+        {{ range .Data.UILocales }}
+          <option value="{{ .Code }}" {{ if eq $.Locale .Code }}selected{{ end }}>{{ .Name }}</option>
+        {{ end }}
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="projectsDirectory">Projects Directory</label>
+      <div class="input-row">
+        <input id="projectsDirectory" type="text" name="projectsDirectory" value="{{ .Data.ProjectsDirectory }}" required>
+        <button type="button" class="btn" onclick="window.BibisgoPickDirectory('projectsDirectory')">Browse…</button>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="backupDirectory">Backups Directory (optional, recommended)</label>
+      <div class="input-row">
+        <input id="backupDirectory" type="text" name="backupDirectory" value="{{ .Data.BackupDirectory }}">
+        <button type="button" class="btn" onclick="window.BibisgoPickDirectory('backupDirectory')">Browse…</button>
+      </div>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Save & Continue →</button>
+  </form>
+</div>
+{{ end }}

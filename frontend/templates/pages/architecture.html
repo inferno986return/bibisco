@@ -1,0 +1,47 @@
+{{ define "content" }}
+<div class="page-header">
+  <h2>{{ t .Locale "common_architecture" }}</h2>
+</div>
+
+<div class="card-grid" style="margin-bottom:2rem;">
+  {{ range .Data.Items }}
+    <div class="entity-card">
+      <div class="entity-card-head">
+        <a href="/architecture/{{ .Type }}" class="entity-card-title">{{ title .Type }}</a>
+        <span class="badge {{ statusClass .Status }}">{{ statusLabel $.Locale .Status }}</span>
+      </div>
+      <div style="font-size:0.86rem;color:var(--text-muted);">{{ plainExcerpt .HTML 140 }}</div>
+      <div class="entity-card-meta">
+        <span>{{ .Words }} words</span>
+        <a href="/architecture/{{ .Type }}" class="btn btn-sm">Edit →</a>
+      </div>
+    </div>
+  {{ end }}
+</div>
+
+<div class="page-header">
+  <h2>{{ t .Locale "common_strands" }}</h2>
+  <form method="POST" action="/strands" class="actions-row" style="margin:0;">
+    <input type="text" name="name" placeholder="New narrative strand…" style="width:220px;" required>
+    <button type="submit" class="btn btn-primary btn-sm">➕ Add Strand</button>
+  </form>
+</div>
+
+<div class="card-grid" data-reorder-url="/strands/reorder">
+  {{ range .Data.Strands }}
+    <div class="entity-card" data-item-id="{{ .ID }}">
+      <div class="entity-card-head">
+        <a href="/strands/{{ .ID }}" class="entity-card-title">{{ .Name }}</a>
+        <span class="badge {{ statusClass .Status }}">{{ statusLabel $.Locale .Status }}</span>
+      </div>
+      <div style="font-size:0.86rem;color:var(--text-muted);">{{ plainExcerpt .Description 120 }}</div>
+      <div class="entity-card-meta">
+        <span>{{ .Words }} words</span>
+        <a href="/strands/{{ .ID }}" class="btn btn-sm">Edit →</a>
+      </div>
+    </div>
+  {{ else }}
+    <div class="card" style="color:var(--text-muted);">No narrative strands yet. Add one above to track subplots.</div>
+  {{ end }}
+</div>
+{{ end }}

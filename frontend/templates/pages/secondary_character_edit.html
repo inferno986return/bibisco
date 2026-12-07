@@ -1,0 +1,34 @@
+{{ define "content" }}
+{{ $c := .Data.Character }}
+<div class="page-header">
+  <div style="display:flex;align-items:center;gap:0.75rem;">
+    {{ if $c.ProfileImage }}
+      <img class="avatar-thumb" src="/projects/{{ .ProjectID }}/images/{{ $c.ProfileImage }}" alt="{{ $c.Name }}">
+    {{ end }}
+    <div>
+      <div class="breadcrumb"><a href="/characters">{{ t .Locale "common_characters" }}</a> / Secondary Character</div>
+      <h2>{{ $c.Name }}</h2>
+    </div>
+  </div>
+  <div class="actions-row">
+    <a href="/images/secondary_character/{{ $c.ID }}" class="btn btn-sm">🖼️ Images ({{ len $c.Images }})</a>
+    <form method="POST" action="/characters/secondary/{{ $c.ID }}/delete" style="margin:0;" onsubmit="return confirm('Delete secondary character {{ $c.Name }}?');">
+      <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+    </form>
+    <a href="/characters" class="btn btn-sm">← Back</a>
+  </div>
+</div>
+
+<div class="workspace-split">
+  <div class="workspace-main">
+    <form hx-post="/characters/secondary/{{ $c.ID }}" hx-target="#save-status-indicator" hx-swap="innerHTML">
+      <div class="form-group" style="max-width:420px;">
+        <label for="sec-name">Name</label>
+        <input id="sec-name" type="text" name="name" value="{{ $c.Name }}" required>
+      </div>
+      {{ template "editor_shell" (dict "View" . "HTML" $c.Description "Status" $c.Status "Words" $c.Words "Chars" $c.Characters "HasStatus" true) }}
+    </form>
+  </div>
+  <aside id="explorer-drawer" class="explorer-drawer hidden"></aside>
+</div>
+{{ end }}

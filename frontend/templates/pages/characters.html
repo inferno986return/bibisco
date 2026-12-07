@@ -1,0 +1,68 @@
+{{ define "content" }}
+<div class="page-header">
+  <div>
+    <h2>{{ t .Locale "common_main_characters" }}</h2>
+    <div class="breadcrumb">Drag cards to reorder</div>
+  </div>
+  <form method="POST" action="/characters/main" class="actions-row" style="margin:0;">
+    <input type="text" name="name" placeholder="New main character…" style="width:220px;" required>
+    <button type="submit" class="btn btn-primary btn-sm">➕ Add Main Character</button>
+  </form>
+</div>
+
+<div class="card-grid" data-reorder-url="/characters/main/reorder" style="margin-bottom:2rem;">
+  {{ range .Data.MainCharacters }}
+    <div class="entity-card" data-item-id="{{ .ID }}">
+      <div class="entity-card-head">
+        <div style="display:flex;align-items:center;gap:0.65rem;">
+          {{ if .ProfileImage }}
+            <img class="avatar-thumb" src="/projects/{{ $.ProjectID }}/images/{{ .ProfileImage }}" alt="{{ .Name }}">
+          {{ end }}
+          <a href="/characters/main/{{ .ID }}" class="entity-card-title">{{ .Name }}</a>
+        </div>
+        <span class="badge {{ statusClass .Status }}">{{ statusLabel $.Locale .Status }}</span>
+      </div>
+      <div class="entity-card-meta">
+        <span>{{ .Words }} words</span>
+        <a href="/characters/main/{{ .ID }}" class="btn btn-sm">Open →</a>
+      </div>
+    </div>
+  {{ else }}
+    <div class="card" style="color:var(--text-muted);">No main characters yet.</div>
+  {{ end }}
+</div>
+
+<div class="page-header">
+  <div>
+    <h2>{{ t .Locale "common_secondary_characters" }}</h2>
+    <div class="breadcrumb">Drag cards to reorder</div>
+  </div>
+  <form method="POST" action="/characters/secondary" class="actions-row" style="margin:0;">
+    <input type="text" name="name" placeholder="New secondary character…" style="width:220px;" required>
+    <button type="submit" class="btn btn-primary btn-sm">➕ Add Secondary Character</button>
+  </form>
+</div>
+
+<div class="card-grid" data-reorder-url="/characters/secondary/reorder">
+  {{ range .Data.SecCharacters }}
+    <div class="entity-card" data-item-id="{{ .ID }}">
+      <div class="entity-card-head">
+        <div style="display:flex;align-items:center;gap:0.65rem;">
+          {{ if .ProfileImage }}
+            <img class="avatar-thumb" src="/projects/{{ $.ProjectID }}/images/{{ .ProfileImage }}" alt="{{ .Name }}">
+          {{ end }}
+          <a href="/characters/secondary/{{ .ID }}" class="entity-card-title">{{ .Name }}</a>
+        </div>
+        <span class="badge {{ statusClass .Status }}">{{ statusLabel $.Locale .Status }}</span>
+      </div>
+      <div style="font-size:0.84rem;color:var(--text-muted);">{{ plainExcerpt .Description 100 }}</div>
+      <div class="entity-card-meta">
+        <span>{{ .Words }} words</span>
+        <a href="/characters/secondary/{{ .ID }}" class="btn btn-sm">Edit →</a>
+      </div>
+    </div>
+  {{ else }}
+    <div class="card" style="color:var(--text-muted);">No secondary characters yet.</div>
+  {{ end }}
+</div>
+{{ end }}

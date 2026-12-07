@@ -1,0 +1,247 @@
+package web
+
+import (
+	"bytes"
+	"encoding/json"
+	"io"
+	"mime/multipart"
+	"net/http"
+	"net/http/httptest"
+	"net/url"
+	"path/filepath"
+	"strings"
+	"testing"
+
+	"bibisgo/frontend"
+	"bibisgo/internal/config"
+	"bibisgo/internal/db"
+	"bibisgo/internal/i18n"
+	"bibisgo/internal/service"
+	"bibisgo/internal/spellcheck"
+)
+
+func setupTestServer(t *testing.T) (*Server, *service.Manager, string) {
+	t.Helper()
+	tmp := t.TempDir()
+	t.Setenv("BIBISGO_DATA_DIR", filepath.Join(tmp, "appdata"))
+	paths, err := config.ResolvePaths()
+	if err != nil {
+		t.Fatalf("ResolvePaths: %v", err)
+	}
+	gs, err := db.OpenGlobalStore(paths.GlobalDBPath)
+	if err != nil {
+		t.Fatalf("OpenGlobalStore: %v", err)
+	}
+	t.Cleanup(func() { _ = gs.Close() })
+
+	bundle, err := i18n.Load(frontend.LocalesFS, "locales")
+	if err != nil {
+		t.Fatalf("i18n.Load: %v", err)
+	}
+	checker := spellcheck.NewChecker(filepath.Join("..", "..", "original", "bibisco", "app", "dictionaries"))
+	mgr := service.NewManager(paths, gs, nil)
+	t.Cleanup(func() { _ = mgr.CloseActiveProject() })
+
+	srv, err := NewServer(mgr, bundle, checker)
+	if err != nil {
+		t.Fatalf("NewServer: %v", err)
+	}
+	return srv, mgr, tmp
+}
+
+func TestEndToEndHTTPAndHTMXWorkflow(t *testing.T) {
+	srv, mgr, tmp := setupTestServer(t)
+
+	doReq := func(method, target string, form url.Values, htmx bool) *httptest.ResponseRecorder {
+		var body io.Reader
+		if form != nil {
+			body = strings.NewReader(form.Encode())
+		}
+		req := httptest.NewRequest(method, target, body)
+		if form != nil {
+			req.Header.Set("Content-Type", "application/x-www-form-urlencoded")
+		}
+		if htmx {
+			req.Header.Set("HX-Request", "true")
+		}
+		rec := httptest.NewRecorder()
+		srv.ServeHTTP(rec, req)
+		return rec
+	}
+
+	// 1. Static vendored assets (HTMX + Quill v2 + CSS)
+	for _, asset := range []string{"/static/vendor/htmx.min.js", "/static/vendor/quill/quill.js", "/static/css/bibisgo.css"} {
+		rec := doReq("GET", asset, nil, false)
+		if rec.Code != http.StatusOK {
+			t.Fatalf("GET %s: expected 200, got %d", asset, rec.Code)
+		}
+	}
+
+	// 2. Unconfigured root redirects to /welcome
+	if rec := doReq("GET", "/", nil, false); rec.Code != http.StatusSeeOther || rec.Header().Get("Location") != "/welcome" {
+		t.Fatalf("expected redirect to /welcome, got %d %s", rec.Code, rec.Header().Get("Location"))
+	}
+	if rec := doReq("GET", "/welcome", nil, false); rec.Code != http.StatusOK {
+		t.Fatalf("GET /welcome failed: %d", rec.Code)
+	}
+
+	// 3. Submit welcome directories
+	rec := doReq("POST", "/welcome", url.Values{
+		"locale":            {"en"},
+		"projectsDirectory": {filepath.Join(tmp, "projects")},
+		"backupDirectory":   {filepath.Join(tmp, "backups")},
+	}, false)
+	if rec.Code != http.StatusSeeOther || rec.Header().Get("Location") != "/start" {
+		t.Fatalf("POST /welcome failed: %d %s", rec.Code, rec.Body.String())
+	}
+
+	// 4. Create Project -> redirects to /project
+	rec = doReq("POST", "/projects", url.Values{
+		"name":     {"Glass Harbor"},
+		"author":   {"Sam Writer"},
+		"language": {"en-us"},
+	}, false)
+	if rec.Code != http.StatusSeeOther || rec.Header().Get("Location") != "/project" {
+		t.Fatalf("POST /projects failed: %d", rec.Code)
+	}
+	if rec := doReq("GET", "/project", nil, false); rec.Code != http.StatusOK || !strings.Contains(rec.Body.String(), "Glass Harbor") {
+		t.Fatalf("GET /project failed: %d", rec.Code)
+	}
+
+	// 5. Architecture & Strand
+	if rec := doReq("GET", "/architecture", nil, false); rec.Code != http.StatusOK {
+		t.Fatalf("GET /architecture failed: %d", rec.Code)
+	}
+	rec = doReq("POST", "/architecture/premise", url.Values{
+		"html":   {"<p>A harbor made of <strong>glass</strong>.</p>"},
+		"status": {"done"},
+	}, true)
+	if rec.Code != http.StatusOK || !strings.Contains(rec.Body.String(), "5 words") {
+		t.Fatalf("HTMX save premise failed: %d %s", rec.Code, rec.Body.String())
+	}
+	doReq("POST", "/strands", url.Values{"name": {"Storm Arc"}}, false)
+
+	// 6. Chapter + Scene + Quill HTMX save + Revisions + Tags
+	doReq("POST", "/chapters", url.Values{"title": {"First Tide"}}, false)
+	doReq("POST", "/chapters/1/scenes", url.Values{"title": {"Pier Seven"}}, false)
+	if rec := doReq("GET", "/chapters/1/scenes/1", nil, false); rec.Code != http.StatusOK || !strings.Contains(rec.Body.String(), "data-quill-editor") {
+		t.Fatalf("GET scene editor failed: %d", rec.Code)
+	}
+	rec = doReq("POST", "/chapters/1/scenes/1", url.Values{
+		"html":   {`<p class="ql-align-center">Fog rolled in at 09:00 over Pier 7.</p>`},
+		"status": {"done"},
+	}, true)
+	if rec.Code != http.StatusOK || !strings.Contains(rec.Body.String(), "9 words") {
+		t.Fatalf("HTMX scene save failed: %d %s", rec.Code, rec.Body.String())
+	}
+	doReq("POST", "/chapters/1/scenes/1/revisions", nil, false)
+
+	// 7. Characters + Locations + Image Upload + AssetServer Media Streaming
+	doReq("POST", "/characters/main", url.Values{"name": {"Captain Lin"}}, false)
+	doReq("POST", "/characters/secondary", url.Values{"name": {"Harbor Master"}}, false)
+	doReq("POST", "/locations", url.Values{"location": {"Pier 7"}, "city": {"Bristol"}}, false)
+
+	if rec := doReq("GET", "/characters/main/1", nil, false); rec.Code != http.StatusOK || !strings.Contains(rec.Body.String(), "Captain Lin") {
+		t.Fatalf("GET main character detail failed: %d", rec.Code)
+	}
+	if rec := doReq("GET", "/characters/main/1/interview/personaldata", nil, false); rec.Code != http.StatusOK {
+		t.Fatalf("GET main character interview failed: %d", rec.Code)
+	}
+
+	// Upload image via multipart form and fetch via /projects/{id}/images/{filename}
+	var mpBuf bytes.Buffer
+	mw := multipart.NewWriter(&mpBuf)
+	_ = mw.WriteField("name", "Captain Portrait")
+	_ = mw.WriteField("set_profile", "on")
+	fw, _ := mw.CreateFormFile("file", "captain.png")
+	_, _ = fw.Write([]byte{0x89, 'P', 'N', 'G', '\r', '\n', 0x1a, '\n'})
+	_ = mw.Close()
+
+	imgReq := httptest.NewRequest("POST", "/images/main_character/1/add", &mpBuf)
+	imgReq.Header.Set("Content-Type", mw.FormDataContentType())
+	imgRec := httptest.NewRecorder()
+	srv.ServeHTTP(imgRec, imgReq)
+	if imgRec.Code != http.StatusSeeOther {
+		t.Fatalf("POST entity image failed: %d", imgRec.Code)
+	}
+	mc, _ := service.NewCharacterService(mgr).GetMain(imgReq.Context(), 1)
+	if mc == nil || mc.ProfileImage == "" {
+		t.Fatalf("expected profile image to be saved")
+	}
+	mediaRec := doReq("GET", "/projects/"+mgr.ActiveProjectID()+"/images/"+mc.ProfileImage, nil, false)
+	if mediaRec.Code != http.StatusOK || mediaRec.Body.Len() == 0 {
+		t.Fatalf("media streaming failed: %d", mediaRec.Code)
+	}
+
+	// 8. Explorer Drawer
+	if rec := doReq("GET", "/explorer", nil, true); rec.Code != http.StatusOK || !strings.Contains(rec.Body.String(), "Captain Lin") {
+		t.Fatalf("GET /explorer failed: %d", rec.Code)
+	}
+	if rec := doReq("GET", "/explorer/chapter/1", nil, true); rec.Code != http.StatusOK || !strings.Contains(rec.Body.String(), "Fog rolled in") {
+		t.Fatalf("GET /explorer/chapter/1 failed: %d", rec.Code)
+	}
+
+	// 9. Analysis (pure-Go SVG chart + all tabs)
+	for _, tab := range []string{"chapters", "characters", "appearances", "locations", "pov", "strands"} {
+		rec := doReq("GET", "/analysis?tab="+tab, nil, false)
+		if rec.Code != http.StatusOK {
+			t.Fatalf("GET /analysis?tab=%s failed: %d", tab, rec.Code)
+		}
+		if tab == "chapters" && !strings.Contains(rec.Body.String(), `<svg class="svg-chart"`) {
+			t.Fatalf("expected pure-Go SVG chart in analysis page")
+		}
+	}
+
+	// 10. Project-Wide Regex Search & Replace
+	rec = doReq("POST", "/search/run", url.Values{
+		"query":       {`Pier\s+(\d+)`},
+		"is_regex":    {"on"},
+		"only_scenes": {"on"},
+	}, true)
+	if rec.Code != http.StatusOK || !strings.Contains(rec.Body.String(), "Pier 7") {
+		t.Fatalf("POST /search/run failed: %d %s", rec.Code, rec.Body.String())
+	}
+	rec = doReq("POST", "/search/replace", url.Values{
+		"query":       {`Pier\s+(\d+)`},
+		"replacement": {`Dock #$1`},
+		"is_regex":    {"on"},
+		"only_scenes": {"on"},
+	}, true)
+	if rec.Code != http.StatusOK || !strings.Contains(rec.Body.String(), "Replaced") {
+		t.Fatalf("POST /search/replace failed: %d %s", rec.Code, rec.Body.String())
+	}
+
+	// 11. Spellcheck API (Add custom project word)
+	addReq := httptest.NewRequest("POST", "/api/spellcheck/add-word", strings.NewReader(`{"word":"Harborstone"}`))
+	addRec := httptest.NewRecorder()
+	srv.ServeHTTP(addRec, addReq)
+	if addRec.Code != http.StatusOK {
+		t.Fatalf("POST /api/spellcheck/add-word failed: %d", addRec.Code)
+	}
+	var addResp map[string]any
+	_ = json.Unmarshal(addRec.Body.Bytes(), &addResp)
+	if addResp["ok"] != true {
+		t.Fatalf("unexpected spellcheck response: %v", addResp)
+	}
+
+	// 12. Exporters (DOCX, MD, TXT)
+	exportDir := filepath.Join(tmp, "exports")
+	for _, fmtName := range []string{"docx", "md", "txt", "bibisgo", "bibisco2"} {
+		rec := doReq("POST", "/export/run", url.Values{
+			"format":     {fmtName},
+			"scope":      {"novel_project"},
+			"export_dir": {exportDir},
+		}, false)
+		if rec.Code != http.StatusOK || !strings.Contains(rec.Body.String(), "Exported") {
+			t.Fatalf("POST /export/run (%s) failed: %d %s", fmtName, rec.Code, rec.Body.String())
+		}
+	}
+
+	// 13. Settings & Info pages
+	if rec := doReq("GET", "/settings", nil, false); rec.Code != http.StatusOK {
+		t.Fatalf("GET /settings failed: %d", rec.Code)
+	}
+	if rec := doReq("GET", "/info", nil, false); rec.Code != http.StatusOK {
+		t.Fatalf("GET /info failed: %d", rec.Code)
+	}
+}

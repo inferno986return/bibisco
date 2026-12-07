@@ -1,0 +1,57 @@
+{{ define "content" }}
+<div class="page-header">
+  <div>
+    <h2>{{ t .Locale "common_export" }}</h2>
+    <div class="breadcrumb">100% pure-Go exporters for DOCX, TXT, Markdown (ready for Affinity Publisher / InDesign / ebookbuild), and portable project archives.</div>
+  </div>
+</div>
+
+{{ if .ErrorMsg }}<div class="alert alert-error">{{ .ErrorMsg }}</div>{{ end }}
+{{ if .Flash }}<div class="alert alert-success">{{ .Flash }}</div>{{ end }}
+
+{{ if .Data.ExportedFiles }}
+<div class="card" style="margin-bottom:1.25rem;">
+  <h3 style="margin-top:0;">Generated Files</h3>
+  {{ range .Data.ExportedFiles }}
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:0.75rem;padding:0.4rem 0;border-bottom:1px solid var(--border);">
+      <code>{{ . }}</code>
+      <button type="button" class="btn btn-sm" onclick="window.BibisgoReveal('{{ . }}')">📂 Reveal in Folder</button>
+    </div>
+  {{ end }}
+</div>
+{{ end }}
+
+<form method="POST" action="/export/run" class="card" style="max-width:720px;">
+  <div class="form-group">
+    <label for="exportDir">Export Destination Folder</label>
+    <div class="input-row">
+      <input id="exportDir" type="text" name="export_dir" value="{{ .Data.ExportDir }}" required>
+      <button type="button" class="btn btn-sm" onclick="window.BibisgoPickDirectory('exportDir')">Browse…</button>
+    </div>
+  </div>
+
+  <div class="form-grid-2">
+    <div class="form-group">
+      <label for="exportFormat">Format</label>
+      <select id="exportFormat" name="format">
+        <option value="docx">Microsoft Word (.docx) — Pure-Go OOXML</option>
+        <option value="md">Markdown (.md) — Clean semantic manuscript</option>
+        <option value="txt">Plain Text (.txt) — 80-column wrapped</option>
+        <option value="bibisgo">Bibis-go Archive (.bibisgo) — SQLite + Images ZIP</option>
+        <option value="bibisco2">Legacy Bibisco Archive (.bibisco2) — LokiJS JSON + Images ZIP</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="exportScope">Document Scope (for DOCX / MD / TXT)</label>
+      <select id="exportScope" name="scope">
+        <option value="novel_project">Novel + Project Bible (2 files)</option>
+        <option value="novel">Novel Manuscript only</option>
+        <option value="project">Project Bible only</option>
+      </select>
+    </div>
+  </div>
+
+  <button type="submit" class="btn btn-primary">📤 Export Now</button>
+</form>
+{{ end }}

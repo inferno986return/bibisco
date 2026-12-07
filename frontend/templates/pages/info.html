@@ -1,0 +1,29 @@
+{{ define "content" }}
+<div class="page-header">
+  <h2>About Bibis-go</h2>
+</div>
+
+<div class="card" style="max-width:740px;">
+  <h3 style="margin-top:0;">Bibis-go v{{ .AppVersion }}</h3>
+  <p>
+    <strong>Bibis-go</strong> is an open-source Go + Wails v2 + pure-Go SQLite (<code>modernc.org/sqlite</code>) port of
+    <strong>bibisco Community Edition</strong>, designed for low memory usage, transactional SQLite safety,
+    zero Node.js build overhead, and built-in Regular Expression Find &amp; Replace.
+  </p>
+  <p>
+    Original bibisco Copyright &copy; 2014–2024 Andrea Feccomandi. Please consider supporting the original developer by purchasing
+    bibisco Supporters Edition at
+    <a href="#" onclick="window.BibisgoOpenExternal('https://bibisco.com');return false;">bibisco.com</a>.
+  </p>
+  <p>
+    Licensed under the <strong>GNU General Public License v3.0 (GPLv3)</strong>.
+  </p>
+  <hr style="border:none;border-top:1px solid var(--border);margin:1rem 0;">
+  <div style="font-size:0.86rem;color:var(--text-muted);">
+    <div><strong>Config directory:</strong> <code>{{ .Data.DataDir }}</code></div>
+    <div><strong>Logs directory:</strong> <code>{{ .Data.LogsDir }}</code>
+      <button type="button" class="btn btn-sm" style="margin-left:0.5rem;" onclick="window.BibisgoReveal('{{ .Data.LogsDir }}')">Reveal</button>
+    </div>
+  </div>
+</div>
+{{ end }}

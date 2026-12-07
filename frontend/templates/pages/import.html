@@ -1,0 +1,87 @@
+{{ define "content" }}
+<div class="page-header">
+  <h2>Import Project (.bibisco2 / .bibisgo / Scrivener .scriv)</h2>
+  <a href="/start" class="btn">← Back</a>
+</div>
+
+{{ if .ErrorMsg }}<div class="alert alert-error">{{ .ErrorMsg }}</div>{{ end }}
+
+<div class="form-grid-2">
+  <div class="card">
+    <h3 style="margin-top:0;">1. Import Bibisco Archive (.bibisco2 / .bibisgo)</h3>
+    <p style="font-size:0.86rem;color:var(--text-muted);">
+      Converts legacy Bibisco LokiJS JSON archives (v2.x–v4.x) and <code>images/</code> into a pure-Go SQLite project.
+      Also restores native <code>.bibisgo</code> SQLite backup archives.
+    </p>
+    <form method="POST" action="/import/bibisco2">
+      <div class="form-group">
+        <label for="bibiscoArchivePath">Archive File Path</label>
+        <div class="input-row">
+          <input id="bibiscoArchivePath" type="text" name="archive_path" placeholder="/path/to/novel.bibisco2" required>
+          <button type="button" class="btn btn-sm" onclick="window.BibisgoPickFile('bibiscoArchivePath','Select Bibisco Archive','*.bibisco2;*.bibisgo;*.zip')">Browse…</button>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-primary">📥 Import Bibisco Archive</button>
+    </form>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0;">2. Import Scrivener Project (.scriv / .scriv.zip)</h3>
+    <p style="font-size:0.86rem;color:var(--text-muted);">
+      Pure-Go parser for Scrivener 2 &amp; 3 <code>.scrivx</code> binders and RTF documents. Converts RTF bold, italic, underline, alignment, and Unicode into sanitized HTML.
+    </p>
+    <form method="POST" action="/import/scrivener/preview">
+      <div class="form-group">
+        <label for="scrivPath">Scrivener .scriv Folder or .scriv.zip File</label>
+        <div class="input-row">
+          <input id="scrivPath" type="text" name="scriv_path" value="{{ if .Data.ScrivPreview }}{{ .Data.ScrivPreview.SourcePath }}{{ end }}" placeholder="/path/to/Novel.scriv" required>
+          <button type="button" class="btn btn-sm" onclick="window.BibisgoPickDirectory('scrivPath')">Folder…</button>
+          <button type="button" class="btn btn-sm" onclick="window.BibisgoPickFile('scrivPath','Select Scrivener ZIP','*.zip')">ZIP…</button>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-primary">🔍 Preview Scrivener Binder</button>
+    </form>
+  </div>
+</div>
+
+{{ if .Data.ScrivPreview }}
+{{ $p := .Data.ScrivPreview }}
+<div class="card" style="margin-top:1.5rem;">
+  <h3 style="margin-top:0;">Scrivener Import Preview ({{ $p.ScrivenerVersion }})</h3>
+  <p style="font-size:0.88rem;color:var(--text-muted);">
+    Detected <strong>{{ len $p.Chapters }}</strong> chapter(s),
+    <strong>{{ len $p.Characters }}</strong> character sheet(s), and
+    <strong>{{ len $p.Locations }}</strong> location sheet(s).
+  </p>
+
+  <ul style="font-size:0.88rem;max-height:220px;overflow-y:auto;padding-left:1.25rem;">
+    {{ range $p.Chapters }}
+      <li><strong>{{ .Title }}</strong> ({{ len .Scenes }} scene(s))</li>
+    {{ end }}
+  </ul>
+
+  <form method="POST" action="/import/scrivener/commit" style="margin-top:1rem;">
+    <input type="hidden" name="scriv_path" value="{{ $p.SourcePath }}">
+    <div class="form-grid-2">
+      <div class="form-group">
+        <label>Project Name</label>
+        <input type="text" name="name" value="{{ $p.ProjectName }}" required>
+      </div>
+      <div class="form-group">
+        <label>Author</label>
+        <input type="text" name="author" placeholder="Author name">
+      </div>
+      <div class="form-group">
+        <label>Language</label>
+        <select name="language">
+          {{ range .Data.ProjectLanguages }}
+            <option value="{{ .Code }}" {{ if eq .Code "en-us" }}selected{{ end }}>{{ .Name }}</option>
+          {{ end }}
+        </select>
+      </div>
+    </div>
+    <button type="submit" class="btn btn-primary">✅ Confirm &amp; Import Into SQLite</button>
+  </form>
+</div>
+{{ end }}
+{{ end }}

@@ -1,0 +1,75 @@
+{{ define "content" }}
+{{ $ch := .Data.Chapter }}
+<div class="page-header">
+  <div>
+    <div class="breadcrumb"><a href="/chapters">{{ t .Locale "common_chapters" }}</a> / Chapter {{ $ch.Position }}</div>
+    <h2>{{ $ch.Position }}. {{ $ch.Title }}</h2>
+  </div>
+  <div class="actions-row">
+    <form method="POST" action="/chapters/{{ $ch.ID }}/rename" class="actions-row" style="margin:0;">
+      <input type="text" name="title" value="{{ $ch.Title }}" style="width:200px;" required>
+      <button type="submit" class="btn btn-sm">Rename</button>
+    </form>
+    <form method="POST" action="/chapters/{{ $ch.ID }}/delete" style="margin:0;" onsubmit="return confirm('Delete chapter and all its scenes?');">
+      <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+    </form>
+    <a href="/chapters" class="btn">← Back</a>
+  </div>
+</div>
+
+<div class="card-grid" style="margin-bottom:1.75rem;">
+  <div class="entity-card">
+    <div class="entity-card-head">
+      <a href="/chapters/{{ $ch.ID }}/reason" class="entity-card-title">Chapter Reason</a>
+      <span class="badge {{ statusClass $ch.ReasonStatus }}">{{ statusLabel .Locale $ch.ReasonStatus }}</span>
+    </div>
+    <div style="font-size:0.85rem;color:var(--text-muted);">{{ plainExcerpt $ch.ReasonHTML 120 }}</div>
+    <div class="entity-card-meta">
+      <span>{{ $ch.ReasonWords }} words</span>
+      <a href="/chapters/{{ $ch.ID }}/reason" class="btn btn-sm">Edit →</a>
+    </div>
+  </div>
+  <div class="entity-card">
+    <div class="entity-card-head">
+      <a href="/chapters/{{ $ch.ID }}/notes" class="entity-card-title">Chapter Notes</a>
+      <span class="badge badge-muted">Notes</span>
+    </div>
+    <div style="font-size:0.85rem;color:var(--text-muted);">{{ plainExcerpt $ch.NotesHTML 120 }}</div>
+    <div class="entity-card-meta">
+      <span>{{ $ch.NotesWords }} words</span>
+      <a href="/chapters/{{ $ch.ID }}/notes" class="btn btn-sm">Edit →</a>
+    </div>
+  </div>
+</div>
+
+<div class="page-header">
+  <div>
+    <h3 style="margin:0;">Scenes ({{ len $ch.Scenes }}) · {{ $ch.Words }} words</h3>
+    <div class="breadcrumb">Drag scene cards to reorder</div>
+  </div>
+  <form method="POST" action="/chapters/{{ $ch.ID }}/scenes" class="actions-row" style="margin:0;">
+    <input type="text" name="title" placeholder="New scene title…" style="width:220px;" required>
+    <button type="submit" class="btn btn-primary btn-sm">➕ Add Scene</button>
+  </form>
+</div>
+
+<div class="card-grid" data-reorder-url="/chapters/{{ $ch.ID }}/scenes/reorder">
+  {{ range $ch.Scenes }}
+    <div class="entity-card" data-item-id="{{ .ID }}">
+      <div class="entity-card-head">
+        <a href="/chapters/{{ $ch.ID }}/scenes/{{ .ID }}" class="entity-card-title">{{ .Position }}. {{ .Title }}</a>
+        <span class="badge {{ statusClass .Status }}">{{ statusLabel $.Locale .Status }}</span>
+      </div>
+      <div class="entity-card-meta">
+        <span>{{ .Words }} words · Rev {{ .ActiveRevisionNo }}</span>
+        <div class="actions-row">
+          <a href="/chapters/{{ $ch.ID }}/scenes/{{ .ID }}/tags" class="btn btn-sm">🏷️ Tags</a>
+          <a href="/chapters/{{ $ch.ID }}/scenes/{{ .ID }}" class="btn btn-primary btn-sm">Write →</a>
+        </div>
+      </div>
+    </div>
+  {{ else }}
+    <div class="card" style="color:var(--text-muted);">No scenes in this chapter yet. Add one above.</div>
+  {{ end }}
+</div>
+{{ end }}

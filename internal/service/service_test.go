@@ -1,0 +1,200 @@
+package service
+
+import (
+	"bytes"
+	"context"
+	"path/filepath"
+	"strings"
+	"testing"
+
+	"bibisgo/internal/config"
+	"bibisgo/internal/db"
+	"bibisgo/internal/model"
+	"bibisgo/internal/textutil"
+)
+
+func setupTestManager(t *testing.T) *Manager {
+	t.Helper()
+	tmp := t.TempDir()
+	t.Setenv("BIBISGO_DATA_DIR", filepath.Join(tmp, "appdata"))
+	paths, err := config.ResolvePaths()
+	if err != nil {
+		t.Fatalf("ResolvePaths: %v", err)
+	}
+	gs, err := db.OpenGlobalStore(paths.GlobalDBPath)
+	if err != nil {
+		t.Fatalf("OpenGlobalStore: %v", err)
+	}
+	t.Cleanup(func() { _ = gs.Close() })
+
+	mgr := NewManager(paths, gs, nil)
+	if err := mgr.ConfigureDirectories(context.Background(), filepath.Join(tmp, "projects"), filepath.Join(tmp, "backups")); err != nil {
+		t.Fatalf("ConfigureDirectories: %v", err)
+	}
+	t.Cleanup(func() { _ = mgr.CloseActiveProject() })
+	return mgr
+}
+
+func TestFullDomainWorkflowAnalysisSearchAndBackup(t *testing.T) {
+	ctx := context.Background()
+	mgr := setupTestManager(t)
+
+	projSvc := NewProjectService(mgr)
+	archSvc := NewArchitectureService(mgr)
+	strandSvc := NewStrandService(mgr)
+	chSvc := NewChapterService(mgr)
+	sceneSvc := NewSceneService(mgr)
+	charSvc := NewCharacterService(mgr)
+	locSvc := NewLocationService(mgr)
+	imgSvc := NewImageService(mgr)
+	analysisSvc := NewAnalysisService(mgr)
+	searchSvc := NewSearchService(mgr)
+	backupSvc := NewBackupService(mgr)
+
+	// 1. Create Project
+	meta, err := projSvc.Create(ctx, "The Silver Clock", "Jane Doe", "en-us")
+	if err != nil {
+		t.Fatalf("Create project: %v", err)
+	}
+	if meta.ProjectUUID == "" || meta.Name != "The Silver Clock" {
+		t.Fatalf("unexpected meta: %+v", meta)
+	}
+
+	// 2. Architecture
+	if _, err := archSvc.Save(ctx, "premise", "<p>A watchmaker finds a <b>frozen</b> hour.</p>", model.StatusDone); err != nil {
+		t.Fatalf("Save premise: %v", err)
+	}
+
+	// 3. Strands, Characters, Locations
+	strand, err := strandSvc.Create(ctx, "Mystery of the Clock")
+	if err != nil {
+		t.Fatalf("Create strand: %v", err)
+	}
+	mc, err := charSvc.CreateMain(ctx, "Arthur Pendelton")
+	if err != nil {
+		t.Fatalf("CreateMain: %v", err)
+	}
+	if len(mc.Sections) != 6 || len(mc.Sections[0].Answers) != 13 {
+		t.Fatalf("expected 6 interview sections with 13 personaldata questions, got %d sections", len(mc.Sections))
+	}
+	if err := charSvc.SaveMainInterviewAnswer(ctx, mc.ID, "personaldata", 0, "<p>Arthur lives in London.</p>", model.StatusToComplete); err != nil {
+		t.Fatalf("SaveMainInterviewAnswer: %v", err)
+	}
+
+	scChar, err := charSvc.CreateSecondary(ctx, "Inspector Graves")
+	if err != nil {
+		t.Fatalf("CreateSecondary: %v", err)
+	}
+	loc, err := locSvc.Create(ctx, "Clocktower", "UK", "England", "London")
+	if err != nil {
+		t.Fatalf("Create location: %v", err)
+	}
+
+	// Image upload & profile image
+	img, err := imgSvc.AddImageFromReader(ctx, "main_character", mc.ID, "Portrait", ".png", bytes.NewReader([]byte{0x89, 'P', 'N', 'G'}), true)
+	if err != nil {
+		t.Fatalf("AddImageFromReader: %v", err)
+	}
+	mcReloaded, _ := charSvc.GetMain(ctx, mc.ID)
+	if mcReloaded.ProfileImage != img.Filename || len(mcReloaded.Images) != 1 {
+		t.Fatalf("expected profile image %s, got %q (%d images)", img.Filename, mcReloaded.ProfileImage, len(mcReloaded.Images))
+	}
+
+	// 4. Chapters, Scenes, Revisions, Tags
+	ch1, err := chSvc.Create(ctx, "Midnight Chimes")
+	if err != nil {
+		t.Fatalf("Create chapter: %v", err)
+	}
+	if _, err := chSvc.SaveReason(ctx, ch1.ID, "<p>Establish the anomaly.</p>", model.StatusDone); err != nil {
+		t.Fatalf("SaveReason: %v", err)
+	}
+	scene1, err := sceneSvc.Create(ctx, ch1.ID, "The Stopped Pendulum")
+	if err != nil {
+		t.Fatalf("Create scene: %v", err)
+	}
+	scene1, err = sceneSvc.SaveActiveContent(ctx, scene1.ID, "<p>Arthur stared at the <i>silver</i> clock at 12:00.</p>", model.StatusDone)
+	if err != nil {
+		t.Fatalf("SaveActiveContent: %v", err)
+	}
+	if scene1.Words != 9 {
+		t.Fatalf("expected 9 words, got %d", scene1.Words)
+	}
+
+	// Verify chapter rollup became 'done'
+	ch1Reloaded, _ := chSvc.Get(ctx, ch1.ID, true)
+	if ch1Reloaded.Status != model.StatusDone || ch1Reloaded.Words != 9 {
+		t.Fatalf("expected chapter done with 9 words, got status=%s words=%d", ch1Reloaded.Status, ch1Reloaded.Words)
+	}
+
+	// Tag scene1
+	locID := loc.ID
+	povID := mc.ID
+	scene1, err = sceneSvc.UpdateActiveTags(ctx, scene1.ID, SceneTagsInput{
+		LocationID:       &locID,
+		POVType:          "3rdLimited",
+		POVCharacterKind: "main",
+		POVCharacterID:   &povID,
+		SceneTime:        "1899-12-31T23:55",
+		TimeGregorian:    true,
+		CharacterRefs:    []model.CharacterRef{{Kind: "main", ID: mc.ID}, {Kind: "secondary", ID: scChar.ID}},
+		StrandIDs:        []int64{strand.ID},
+	})
+	if err != nil {
+		t.Fatalf("UpdateActiveTags: %v", err)
+	}
+
+	// Create revision 2 and edit it
+	scene1, err = sceneSvc.CreateRevision(ctx, scene1.ID)
+	if err != nil || scene1.ActiveRevisionNo != 2 || len(scene1.Revisions) != 2 {
+		t.Fatalf("CreateRevision failed: %+v err=%v", scene1, err)
+	}
+	if len(scene1.ActiveRevision.CharacterRefs) != 2 || len(scene1.ActiveRevision.StrandIDs) != 1 {
+		t.Fatalf("expected revision 2 to clone tags, got %+v", scene1.ActiveRevision)
+	}
+
+	// 5. Analysis Report
+	report, err := analysisSvc.BuildReport(ctx)
+	if err != nil {
+		t.Fatalf("BuildReport: %v", err)
+	}
+	if report.TotalWords != 9 || len(report.POVDistribution) != 1 || len(report.CharacterDistribution) != 2 {
+		t.Fatalf("unexpected analysis report: %+v", report)
+	}
+
+	// 6. Project-Wide Regex Search & Replace
+	srep, err := searchSvc.Search(ctx, textutil.SearchOptions{Query: `\b12:(\d{2})\b`, IsRegex: true}, false)
+	if err != nil {
+		t.Fatalf("Regex Search: %v", err)
+	}
+	if srep.TotalOccurrences != 1 {
+		t.Fatalf("expected 1 regex occurrence, got %d", srep.TotalOccurrences)
+	}
+
+	replaced, err := searchSvc.ReplaceAll(ctx, textutil.SearchOptions{
+		Query:       `\b12:(\d{2})\b`,
+		Replacement: `00:$1`,
+		IsRegex:     true,
+	}, true, true)
+	if err != nil || replaced != 1 {
+		t.Fatalf("ReplaceAll: replaced=%d err=%v", replaced, err)
+	}
+	sceneAfter, _ := sceneSvc.Get(ctx, scene1.ID)
+	if !strings.Contains(sceneAfter.ActiveRevision.HTML, "00:00") {
+		t.Fatalf("expected regex capture replacement in scene, got: %s", sceneAfter.ActiveRevision.HTML)
+	}
+
+	// Verify automatic BEFORE_GLOBAL_REPLACE backup was created
+	backups, err := backupSvc.ListBackups(ctx)
+	if err != nil || len(backups) != 1 || !strings.Contains(backups[0].Filename, "BEFORE_GLOBAL_REPLACE") {
+		t.Fatalf("expected BEFORE_GLOBAL_REPLACE backup, got %+v (err=%v)", backups, err)
+	}
+
+	// 7. Dictionary
+	if err := projSvc.AddProjectDictionaryWord(ctx, "Pendelton"); err != nil {
+		t.Fatalf("AddProjectDictionaryWord: %v", err)
+	}
+	dict, _ := projSvc.GetProjectDictionary(ctx)
+	if len(dict) != 1 || dict[0] != "Pendelton" {
+		t.Fatalf("unexpected project dictionary: %+v", dict)
+	}
+}

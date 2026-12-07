@@ -4,17 +4,29 @@
 
 The goal of making a more lightweight application that uses substantially less system resources than the original bibisco which uses the Electron framework.
 
-## Planned Features
+## Planned features
 
-I don't want to encroach on the original's feature set as the original developer didn't have to open-source the tool under GPLv3. I will look at the pull requests and any rejected planned features.
+I don't want to encroach on the original's feature set as the original developer didn't have to open-source the tool under GPLv3. However, I will look at the issues, pull requests, and any rejected planned features.
 
-I do want find and replace with regular expressions, so I'll test for that.
+I do want find and replace with regular expressions, so I'll test for that. Maybe ideas from Scrivener, Scapple, OneNote, and other organisation tools.
 
 I am uninterested in automatic PDF/EPUB export, as I believe books should be typeset manually using Affinity Publisher (or Adobe InDesign) and my bespoke tool `ebookbuild`, respectively.
 
+### Pull requests
+https://github.com/andreafeccomandi/bibisco/pulls
+
+* **removed countdown from cancel button** by MichaelNZ85 (https://github.com/andreafeccomandi/bibisco/pull/377) - "The ten-second countdown on the nag screen is extremely petty and annoying. More users will be willing to use the product if this is removed. Therefore I have removed it"
+
+### Issues
+https://github.com/andreafeccomandi/bibisco/issues
+
+There are 100 open issues right now that are full of ideas:
+
+* **Scrivener Project import** by ianwill93 (https://github.com/andreafeccomandi/bibisco/issues/328) - "I think it'd be nice for Scrivener users to be able to use a Linux optimized app instead of relying on Wine hacks to get new updates working. If Bibisco had this (even behind the Supporter edition), I think it'd encourage migration from writers like myself."
+
 ## Support
 
-Please support the original full-version of bibisco, the licence is a single payment of just £59 (€69, $?) for 2 years of updates.
+Please support the original full-version of bibisco, the licence is a single payment of just GBP£59 (CAD$109, USD$69, EUR€69) for 2 years of updates.
 
 Also, if Go + Wails really is better then I am happy for this project to be used by the original developer Andrea Feccomandi in a closed-source manner (as long as I get credit).
 
