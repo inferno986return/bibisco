@@ -115,4 +115,13 @@ func TestScrivener3Import(t *testing.T) {
 	if !strings.Contains(sc.ActiveRevision.HTML, "<b>engaged</b>") {
 		t.Fatalf("expected converted RTF scene HTML, got %q", sc.ActiveRevision.HTML)
 	}
+
+	// Verify Parse also succeeds when given the parent folder containing Starship.scriv
+	parentPrev, err := Parse(tmp)
+	if err != nil {
+		t.Fatalf("Parse parent dir containing .scriv failed: %v", err)
+	}
+	if parentPrev.ProjectName != "Starship" || len(parentPrev.Chapters) != 1 || len(parentPrev.Chapters[0].Scenes) != 1 {
+		t.Fatalf("unexpected preview from parent dir: %+v", parentPrev)
+	}
 }

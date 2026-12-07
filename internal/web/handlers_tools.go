@@ -3,6 +3,7 @@ package web
 import (
 	"encoding/json"
 	"fmt"
+	"io"
 	"net/http"
 	"os"
 	"path/filepath"
@@ -16,6 +17,7 @@ import (
 	"bibisgo/internal/exporter/txt"
 	"bibisgo/internal/i18n"
 	"bibisgo/internal/importer/bibisco2"
+	"bibisgo/internal/importer/document"
 	"bibisgo/internal/importer/scrivener"
 	"bibisgo/internal/service"
 	"bibisgo/internal/textutil"
@@ -50,8 +52,16 @@ func (s *Server) handleSearchPage(w http.ResponseWriter, r *http.Request) {
 	if !s.requireProject(w, r) {
 		return
 	}
-	vd := s.buildViewData(r.Context(), "Find & Replace", "search", map[string]any{})
+	vd := s.buildViewData(r.Context(), "Find & Replace", "search", map[string]any{
+		"PrefillQuery":   r.URL.Query().Get("q"),
+		"PrefillReplace": r.URL.Query().Get("r"),
+	})
 	s.renderPage(w, r, "search", vd)
+}
+
+func (s *Server) handleRegexGuide(w http.ResponseWriter, r *http.Request) {
+	vd := s.buildViewData(r.Context(), "Regex 101 & Syntax Guide", "search", map[string]any{})
+	s.renderPage(w, r, "regex_guide", vd)
 }
 
 func (s *Server) handleSearchRun(w http.ResponseWriter, r *http.Request) {
@@ -150,7 +160,7 @@ func (s *Server) handleSpellcheckAddWord(w http.ResponseWriter, r *http.Request)
 	_ = json.NewEncoder(w).Encode(map[string]any{"ok": true, "word": word})
 }
 
-// --- Importers (.bibisco2 and Scrivener .scriv) ---
+// --- Importers (.bibisco2, Scrivener .scriv, DOCX / ODT / Apple Pages) ---
 
 func (s *Server) handleImportPage(w http.ResponseWriter, r *http.Request) {
 	ctx := r.Context()
@@ -164,25 +174,96 @@ func (s *Server) handleImportPage(w http.ResponseWriter, r *http.Request) {
 	s.renderPage(w, r, "import", vd)
 }
 
+func (s *Server) renderImportError(w http.ResponseWriter, r *http.Request, msg string) {
+	vd := s.buildViewData(r.Context(), "Import Project", "start", map[string]any{
+		"ProjectLanguages": i18n.ProjectLanguages,
+	})
+	vd.ErrorMsg = msg
+	s.renderPage(w, r, "import", vd)
+}
+
+func (s *Server) saveUploadedFileToTemp(r *http.Request, fieldName, fallbackExt string) (string, bool, error) {
+	file, hdr, err := r.FormFile(fieldName)
+	if err != nil {
+		return "", false, nil
+	}
+	defer file.Close()
+	if hdr.Filename == "" {
+		return "", false, nil
+	}
+	ext := filepath.Ext(hdr.Filename)
+	if ext == "" {
+		ext = fallbackExt
+	}
+	tmpDir, err := os.MkdirTemp(s.mgr.Paths().TempDir, "upload-*")
+	if err != nil {
+		return "", false, err
+	}
+	base := filepath.Base(hdr.Filename)
+	if base == "" || base == "." || base == ".." {
+		base = "upload" + ext
+	}
+	dest := filepath.Join(tmpDir, base)
+	dst, err := os.Create(dest)
+	if err != nil {
+		_ = os.RemoveAll(tmpDir)
+		return "", false, err
+	}
+	if _, err := io.Copy(dst, file); err != nil {
+		_ = dst.Close()
+		_ = os.RemoveAll(tmpDir)
+		return "", false, err
+	}
+	if err := dst.Close(); err != nil {
+		_ = os.RemoveAll(tmpDir)
+		return "", false, err
+	}
+	return dest, true, nil
+}
+
+func (s *Server) cleanupTempUploadPath(p string) {
+	if p == "" {
+		return
+	}
+	tempRoot := filepath.Clean(s.mgr.Paths().TempDir)
+	cleanP := filepath.Clean(p)
+	if strings.HasPrefix(cleanP, tempRoot+string(filepath.Separator)) {
+		// Remove the immediate upload-* / scriv-upload-* directory under TempDir
+		rel, err := filepath.Rel(tempRoot, cleanP)
+		if err == nil {
+			top := strings.Split(filepath.ToSlash(rel), "/")[0]
+			if strings.HasPrefix(top, "upload-") || strings.HasPrefix(top, "scriv-upload-") {
+				_ = os.RemoveAll(filepath.Join(tempRoot, top))
+			}
+		}
+	}
+}
+
 func (s *Server) handleImportBibisco2(w http.ResponseWriter, r *http.Request) {
 	ctx := r.Context()
-	_ = r.ParseForm()
+	if strings.HasPrefix(r.Header.Get("Content-Type"), "multipart/form-data") {
+		_ = r.ParseMultipartForm(128 << 20)
+	} else {
+		_ = r.ParseForm()
+	}
+
 	archivePath := strings.TrimSpace(r.FormValue("archive_path"))
+	uploadedPath, hasUpload, uerr := s.saveUploadedFileToTemp(r, "archive_file", ".bibisco2")
+	if uerr != nil {
+		s.renderImportError(w, r, "Upload error: "+uerr.Error())
+		return
+	}
+	if hasUpload {
+		archivePath = uploadedPath
+		defer s.cleanupTempUploadPath(uploadedPath)
+	}
 	if archivePath == "" {
-		vd := s.buildViewData(ctx, "Import Project", "start", map[string]any{
-			"ProjectLanguages": i18n.ProjectLanguages,
-		})
-		vd.ErrorMsg = "Please choose a .bibisco2 or .bibisgo archive file."
-		s.renderPage(w, r, "import", vd)
+		s.renderImportError(w, r, "Please pick a .bibisco2 or .bibisgo archive file (or enter its path).")
 		return
 	}
 	rep, err := bibisco2.ImportArchive(ctx, s.mgr, archivePath)
 	if err != nil {
-		vd := s.buildViewData(ctx, "Import Project", "start", map[string]any{
-			"ProjectLanguages": i18n.ProjectLanguages,
-		})
-		vd.ErrorMsg = err.Error()
-		s.renderPage(w, r, "import", vd)
+		s.renderImportError(w, r, err.Error())
 		return
 	}
 	s.syncActiveSpellchecker(ctx)
@@ -194,23 +275,63 @@ func (s *Server) handleImportBibisco2(w http.ResponseWriter, r *http.Request) {
 
 func (s *Server) handleImportScrivenerPreview(w http.ResponseWriter, r *http.Request) {
 	ctx := r.Context()
-	_ = r.ParseForm()
+	if strings.HasPrefix(r.Header.Get("Content-Type"), "multipart/form-data") {
+		_ = r.ParseMultipartForm(128 << 20)
+	} else {
+		_ = r.ParseForm()
+	}
+
 	sourcePath := strings.TrimSpace(r.FormValue("scriv_path"))
+
+	// Priority 1: Uploaded Scrivener folder via browser webkitdirectory picker
+	if r.MultipartForm != nil && len(r.MultipartForm.File["scriv_folder"]) > 0 {
+		files := r.MultipartForm.File["scriv_folder"]
+		relPaths := r.MultipartForm.Value["scriv_relpaths"]
+		tmpDir, err := os.MkdirTemp(s.mgr.Paths().TempDir, "scriv-upload-*")
+		if err != nil {
+			s.renderImportError(w, r, "Could not prepare temp folder: "+err.Error())
+			return
+		}
+		for i, fh := range files {
+			rel := fh.Filename
+			if i < len(relPaths) && strings.TrimSpace(relPaths[i]) != "" {
+				rel = relPaths[i]
+			}
+			rel = filepath.Clean(filepath.FromSlash(strings.ReplaceAll(rel, `\`, `/`)))
+			if rel == "." || rel == ".." || filepath.IsAbs(rel) || strings.HasPrefix(rel, ".."+string(filepath.Separator)) {
+				continue
+			}
+			dest := filepath.Join(tmpDir, rel)
+			if err := os.MkdirAll(filepath.Dir(dest), 0o755); err != nil {
+				continue
+			}
+			src, err := fh.Open()
+			if err != nil {
+				continue
+			}
+			dst, err := os.Create(dest)
+			if err == nil {
+				_, _ = io.Copy(dst, src)
+				_ = dst.Close()
+			}
+			_ = src.Close()
+		}
+		sourcePath = tmpDir
+	} else if uploadedZip, hasZip, uerr := s.saveUploadedFileToTemp(r, "scriv_zip", ".zip"); uerr != nil {
+		s.renderImportError(w, r, "Upload error: "+uerr.Error())
+		return
+	} else if hasZip {
+		sourcePath = uploadedZip
+	}
+
 	if sourcePath == "" {
-		vd := s.buildViewData(ctx, "Import Project", "start", map[string]any{
-			"ProjectLanguages": i18n.ProjectLanguages,
-		})
-		vd.ErrorMsg = "Please select a Scrivener .scriv folder or .scriv.zip archive."
-		s.renderPage(w, r, "import", vd)
+		s.renderImportError(w, r, "Please select a Scrivener .scriv folder, upload a .scriv.zip file, or enter a local path.")
 		return
 	}
 	preview, err := scrivener.Parse(sourcePath)
 	if err != nil {
-		vd := s.buildViewData(ctx, "Import Project", "start", map[string]any{
-			"ProjectLanguages": i18n.ProjectLanguages,
-		})
-		vd.ErrorMsg = err.Error()
-		s.renderPage(w, r, "import", vd)
+		s.cleanupTempUploadPath(sourcePath)
+		s.renderImportError(w, r, err.Error())
 		return
 	}
 	vd := s.buildViewData(ctx, "Preview Scrivener Import", "start", map[string]any{
@@ -227,19 +348,72 @@ func (s *Server) handleImportScrivenerCommit(w http.ResponseWriter, r *http.Requ
 	name := r.FormValue("name")
 	author := r.FormValue("author")
 	lang := orDefault(r.FormValue("language"), "en-us")
+	defer s.cleanupTempUploadPath(sourcePath)
 
 	rep, err := scrivener.ImportProject(ctx, s.mgr, sourcePath, name, author, lang)
 	if err != nil {
-		vd := s.buildViewData(ctx, "Import Project", "start", map[string]any{
-			"ProjectLanguages": i18n.ProjectLanguages,
-		})
-		vd.ErrorMsg = err.Error()
-		s.renderPage(w, r, "import", vd)
+		s.renderImportError(w, r, err.Error())
 		return
 	}
 	s.syncActiveSpellchecker(ctx)
 	vd := s.buildViewData(ctx, "Import Complete", "project", map[string]any{
 		"ScrivReport": rep,
+	})
+	s.renderPage(w, r, "import_result", vd)
+}
+
+func (s *Server) handleImportDocumentPreview(w http.ResponseWriter, r *http.Request) {
+	ctx := r.Context()
+	if strings.HasPrefix(r.Header.Get("Content-Type"), "multipart/form-data") {
+		_ = r.ParseMultipartForm(128 << 20)
+	} else {
+		_ = r.ParseForm()
+	}
+
+	sourcePath := strings.TrimSpace(r.FormValue("doc_path"))
+	uploadedPath, hasUpload, uerr := s.saveUploadedFileToTemp(r, "doc_file", ".docx")
+	if uerr != nil {
+		s.renderImportError(w, r, "Upload error: "+uerr.Error())
+		return
+	}
+	if hasUpload {
+		sourcePath = uploadedPath
+	}
+	if sourcePath == "" {
+		s.renderImportError(w, r, "Please choose a .docx, .odt, or .pages file (or enter its path).")
+		return
+	}
+
+	preview, err := document.Parse(sourcePath)
+	if err != nil {
+		s.cleanupTempUploadPath(sourcePath)
+		s.renderImportError(w, r, err.Error())
+		return
+	}
+	vd := s.buildViewData(ctx, "Preview Document Import", "start", map[string]any{
+		"ProjectLanguages": i18n.ProjectLanguages,
+		"DocPreview":       preview,
+	})
+	s.renderPage(w, r, "import", vd)
+}
+
+func (s *Server) handleImportDocumentCommit(w http.ResponseWriter, r *http.Request) {
+	ctx := r.Context()
+	_ = r.ParseForm()
+	sourcePath := strings.TrimSpace(r.FormValue("doc_path"))
+	name := r.FormValue("name")
+	author := r.FormValue("author")
+	lang := orDefault(r.FormValue("language"), "en-us")
+	defer s.cleanupTempUploadPath(sourcePath)
+
+	rep, err := document.ImportProject(ctx, s.mgr, sourcePath, name, author, lang)
+	if err != nil {
+		s.renderImportError(w, r, err.Error())
+		return
+	}
+	s.syncActiveSpellchecker(ctx)
+	vd := s.buildViewData(ctx, "Import Complete", "project", map[string]any{
+		"DocReport": rep,
 	})
 	s.renderPage(w, r, "import_result", vd)
 }

@@ -1,0 +1,164 @@
+{{ define "content" }}
+<div class="page-header">
+  <div>
+    <h2>Regex 101 &amp; Syntax Guide for Writers</h2>
+    <div class="breadcrumb">Everything you need to know about Regular Expressions in Bibis-go — from absolute beginner to manuscript power user.</div>
+  </div>
+  <div class="actions-row">
+    {{ if .Project }}
+      <a href="/search" class="btn btn-primary">🔎 Back to Project Find &amp; Replace</a>
+    {{ end }}
+    <a href="{{ if .Project }}/project{{ else }}/start{{ end }}" class="btn">← Home</a>
+  </div>
+</div>
+
+<div class="card" style="margin-bottom:1.25rem;">
+  <h3 style="margin-top:0;">What is Regex (Regular Expressions)?</h3>
+  <p>
+    Normal <strong>Find &amp; Replace</strong> searches for one exact word at a time — for example, finding <code>gray</code> won't find <code>grey</code>.
+    A <strong>Regular Expression (Regex)</strong> lets you describe a <em>pattern</em> instead of a single literal word:
+    <code>gr[ae]y</code> matches <em>both</em> <code>gray</code> and <code>grey</code> in a single search.
+  </p>
+  <p style="margin-bottom:0;">
+    Even better, Regex can <strong>capture</strong> parts of what it finds in parentheses <code>(...)</code> and rearrange them during Replace using <code>$1</code>, <code>$2</code>, etc.
+    And in Bibis-go, Project-Wide Replace is <strong>HTML tag-safe</strong> (it won't break your bold or italic formatting) and automatically saves a <code>BEFORE_GLOBAL_REPLACE</code> backup first.
+  </p>
+</div>
+
+<div class="form-grid-2" style="margin-bottom:1.25rem;">
+  <div class="card">
+    <h3 style="margin-top:0;">Dialect 1: Project-Wide Search (Go RE2)</h3>
+    <p style="font-size:0.9rem;color:var(--text-muted);margin-top:0;">
+      Used on the <a href="/search">Project-Wide Find &amp; Replace</a> page.
+    </p>
+    <ul style="font-size:0.9rem;padding-left:1.25rem;margin-bottom:0;">
+      <li><strong>Engine:</strong> Go standard library <code>regexp</code> (<strong>RE2</strong> dialect).</li>
+      <li><strong>Guaranteed fast:</strong> Always runs in linear time — impossible to freeze your app with a tricky pattern.</li>
+      <li><strong>Unicode-aware:</strong> Supports accented letters, curly quotes, and Unicode classes like <code>\p{L}</code> (any letter).</li>
+      <li><strong>Replacements:</strong> Use <code>$1</code>, <code>$2</code>, <code>${1}</code> for capture groups, <code>$0</code> for the full match, and <code>$$</code> for a literal dollar sign.</li>
+      <li><strong>RE2 limits:</strong> Lookahead <code>(?=...)</code>, lookbehind <code>(?&lt;=...)</code>, and find-side backreferences like <code>\1</code> are not supported in RE2.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0;">Dialect 2: In-Editor Find Bar (JavaScript RegExp)</h3>
+    <p style="font-size:0.9rem;color:var(--text-muted);margin-top:0;">
+      Used inside a single scene's editor (<code>Ctrl+F</code> / <code>🔎 Find/Regex</code>).
+    </p>
+    <ul style="font-size:0.9rem;padding-left:1.25rem;margin-bottom:0;">
+      <li><strong>Engine:</strong> Browser/WebView <strong>ECMAScript RegExp</strong> with Unicode (<code>u</code>) flag enabled.</li>
+      <li><strong>Same everyday syntax</strong> as Go RE2 for 95% of writer patterns (<code>\b</code>, <code>[a-z]</code>, <code>+</code>, <code>*</code>, <code>?</code>, <code>(...)</code>, <code>$1</code>).</li>
+      <li><strong>Bonus features:</strong> Also supports lookarounds like <code>(?&lt;=Mr\. )\w+</code> and duplicate-word backreferences like <code>\b(\w+)\s+\1\b</code>.</li>
+      <li><strong>Tip:</strong> Start with the <strong>Regex</strong> box unchecked for normal literal text, and tick <strong>Regex</strong> whenever you use pattern symbols.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="card" style="margin-bottom:1.25rem;">
+  <h3 style="margin-top:0;">Fiction Writer's Regex Cookbook</h3>
+  <p style="font-size:0.88rem;color:var(--text-muted);margin-top:0;">
+    Copy any pattern below (or click <strong>Try in Search</strong> when a project is open) to see it in action — try them on the built-in <em>Bartleby, the Scrivener</em> sample project!
+  </p>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Goal</th>
+          <th>Find Pattern</th>
+          <th>Replace With</th>
+          <th>What It Matches</th>
+          {{ if .Project }}<th></th>{{ end }}
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Catch crutch / filler words</strong></td>
+          <td><code>\b(very|really|just|suddenly|actually)\b</code></td>
+          <td><em>(review manually)</em></td>
+          <td>Whole words like <em>very</em> or <em>suddenly</em> (skips <em>every</em> or <em>justice</em>)</td>
+          {{ if .Project }}<td><a class="btn btn-sm" href="/search?q=%5Cb%28very%7Creally%7Cjust%7Csuddenly%7Cactually%29%5Cb">Try →</a></td>{{ end }}
+        </tr>
+        <tr>
+          <td><strong>Find all spoken dialogue</strong></td>
+          <td><code>[“"][^”"]+[”"]</code></td>
+          <td><em>(search only)</em></td>
+          <td>Anything inside curly <code>“...”</code> or straight <code>"..."</code> quotation marks</td>
+          {{ if .Project }}<td><a class="btn btn-sm" href="/search?q=%5B%E2%80%9C%22%5D%5B%5E%E2%80%9D%22%5D%2B%5B%E2%80%9D%22%5D">Try →</a></td>{{ end }}
+        </tr>
+        <tr>
+          <td><strong>Find UK &amp; US spelling variants</strong></td>
+          <td><code>\b(colou?r|honou?r|favou?r|gr[ae]y)\b</code></td>
+          <td><em>(review manually)</em></td>
+          <td>Matches both <em>color/colour</em>, <em>gray/grey</em>, etc.</td>
+          {{ if .Project }}<td><a class="btn btn-sm" href="/search?q=%5Cb%28colou%3Fr%7Chonou%3Fr%7Cfavou%3Fr%7Cgr%5Bae%5Dy%29%5Cb">Try →</a></td>{{ end }}
+        </tr>
+        <tr>
+          <td><strong>Collapse double spaces</strong></td>
+          <td><code> {2,}</code></td>
+          <td><code> </code> <em>(single space)</em></td>
+          <td>Any accidental run of 2 or more spaces in a row</td>
+          {{ if .Project }}<td><a class="btn btn-sm" href="/search?q=+%7B2%2C%7D&amp;r=+">Try →</a></td>{{ end }}
+        </tr>
+        <tr>
+          <td><strong>Drop period after Mr./Mrs./Dr.</strong></td>
+          <td><code>\b(Mr|Mrs|Ms|Dr)\.\s+(\w+)</code></td>
+          <td><code>$1 $2</code></td>
+          <td>Turns <code>Mr. Cutlets</code> → <code>Mr Cutlets</code> using capture groups</td>
+          {{ if .Project }}<td><a class="btn btn-sm" href="/search?q=%5Cb%28Mr%7CMrs%7CMs%7CDr%29%5C.%5Cs%2B%28%5Cw%2B%29&amp;r=%241+%242">Try →</a></td>{{ end }}
+        </tr>
+        <tr>
+          <td><strong>Find Bartleby's catchphrase</strong></td>
+          <td><code>prefer not to\b</code></td>
+          <td><em>(search only)</em></td>
+          <td>Every occurrence of <em>prefer not to</em> across the manuscript</td>
+          {{ if .Project }}<td><a class="btn btn-sm" href="/search?q=prefer+not+to%5Cb">Try →</a></td>{{ end }}
+        </tr>
+        <tr>
+          <td><strong>Find 4-digit years</strong></td>
+          <td><code>\b(1[89]|20)\d{2}\b</code></td>
+          <td><em>(search only)</em></td>
+          <td>Years from 1800 through 2099</td>
+          {{ if .Project }}<td><a class="btn btn-sm" href="/search?q=%5Cb%281%5B89%5D%7C20%29%5Cd%7B2%7D%5Cb">Try →</a></td>{{ end }}
+        </tr>
+        <tr>
+          <td><strong>Replace double hyphen with em-dash</strong></td>
+          <td><code>--</code></td>
+          <td><code>—</code></td>
+          <td>Turns typewriter <code>--</code> into a typographic em-dash <code>—</code></td>
+          {{ if .Project }}<td><a class="btn btn-sm" href="/search?q=--&amp;r=%E2%80%94">Try →</a></td>{{ end }}
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="card">
+  <h3 style="margin-top:0;">Syntax Cheat Sheet (Go RE2 &amp; JS)</h3>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr><th>Symbol</th><th>Meaning</th><th>Example</th><th>Matches</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>.</code></td><td>Any single character (except newline)</td><td><code>c.t</code></td><td><em>cat</em>, <em>cot</em>, <em>cut</em></td></tr>
+        <tr><td><code>\d</code></td><td>Any digit (0–9)</td><td><code>\d{4}</code></td><td><em>1853</em>, <em>2026</em></td></tr>
+        <tr><td><code>\w</code></td><td>Any word character (letter, digit, <code>_</code>)</td><td><code>\w+</code></td><td><em>Bartleby</em>, <em>Wall</em></td></tr>
+        <tr><td><code>\s</code></td><td>Any whitespace (space, tab)</td><td><code>\s+</code></td><td>one or more spaces</td></tr>
+        <tr><td><code>[abc]</code></td><td>Character set: any one listed character</td><td><code>gr[ae]y</code></td><td><em>gray</em> or <em>grey</em></td></tr>
+        <tr><td><code>[^abc]</code></td><td>Negated set: any character <em>except</em> listed</td><td><code>"[^"]+"</code></td><td>quoted text without inner quotes</td></tr>
+        <tr><td><code>?</code></td><td>0 or 1 of the previous item (optional)</td><td><code>colou?r</code></td><td><em>color</em> or <em>colour</em></td></tr>
+        <tr><td><code>+</code></td><td>1 or more of the previous item</td><td><code>!+</code></td><td><em>!</em>, <em>!!</em>, <em>!!!</em></td></tr>
+        <tr><td><code>*</code></td><td>0 or more of the previous item</td><td><code>ha(ha)*</code></td><td><em>ha</em>, <em>haha</em>, <em>hahaha</em></td></tr>
+        <tr><td><code>{n,m}</code></td><td>Between <em>n</em> and <em>m</em> repetitions</td><td><code>\d{2,4}</code></td><td>2 to 4 digits</td></tr>
+        <tr><td><code>+?</code> / <code>*?</code></td><td>Lazy quantifier (match as little as possible)</td><td><code>“.*?”</code></td><td>each quote separately, not across two quotes</td></tr>
+        <tr><td><code>a|b</code></td><td>OR (alternation)</td><td><code>Turkey|Nippers</code></td><td><em>Turkey</em> or <em>Nippers</em></td></tr>
+        <tr><td><code>(...)</code></td><td>Capture group (reusable as <code>$1</code>, <code>$2</code> in Replace)</td><td><code>(\w+), (\w+)</code> → <code>$2 $1</code></td><td><em>Melville, Herman</em> → <em>Herman Melville</em></td></tr>
+        <tr><td><code>\b</code></td><td>Word boundary (start or end of a word)</td><td><code>\bcat\b</code></td><td><em>cat</em> (not <em>scatter</em> or <em>caterpillar</em>)</td></tr>
+        <tr><td><code>^</code> / <code>$</code></td><td>Start / end of a paragraph</td><td><code>^“</code></td><td>paragraphs that begin with dialogue</td></tr>
+        <tr><td><code>\</code></td><td>Escape a special regex character to match it literally</td><td><code>\.</code> or <code>\?</code></td><td>a literal period or question mark</td></tr>
+        <tr><td><code>(?i)</code></td><td>Case-insensitive flag (in Go RE2)</td><td><code>(?i)wall street</code></td><td><em>Wall Street</em>, <em>wall street</em></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+{{ end }}

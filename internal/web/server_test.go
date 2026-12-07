@@ -291,4 +291,27 @@ func TestEndToEndHTTPAndHTMXWorkflow(t *testing.T) {
 	if rec := doReq("GET", "/info", nil, false); rec.Code != http.StatusOK || strings.Contains(rec.Body.String(), "common_info") {
 		t.Fatalf("GET /info failed or has raw i18n key: %d", rec.Code)
 	}
+
+	// 14. Regex 101 Guide & Prefilled Search
+	if rec := doReq("GET", "/regex-guide", nil, false); rec.Code != http.StatusOK || !strings.Contains(rec.Body.String(), "Go RE2") {
+		t.Fatalf("GET /regex-guide failed: %d", rec.Code)
+	}
+	if rec := doReq("GET", "/search?q=prefer+not+to", nil, false); rec.Code != http.StatusOK || !strings.Contains(rec.Body.String(), `value="prefer not to"`) {
+		t.Fatalf("GET /search prefill failed: %d", rec.Code)
+	}
+
+	// 15. Bartleby Sample Project installation via HTTP
+	if rec := doReq("POST", "/projects/sample/bartleby", nil, false); rec.Code != http.StatusSeeOther || rec.Header().Get("Location") != "/project" {
+		t.Fatalf("POST /projects/sample/bartleby failed: %d", rec.Code)
+	}
+	if rec := doReq("GET", "/project", nil, false); rec.Code != http.StatusOK || !strings.Contains(rec.Body.String(), "Bartleby, the Scrivener") {
+		t.Fatalf("GET /project after Bartleby install failed: %d", rec.Code)
+	}
+
+	// 16. Import page renders all 3 importers (Document, Scrivener, Bibisco)
+	if rec := doReq("GET", "/import", nil, false); rec.Code != http.StatusOK ||
+		!strings.Contains(rec.Body.String(), "webkitdirectory") ||
+		!strings.Contains(rec.Body.String(), ".docx,.odt,.pages") {
+		t.Fatalf("GET /import missing expected file/folder pickers: %d", rec.Code)
+	}
 }

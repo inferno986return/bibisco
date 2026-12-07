@@ -4,7 +4,45 @@
 
 The goal of making a more lightweight application that uses substantially less system resources than the original bibisco which uses the Electron framework.
 
+## Current status
+
+We are at v0.1! Testing can be easily carried out via WSL (or an actual Bash/zsh terminal on GNU/Linux or macOS, respectively) using this command, then taking the localhost address to your web browser of choice: `go run ./cmd/bibisgo-web`
+
+The goal is to reach original Community Edition feature parity and expand upon it with new ideas.
+
 ## Planned features
+
+Original bibisco Community Edition feature list as per the website:
+
+* Unlimited projects ✅
+* Premise, fabula, setting, storylines ✅
+* Character interviews ✅
+* Locations ✅
+* Chapters and scenes ✅
+* Import your draft (DOCX, ODT) ✅
+* Export (pdf, docx, txt, archive) ✅
+* Automatic backups ✅
+* Analysis (Supporters Edition only)
+* Mind maps (Supporters Edition only)
+* Timeline (Supporters Edition only)
+* Novel outline (Supporters Edition only)
+* Groups (Supporters Edition Only) ❌
+* Unlimited notes (Supporters Edition Only) ❌
+* Objects (magic wand, gun, treasure map..) (Supporters Edition Only) ❌
+* Profile picture for characters, places and objects (Supporters Edition Only) ❌
+* Custom questions for characters and locations (Supporters Edition Only) ❌
+* Prologue, epilogue and parts (Supporters Edition Only) ❌
+* Chapters: move scenes to another chapter (Supporters Edition Only) ❌
+* Search, Find/replace (Supporters Edition Only) ❌
+* Sequel creation (Supporters Edition Only) ❌
+* Distraction free mode (Supporters Edition Only) ❌
+* Insert images into the text, comments, footnotes (Supporters Edition Only) ❌
+* Novel reading mode (Supporters Edition Only) ❌
+* Writing goals (Supporters Edition Only) ❌
+* Revision comparison (Supporters Edition Only) ❌
+* Duplicate projects, chapters, scenes and elements (Supporters Edition Only) ❌
+* Export as manuscript, print book (KDP) and ebook (EPUB) (Supporters Edition Only) ❌
+* Additional fonts (Supporters Edition Only) ❌
 
 I don't want to encroach on the original's feature set as the original developer didn't have to open-source the tool under GPLv3. However, I will look at the issues, pull requests, and any rejected planned features.
 

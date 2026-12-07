@@ -255,6 +255,7 @@ func (s *Server) registerRoutes() {
 	s.mux.HandleFunc("GET /start", s.handleStart)
 	s.mux.HandleFunc("GET /projects/new", s.handleProjectCreatePage)
 	s.mux.HandleFunc("POST /projects", s.handleProjectCreate)
+	s.mux.HandleFunc("POST /projects/sample/bartleby", s.handleInstallBartlebySample)
 	s.mux.HandleFunc("POST /projects/{id}/open", s.handleProjectOpen)
 	s.mux.HandleFunc("POST /projects/{id}/delete", s.handleProjectDelete)
 	s.mux.HandleFunc("POST /projects/close", s.handleProjectClose)
@@ -342,6 +343,7 @@ func (s *Server) registerRoutes() {
 	s.mux.HandleFunc("GET /search", s.handleSearchPage)
 	s.mux.HandleFunc("POST /search/run", s.handleSearchRun)
 	s.mux.HandleFunc("POST /search/replace", s.handleSearchReplace)
+	s.mux.HandleFunc("GET /regex-guide", s.handleRegexGuide)
 	s.mux.HandleFunc("POST /api/spellcheck/suggest", s.handleSpellcheckSuggest)
 	s.mux.HandleFunc("POST /api/spellcheck/add-word", s.handleSpellcheckAddWord)
 
@@ -350,6 +352,8 @@ func (s *Server) registerRoutes() {
 	s.mux.HandleFunc("POST /import/bibisco2", s.handleImportBibisco2)
 	s.mux.HandleFunc("POST /import/scrivener/preview", s.handleImportScrivenerPreview)
 	s.mux.HandleFunc("POST /import/scrivener/commit", s.handleImportScrivenerCommit)
+	s.mux.HandleFunc("POST /import/document/preview", s.handleImportDocumentPreview)
+	s.mux.HandleFunc("POST /import/document/commit", s.handleImportDocumentCommit)
 
 	s.mux.HandleFunc("GET /export", s.handleExportPage)
 	s.mux.HandleFunc("POST /export/run", s.handleExportRun)

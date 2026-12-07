@@ -38,4 +38,19 @@
   </ul>
 </div>
 {{ end }}
+
+{{ if .Data.DocReport }}
+{{ $r := .Data.DocReport }}
+<div class="card" style="max-width:680px;">
+  <h3 style="margin-top:0;">Imported {{ $r.Format }} Manuscript "{{ $r.ProjectName }}"</h3>
+  <ul>
+    <li>Chapters: <strong>{{ $r.ChaptersImported }}</strong></li>
+    <li>Scenes: <strong>{{ $r.ScenesImported }}</strong></li>
+    <li>Total Words: <strong>{{ $r.TotalWords }}</strong></li>
+  </ul>
+  {{ range $r.Warnings }}
+    <div class="alert alert-success" style="margin-top:0.75rem;">Note: {{ . }}</div>
+  {{ end }}
+</div>
+{{ end }}
 {{ end }}

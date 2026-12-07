@@ -19,6 +19,7 @@ import (
 	"bibisgo/internal/config"
 	"bibisgo/internal/db"
 	"bibisgo/internal/model"
+	"bibisgo/internal/platform"
 	"bibisgo/internal/service"
 	"bibisgo/internal/textutil"
 )
@@ -172,6 +173,7 @@ type lokiLocation struct {
 // ImportArchive imports a legacy .bibisco2 ZIP archive (or native .bibisgo SQLite backup ZIP)
 // into a new Bibis-go SQLite project.
 func ImportArchive(ctx context.Context, mgr *service.Manager, archivePath string) (*ImportReport, error) {
+	archivePath = platform.NormalizeUserPath(archivePath)
 	zr, err := zip.OpenReader(archivePath)
 	if err != nil {
 		return nil, fmt.Errorf("open archive %s: %w", archivePath, err)

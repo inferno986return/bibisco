@@ -11,6 +11,7 @@ import (
 
 	"bibisgo/internal/config"
 	"bibisgo/internal/db"
+	"bibisgo/internal/platform"
 	"bibisgo/internal/textutil"
 )
 
@@ -108,8 +109,8 @@ func (m *Manager) ProjectsRoot(ctx context.Context) (string, error) {
 
 // ConfigureDirectories normalizes and creates the projects and backup directories.
 func (m *Manager) ConfigureDirectories(ctx context.Context, projectsDir, backupDir string) error {
-	projectsDir = strings.TrimSpace(projectsDir)
-	backupDir = strings.TrimSpace(backupDir)
+	projectsDir = platform.NormalizeUserPath(projectsDir)
+	backupDir = platform.NormalizeUserPath(backupDir)
 	if projectsDir == "" {
 		return errors.New("projects directory is required")
 	}

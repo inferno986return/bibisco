@@ -2,8 +2,9 @@
 <div class="page-header">
   <div>
     <h2>Project-Wide Find &amp; Replace (Regex Supported)</h2>
-    <div class="breadcrumb">Tag-safe pure-Go RE2 regular expression engine — supports capture groups like <code>$1</code>, <code>$2</code>, and automatic pre-replace backups.</div>
+    <div class="breadcrumb">Tag-safe pure-Go <strong>RE2</strong> regular expression engine — supports capture groups like <code>$1</code>, <code>$2</code>, and automatic pre-replace backups.</div>
   </div>
+  <a href="/regex-guide" class="btn btn-sm">📖 Regex 101 &amp; Syntax Guide</a>
 </div>
 
 <div class="card" style="margin-bottom:1.25rem;">
@@ -11,11 +12,11 @@
     <div class="form-grid-2">
       <div class="form-group">
         <label for="search-query">Find (Text or Regular Expression)</label>
-        <input id="search-query" type="text" name="query" placeholder="e.g. \b(Mr|Mrs)\.\s+(\w+)" required autofocus>
+        <input id="search-query" type="text" name="query" value="{{ .Data.PrefillQuery }}" placeholder="e.g. \b(Mr|Mrs)\.\s+(\w+)" required autofocus>
       </div>
       <div class="form-group">
         <label for="search-replace">Replace With</label>
-        <input id="search-replace" type="text" name="replacement" placeholder="e.g. $1 $2">
+        <input id="search-replace" type="text" name="replacement" value="{{ .Data.PrefillReplace }}" placeholder="e.g. $1 $2">
       </div>
     </div>
 
@@ -38,6 +39,16 @@
       </button>
     </div>
   </form>
+
+  <details style="margin-top:0.85rem;font-size:0.84rem;color:var(--text-muted);">
+    <summary style="cursor:pointer;font-weight:600;color:var(--text);">Quick Regex Reference (Go RE2 dialect)</summary>
+    <div style="margin-top:0.5rem;line-height:1.65;">
+      <code>.</code> any char · <code>\d</code> digit · <code>\w</code> word char · <code>\s</code> space ·
+      <code>[ae]</code> either <em>a</em> or <em>e</em> · <code>?</code> optional · <code>+</code> 1+ · <code>*</code> 0+ ·
+      <code>\b</code> word boundary · <code>a|b</code> OR · <code>(...)</code> capture group → <code>$1</code>, <code>$2</code> in Replace ·
+      <a href="/regex-guide">Full Regex 101 &amp; Writer's Cookbook →</a>
+    </div>
+  </details>
 </div>
 
 <div id="search-results-panel"></div>

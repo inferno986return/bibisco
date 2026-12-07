@@ -6,6 +6,7 @@ import (
 	"strings"
 
 	"bibisgo/internal/i18n"
+	"bibisgo/internal/sample"
 	"bibisgo/internal/service"
 )
 
@@ -113,6 +114,20 @@ func (s *Server) handleProjectCreate(w http.ResponseWriter, r *http.Request) {
 		})
 		vd.ErrorMsg = err.Error()
 		s.renderPage(w, r, "project_create", vd)
+		return
+	}
+	s.syncActiveSpellchecker(ctx)
+	http.Redirect(w, r, "/project", http.StatusSeeOther)
+}
+
+func (s *Server) handleInstallBartlebySample(w http.ResponseWriter, r *http.Request) {
+	ctx := r.Context()
+	if !s.mgr.IsConfigured(ctx) {
+		http.Redirect(w, r, "/welcome", http.StatusSeeOther)
+		return
+	}
+	if _, err := sample.InstallBartlebySample(ctx, s.mgr); err != nil {
+		http.Error(w, "install sample project: "+err.Error(), http.StatusInternalServerError)
 		return
 	}
 	s.syncActiveSpellchecker(ctx)

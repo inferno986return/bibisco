@@ -9,6 +9,8 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+
+	"bibisgo/internal/platform"
 )
 
 // Scrivener .scrivx XML structure (supports both Scrivener 2 and Scrivener 3).
@@ -85,7 +87,33 @@ func (d *dirScrivReader) findScrivx() (string, []byte, error) {
 			return e.Name(), data, err
 		}
 	}
-	return "", nil, errors.New("no .scrivx binder file found in directory")
+	// If the user selected a parent directory containing a *.scriv bundle (or nested project dir),
+	// look one level down (preferring *.scriv folders first).
+	var subDirs []string
+	for _, e := range entries {
+		if e.IsDir() && !strings.HasPrefix(e.Name(), ".") {
+			if strings.HasSuffix(strings.ToLower(e.Name()), ".scriv") {
+				subDirs = append([]string{e.Name()}, subDirs...)
+			} else {
+				subDirs = append(subDirs, e.Name())
+			}
+		}
+	}
+	for _, sub := range subDirs {
+		subPath := filepath.Join(d.root, sub)
+		subEntries, err := os.ReadDir(subPath)
+		if err != nil {
+			continue
+		}
+		for _, se := range subEntries {
+			if !se.IsDir() && strings.HasSuffix(strings.ToLower(se.Name()), ".scrivx") {
+				d.root = subPath
+				data, err := os.ReadFile(filepath.Join(subPath, se.Name()))
+				return se.Name(), data, err
+			}
+		}
+	}
+	return "", nil, errors.New("no .scrivx binder file found in directory (or any direct .scriv subfolder)")
 }
 
 func (d *dirScrivReader) readFile(relPath string) ([]byte, error) {
@@ -153,15 +181,21 @@ func (z *zipScrivReader) readFile(relPath string) ([]byte, error) {
 
 func (z *zipScrivReader) close() error { return z.zr.Close() }
 
-// Parse inspects a .scriv directory or .scriv.zip archive and extracts its binder hierarchy & RTF content.
+// Parse inspects a .scriv directory, parent folder containing a .scriv bundle, .scrivx file,
+// or .scriv.zip archive and extracts its binder hierarchy & RTF content.
 func Parse(sourcePath string) (*Preview, error) {
+	sourcePath = platform.NormalizeUserPath(sourcePath)
 	info, err := os.Stat(sourcePath)
 	if err != nil {
-		return nil, fmt.Errorf("stat scrivener source: %w", err)
+		return nil, fmt.Errorf("cannot access Scrivener path %q: %w", sourcePath, err)
 	}
 
 	var r scrivReader
 	if info.IsDir() {
+		r = &dirScrivReader{root: sourcePath}
+	} else if strings.HasSuffix(strings.ToLower(sourcePath), ".scrivx") {
+		// User selected the .scrivx binder file directly inside a .scriv folder.
+		sourcePath = filepath.Dir(sourcePath)
 		r = &dirScrivReader{root: sourcePath}
 	} else {
 		r, err = newZipScrivReader(sourcePath)
