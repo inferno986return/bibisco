@@ -1,10 +1,10 @@
 {{ define "content" }}
 <div class="page-header">
   <div>
-    <h2>Samples &amp; Starter Projects</h2>
-    <div class="breadcrumb">Public-domain literary classics pre-built as complete Bibis-go SQLite projects — explore Architecture, Character Interviews, Locations, Chapters, and Regex Search immediately.</div>
+    <h2>{{ t .Locale "ui.samples.title" }}</h2>
+    <div class="breadcrumb">{{ t .Locale "ui.samples.subtitle" }}</div>
   </div>
-  <a href="/start" class="btn">← Back to Projects</a>
+  <a href="/start" class="btn">← {{ t .Locale "ui.samples.back" }}</a>
 </div>
 
 <div class="card-grid" style="grid-template-columns:repeat(auto-fill, minmax(310px, 1fr));">
@@ -19,12 +19,12 @@
         <div style="font-size:0.82rem;color:var(--text-muted);margin-bottom:0.55rem;">{{ .Author }} · <strong>{{ .Stats }}</strong></div>
         <p style="font-size:0.87rem;margin:0 0 0.55rem;">{{ .Description }}</p>
         <div style="font-size:0.8rem;color:var(--text-muted);padding:0.45rem 0.6rem;background:var(--surface-alt);border-radius:6px;border:1px solid var(--border);">
-          <strong>Showcases:</strong> {{ .Highlights }}
+          <strong>{{ t $.Locale "ui.samples.showcases" }}:</strong> {{ .Highlights }}
         </div>
       </div>
       <div class="actions-row" style="margin-top:0.75rem;justify-content:flex-end;">
         <form method="POST" action="/samples/{{ .ID }}/install" style="margin:0;width:100%;">
-          <button type="submit" class="btn btn-primary" style="width:100%;">📚 Open Sample Project</button>
+          <button type="submit" class="btn btn-primary" style="width:100%;">📚 {{ t $.Locale "ui.samples.open_btn" }}</button>
         </form>
       </div>
     </div>

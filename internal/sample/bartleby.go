@@ -89,44 +89,62 @@ func InstallBartlebySample(ctx context.Context, mgr *service.Manager) (*model.Pr
 		`<p>The postal bureau where undeliverable letters—containing rings, banknotes, pardons, and hopes—are sorted and burned each year. Rumored to be Bartleby’s former workplace.</p>`,
 		model.StatusDone)
 
-	// 4. Main Characters
+	// 4. Main Characters (Complete Character Sheets: all 6 interview sections + all 3 arc sections)
 	charSvc := service.NewCharacterService(mgr)
 
-	// Main Character 1: The Narrator
-	mcNarrator, _ := charSvc.CreateMain(ctx, "The Narrator (Wall Street Lawyer)")
-	_ = charSvc.SaveMainInterviewAnswer(ctx, mcNarrator.ID, "personaldata", 0, `<p>Unnamed elderly attorney and former Master in Chancery in New York City.</p>`, model.StatusDone)
-	_ = charSvc.SaveMainInterviewAnswer(ctx, mcNarrator.ID, "personaldata", 1, `<p>Around sixty years old; thirty years practicing law on Wall Street.</p>`, model.StatusDone)
-	_ = charSvc.SaveMainInterviewFreeText(ctx, mcNarrator.ID, "psychology", true,
-		`<p>Deeply values <b>prudence</b>, <b>method</b>, and an easy, undisturbed life. Proud of his connection to John Jacob Astor, yet genuinely tormented when commercial self-interest collides with pity for Bartleby.</p>`,
-		model.StatusDone)
-	_, _ = charSvc.SaveMainNarrativeSection(ctx, mcNarrator.ID, "lifebeforestorybeginning",
-		`<p>Built a snug, lucrative conveyancing practice in New York, deliberately avoiding courtroom theatrics in favor of quiet bonds, mortgages, and title deeds.</p>`,
-		model.StatusDone)
-	_, _ = charSvc.SaveMainNarrativeSection(ctx, mcNarrator.ID, "conflict",
-		`<p>Caught between his desire to protect his professional reputation and peace of mind, and an inescapable moral bond with a destitute clerk who refuses every practical offer of help.</p>`,
-		model.StatusDone)
-	_, _ = charSvc.SaveMainNarrativeSection(ctx, mcNarrator.ID, "evolutionduringthestory",
-		`<p>Moves from amused tolerance, to exasperation, to guilty flight, and finally to a humbled, tragic empathy—closing the story with the lament: <i>“Ah Bartleby! Ah humanity!”</i></p>`,
-		model.StatusDone)
+	mcNarrator, _ := populateMainCharacter(ctx, charSvc, mainCharSheet{
+		Name: "The Narrator (Wall Street Lawyer)",
+		PersonalQA: map[int]string{
+			0:  "<p>Unnamed (referred to only as a Master in Chancery and Wall Street attorney).</p>",
+			1:  "<p>Withheld throughout the novella to underscore his role as a representative man of Wall Street.</p>",
+			2:  "<p>None; his clerks address him strictly as 'Sir'.</p>",
+			3:  "<p>Male.</p>",
+			4:  "<p>Approximately sixty years old, with thirty years in legal practice.</p>",
+			5:  "<p>New York State (implied lifelong New Yorker).</p>",
+			6:  "<p>New York City, commuting daily to his upstairs chambers on Wall Street.</p>",
+			7:  "<p>Classical legal training and bar admission in New York equity and conveyancing law.</p>",
+			8:  "<p>Elderly conveyancer and former Master in Chancery—handling bonds, mortgages, and title deeds.</p>",
+			9:  "<p>Comfortably wealthy; prides himself on lucrative clients such as John Jacob Astor.</p>",
+			10: "<p>A respectable private townhouse in mid-19th-century New York.</p>",
+			11: "<p>Owns his home and leases prime legal chambers on Wall Street.</p>",
+			12: "<p>Generally robust and placid, though his nerves are badly frayed by Bartleby's passive defiance.</p>",
+		},
+		Physionomy: `<p>An elderly, dignified gentleman of sixty—tidy, well-fed, and conservatively groomed. Keeps a neat coat, spectacles for legal manuscripts, and an unhurried, sedentary bearing suited to quiet desk work rather than noisy courtrooms.</p>`,
+		Behaviors:  `<p>Speaks in measured, polished, lawyerly periods laced with wry self-deprecation. Dislikes scenes, raised voices, and disruption; prefers gentle persuasion, small compromises, and carefully timed generosity (such as gifting Turkey a respectable coat).</p>`,
+		Sociology:  `<p>A lifelong bachelor whose closest daily society consists of his three eccentric clerks—Turkey, Nippers, and Ginger Nut—alongside wealthy Wall Street landlords, fellow attorneys, and the memory of John Jacob Astor's patronage.</p>`,
+		Psychology: `<p>Deeply values <b>prudence</b>, <b>method</b>, and an easy, undisturbed life. Self-aware enough to recognise his own cowardice when convenience clashes with Christian charity, yet genuinely haunted by a fraternal pity he can neither explain nor shake.</p>`,
+		Ideas:      `<p>Conventional Episcopalian churchgoer (attends Trinity Church on Sundays) who reads Jonathan Edwards on the Will and Joseph Priestley on Necessity to rationalise Bartleby's presence. Fascinated by quiet order, steady investments, and avoiding public scandal.</p>`,
+		LifeBefore: `<p>Built a snug, lucrative conveyancing practice in New York, deliberately avoiding courtroom theatrics in favor of quiet bonds, mortgages, and title deeds. His appointment as Master in Chancery brought sudden extra copying work—prompting him to hire Bartleby.</p>`,
+		Conflict:   `<p>Caught between his desire to protect his professional reputation and peace of mind, and an inescapable moral bond with a destitute clerk who politely refuses every practical offer of help.</p>`,
+		Evolution:  `<p>Moves from amused tolerance, to exasperation, to guilty flight when he moves offices, and finally to a humbled, tragic empathy at the Tombs—closing the story with the lament: <i>“Ah Bartleby! Ah humanity!”</i></p>`,
+	})
 
-	// Main Character 2: Bartleby
-	mcBartleby, _ := charSvc.CreateMain(ctx, "Bartleby")
-	_ = charSvc.SaveMainInterviewAnswer(ctx, mcBartleby.ID, "personaldata", 0, `<p>Bartleby (surname unknown). No known family, address, or personal papers.</p>`, model.StatusDone)
-	_ = charSvc.SaveMainInterviewFreeText(ctx, mcBartleby.ID, "physionomy", true,
-		`<p>Pallidly neat, pitiably respectable, incurably forlorn. Quiet voice, motionless posture, and pale gray eyes that spend hours gazing at the dead brick wall.</p>`,
-		model.StatusDone)
-	_ = charSvc.SaveMainInterviewFreeText(ctx, mcBartleby.ID, "behaviors", true,
-		`<p>Initially copies day and night with silent, mechanical diligence. Subsists almost entirely on ginger-nuts; never drinks beer or tea; responds to every unwelcome demand with calm courtesy: <i>“I would prefer not to.”</i></p>`,
-		model.StatusDone)
-	_, _ = charSvc.SaveMainNarrativeSection(ctx, mcBartleby.ID, "lifebeforestorybeginning",
-		`<p>A complete mystery during his life; only a posthumous rumor suggests he was once a subordinate clerk in the Dead Letter Office in Washington, dismissed upon a change in administration.</p>`,
-		model.StatusDone)
-	_, _ = charSvc.SaveMainNarrativeSection(ctx, mcBartleby.ID, "conflict",
-		`<p>Total, passive withdrawal from the demands of utilitarian work and society, refusing to bend even when his own survival is at stake.</p>`,
-		model.StatusDone)
-	_, _ = charSvc.SaveMainNarrativeSection(ctx, mcBartleby.ID, "evolutionduringthestory",
-		`<p>A stark descent into stillness: from tireless copyist, to motionless fixture in the chambers, to silent prisoner refusing food in the Tombs.</p>`,
-		model.StatusDone)
+	mcBartleby, _ := populateMainCharacter(ctx, charSvc, mainCharSheet{
+		Name: "Bartleby",
+		PersonalQA: map[int]string{
+			0:  "<p>Bartleby.</p>",
+			1:  "<p>Unknown—never discloses a surname or family lineage.</p>",
+			2:  "<p>None, though his employer privately calls him 'the scrivener' and 'a fixture in my chamber'.</p>",
+			3:  "<p>Male.</p>",
+			4:  "<p>Uncertain—appears to be a pale young-to-middle-aged man, ageless in his exhaustion.</p>",
+			5:  "<p>Unknown; only a posthumous rumor connects him to Washington, D.C.</p>",
+			6:  "<p>Secretly lives inside the Wall Street law chambers, sleeping on a couch behind his folding screen, until committed to the Tombs.</p>",
+			7:  "<p>Literate, fastidious penman capable of rapid, flawless legal copying.</p>",
+			8:  "<p>Law-copyist (scrivener); allegedly a former subordinate clerk in the Dead Letter Office.</p>",
+			9:  "<p>Completely destitute—keeps a few coins knotted in an old bandana handkerchief inside his desk.</p>",
+			10: "<p>No home of his own; treats the corner behind the green screen as his sole hermitage.</p>",
+			11: "<p>Neither owns nor rents—occupies his desk silently until evicted by the landlord and police.</p>",
+			12: "<p>Frail, chronically undernourished, and possibly suffering eye strain from dim window light; ultimately wastes away refusing food.</p>",
+		},
+		Physionomy: `<p>Pallidly neat, pitiably respectable, incurably forlorn. Slight build, motionless posture, austere clean-shaven face, and pale gray eyes that spend long silent hours gazing at the dead black brick wall three feet beyond his window.</p>`,
+		Behaviors:  `<p>Initially copies day and night by sunlight and candlelight with silent, mechanical diligence. Subsists almost entirely on spicy ginger-nut cakes; never drinks beer, tea, or coffee; speaks in a remarkably mild, firm, flute-like tone, answering every unwelcome demand with calm courtesy: <i>“I would prefer not to.”</i></p>`,
+		Sociology:  `<p>Utterly isolated—receives no letters, has no visitors, never goes out to dinner or on Sunday walks, and declines every attempt at personal conversation. His only sustained human connection is the baffled, reluctant bond with the narrator.</p>`,
+		Psychology: `<p>Inscrutable, tranquil, and immovable. Displays neither anger nor malice—only a quiet, absolute refusal to participate in the utilitarian machinery of commerce or to explain himself to the world.</p>`,
+		Ideas:      `<p>Never states any creed, political belief, or ambition. Rejects both charity and coercion equally; his entire philosophy is distilled into passive non-compliance and silent contemplation of walls.</p>`,
+		LifeBefore: `<p>A complete mystery during his life; only a posthumous rumor suggests he was once a subordinate clerk in the Dead Letter Office in Washington, sorting rings, banknotes, pardons, and letters addressed to the dead, before being dismissed upon a change in administration.</p>`,
+		Conflict:   `<p>Total, passive withdrawal from the demands of utilitarian work and society, refusing to bend or relocate even when his own survival is at stake.</p>`,
+		Evolution:  `<p>A stark, methodical descent into stillness: from tireless copyist, to refusing proofreading, to giving up copying altogether, to haunting the banisters after the lawyer flees, and finally to silent prisoner refusing food at the base of the granite prison wall.</p>`,
+	})
 
 	// 5. Secondary Characters
 	scTurkey, _ := charSvc.CreateSecondary(ctx, "Turkey")

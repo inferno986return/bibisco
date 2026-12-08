@@ -1,27 +1,31 @@
 {{ define "editor_shell" }}
 <div class="editor-shell editor-font-{{ .View.EditorFont }} editor-size-{{ .View.EditorSize }} editor-ls-{{ .View.LineSpacing }} editor-ps-{{ .View.ParaSpacing }} {{ if .View.IndentPara }}editor-indent{{ end }}"
+     dir="{{ .View.ProjectDir }}"
      data-quill-editor
+     data-project-dir="{{ .View.ProjectDir }}"
      data-word-count-mode="{{ .View.WordCountMode }}"
      data-autosave="{{ if .View.AutoSave }}true{{ else }}false{{ end }}"
      data-spellcheck="{{ if .View.SpellCheck }}true{{ else }}false{{ end }}"
      data-vim-mode="{{ if .View.VimMode }}true{{ else }}false{{ end }}"
+     data-label-unsaved="{{ t .View.Locale "ui.editor.unsaved" }}"
+     data-label-saved="{{ t .View.Locale "ui.editor.saved" }}"
      data-lang="{{ if .View.Project }}{{ .View.Project.Language }}{{ else }}en-us{{ end }}">
 
   <input type="hidden" name="html" value="{{ toQuill .HTML }}">
 
-  <div class="editor-topbar">
+  <div class="editor-topbar" dir="{{ .View.UIDir }}">
     <div class="actions-row">
-      <button type="button" class="btn btn-sm" data-quill-undo title="Undo (Ctrl+Z)">↶</button>
-      <button type="button" class="btn btn-sm" data-quill-redo title="Redo (Ctrl+Y)">↷</button>
-      <button type="button" class="btn btn-sm" data-toggle-find title="Find & Replace with Regex (Ctrl+F)">🔎 Find/Regex</button>
-      <button type="button" class="btn btn-sm" onclick="window.BibisgoToggleFullscreen()" title="Distraction-Free Fullscreen (F11)">⛶ Fullscreen</button>
-      <button type="button" class="btn btn-sm" onclick="window.print()" title="Print">🖨️ Print</button>
+      <button type="button" class="btn btn-sm" data-quill-undo title="{{ t .View.Locale "ui.editor.undo" }} (Ctrl+Z)">↶</button>
+      <button type="button" class="btn btn-sm" data-quill-redo title="{{ t .View.Locale "ui.editor.redo" }} (Ctrl+Y)">↷</button>
+      <button type="button" class="btn btn-sm" data-toggle-find title="{{ t .View.Locale "ui.editor.find_regex" }} (Ctrl+F)">🔎 {{ t .View.Locale "ui.editor.find_regex" }}</button>
+      <button type="button" class="btn btn-sm" onclick="window.BibisgoToggleFullscreen()" title="{{ t .View.Locale "ui.editor.fullscreen" }} (F11)">⛶ {{ t .View.Locale "ui.editor.fullscreen" }}</button>
+      <button type="button" class="btn btn-sm" onclick="window.print()" title="{{ t .View.Locale "ui.editor.print" }}">🖨️ {{ t .View.Locale "ui.editor.print" }}</button>
       <button type="button" class="btn btn-sm"
               hx-get="/explorer"
               hx-target="#explorer-drawer"
               hx-swap="innerHTML"
               onclick="document.getElementById('explorer-drawer').classList.toggle('hidden')">
-        📚 Explorer
+        📚 {{ t .View.Locale "ui.editor.explorer" }}
       </button>
     </div>
     <div class="actions-row">
@@ -37,22 +41,23 @@
   </div>
 
   <!-- Custom Quill v2 Toolbar -->
-  <div class="quill-toolbar">
+  <div class="quill-toolbar" dir="{{ .View.UIDir }}">
     <span class="ql-formats">
-      <button class="ql-bold" title="Bold (Ctrl+B)"></button>
-      <button class="ql-italic" title="Italic (Ctrl+I)"></button>
-      <button class="ql-underline" title="Underline (Ctrl+U)"></button>
-      <button class="ql-strike" title="Strikethrough"></button>
+      <button class="ql-bold" title="{{ t .View.Locale "ui.editor.bold" }} (Ctrl+B)"></button>
+      <button class="ql-italic" title="{{ t .View.Locale "ui.editor.italic" }} (Ctrl+I)"></button>
+      <button class="ql-underline" title="{{ t .View.Locale "ui.editor.underline" }} (Ctrl+U)"></button>
+      <button class="ql-strike" title="{{ t .View.Locale "ui.editor.strike" }}"></button>
     </span>
     <span class="ql-formats">
       <select class="ql-align"></select>
+      <button class="ql-direction" value="rtl" title="{{ t .View.Locale "ui.editor.direction" }}"></button>
     </span>
     <span class="ql-formats">
       <button class="ql-list" value="ordered"></button>
       <button class="ql-list" value="bullet"></button>
     </span>
     <span class="ql-formats">
-      <select class="ql-background" title="Highlight">
+      <select class="ql-background" title="{{ t .View.Locale "ui.editor.highlight" }}">
         <option value="#ffff00"></option>
         <option value="#00ff00"></option>
         <option value="#00ffff"></option>
@@ -61,9 +66,9 @@
         <option value="#ff0000"></option>
         <option selected></option>
       </select>
-      <button class="ql-clean" title="Clear formatting"></button>
+      <button class="ql-clean" title="{{ t .View.Locale "ui.editor.clear_format" }}"></button>
     </span>
-    <span class="ql-formats" style="margin-left:auto;">
+    <span class="ql-formats ql-formats-end">
       <button type="button" class="btn btn-sm" style="padding:0.1rem 0.35rem;" data-insert-char="—">—</button>
       <button type="button" class="btn btn-sm" style="padding:0.1rem 0.35rem;" data-insert-char="–">–</button>
       <button type="button" class="btn btn-sm" style="padding:0.1rem 0.35rem;" data-insert-char="“">“</button>
@@ -71,22 +76,27 @@
       <button type="button" class="btn btn-sm" style="padding:0.1rem 0.35rem;" data-insert-char="«">«</button>
       <button type="button" class="btn btn-sm" style="padding:0.1rem 0.35rem;" data-insert-char="»">»</button>
       <button type="button" class="btn btn-sm" style="padding:0.1rem 0.35rem;" data-insert-char="…">…</button>
+      {{ if eq .View.ProjectDir "rtl" }}
+        <button type="button" class="btn btn-sm" style="padding:0.1rem 0.35rem;" data-insert-char="،">،</button>
+        <button type="button" class="btn btn-sm" style="padding:0.1rem 0.35rem;" data-insert-char="؛">؛</button>
+        <button type="button" class="btn btn-sm" style="padding:0.1rem 0.35rem;" data-insert-char="؟">؟</button>
+      {{ end }}
     </span>
   </div>
 
   <!-- In-Editor Find & Replace Bar (Regex enabled) -->
-  <div class="find-bar hidden" data-find-bar>
-    <input type="text" placeholder="Find pattern…" data-find-query>
-    <input type="text" placeholder="Replace with…" data-find-replace>
-    <label class="checkbox-row" style="font-size:0.8rem;"><input type="checkbox" data-find-regex> Regex</label>
+  <div class="find-bar hidden" data-find-bar dir="{{ .View.UIDir }}">
+    <input type="text" placeholder="{{ t .View.Locale "ui.editor.find_placeholder" }}" data-find-query>
+    <input type="text" placeholder="{{ t .View.Locale "ui.editor.replace_placeholder" }}" data-find-replace>
+    <label class="checkbox-row" style="font-size:0.8rem;"><input type="checkbox" data-find-regex> {{ t .View.Locale "ui.search.regex_short" }}</label>
     <label class="checkbox-row" style="font-size:0.8rem;"><input type="checkbox" data-find-case> Aa</label>
-    <label class="checkbox-row" style="font-size:0.8rem;"><input type="checkbox" data-find-whole> Word</label>
+    <label class="checkbox-row" style="font-size:0.8rem;"><input type="checkbox" data-find-whole> {{ t .View.Locale "ui.search.word_short" }}</label>
     <span class="find-count" data-find-count></span>
     <button type="button" class="btn btn-sm" data-find-prev>▲</button>
     <button type="button" class="btn btn-sm" data-find-next>▼</button>
-    <button type="button" class="btn btn-sm" data-replace-one>Replace</button>
-    <button type="button" class="btn btn-sm" data-replace-all>Replace All</button>
-    <a href="/regex-guide" target="_blank" class="btn btn-sm" title="Regex 101 &amp; Syntax Guide (JS RegExp in editor, Go RE2 in Project Search)">?</a>
+    <button type="button" class="btn btn-sm" data-replace-one>{{ t .View.Locale "ui.search.replace_one" }}</button>
+    <button type="button" class="btn btn-sm" data-replace-all>{{ t .View.Locale "ui.search.replace_all" }}</button>
+    <a href="/regex-guide" target="_blank" class="btn btn-sm" title="{{ t .View.Locale "ui.nav.regex_guide" }}">?</a>
     <button type="button" class="btn btn-sm" data-find-close>✕</button>
   </div>
 
@@ -94,25 +104,25 @@
   <div class="quill-mount"></div>
 
   {{ if .View.VimMode }}
-  <div class="vim-command-bar hidden" data-vim-cmd-bar>
+  <div class="vim-command-bar hidden" data-vim-cmd-bar dir="ltr">
     <span class="vim-cmd-prefix">:</span>
     <input type="text" data-vim-cmd-input placeholder="w (save), wq, q" autocomplete="off" spellcheck="false">
   </div>
   {{ end }}
 
-  <div class="editor-footer">
+  <div class="editor-footer" dir="{{ .View.UIDir }}">
     <div style="display:flex;align-items:center;gap:0.65rem;flex-wrap:wrap;">
       {{ if .View.VimMode }}
-        <span class="vim-badge vim-badge-normal" data-vim-mode-badge title="Vim mode enabled (Settings → Rich-Text Editor). Motions: h/j/k/l, w/b/e, 0/^/$, gg/G, {/}. Insert: i/I/a/A/o/O, Esc. Edit: x/dd/dw/D/cc/cw/C/yy/yw/p/P/J/u/Ctrl+r. Visual: v/V. Search: /. Save: :w">-- NORMAL --</span>
+        <span class="vim-badge vim-badge-normal" data-vim-mode-badge title="Vim mode enabled">-- NORMAL --</span>
         <span class="vim-pending" data-vim-pending></span>
       {{ end }}
       <span>
-        Words: <strong data-live-words>{{ .Words }}</strong> ·
-        Characters: <strong data-live-chars>{{ .Chars }}</strong>
+        {{ t .View.Locale "ui.stats.words" }}: <strong data-live-words>{{ .Words }}</strong> ·
+        {{ t .View.Locale "ui.stats.text_characters" }}: <strong data-live-chars>{{ .Chars }}</strong>
       </span>
     </div>
     <div id="save-status-indicator">
-      <span data-dirty-indicator>Ready</span>
+      <span data-dirty-indicator>{{ t .View.Locale "ui.editor.ready" }}</span>
     </div>
   </div>
 </div>

@@ -328,6 +328,10 @@ func codepageDecoder(cp int) *encoding.Decoder {
 		return charmap.Windows1253.NewDecoder()
 	case 1254:
 		return charmap.Windows1254.NewDecoder()
+	case 1255:
+		return charmap.Windows1255.NewDecoder()
+	case 1256:
+		return charmap.Windows1256.NewDecoder()
 	case 10000:
 		return charmap.Macintosh.NewDecoder()
 	default:

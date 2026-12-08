@@ -2,17 +2,20 @@
 {{ $p := .Data.Props }}
 <div class="page-header">
   <h2>{{ title (t .Locale "jsp.start.button.settings") }}</h2>
+  <div class="actions-row">
+    <button type="submit" form="settings-form" class="btn btn-primary">💾 {{ t .Locale "ui.settings.save" }}</button>
+  </div>
 </div>
 
 {{ if .ErrorMsg }}<div class="alert alert-error">{{ .ErrorMsg }}</div>{{ end }}
-{{ if .Data.Saved }}<div class="alert alert-success">Settings saved.</div>{{ end }}
+{{ if .Data.Saved }}<div class="alert alert-success">{{ t .Locale "ui.settings.saved_alert" }}</div>{{ end }}
 
-<form method="POST" action="/settings">
+<form id="settings-form" method="POST" action="/settings">
   <div class="form-grid-2">
     <div class="card">
-      <h3 style="margin-top:0;">Appearance & Language</h3>
+      <h3 style="margin-top:0;">{{ t .Locale "ui.settings.appearance_language" }}</h3>
       <div class="form-group">
-        <label>Interface Language</label>
+        <label>{{ t .Locale "ui.settings.interface_language" }}</label>
         <select name="locale">
           {{ range .Data.UILocales }}
             <option value="{{ .Code }}" {{ if eq (index $p "locale") .Code }}selected{{ end }}>{{ .Name }}</option>
@@ -20,21 +23,22 @@
         </select>
       </div>
       <div class="form-group">
-        <label>Theme</label>
+        <label>{{ t .Locale "ui.settings.theme" }}</label>
         <select name="theme">
-          <option value="classic" {{ if eq (index $p "theme") "classic" }}selected{{ end }}>Classic (Light Paper)</option>
-          <option value="dark" {{ if eq (index $p "theme") "dark" }}selected{{ end }}>Dark</option>
-          <option value="darkhc" {{ if eq (index $p "theme") "darkhc" }}selected{{ end }}>Dark High-Contrast</option>
-          <option value="dracula" {{ if eq (index $p "theme") "dracula" }}selected{{ end }}>Dracula Classic (Dark)</option>
-          <option value="alucard" {{ if eq (index $p "theme") "alucard" }}selected{{ end }}>Alucard Classic (Warm Light)</option>
+          <option value="classic" {{ if eq (index $p "theme") "classic" }}selected{{ end }}>{{ t .Locale "ui.settings.theme_classic" }}</option>
+          <option value="dark" {{ if eq (index $p "theme") "dark" }}selected{{ end }}>{{ t .Locale "ui.settings.theme_dark" }}</option>
+          <option value="darkhc" {{ if eq (index $p "theme") "darkhc" }}selected{{ end }}>{{ t .Locale "ui.settings.theme_darkhc" }}</option>
+          <option value="dracula" {{ if eq (index $p "theme") "dracula" }}selected{{ end }}>{{ t .Locale "ui.settings.theme_dracula" }}</option>
+          <option value="alucard" {{ if eq (index $p "theme") "alucard" }}selected{{ end }}>{{ t .Locale "ui.settings.theme_alucard" }}</option>
         </select>
         <div style="font-size:0.78rem;color:var(--text-muted);margin-top:0.35rem;">
-          Dracula &amp; Alucard follow the free <a href="#" onclick="window.BibisgoOpenExternal('https://draculatheme.com/spec');return false;">Dracula Theme spec</a>.
-          Love them? Consider supporting the creators with <a href="#" onclick="window.BibisgoOpenExternal('https://draculatheme.com/pro');return false;">Dracula Pro</a>!
+          {{ t .Locale "ui.settings.dracula_note" }}
+          <a href="#" onclick="window.BibisgoOpenExternal('https://draculatheme.com/spec');return false;">Dracula Theme</a> ·
+          <a href="#" onclick="window.BibisgoOpenExternal('https://draculatheme.com/pro');return false;">Dracula Pro</a>
         </div>
       </div>
       <div class="form-group">
-        <label>UI Zoom Level</label>
+        <label>{{ t .Locale "ui.settings.zoom_level" }}</label>
         <select name="zoomLevel">
           <option value="100" {{ if eq (index $p "zoomLevel") "100" }}selected{{ end }}>100%</option>
           <option value="115" {{ if eq (index $p "zoomLevel") "115" }}selected{{ end }}>115%</option>
@@ -44,9 +48,9 @@
     </div>
 
     <div class="card">
-      <h3 style="margin-top:0;">Rich-Text Editor</h3>
+      <h3 style="margin-top:0;">{{ t .Locale "ui.settings.rich_text_editor" }}</h3>
       <div class="form-group">
-        <label>Font Family</label>
+        <label>{{ t .Locale "ui.settings.font_family" }}</label>
         <select name="font">
           <option value="garamond" {{ if eq (index $p "font") "garamond" }}selected{{ end }}>EB Garamond</option>
           <option value="baskerville" {{ if eq (index $p "font") "baskerville" }}selected{{ end }}>Baskerville</option>
@@ -58,15 +62,15 @@
         </select>
       </div>
       <div class="form-group">
-        <label>Editor Font Size</label>
+        <label>{{ t .Locale "ui.settings.editor_font_size" }}</label>
         <select name="font-size">
-          <option value="small" {{ if eq (index $p "font-size") "small" }}selected{{ end }}>Small</option>
-          <option value="medium" {{ if eq (index $p "font-size") "medium" }}selected{{ end }}>Medium</option>
-          <option value="big" {{ if eq (index $p "font-size") "big" }}selected{{ end }}>Big</option>
+          <option value="small" {{ if eq (index $p "font-size") "small" }}selected{{ end }}>{{ t .Locale "ui.size.small" }}</option>
+          <option value="medium" {{ if eq (index $p "font-size") "medium" }}selected{{ end }}>{{ t .Locale "ui.size.medium" }}</option>
+          <option value="big" {{ if eq (index $p "font-size") "big" }}selected{{ end }}>{{ t .Locale "ui.size.big" }}</option>
         </select>
       </div>
       <div class="form-group">
-        <label>Line Spacing</label>
+        <label>{{ t .Locale "ui.settings.line_spacing" }}</label>
         <select name="linespacing">
           <option value="10" {{ if eq (index $p "linespacing") "10" }}selected{{ end }}>1.0</option>
           <option value="13" {{ if eq (index $p "linespacing") "13" }}selected{{ end }}>1.3</option>
@@ -76,86 +80,86 @@
         </select>
       </div>
       <div class="form-group">
-        <label>Paragraph Spacing</label>
+        <label>{{ t .Locale "ui.settings.paragraph_spacing" }}</label>
         <select name="paragraphspacing">
-          <option value="none" {{ if eq (index $p "paragraphspacing") "none" }}selected{{ end }}>None</option>
-          <option value="small" {{ if eq (index $p "paragraphspacing") "small" }}selected{{ end }}>Small</option>
-          <option value="medium" {{ if eq (index $p "paragraphspacing") "medium" }}selected{{ end }}>Medium</option>
-          <option value="large" {{ if eq (index $p "paragraphspacing") "large" }}selected{{ end }}>Large</option>
+          <option value="none" {{ if eq (index $p "paragraphspacing") "none" }}selected{{ end }}>{{ t .Locale "ui.size.none" }}</option>
+          <option value="small" {{ if eq (index $p "paragraphspacing") "small" }}selected{{ end }}>{{ t .Locale "ui.size.small" }}</option>
+          <option value="medium" {{ if eq (index $p "paragraphspacing") "medium" }}selected{{ end }}>{{ t .Locale "ui.size.medium" }}</option>
+          <option value="large" {{ if eq (index $p "paragraphspacing") "large" }}selected{{ end }}>{{ t .Locale "ui.size.large" }}</option>
         </select>
       </div>
       <div class="form-group">
-        <label class="checkbox-row"><input type="checkbox" name="indentParagraphEnabled" {{ if ne (index $p "indentParagraphEnabled") "false" }}checked{{ end }}> Indent first line of paragraphs</label>
-        <label class="checkbox-row"><input type="checkbox" name="autoSaveEnabled" {{ if ne (index $p "autoSaveEnabled") "false" }}checked{{ end }}> Auto-save every 60 seconds</label>
-        <label class="checkbox-row"><input type="checkbox" name="spellCheckEnabled" {{ if ne (index $p "spellCheckEnabled") "false" }}checked{{ end }}> Enable spellcheck</label>
-        <label class="checkbox-row"><input type="checkbox" name="autocapitalizeEnabled" {{ if ne (index $p "autocapitalizeEnabled") "false" }}checked{{ end }}> Auto-capitalize sentences</label>
-        <label class="checkbox-row"><input type="checkbox" name="vimModeEnabled" {{ if eq (index $p "vimModeEnabled") "true" }}checked{{ end }}> Enable Vim keybindings in editor (modal Normal / Insert / Visual)</label>
+        <label class="checkbox-row"><input type="checkbox" name="indentParagraphEnabled" {{ if ne (index $p "indentParagraphEnabled") "false" }}checked{{ end }}> {{ t .Locale "ui.settings.indent_first_line" }}</label>
+        <label class="checkbox-row"><input type="checkbox" name="autoSaveEnabled" {{ if ne (index $p "autoSaveEnabled") "false" }}checked{{ end }}> {{ t .Locale "ui.settings.autosave_60s" }}</label>
+        <label class="checkbox-row"><input type="checkbox" name="spellCheckEnabled" {{ if ne (index $p "spellCheckEnabled") "false" }}checked{{ end }}> {{ t .Locale "ui.settings.enable_spellcheck" }}</label>
+        <label class="checkbox-row"><input type="checkbox" name="autocapitalizeEnabled" {{ if ne (index $p "autocapitalizeEnabled") "false" }}checked{{ end }}> {{ t .Locale "ui.settings.autocapitalize" }}</label>
+        <label class="checkbox-row"><input type="checkbox" name="vimModeEnabled" {{ if eq (index $p "vimModeEnabled") "true" }}checked{{ end }}> {{ t .Locale "ui.settings.vim_mode" }}</label>
       </div>
     </div>
 
     <div class="card">
-      <h3 style="margin-top:0;">Directories & Backups</h3>
+      <h3 style="margin-top:0;">{{ t .Locale "ui.settings.directories_backups" }}</h3>
       <div class="form-group">
-        <label>Projects Directory</label>
+        <label>{{ t .Locale "ui.settings.projects_dir" }}</label>
         <div class="input-row">
           <input id="settingsProjectsDir" type="text" name="projectsDirectory" value="{{ index $p "projectsDirectory" }}">
-          <button type="button" class="btn btn-sm" onclick="window.BibisgoPickDirectory('settingsProjectsDir')">Browse…</button>
+          <button type="button" class="btn btn-sm" onclick="window.BibisgoPickDirectory('settingsProjectsDir')">{{ t .Locale "ui.common.browse" }}</button>
         </div>
       </div>
       <div class="form-group">
-        <label>Backup Directory</label>
+        <label>{{ t .Locale "ui.settings.backup_dir" }}</label>
         <div class="input-row">
           <input id="settingsBackupDir" type="text" name="backupDirectory" value="{{ index $p "backupDirectory" }}">
-          <button type="button" class="btn btn-sm" onclick="window.BibisgoPickDirectory('settingsBackupDir')">Browse…</button>
+          <button type="button" class="btn btn-sm" onclick="window.BibisgoPickDirectory('settingsBackupDir')">{{ t .Locale "ui.common.browse" }}</button>
         </div>
       </div>
       <div class="form-group">
-        <label>Max Retained Backups per Project</label>
+        <label>{{ t .Locale "ui.settings.max_backups" }}</label>
         <input type="number" name="maxBackupNumber" min="0" max="100" value="{{ index $p "maxBackupNumber" }}">
       </div>
       <div class="form-group">
-        <label>Auto-Backup Frequency</label>
+        <label>{{ t .Locale "ui.settings.autobackup_freq" }}</label>
         <select name="autoBackupFrequency">
-          <option value="THIRTY_MINUTES" {{ if eq (index $p "autoBackupFrequency") "THIRTY_MINUTES" }}selected{{ end }}>Every 30 minutes</option>
-          <option value="ONE_HOUR" {{ if eq (index $p "autoBackupFrequency") "ONE_HOUR" }}selected{{ end }}>Every 1 hour</option>
-          <option value="TWO_HOURS" {{ if or (eq (index $p "autoBackupFrequency") "TWO_HOURS") (eq (index $p "autoBackupFrequency") "") }}selected{{ end }}>Every 2 hours</option>
-          <option value="FOUR_HOURS" {{ if eq (index $p "autoBackupFrequency") "FOUR_HOURS" }}selected{{ end }}>Every 4 hours</option>
-          <option value="NEVER" {{ if eq (index $p "autoBackupFrequency") "NEVER" }}selected{{ end }}>Never (manual only)</option>
+          <option value="THIRTY_MINUTES" {{ if eq (index $p "autoBackupFrequency") "THIRTY_MINUTES" }}selected{{ end }}>{{ t .Locale "ui.settings.freq_30m" }}</option>
+          <option value="ONE_HOUR" {{ if eq (index $p "autoBackupFrequency") "ONE_HOUR" }}selected{{ end }}>{{ t .Locale "ui.settings.freq_1h" }}</option>
+          <option value="TWO_HOURS" {{ if or (eq (index $p "autoBackupFrequency") "TWO_HOURS") (eq (index $p "autoBackupFrequency") "") }}selected{{ end }}>{{ t .Locale "ui.settings.freq_2h" }}</option>
+          <option value="FOUR_HOURS" {{ if eq (index $p "autoBackupFrequency") "FOUR_HOURS" }}selected{{ end }}>{{ t .Locale "ui.settings.freq_4h" }}</option>
+          <option value="NEVER" {{ if eq (index $p "autoBackupFrequency") "NEVER" }}selected{{ end }}>{{ t .Locale "ui.settings.freq_never" }}</option>
         </select>
       </div>
       <div class="form-group">
-        <label class="checkbox-row"><input type="checkbox" name="autoBackupOnExit" {{ if ne (index $p "autoBackupOnExit") "false" }}checked{{ end }}> Auto-backup on project/app close</label>
+        <label class="checkbox-row"><input type="checkbox" name="autoBackupOnExit" {{ if ne (index $p "autoBackupOnExit") "false" }}checked{{ end }}> {{ t .Locale "ui.settings.autobackup_exit" }}</label>
       </div>
     </div>
 
     <div class="card">
-      <h3 style="margin-top:0;">Export Formatting (DOCX / TXT / MD)</h3>
+      <h3 style="margin-top:0;">{{ t .Locale "ui.settings.export_formatting" }}</h3>
       <div class="form-group">
-        <label>Chapter Title Format</label>
+        <label>{{ t .Locale "ui.settings.chapter_title_format" }}</label>
         <select name="chaptertitleformat">
-          <option value="numbertitle" {{ if eq (index $p "chaptertitleformat") "numbertitle" }}selected{{ end }}>1. Title</option>
-          <option value="labelnumber" {{ if eq (index $p "chaptertitleformat") "labelnumber" }}selected{{ end }}>Chapter 1</option>
+          <option value="numbertitle" {{ if eq (index $p "chaptertitleformat") "numbertitle" }}selected{{ end }}>{{ t .Locale "ui.settings.ctf_numbertitle" }}</option>
+          <option value="labelnumber" {{ if eq (index $p "chaptertitleformat") "labelnumber" }}selected{{ end }}>{{ t .Locale "ui.settings.ctf_labelnumber" }}</option>
           <option value="number" {{ if eq (index $p "chaptertitleformat") "number" }}selected{{ end }}>1</option>
-          <option value="title" {{ if eq (index $p "chaptertitleformat") "title" }}selected{{ end }}>Title only</option>
+          <option value="title" {{ if eq (index $p "chaptertitleformat") "title" }}selected{{ end }}>{{ t .Locale "ui.settings.ctf_title" }}</option>
         </select>
       </div>
       <div class="form-group">
-        <label>Chapter Title Alignment</label>
+        <label>{{ t .Locale "ui.settings.chapter_title_align" }}</label>
         <select name="chaptertitleposition">
-          <option value="left" {{ if or (eq (index $p "chaptertitleposition") "left") (eq (index $p "chaptertitleposition") "") }}selected{{ end }}>Left</option>
-          <option value="center" {{ if eq (index $p "chaptertitleposition") "center" }}selected{{ end }}>Center</option>
+          <option value="left" {{ if or (eq (index $p "chaptertitleposition") "left") (eq (index $p "chaptertitleposition") "") }}selected{{ end }}>{{ t .Locale "ui.align.left" }}</option>
+          <option value="center" {{ if eq (index $p "chaptertitleposition") "center" }}selected{{ end }}>{{ t .Locale "ui.align.center" }}</option>
         </select>
       </div>
       <div class="form-group">
-        <label>Scene Separator</label>
+        <label>{{ t .Locale "ui.settings.scene_separator" }}</label>
         <select name="sceneseparator">
-          <option value="blank_line" {{ if eq (index $p "sceneseparator") "blank_line" }}selected{{ end }}>Blank line</option>
+          <option value="blank_line" {{ if eq (index $p "sceneseparator") "blank_line" }}selected{{ end }}>{{ t .Locale "ui.settings.sep_blank" }}</option>
           <option value="three_asterisks" {{ if eq (index $p "sceneseparator") "three_asterisks" }}selected{{ end }}>* * *</option>
           <option value="three_dots" {{ if eq (index $p "sceneseparator") "three_dots" }}selected{{ end }}>. . .</option>
         </select>
       </div>
       <div class="form-group">
-        <label>DOCX Font Size (pt)</label>
+        <label>{{ t .Locale "ui.settings.docx_font_size" }}</label>
         <select name="exportfontsize">
           <option value="10" {{ if eq (index $p "exportfontsize") "10" }}selected{{ end }}>10 pt</option>
           <option value="12" {{ if eq (index $p "exportfontsize") "12" }}selected{{ end }}>12 pt</option>
@@ -163,31 +167,27 @@
         </select>
       </div>
       <div class="form-group">
-        <label>DOCX Page Number Position</label>
+        <label>{{ t .Locale "ui.settings.docx_pagenum_pos" }}</label>
         <select name="pagenumberposition">
-          <option value="footer" {{ if or (eq (index $p "pagenumberposition") "footer") (eq (index $p "pagenumberposition") "") }}selected{{ end }}>Footer</option>
-          <option value="header" {{ if eq (index $p "pagenumberposition") "header" }}selected{{ end }}>Header</option>
-          <option value="none" {{ if eq (index $p "pagenumberposition") "none" }}selected{{ end }}>None</option>
+          <option value="footer" {{ if or (eq (index $p "pagenumberposition") "footer") (eq (index $p "pagenumberposition") "") }}selected{{ end }}>{{ t .Locale "ui.pos.footer" }}</option>
+          <option value="header" {{ if eq (index $p "pagenumberposition") "header" }}selected{{ end }}>{{ t .Locale "ui.pos.header" }}</option>
+          <option value="none" {{ if eq (index $p "pagenumberposition") "none" }}selected{{ end }}>{{ t .Locale "ui.size.none" }}</option>
         </select>
       </div>
       <div class="form-group">
-        <label>DOCX Page Number Alignment</label>
+        <label>{{ t .Locale "ui.settings.docx_pagenum_align" }}</label>
         <select name="pagenumberalignment">
-          <option value="left" {{ if eq (index $p "pagenumberalignment") "left" }}selected{{ end }}>Left</option>
-          <option value="center" {{ if or (eq (index $p "pagenumberalignment") "center") (eq (index $p "pagenumberalignment") "") }}selected{{ end }}>Center</option>
-          <option value="right" {{ if eq (index $p "pagenumberalignment") "right" }}selected{{ end }}>Right</option>
+          <option value="left" {{ if eq (index $p "pagenumberalignment") "left" }}selected{{ end }}>{{ t .Locale "ui.align.left" }}</option>
+          <option value="center" {{ if or (eq (index $p "pagenumberalignment") "center") (eq (index $p "pagenumberalignment") "") }}selected{{ end }}>{{ t .Locale "ui.align.center" }}</option>
+          <option value="right" {{ if eq (index $p "pagenumberalignment") "right" }}selected{{ end }}>{{ t .Locale "ui.align.right" }}</option>
         </select>
       </div>
       <div class="form-group">
-        <label class="checkbox-row"><input type="checkbox" name="exportscenetitle" {{ if eq (index $p "exportscenetitle") "true" }}checked{{ end }}> Include scene titles in manuscript export</label>
-        <label class="checkbox-row"><input type="checkbox" name="exporthighlightedtext" {{ if eq (index $p "exporthighlightedtext") "true" }}checked{{ end }}> Keep highlighted text colors in DOCX</label>
-        <label class="checkbox-row"><input type="checkbox" name="showfirstpagenumber" {{ if eq (index $p "showfirstpagenumber") "true" }}checked{{ end }}> Show page number on first page (DOCX)</label>
+        <label class="checkbox-row"><input type="checkbox" name="exportscenetitle" {{ if eq (index $p "exportscenetitle") "true" }}checked{{ end }}> {{ t .Locale "ui.settings.export_scene_titles" }}</label>
+        <label class="checkbox-row"><input type="checkbox" name="exporthighlightedtext" {{ if eq (index $p "exporthighlightedtext") "true" }}checked{{ end }}> {{ t .Locale "ui.settings.export_highlights" }}</label>
+        <label class="checkbox-row"><input type="checkbox" name="showfirstpagenumber" {{ if eq (index $p "showfirstpagenumber") "true" }}checked{{ end }}> {{ t .Locale "ui.settings.export_first_pagenum" }}</label>
       </div>
     </div>
-  </div>
-
-  <div style="margin-top:1.1rem;">
-    <button type="submit" class="btn btn-primary">💾 Save Settings</button>
   </div>
 </form>
 {{ end }}

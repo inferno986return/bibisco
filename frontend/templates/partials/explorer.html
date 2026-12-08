@@ -1,19 +1,19 @@
 {{ define "explorer_menu" }}
 <div>
   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.6rem;">
-    <strong>Project Explorer</strong>
+    <strong>{{ t .Locale "ui.explorer.title" }}</strong>
     <button type="button" class="btn btn-sm" onclick="document.getElementById('explorer-drawer').classList.add('hidden')">✕</button>
   </div>
 
-  <div style="font-size:0.78rem;color:var(--text-muted);text-transform:uppercase;">Architecture</div>
+  <div style="font-size:0.78rem;color:var(--text-muted);text-transform:uppercase;">{{ t .Locale "common_architecture" }}</div>
   <ul class="explorer-list">
     {{ range .Architecture }}
-      <li><button type="button" hx-get="/explorer/architecture/{{ .Type }}" hx-target="#explorer-drawer">{{ title .Type }}</button></li>
+      <li><button type="button" hx-get="/explorer/architecture/{{ .Type }}" hx-target="#explorer-drawer">{{ archTitle $.Locale .Type }}</button></li>
     {{ end }}
   </ul>
 
   {{ if .Strands }}
-  <div style="font-size:0.78rem;color:var(--text-muted);text-transform:uppercase;">Strands</div>
+  <div style="font-size:0.78rem;color:var(--text-muted);text-transform:uppercase;">{{ t .Locale "common_strands" }}</div>
   <ul class="explorer-list">
     {{ range .Strands }}
       <li><button type="button" hx-get="/explorer/strand/{{ .ID }}" hx-target="#explorer-drawer">{{ .Name }}</button></li>
@@ -22,7 +22,7 @@
   {{ end }}
 
   {{ if .Chapters }}
-  <div style="font-size:0.78rem;color:var(--text-muted);text-transform:uppercase;">Chapters</div>
+  <div style="font-size:0.78rem;color:var(--text-muted);text-transform:uppercase;">{{ t .Locale "common_chapters" }}</div>
   <ul class="explorer-list">
     {{ range .Chapters }}
       <li><button type="button" hx-get="/explorer/chapter/{{ .ID }}" hx-target="#explorer-drawer">{{ .Position }}. {{ .Title }}</button></li>
@@ -31,7 +31,7 @@
   {{ end }}
 
   {{ if .MainCharacters }}
-  <div style="font-size:0.78rem;color:var(--text-muted);text-transform:uppercase;">Main Characters</div>
+  <div style="font-size:0.78rem;color:var(--text-muted);text-transform:uppercase;">{{ t .Locale "common_main_characters" }}</div>
   <ul class="explorer-list">
     {{ range .MainCharacters }}
       <li><button type="button" hx-get="/explorer/main_character/{{ .ID }}" hx-target="#explorer-drawer">{{ .Name }}</button></li>
@@ -40,7 +40,7 @@
   {{ end }}
 
   {{ if .SecCharacters }}
-  <div style="font-size:0.78rem;color:var(--text-muted);text-transform:uppercase;">Secondary Characters</div>
+  <div style="font-size:0.78rem;color:var(--text-muted);text-transform:uppercase;">{{ t .Locale "common_secondary_characters" }}</div>
   <ul class="explorer-list">
     {{ range .SecCharacters }}
       <li><button type="button" hx-get="/explorer/secondary_character/{{ .ID }}" hx-target="#explorer-drawer">{{ .Name }}</button></li>
@@ -49,7 +49,7 @@
   {{ end }}
 
   {{ if .Locations }}
-  <div style="font-size:0.78rem;color:var(--text-muted);text-transform:uppercase;">Locations</div>
+  <div style="font-size:0.78rem;color:var(--text-muted);text-transform:uppercase;">{{ t .Locale "common_locations" }}</div>
   <ul class="explorer-list">
     {{ range .Locations }}
       <li><button type="button" hx-get="/explorer/location/{{ .ID }}" hx-target="#explorer-drawer">{{ .FullName }}</button></li>
@@ -62,16 +62,16 @@
 {{ define "explorer_detail" }}
 <div>
   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.75rem;">
-    <button type="button" class="btn btn-sm" hx-get="/explorer" hx-target="#explorer-drawer">← Back</button>
+    <button type="button" class="btn btn-sm" hx-get="/explorer" hx-target="#explorer-drawer">← {{ t .Locale "ui.common.back" }}</button>
     <button type="button" class="btn btn-sm" onclick="document.getElementById('explorer-drawer').classList.add('hidden')">✕</button>
   </div>
-  <h4 style="margin:0 0 0.75rem;">{{ .Title }}</h4>
+  <h4 style="margin:0 0 0.75rem;" dir="{{ .ProjectDir }}">{{ .Title }}</h4>
   {{ if not .Sections }}
-    <p style="color:var(--text-muted);font-size:0.88rem;">No content written yet.</p>
+    <p style="color:var(--text-muted);font-size:0.88rem;">{{ t .Locale "ui.explorer.empty" }}</p>
   {{ end }}
   {{ range .Sections }}
     {{ if .Heading }}<h5 style="margin:0.85rem 0 0.35rem;color:var(--accent);">{{ .Heading }}</h5>{{ end }}
-    <div style="font-size:0.9rem;line-height:1.55;">{{ safeHTML .HTML }}</div>
+    <div class="project-prose" dir="{{ $.ProjectDir }}" style="font-size:0.9rem;line-height:1.55;">{{ safeHTML .HTML }}</div>
   {{ end }}
 </div>
 {{ end }}

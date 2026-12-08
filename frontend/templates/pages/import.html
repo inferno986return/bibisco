@@ -1,109 +1,96 @@
 {{ define "content" }}
 <div class="page-header">
   <div>
-    <h2>Import Project or Manuscript</h2>
-    <div class="breadcrumb">Import from Word (.docx), LibreOffice (.odt), Apple Pages (.pages), Scrivener (.scriv / .scriv.zip), or Bibisco (.bibisco2 / .bibisgo).</div>
+    <h2>{{ t .Locale "ui.import.title" }}</h2>
+    <div class="breadcrumb">{{ t .Locale "ui.import.subtitle" }}</div>
   </div>
-  <a href="/start" class="btn">← Back</a>
+  <a href="/start" class="btn">← {{ t .Locale "ui.common.back" }}</a>
 </div>
 
 {{ if .ErrorMsg }}<div class="alert alert-error">{{ .ErrorMsg }}</div>{{ end }}
 
 <div class="form-grid-2">
-  <!-- 1. Manuscript Document Importer (.docx, .odt, .pages) -->
   <div class="card">
-    <h3 style="margin-top:0;">1. Import Manuscript (.docx / .odt / .pages)</h3>
-    <p style="font-size:0.86rem;color:var(--text-muted);">
-      Pure-Go parser for <strong>Word (.docx)</strong>, <strong>OpenDocument (.odt)</strong>, and <strong>Apple Pages (.pages)</strong>.
-      Automatically splits chapters on Heading 1 (or <code>Chapter ...</code> lines) and scenes on Heading 2 or <code>***</code> breaks.
-    </p>
+    <h3 style="margin-top:0;">1. {{ t .Locale "ui.import.doc_heading" }}</h3>
+    <p style="font-size:0.86rem;color:var(--text-muted);">{{ t .Locale "ui.import.doc_desc" }}</p>
     <form method="POST" action="/import/document/preview" enctype="multipart/form-data">
       <div class="form-group">
-        <label for="docFileInput">Choose Document File</label>
+        <label for="docFileInput">{{ t .Locale "ui.import.choose_doc" }}</label>
         <input id="docFileInput" type="file" name="doc_file" accept=".docx,.odt,.pages">
       </div>
       <div class="form-group">
-        <label for="docPathInput">Or Enter Local Path (Windows or Linux/WSL paths supported)</label>
+        <label for="docPathInput">{{ t .Locale "ui.import.or_local_path" }}</label>
         <div class="input-row">
-          <input id="docPathInput" type="text" name="doc_path" value="{{ if .Data.DocPreview }}{{ .Data.DocPreview.SourcePath }}{{ end }}" placeholder="C:\Users\...\novel.docx or /path/to/novel.odt">
-          <button type="button" class="btn btn-sm" onclick="window.BibisgoPickFile('docPathInput','Select Manuscript','*.docx;*.odt;*.pages')">Browse…</button>
+          <input id="docPathInput" type="text" name="doc_path" value="{{ if .Data.DocPreview }}{{ .Data.DocPreview.SourcePath }}{{ end }}" placeholder="C:\Users\...\novel.docx">
+          <button type="button" class="btn btn-sm" onclick="window.BibisgoPickFile('docPathInput','Select Manuscript','*.docx;*.odt;*.pages')">{{ t .Locale "ui.common.browse" }}</button>
         </div>
       </div>
-      <button type="submit" class="btn btn-primary">🔍 Preview Document</button>
+      <button type="submit" class="btn btn-primary">🔍 {{ t .Locale "ui.import.preview_doc" }}</button>
     </form>
   </div>
 
-  <!-- 2. Scrivener Importer (.scriv folder or .scriv.zip) -->
   <div class="card">
-    <h3 style="margin-top:0;">2. Import Scrivener Project (.scriv / .scriv.zip)</h3>
-    <p style="font-size:0.86rem;color:var(--text-muted);">
-      Pure-Go parser for Scrivener 2 &amp; 3 <code>.scrivx</code> binders and RTF documents.
-      Pick your <code>.scriv</code> folder directly, upload a <code>.scriv.zip</code>, or paste a Windows/WSL path (even the parent folder containing a <code>.scriv</code> bundle).
-    </p>
+    <h3 style="margin-top:0;">2. {{ t .Locale "ui.import.scriv_heading" }}</h3>
+    <p style="font-size:0.86rem;color:var(--text-muted);">{{ t .Locale "ui.import.scriv_desc" }}</p>
     <form id="scrivPreviewForm" method="POST" action="/import/scrivener/preview" enctype="multipart/form-data">
       <div class="form-group">
-        <label for="scrivFolderInput">Pick <code>.scriv</code> Folder (Browser Folder Picker)</label>
+        <label for="scrivFolderInput">{{ t .Locale "ui.import.pick_scriv_folder" }}</label>
         <input id="scrivFolderInput" type="file" name="scriv_folder" webkitdirectory directory multiple>
         <div id="scrivRelPathsContainer"></div>
       </div>
       <div class="form-group">
-        <label for="scrivZipInput">Or Pick <code>.scriv.zip</code> Archive</label>
+        <label for="scrivZipInput">{{ t .Locale "ui.import.pick_scriv_zip" }}</label>
         <input id="scrivZipInput" type="file" name="scriv_zip" accept=".zip">
       </div>
       <div class="form-group">
-        <label for="scrivPath">Or Enter Local Path (Windows <code>C:\...</code> paths auto-convert on WSL)</label>
+        <label for="scrivPath">{{ t .Locale "ui.import.or_local_path" }}</label>
         <div class="input-row">
           <input id="scrivPath" type="text" name="scriv_path" value="{{ if .Data.ScrivPreview }}{{ .Data.ScrivPreview.SourcePath }}{{ end }}" placeholder="C:\Users\...\MyNovel.scriv">
-          <button type="button" class="btn btn-sm" onclick="window.BibisgoPickDirectory('scrivPath')">Folder…</button>
-          <button type="button" class="btn btn-sm" onclick="window.BibisgoPickFile('scrivPath','Select Scrivener ZIP','*.zip;*.scrivx')">File…</button>
+          <button type="button" class="btn btn-sm" onclick="window.BibisgoPickDirectory('scrivPath')">{{ t .Locale "ui.import.folder_btn" }}</button>
+          <button type="button" class="btn btn-sm" onclick="window.BibisgoPickFile('scrivPath','Select Scrivener ZIP','*.zip;*.scrivx')">{{ t .Locale "ui.import.file_btn" }}</button>
         </div>
       </div>
-      <button type="submit" class="btn btn-primary">🔍 Preview Scrivener Binder</button>
+      <button type="submit" class="btn btn-primary">🔍 {{ t .Locale "ui.import.preview_scriv" }}</button>
     </form>
   </div>
 
-  <!-- 3. Bibisco / Bibis-go Archive Importer -->
   <div class="card">
-    <h3 style="margin-top:0;">3. Import Bibisco Archive (.bibisco2 / .bibisgo)</h3>
-    <p style="font-size:0.86rem;color:var(--text-muted);">
-      Converts legacy Bibisco LokiJS JSON archives (v2.x–v4.x) and <code>images/</code> into a pure-Go SQLite project.
-      Also restores native <code>.bibisgo</code> SQLite backup archives.
-    </p>
+    <h3 style="margin-top:0;">3. {{ t .Locale "ui.import.bibisco_heading" }}</h3>
+    <p style="font-size:0.86rem;color:var(--text-muted);">{{ t .Locale "ui.import.bibisco_desc" }}</p>
     <form method="POST" action="/import/bibisco2" enctype="multipart/form-data">
       <div class="form-group">
-        <label for="bibiscoFileInput">Choose Archive File</label>
+        <label for="bibiscoFileInput">{{ t .Locale "ui.import.choose_archive" }}</label>
         <input id="bibiscoFileInput" type="file" name="archive_file" accept=".bibisco2,.bibisgo,.zip">
       </div>
       <div class="form-group">
-        <label for="bibiscoArchivePath">Or Enter Local Path</label>
+        <label for="bibiscoArchivePath">{{ t .Locale "ui.import.or_local_path" }}</label>
         <div class="input-row">
           <input id="bibiscoArchivePath" type="text" name="archive_path" placeholder="C:\Users\...\novel.bibisco2">
-          <button type="button" class="btn btn-sm" onclick="window.BibisgoPickFile('bibiscoArchivePath','Select Bibisco Archive','*.bibisco2;*.bibisgo;*.zip')">Browse…</button>
+          <button type="button" class="btn btn-sm" onclick="window.BibisgoPickFile('bibiscoArchivePath','Select Bibisco Archive','*.bibisco2;*.bibisgo;*.zip')">{{ t .Locale "ui.common.browse" }}</button>
         </div>
       </div>
-      <button type="submit" class="btn btn-primary">📥 Import Bibisco Archive</button>
+      <button type="submit" class="btn btn-primary">📥 {{ t .Locale "ui.import.import_bibisco_btn" }}</button>
     </form>
   </div>
 </div>
 
-<!-- Document Preview Panel -->
 {{ if .Data.DocPreview }}
 {{ $d := .Data.DocPreview }}
 <div class="card" style="margin-top:1.5rem;">
-  <h3 style="margin-top:0;">{{ $d.Format }} Import Preview</h3>
+  <h3 style="margin-top:0;">{{ $d.Format }} — {{ t .Locale "ui.import.preview_title" }}</h3>
   <p style="font-size:0.88rem;color:var(--text-muted);">
-    Detected <strong>{{ len $d.Chapters }}</strong> chapter(s),
-    <strong>{{ $d.TotalScenes }}</strong> scene(s), and
-    <strong>{{ $d.TotalWords }}</strong> words.
+    <strong>{{ len $d.Chapters }}</strong> {{ t .Locale "ui.chapters.count_label" }} ·
+    <strong>{{ $d.TotalScenes }}</strong> {{ t .Locale "ui.chapters.scenes_label" }} ·
+    <strong>{{ $d.TotalWords }}</strong> {{ t .Locale "ui.stats.words_short" }}
   </p>
 
   {{ range $d.Warnings }}
-    <div class="alert alert-success" style="font-size:0.85rem;">Note: {{ . }}</div>
+    <div class="alert alert-success" style="font-size:0.85rem;">{{ . }}</div>
   {{ end }}
 
-  <ul style="font-size:0.88rem;max-height:220px;overflow-y:auto;padding-left:1.25rem;">
+  <ul style="font-size:0.88rem;max-height:220px;overflow-y:auto;padding-inline-start:1.25rem;">
     {{ range $d.Chapters }}
-      <li><strong>{{ .Title }}</strong> ({{ len .Scenes }} scene(s))</li>
+      <li><strong>{{ .Title }}</strong> ({{ len .Scenes }} {{ t $.Locale "ui.chapters.scenes_label" }})</li>
     {{ end }}
   </ul>
 
@@ -111,15 +98,15 @@
     <input type="hidden" name="doc_path" value="{{ $d.SourcePath }}">
     <div class="form-grid-2">
       <div class="form-group">
-        <label>Project Name</label>
+        <label>{{ t .Locale "ui.project.title" }}</label>
         <input type="text" name="name" value="{{ $d.ProjectName }}" required>
       </div>
       <div class="form-group">
-        <label>Author</label>
-        <input type="text" name="author" value="{{ $d.Author }}" placeholder="Author name">
+        <label>{{ t .Locale "ui.project.author" }}</label>
+        <input type="text" name="author" value="{{ $d.Author }}" placeholder="{{ t .Locale "ui.project.author_ph" }}">
       </div>
       <div class="form-group">
-        <label>Language</label>
+        <label>{{ t .Locale "ui.project.language" }}</label>
         <select name="language">
           {{ range .Data.ProjectLanguages }}
             <option value="{{ .Code }}" {{ if eq .Code "en-us" }}selected{{ end }}>{{ .Name }}</option>
@@ -127,25 +114,24 @@
         </select>
       </div>
     </div>
-    <button type="submit" class="btn btn-primary">✅ Confirm &amp; Import Into SQLite</button>
+    <button type="submit" class="btn btn-primary">✅ {{ t .Locale "ui.import.confirm_btn" }}</button>
   </form>
 </div>
 {{ end }}
 
-<!-- Scrivener Preview Panel -->
 {{ if .Data.ScrivPreview }}
 {{ $p := .Data.ScrivPreview }}
 <div class="card" style="margin-top:1.5rem;">
-  <h3 style="margin-top:0;">Scrivener Import Preview ({{ $p.ScrivenerVersion }})</h3>
+  <h3 style="margin-top:0;">{{ t .Locale "ui.import.scriv_preview_title" }} ({{ $p.ScrivenerVersion }})</h3>
   <p style="font-size:0.88rem;color:var(--text-muted);">
-    Detected <strong>{{ len $p.Chapters }}</strong> chapter(s),
-    <strong>{{ len $p.Characters }}</strong> character sheet(s), and
-    <strong>{{ len $p.Locations }}</strong> location sheet(s).
+    <strong>{{ len $p.Chapters }}</strong> {{ t .Locale "ui.chapters.count_label" }} ·
+    <strong>{{ len $p.Characters }}</strong> {{ t .Locale "common_characters" }} ·
+    <strong>{{ len $p.Locations }}</strong> {{ t .Locale "common_locations" }}
   </p>
 
-  <ul style="font-size:0.88rem;max-height:220px;overflow-y:auto;padding-left:1.25rem;">
+  <ul style="font-size:0.88rem;max-height:220px;overflow-y:auto;padding-inline-start:1.25rem;">
     {{ range $p.Chapters }}
-      <li><strong>{{ .Title }}</strong> ({{ len .Scenes }} scene(s))</li>
+      <li><strong>{{ .Title }}</strong> ({{ len .Scenes }} {{ t $.Locale "ui.chapters.scenes_label" }})</li>
     {{ end }}
   </ul>
 
@@ -153,15 +139,15 @@
     <input type="hidden" name="scriv_path" value="{{ $p.SourcePath }}">
     <div class="form-grid-2">
       <div class="form-group">
-        <label>Project Name</label>
+        <label>{{ t .Locale "ui.project.title" }}</label>
         <input type="text" name="name" value="{{ $p.ProjectName }}" required>
       </div>
       <div class="form-group">
-        <label>Author</label>
-        <input type="text" name="author" placeholder="Author name">
+        <label>{{ t .Locale "ui.project.author" }}</label>
+        <input type="text" name="author" placeholder="{{ t .Locale "ui.project.author_ph" }}">
       </div>
       <div class="form-group">
-        <label>Language</label>
+        <label>{{ t .Locale "ui.project.language" }}</label>
         <select name="language">
           {{ range .Data.ProjectLanguages }}
             <option value="{{ .Code }}" {{ if eq .Code "en-us" }}selected{{ end }}>{{ .Name }}</option>
@@ -169,7 +155,7 @@
         </select>
       </div>
     </div>
-    <button type="submit" class="btn btn-primary">✅ Confirm &amp; Import Into SQLite</button>
+    <button type="submit" class="btn btn-primary">✅ {{ t .Locale "ui.import.confirm_btn" }}</button>
   </form>
 </div>
 {{ end }}

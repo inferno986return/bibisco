@@ -1,14 +1,14 @@
 {{ define "content" }}
 <div class="page-header">
   <div>
-    <h2>Regex 101 &amp; Syntax Guide for Writers</h2>
-    <div class="breadcrumb">Everything you need to know about Regular Expressions in Bibis-go — from absolute beginner to manuscript power user.</div>
+    <h2>{{ t .Locale "ui.regex.title" }}</h2>
+    <div class="breadcrumb">{{ t .Locale "ui.regex.subtitle" }}</div>
   </div>
   <div class="actions-row">
     {{ if .Project }}
-      <a href="/search" class="btn btn-primary">🔎 Back to Project Find &amp; Replace</a>
+      <a href="/search" class="btn btn-primary">🔎 {{ t .Locale "ui.nav.search_regex" }}</a>
     {{ end }}
-    <a href="{{ if .Project }}/project{{ else }}/start{{ end }}" class="btn">← Home</a>
+    <a href="{{ if .Project }}/project{{ else }}/start{{ end }}" class="btn">← {{ t .Locale "ui.common.home" }}</a>
   </div>
 </div>
 

@@ -2,54 +2,54 @@
 {{ $ch := .Data.Chapter }}
 <div class="page-header">
   <div>
-    <div class="breadcrumb"><a href="/chapters">{{ t .Locale "common_chapters" }}</a> / Chapter {{ $ch.Position }}</div>
-    <h2>{{ $ch.Position }}. {{ $ch.Title }}</h2>
+    <div class="breadcrumb"><a href="/chapters">{{ t .Locale "common_chapters" }}</a> / {{ t .Locale "ui.chapters.chapter" }} {{ $ch.Position }}</div>
+    <h2 dir="{{ .ProjectDir }}">{{ $ch.Position }}. {{ $ch.Title }}</h2>
   </div>
   <div class="actions-row">
     <form method="POST" action="/chapters/{{ $ch.ID }}/rename" class="actions-row" style="margin:0;">
-      <input type="text" name="title" value="{{ $ch.Title }}" style="width:200px;" required>
-      <button type="submit" class="btn btn-sm">Rename</button>
+      <input type="text" name="title" value="{{ $ch.Title }}" style="width:200px;" dir="{{ .ProjectDir }}" required>
+      <button type="submit" class="btn btn-sm">{{ t .Locale "ui.common.rename" }}</button>
     </form>
-    <form method="POST" action="/chapters/{{ $ch.ID }}/delete" style="margin:0;" onsubmit="return confirm('Delete chapter and all its scenes?');">
-      <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+    <form method="POST" action="/chapters/{{ $ch.ID }}/delete" style="margin:0;" onsubmit="return confirm('{{ t .Locale "ui.chapters.confirm_delete" }}');">
+      <button type="submit" class="btn btn-danger btn-sm">{{ t .Locale "ui.common.delete" }}</button>
     </form>
-    <a href="/chapters" class="btn">← Back</a>
+    <a href="/chapters" class="btn">← {{ t .Locale "ui.common.back" }}</a>
   </div>
 </div>
 
 <div class="card-grid" style="margin-bottom:1.75rem;">
   <div class="entity-card">
     <div class="entity-card-head">
-      <a href="/chapters/{{ $ch.ID }}/reason" class="entity-card-title">Chapter Reason</a>
+      <a href="/chapters/{{ $ch.ID }}/reason" class="entity-card-title">{{ t .Locale "ui.chapters.reason" }}</a>
       <span class="badge {{ statusClass $ch.ReasonStatus }}">{{ statusLabel .Locale $ch.ReasonStatus }}</span>
     </div>
-    <div style="font-size:0.85rem;color:var(--text-muted);">{{ plainExcerpt $ch.ReasonHTML 120 }}</div>
+    <div style="font-size:0.85rem;color:var(--text-muted);" dir="{{ .ProjectDir }}">{{ plainExcerpt $ch.ReasonHTML 120 }}</div>
     <div class="entity-card-meta">
-      <span>{{ $ch.ReasonWords }} words</span>
-      <a href="/chapters/{{ $ch.ID }}/reason" class="btn btn-sm">Edit →</a>
+      <span>{{ $ch.ReasonWords }} {{ t .Locale "ui.stats.words_short" }}</span>
+      <a href="/chapters/{{ $ch.ID }}/reason" class="btn btn-sm">{{ t .Locale "ui.common.edit" }} →</a>
     </div>
   </div>
   <div class="entity-card">
     <div class="entity-card-head">
-      <a href="/chapters/{{ $ch.ID }}/notes" class="entity-card-title">Chapter Notes</a>
-      <span class="badge badge-muted">Notes</span>
+      <a href="/chapters/{{ $ch.ID }}/notes" class="entity-card-title">{{ t .Locale "ui.chapters.notes" }}</a>
+      <span class="badge badge-muted">{{ t .Locale "ui.chapters.notes_badge" }}</span>
     </div>
-    <div style="font-size:0.85rem;color:var(--text-muted);">{{ plainExcerpt $ch.NotesHTML 120 }}</div>
+    <div style="font-size:0.85rem;color:var(--text-muted);" dir="{{ .ProjectDir }}">{{ plainExcerpt $ch.NotesHTML 120 }}</div>
     <div class="entity-card-meta">
-      <span>{{ $ch.NotesWords }} words</span>
-      <a href="/chapters/{{ $ch.ID }}/notes" class="btn btn-sm">Edit →</a>
+      <span>{{ $ch.NotesWords }} {{ t .Locale "ui.stats.words_short" }}</span>
+      <a href="/chapters/{{ $ch.ID }}/notes" class="btn btn-sm">{{ t .Locale "ui.common.edit" }} →</a>
     </div>
   </div>
 </div>
 
 <div class="page-header">
   <div>
-    <h3 style="margin:0;">Scenes ({{ len $ch.Scenes }}) · {{ $ch.Words }} words</h3>
-    <div class="breadcrumb">Drag scene cards to reorder</div>
+    <h3 style="margin:0;">{{ t .Locale "ui.stats.scenes" }} ({{ len $ch.Scenes }}) · {{ $ch.Words }} {{ t .Locale "ui.stats.words_short" }}</h3>
+    <div class="breadcrumb">{{ t .Locale "ui.chapters.drag_scenes" }}</div>
   </div>
   <form method="POST" action="/chapters/{{ $ch.ID }}/scenes" class="actions-row" style="margin:0;">
-    <input type="text" name="title" placeholder="New scene title…" style="width:220px;" required>
-    <button type="submit" class="btn btn-primary btn-sm">➕ Add Scene</button>
+    <input type="text" name="title" placeholder="{{ t .Locale "ui.chapters.new_scene_ph" }}" style="width:220px;" required>
+    <button type="submit" class="btn btn-primary btn-sm">➕ {{ t .Locale "ui.chapters.add_scene" }}</button>
   </form>
 </div>
 
@@ -57,19 +57,19 @@
   {{ range $ch.Scenes }}
     <div class="entity-card" data-item-id="{{ .ID }}">
       <div class="entity-card-head">
-        <a href="/chapters/{{ $ch.ID }}/scenes/{{ .ID }}" class="entity-card-title">{{ .Position }}. {{ .Title }}</a>
+        <a href="/chapters/{{ $ch.ID }}/scenes/{{ .ID }}" class="entity-card-title" dir="{{ $.ProjectDir }}">{{ .Position }}. {{ .Title }}</a>
         <span class="badge {{ statusClass .Status }}">{{ statusLabel $.Locale .Status }}</span>
       </div>
       <div class="entity-card-meta">
-        <span>{{ .Words }} words · Rev {{ .ActiveRevisionNo }}</span>
+        <span>{{ .Words }} {{ t $.Locale "ui.stats.words_short" }} · {{ t $.Locale "ui.scene.rev_short" }} {{ .ActiveRevisionNo }}</span>
         <div class="actions-row">
-          <a href="/chapters/{{ $ch.ID }}/scenes/{{ .ID }}/tags" class="btn btn-sm">🏷️ Tags</a>
-          <a href="/chapters/{{ $ch.ID }}/scenes/{{ .ID }}" class="btn btn-primary btn-sm">Write →</a>
+          <a href="/chapters/{{ $ch.ID }}/scenes/{{ .ID }}/tags" class="btn btn-sm">🏷️ {{ t $.Locale "ui.scene.tags" }}</a>
+          <a href="/chapters/{{ $ch.ID }}/scenes/{{ .ID }}" class="btn btn-primary btn-sm">{{ t $.Locale "ui.scene.write" }} →</a>
         </div>
       </div>
     </div>
   {{ else }}
-    <div class="card" style="color:var(--text-muted);">No scenes in this chapter yet. Add one above.</div>
+    <div class="card" style="color:var(--text-muted);">{{ t .Locale "ui.chapters.no_scenes" }}</div>
   {{ end }}
 </div>
 {{ end }}

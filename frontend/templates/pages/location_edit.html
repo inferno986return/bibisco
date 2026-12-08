@@ -6,16 +6,16 @@
       <img class="avatar-thumb" src="/projects/{{ .ProjectID }}/images/{{ $l.ProfileImage }}" alt="{{ $l.Location }}">
     {{ end }}
     <div>
-      <div class="breadcrumb"><a href="/locations">{{ t .Locale "common_locations" }}</a> / Location</div>
-      <h2>{{ $l.FullName }}</h2>
+      <div class="breadcrumb"><a href="/locations">{{ t .Locale "common_locations" }}</a> / {{ t .Locale "ui.locations.location" }}</div>
+      <h2 dir="{{ .ProjectDir }}">{{ $l.FullName }}</h2>
     </div>
   </div>
   <div class="actions-row">
-    <a href="/images/location/{{ $l.ID }}" class="btn btn-sm">🖼️ Images ({{ len $l.Images }})</a>
-    <form method="POST" action="/locations/{{ $l.ID }}/delete" style="margin:0;" onsubmit="return confirm('Delete location {{ $l.FullName }}?');">
-      <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+    <a href="/images/location/{{ $l.ID }}" class="btn btn-sm">🖼️ {{ t .Locale "ui.images.images" }} ({{ len $l.Images }})</a>
+    <form method="POST" action="/locations/{{ $l.ID }}/delete" style="margin:0;" onsubmit="return confirm('{{ t .Locale "ui.locations.confirm_delete" }}');">
+      <button type="submit" class="btn btn-danger btn-sm">{{ t .Locale "ui.common.delete" }}</button>
     </form>
-    <a href="/locations" class="btn btn-sm">← Back</a>
+    <a href="/locations" class="btn btn-sm">← {{ t .Locale "ui.common.back" }}</a>
   </div>
 </div>
 
@@ -23,10 +23,10 @@
   <div class="workspace-main">
     <form hx-post="/locations/{{ $l.ID }}" hx-target="#save-status-indicator" hx-swap="innerHTML">
       <div class="form-grid-2" style="margin-bottom:0.85rem;">
-        <div class="form-group"><label>Location Name</label><input type="text" name="location" value="{{ $l.Location }}" required></div>
-        <div class="form-group"><label>City</label><input type="text" name="city" list="cities-list" value="{{ $l.City }}"></div>
-        <div class="form-group"><label>State / Region</label><input type="text" name="state" list="states-list" value="{{ $l.State }}"></div>
-        <div class="form-group"><label>Nation</label><input type="text" name="nation" list="nations-list" value="{{ $l.Nation }}"></div>
+        <div class="form-group"><label>{{ t .Locale "ui.locations.name_label" }}</label><input type="text" name="location" value="{{ $l.Location }}" dir="{{ .ProjectDir }}" required></div>
+        <div class="form-group"><label>{{ t .Locale "ui.locations.city_label" }}</label><input type="text" name="city" list="cities-list" value="{{ $l.City }}" dir="{{ .ProjectDir }}"></div>
+        <div class="form-group"><label>{{ t .Locale "ui.locations.state_label" }}</label><input type="text" name="state" list="states-list" value="{{ $l.State }}" dir="{{ .ProjectDir }}"></div>
+        <div class="form-group"><label>{{ t .Locale "ui.locations.nation_label" }}</label><input type="text" name="nation" list="nations-list" value="{{ $l.Nation }}" dir="{{ .ProjectDir }}"></div>
       </div>
       <datalist id="nations-list">{{ range .Data.Nations }}<option value="{{ . }}">{{ end }}</datalist>
       <datalist id="states-list">{{ range .Data.States }}<option value="{{ . }}">{{ end }}</datalist>

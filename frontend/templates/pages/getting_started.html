@@ -1,0 +1,68 @@
+{{ define "content" }}
+<div class="page-header">
+  <div>
+    <h2>🧭 {{ t .Locale "ui.guide.title" }}</h2>
+    <div class="breadcrumb">{{ t .Locale "ui.guide.subtitle" }}</div>
+  </div>
+  <div class="actions-row">
+    <button type="button" class="btn btn-primary" onclick="window.BibisgoStartTour(0)">🚀 {{ t .Locale "ui.guide.start_tour" }}</button>
+    <button type="button" class="btn" onclick="window.BibisgoResetTour()">↺ {{ t .Locale "ui.guide.reset_progress" }}</button>
+    <a href="{{ if .Project }}/project{{ else }}/start{{ end }}" class="btn">← {{ t .Locale "ui.common.home" }}</a>
+  </div>
+</div>
+
+<div class="card" style="margin-bottom:1.25rem;">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;flex-wrap:wrap;">
+    <div>
+      <h3 style="margin:0 0 0.25rem;">{{ t .Locale "ui.guide.intro_heading" }}</h3>
+      <p style="margin:0;font-size:0.9rem;color:var(--text-muted);">{{ t .Locale "ui.guide.intro_body" }}</p>
+    </div>
+    <div id="guide-progress-badge" class="badge badge-done" style="font-size:0.85rem;padding:0.35rem 0.75rem;">0 / 9</div>
+  </div>
+  <div class="tour-progress-bar" style="margin-top:0.75rem;">
+    <div id="guide-progress-fill" class="tour-progress-fill" style="width:0%;"></div>
+  </div>
+  {{ if not .Project }}
+    <div class="alert alert-success" style="margin:0.75rem 0 0;">
+      <strong>{{ t .Locale "ui.guide.quick_start_label" }}</strong> {{ t .Locale "ui.guide.no_project_tip" }}
+      <div class="actions-row" style="margin-top:0.55rem;">
+        <form method="POST" action="/samples/bartleby/install" style="margin:0;">
+          <button type="submit" class="btn btn-primary btn-sm">📚 {{ t .Locale "ui.guide.open_bartleby" }}</button>
+        </form>
+        <form method="POST" action="/samples/kalila/install" style="margin:0;">
+          <button type="submit" class="btn btn-sm">🌙 {{ t .Locale "ui.guide.open_kalila" }}</button>
+        </form>
+        <a href="/projects/new" class="btn btn-sm">➕ {{ t .Locale "jsp.start.button.createProject" }}</a>
+      </div>
+    </div>
+  {{ end }}
+</div>
+
+<div id="guide-steps-grid" class="card-grid" style="grid-template-columns:repeat(auto-fill, minmax(310px, 1fr));">
+  {{ range $idx, $step := .Data.Steps }}
+    <div class="tutorial-step-card" data-guide-step="{{ $idx }}">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;">
+        <div style="display:flex;align-items:center;gap:0.55rem;">
+          <span class="tutorial-step-num">{{ add $idx 1 }}</span>
+          <strong style="font-size:1rem;">{{ t $.Locale $step.TitleKey }}</strong>
+        </div>
+        <label class="checkbox-row" style="font-size:0.78rem;color:var(--text-muted);">
+          <input type="checkbox" data-guide-check="{{ $idx }}"> {{ t $.Locale "ui.guide.done_chk" }}
+        </label>
+      </div>
+      <p style="margin:0;font-size:0.88rem;">{{ t $.Locale $step.BodyKey }}</p>
+      <div style="font-size:0.82rem;color:var(--text-muted);padding:0.45rem 0.65rem;background:var(--surface-alt);border-radius:6px;border:1px solid var(--border);">
+        💡 {{ t $.Locale $step.TipKey }}
+      </div>
+      <div class="actions-row" style="margin-top:auto;padding-top:0.35rem;">
+        <button type="button" class="btn btn-primary btn-sm" onclick="window.BibisgoStartTour({{ $idx }})">🚀 {{ t $.Locale "ui.guide.try_step" }}</button>
+        {{ if or (not $step.NeedsProject) $.Project }}
+          <a href="{{ $step.Path }}" class="btn btn-sm">{{ t $.Locale "ui.tour.go_here" }} →</a>
+        {{ else }}
+          <a href="/samples" class="btn btn-sm">{{ t $.Locale "ui.nav.samples" }} →</a>
+        {{ end }}
+      </div>
+    </div>
+  {{ end }}
+</div>
+{{ end }}

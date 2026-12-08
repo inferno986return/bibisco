@@ -3,24 +3,24 @@
   <div class="alert alert-error">{{ .Error }}</div>
 {{ else if .DidReplace }}
   <div class="alert alert-success">
-    Replaced <strong>{{ .ReplacedCount }}</strong> occurrence(s) of <code>{{ .Query }}</code> with <code>{{ .Replacement }}</code>.
-    {{ if gt .ReplacedCount 0 }}(Automatic pre-replace backup saved if backup directory is configured.){{ end }}
+    {{ t .Locale "ui.search.replaced_prefix" }} <strong>{{ .ReplacedCount }}</strong> {{ t .Locale "ui.search.replaced_mid" }} <code>{{ .Query }}</code> → <code>{{ .Replacement }}</code>.
+    {{ if gt .ReplacedCount 0 }}({{ t .Locale "ui.search.backup_note" }}){{ end }}
   </div>
 {{ else if .Report }}
   <div style="margin-bottom:0.85rem;font-size:0.92rem;">
-    Found <strong>{{ .Report.TotalOccurrences }}</strong> occurrence(s) across <strong>{{ len .Report.Hits }}</strong> item(s).
+    {{ t .Locale "ui.search.found_prefix" }} <strong>{{ .Report.TotalOccurrences }}</strong> {{ t .Locale "ui.search.found_mid" }} <strong>{{ len .Report.Hits }}</strong> {{ t .Locale "ui.search.found_suffix" }}.
   </div>
   {{ if eq .Report.TotalOccurrences 0 }}
-    <div class="card" style="color:var(--text-muted);">No matches found for <code>{{ .Report.Query }}</code>.</div>
+    <div class="card" style="color:var(--text-muted);">{{ t .Locale "ui.search.no_matches" }} <code>{{ .Report.Query }}</code>.</div>
   {{ end }}
   {{ range .Report.Hits }}
     <div class="search-hit">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
         <div>
           <a href="{{ .URL }}" style="font-weight:650;">{{ .Title }}</a>
-          <span class="badge badge-muted" style="margin-left:0.4rem;">{{ .Subtitle }}</span>
+          <span class="badge badge-muted" style="margin-inline-start:0.4rem;">{{ .Subtitle }}</span>
         </div>
-        <span class="badge badge-done">{{ .Count }} match(es)</span>
+        <span class="badge badge-done">{{ .Count }} {{ t $.Locale "ui.search.matches_label" }}</span>
       </div>
       {{ range .Snippets }}
         <div class="search-snippet">{{ .Before }}<mark>{{ .Match }}</mark>{{ .After }}</div>

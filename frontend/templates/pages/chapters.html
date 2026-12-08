@@ -2,11 +2,11 @@
 <div class="page-header">
   <div>
     <h2>{{ t .Locale "common_chapters" }}</h2>
-    <div class="breadcrumb">{{ len .Data.Chapters }} chapter(s) · {{ .Data.TotalWords }} words · Drag cards to reorder</div>
+    <div class="breadcrumb">{{ len .Data.Chapters }} {{ t .Locale "ui.chapters.count_label" }} · {{ .Data.TotalWords }} {{ t .Locale "ui.stats.words_short" }} · {{ t .Locale "ui.common.drag_reorder" }}</div>
   </div>
   <form method="POST" action="/chapters" class="actions-row" style="margin:0;">
-    <input type="text" name="title" placeholder="New chapter title…" style="width:230px;" required>
-    <button type="submit" class="btn btn-primary">➕ New Chapter</button>
+    <input type="text" name="title" placeholder="{{ t .Locale "ui.chapters.new_title_ph" }}" style="width:230px;" required>
+    <button type="submit" class="btn btn-primary">➕ {{ t .Locale "ui.chapters.new_btn" }}</button>
   </form>
 </div>
 
@@ -14,19 +14,19 @@
   {{ range .Data.Chapters }}
     <div class="entity-card" data-item-id="{{ .ID }}">
       <div class="entity-card-head">
-        <a href="/chapters/{{ .ID }}" class="entity-card-title">{{ .Position }}. {{ .Title }}</a>
+        <a href="/chapters/{{ .ID }}" class="entity-card-title" dir="{{ $.ProjectDir }}">{{ .Position }}. {{ .Title }}</a>
         <span class="badge {{ statusClass .Status }}">{{ statusLabel $.Locale .Status }}</span>
       </div>
       <div style="font-size:0.84rem;color:var(--text-muted);">
-        {{ len .Scenes }} scene(s) · {{ .Words }} words
+        {{ len .Scenes }} {{ t $.Locale "ui.chapters.scenes_label" }} · {{ .Words }} {{ t $.Locale "ui.stats.words_short" }}
       </div>
       <div class="entity-card-meta">
-        <span>{{ .Characters }} chars</span>
-        <a href="/chapters/{{ .ID }}" class="btn btn-sm">Open →</a>
+        <span>{{ .Characters }} {{ t $.Locale "ui.stats.chars_short" }}</span>
+        <a href="/chapters/{{ .ID }}" class="btn btn-sm">{{ t $.Locale "ui.common.open" }} →</a>
       </div>
     </div>
   {{ else }}
-    <div class="card" style="color:var(--text-muted);">No chapters yet. Create Chapter 1 above to start writing.</div>
+    <div class="card" style="color:var(--text-muted);">{{ t .Locale "ui.chapters.empty" }}</div>
   {{ end }}
 </div>
 {{ end }}

@@ -4,8 +4,8 @@
 (function () {
   'use strict';
 
-  const WORD_RE_1 = /[a-zA-Z0-9_\-'’\.,\u00c0-\u00d6\u00d8-\u00f6\u00f8-\u00ff\u0100-\u017f\u0180-\u024f\u0370-\u0373\u0376-\u0376\u037b-\u037d\u0388-\u03ff\u0400-\u04FF]+|[\u4E00-\u9FFF\u3400-\u4dbf\uf900-\ufaff\u3040-\u309f\uac00-\ud7af]+|\w+/g;
-  const WORD_RE_2 = /[a-zA-Z0-9_\u00c0-\u00d6\u00d8-\u00f6\u00f8-\u00ff\u0100-\u017f\u0180-\u024f\u0370-\u0373\u0376-\u0376\u037b-\u037d\u0388-\u03ff\u0400-\u04FF]+|[\u4E00-\u9FFF\u3400-\u4dbf\uf900-\ufaff\u3040-\u309f\uac00-\ud7af]+|\w+/g;
+  const WORD_RE_1 = /[a-zA-Z0-9_\-'’\.,\u00c0-\u00d6\u00d8-\u00f6\u00f8-\u00ff\u0100-\u017f\u0180-\u024f\u0370-\u0373\u0376-\u0376\u037b-\u037d\u0388-\u03ff\u0400-\u04FF\u05D0-\u05EA\u05F0-\u05F4\u0621-\u064A\u0660-\u0669\u0671-\u06D3\u06D5\u06EE-\u06FF\u0750-\u077F\u08A0-\u08FF\u200C\uFB50-\uFDFF\uFE70-\uFEFF]+|[\u4E00-\u9FFF\u3400-\u4dbf\uf900-\ufaff\u3040-\u309f\uac00-\ud7af]+|\w+/g;
+  const WORD_RE_2 = /[a-zA-Z0-9_\u00c0-\u00d6\u00d8-\u00f6\u00f8-\u00ff\u0100-\u017f\u0180-\u024f\u0370-\u0373\u0376-\u0376\u037b-\u037d\u0388-\u03ff\u0400-\u04FF\u05D0-\u05EA\u05F0-\u05F4\u0621-\u064A\u0660-\u0669\u0671-\u06D3\u06D5\u06EE-\u06FF\u0750-\u077F\u08A0-\u08FF\u200C\uFB50-\uFDFF\uFE70-\uFEFF]+|[\u4E00-\u9FFF\u3400-\u4dbf\uf900-\ufaff\u3040-\u309f\uac00-\ud7af]+|\w+/g;
 
   const SPECIAL_CHARS = ['«', '»', '—', '–', '“', '”', '„', '‘', '’', '‚', '′', '″', '…'];
 
@@ -34,13 +34,14 @@
       const autoSave = shell.dataset.autosave === 'true';
       const spellCheck = shell.dataset.spellcheck !== 'false';
       const projectLang = shell.dataset.lang || 'en-us';
+      const projectDir = shell.dataset.projectDir || 'ltr';
 
       const quill = new Quill(mountEl, {
         theme: 'snow',
         modules: {
           toolbar: toolbarEl || [
             ['bold', 'italic', 'underline', 'strike'],
-            [{ align: [] }],
+            [{ align: [] }, { direction: 'rtl' }],
             [{ list: 'ordered' }, { list: 'bullet' }],
             [{ background: ['#ffff00', '#00ff00', '#00ffff', '#ffa500', '#ff85fa', '#ff0000', false] }],
             ['clean']
@@ -49,9 +50,10 @@
         }
       });
 
-      // Enable native WebView spellcheck with project language
+      // Enable native WebView spellcheck with project language & text direction (LTR/RTL)
       quill.root.setAttribute('spellcheck', spellCheck ? 'true' : 'false');
       quill.root.setAttribute('lang', projectLang);
+      quill.root.setAttribute('dir', projectDir);
 
       // Load initial HTML cleanly
       if (hiddenInput && hiddenInput.value) {
@@ -76,7 +78,7 @@
 
       quill.on('text-change', function () {
         dirty = true;
-        if (dirtyEl) dirtyEl.textContent = 'Unsaved changes';
+        if (dirtyEl) dirtyEl.textContent = shell.dataset.labelUnsaved || 'Unsaved changes';
         syncToForm();
       });
 
@@ -92,7 +94,7 @@
         form.addEventListener('htmx:afterRequest', function (evt) {
           if (evt.detail.successful) {
             dirty = false;
-            if (dirtyEl) dirtyEl.textContent = 'Saved';
+            if (dirtyEl) dirtyEl.textContent = shell.dataset.labelSaved || 'Saved';
           }
         });
       }

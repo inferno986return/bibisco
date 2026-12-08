@@ -334,10 +334,13 @@ func Parse(sourcePath string) (*Preview, error) {
 						Scenes: looseScenes,
 					})
 				}
-			case "TrashFolder":
+			case "TrashFolder", "TemplateFolder":
 				continue
 			default:
 				titleLower := strings.ToLower(strings.TrimSpace(it.Title))
+				if titleLower == "template sheets" || titleLower == "templates" || titleLower == "trash" {
+					continue
+				}
 				switch {
 				case strings.Contains(titleLower, "character"):
 					preview.Characters = append(preview.Characters, collectDocs(it.Children)...)

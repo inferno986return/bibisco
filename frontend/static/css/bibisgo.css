@@ -170,7 +170,7 @@ body {
   padding: 0;
   background: var(--bg);
   color: var(--text);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Arabic", "Noto Sans Hebrew", "Vazirmatn", Tahoma, Oxygen, sans-serif;
   line-height: 1.5;
   min-height: 100vh;
 }
@@ -191,7 +191,7 @@ a:hover { text-decoration: underline; }
   color: var(--sidebar-text);
   display: flex;
   flex-direction: column;
-  border-right: 1px solid var(--border);
+  border-inline-end: 1px solid var(--border);
   position: sticky;
   top: 0;
   height: 100vh;
@@ -242,10 +242,10 @@ a:hover { text-decoration: underline; }
   color: var(--sidebar-text);
   background: transparent;
   border: none;
-  text-align: left;
+  text-align: start;
   font-size: 0.92rem;
   cursor: pointer;
-  border-left: 3px solid transparent;
+  border-inline-start: 3px solid transparent;
   transition: background 0.15s, color 0.15s;
 }
 .sidebar-nav li a:hover,
@@ -256,7 +256,7 @@ a:hover { text-decoration: underline; }
 }
 .sidebar-nav li a.active {
   background: var(--sidebar-active-bg);
-  border-left-color: var(--sidebar-active);
+  border-inline-start-color: var(--sidebar-active);
   color: var(--sidebar-active-text);
   font-weight: 600;
 }
@@ -485,7 +485,7 @@ body.editor-fullscreen .editor-shell {
 .explorer-list { list-style: none; padding: 0; margin: 0.35rem 0 0.9rem; }
 .explorer-list li button {
   width: 100%;
-  text-align: left;
+  text-align: start;
   background: transparent;
   border: none;
   padding: 0.32rem 0.45rem;
@@ -663,7 +663,7 @@ html[data-theme="dracula"] .ql-snow .ql-picker-options {
   border: none;
   color: var(--text);
   font-size: 0.86rem;
-  text-align: left;
+  text-align: start;
   cursor: pointer;
 }
 .custom-context-menu button:hover { background: var(--accent-soft); color: var(--accent); }
@@ -682,7 +682,7 @@ table.data-table {
 table.data-table th, table.data-table td {
   padding: 0.55rem 0.7rem;
   border-bottom: 1px solid var(--border);
-  text-align: left;
+  text-align: start;
   font-size: 0.86rem;
 }
 table.data-table th { background: var(--surface-alt); font-weight: 650; }
@@ -736,8 +736,8 @@ table.data-table th { background: var(--surface-alt); font-weight: 650; }
   font-size: 0.88rem;
   color: var(--text-muted);
   margin-top: 0.35rem;
-  padding-left: 0.6rem;
-  border-left: 2px solid var(--border);
+  padding-inline-start: 0.6rem;
+  border-inline-start: 2px solid var(--border);
 }
 .search-snippet mark {
   background: #ffe57f;
@@ -749,7 +749,7 @@ table.data-table th { background: var(--surface-alt); font-weight: 650; }
 /* Toast Notifications */
 .toast-root {
   position: fixed;
-  right: 1.25rem;
+  inset-inline-end: 1.25rem;
   bottom: 1.25rem;
   display: flex;
   flex-direction: column;
@@ -763,12 +763,158 @@ table.data-table th { background: var(--surface-alt); font-weight: 650; }
   border-radius: 6px;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
   font-size: 0.88rem;
-  border-left: 4px solid var(--sidebar-active);
+  border-inline-start: 4px solid var(--sidebar-active);
+}
+
+/* Support Banner */
+.support-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  padding: 0.55rem 0.95rem;
+  margin-bottom: 1.1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-inline-start: 4px solid var(--accent);
+  border-radius: 8px;
+  font-size: 0.84rem;
+  box-shadow: var(--shadow);
+}
+.support-banner.hidden { display: none; }
+.support-banner-text {
+  color: var(--text);
+  flex: 1;
+  min-width: 220px;
+}
+.support-banner-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+.support-banner-dismiss {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 0.95rem;
+  padding: 0.15rem 0.35rem;
+  border-radius: 4px;
+}
+.support-banner-dismiss:hover {
+  background: var(--surface-alt);
+  color: var(--text);
+}
+
+/* Guided Getting Started Tour Banner & Cards */
+.tour-banner {
+  background: var(--surface);
+  border: 2px solid var(--accent);
+  border-radius: 10px;
+  padding: 0.9rem 1.15rem;
+  margin-bottom: 1.15rem;
+  box-shadow: var(--shadow);
+}
+.tour-banner.hidden { display: none; }
+.tour-banner-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.45rem;
+}
+.tour-progress-bar {
+  height: 6px;
+  background: var(--surface-alt);
+  border-radius: 999px;
+  overflow: hidden;
+  margin: 0.5rem 0 0.65rem;
+}
+.tour-progress-fill {
+  height: 100%;
+  background: var(--accent);
+  transition: width 0.25s ease;
+}
+.tutorial-step-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1rem 1.15rem;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.tutorial-step-card.completed {
+  border-inline-start: 4px solid var(--done);
+}
+.tutorial-step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--btn-primary-text);
+  font-weight: 700;
+  font-size: 0.82rem;
+  flex-shrink: 0;
+}
+.tutorial-step-card.completed .tutorial-step-num {
+  background: var(--done);
+  color: var(--badge-text);
+}
+
+/* Right-to-Left (Arabic, Hebrew, Farsi) Support */
+.editor-shell[dir="rtl"] .ql-editor,
+[dir="rtl"] .project-prose {
+  direction: rtl;
+  text-align: right;
+  font-family: "Noto Naskh Arabic", "Amiri", "Vazirmatn", "Geeza Pro", "Segoe UI", Tahoma, Arial, sans-serif;
+}
+.editor-shell[dir="rtl"] .ql-editor p {
+  direction: rtl;
+  text-align: right;
+}
+.editor-shell[dir="rtl"] .ql-editor p.ql-align-center {
+  text-align: center;
+}
+.editor-shell[dir="rtl"] .ql-editor p.ql-align-left {
+  text-align: left;
+}
+.editor-shell[dir="rtl"] .ql-editor p.ql-align-justify {
+  text-align: justify;
+}
+.editor-shell[dir="rtl"].editor-indent .ql-editor p {
+  text-indent: 1.8em;
+}
+.editor-shell[dir="rtl"] .ql-editor ol,
+.editor-shell[dir="rtl"] .ql-editor ul {
+  padding-left: 0;
+  padding-right: 1.5em;
+}
+.ql-formats-end {
+  margin-inline-start: auto;
+}
+html[dir="rtl"] .ql-snow .ql-picker-label {
+  padding-right: 8px;
+  padding-left: 20px;
+}
+html[dir="rtl"] .ql-snow .ql-picker-label::before {
+  margin-right: 0;
+}
+html[dir="rtl"] .ql-snow .ql-picker:not(.ql-color-picker):not(.ql-icon-picker) svg {
+  right: auto;
+  left: 0;
 }
 
 /* Print Support */
 @media print {
-  .sidebar, .editor-topbar, .ql-toolbar, .find-bar, .editor-footer, .explorer-drawer, .page-header .actions-row {
+  .sidebar, .support-banner, .tour-banner, .editor-topbar, .ql-toolbar, .find-bar, .editor-footer, .explorer-drawer, .page-header .actions-row {
     display: none !important;
   }
   .main-content { margin: 0; padding: 0; max-width: 100%; }

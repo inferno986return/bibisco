@@ -60,8 +60,13 @@ func (s *Server) handleSearchPage(w http.ResponseWriter, r *http.Request) {
 }
 
 func (s *Server) handleRegexGuide(w http.ResponseWriter, r *http.Request) {
-	vd := s.buildViewData(r.Context(), "Regex 101 & Syntax Guide", "search", map[string]any{})
+	vd := s.buildViewData(r.Context(), "Regex 101 & Syntax Guide", "regex-guide", map[string]any{})
 	s.renderPage(w, r, "regex_guide", vd)
+}
+
+func (s *Server) currentLocale(r *http.Request) string {
+	props, _ := s.mgr.Global().GetAllProperties(r.Context())
+	return orDefault(props["locale"], "en")
 }
 
 func (s *Server) handleSearchRun(w http.ResponseWriter, r *http.Request) {
@@ -77,13 +82,14 @@ func (s *Server) handleSearchRun(w http.ResponseWriter, r *http.Request) {
 		WholeWord:     r.FormValue("whole_word") == "on" || r.FormValue("whole_word") == "true",
 	}
 	onlyScenes := r.FormValue("only_scenes") == "on" || r.FormValue("only_scenes") == "true"
+	loc := s.currentLocale(r)
 
 	report, err := service.NewSearchService(s.mgr).Search(r.Context(), opts, onlyScenes)
 	if err != nil {
-		s.renderPartial(w, "search_results", map[string]any{"Error": err.Error()})
+		s.renderPartial(w, "search_results", map[string]any{"Locale": loc, "Error": err.Error()})
 		return
 	}
-	s.renderPartial(w, "search_results", map[string]any{"Report": report})
+	s.renderPartial(w, "search_results", map[string]any{"Locale": loc, "Report": report})
 }
 
 func (s *Server) handleSearchReplace(w http.ResponseWriter, r *http.Request) {
@@ -100,14 +106,16 @@ func (s *Server) handleSearchReplace(w http.ResponseWriter, r *http.Request) {
 		WholeWord:     r.FormValue("whole_word") == "on" || r.FormValue("whole_word") == "true",
 	}
 	onlyScenes := r.FormValue("only_scenes") == "on" || r.FormValue("only_scenes") == "true"
+	loc := s.currentLocale(r)
 
 	replaced, err := service.NewSearchService(s.mgr).ReplaceAll(r.Context(), opts, onlyScenes, true)
 	if err != nil {
-		s.renderPartial(w, "search_results", map[string]any{"Error": err.Error()})
+		s.renderPartial(w, "search_results", map[string]any{"Locale": loc, "Error": err.Error()})
 		return
 	}
 	s.triggerToast(w, fmt.Sprintf("Replaced %d occurrence(s)", replaced))
 	s.renderPartial(w, "search_results", map[string]any{
+		"Locale":        loc,
 		"DidReplace":    true,
 		"ReplacedCount": replaced,
 		"Query":         opts.Query,

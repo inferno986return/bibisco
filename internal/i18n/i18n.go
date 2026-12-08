@@ -11,17 +11,43 @@ import (
 type LocaleInfo struct {
 	Code string
 	Name string
+	RTL  bool
 }
 
-// UILocales lists the 17 full UI locales supported by Bibis-go (including Esperanto).
+// IsRTL returns true if the given locale or language code uses a right-to-left script.
+func IsRTL(code string) bool {
+	loc := strings.ToLower(strings.TrimSpace(code))
+	if idx := strings.IndexAny(loc, "-_"); idx > 0 {
+		loc = loc[:idx]
+	}
+	switch loc {
+	case "ar", "he", "iw", "fa", "ur", "ps", "yi", "dv":
+		return true
+	default:
+		return false
+	}
+}
+
+// Direction returns "rtl" for right-to-left languages and "ltr" otherwise.
+func Direction(code string) string {
+	if IsRTL(code) {
+		return "rtl"
+	}
+	return "ltr"
+}
+
+// UILocales lists all full UI locales supported by Bibis-go (including Esperanto, Arabic, Hebrew, and Farsi).
 var UILocales = []LocaleInfo{
 	{Code: "en", Name: "English (UK)"},
 	{Code: "en-us", Name: "English (US)"},
+	{Code: "ar", Name: "العربية (Arabic)", RTL: true},
 	{Code: "cs", Name: "Čeština"},
 	{Code: "de", Name: "Deutsch"},
 	{Code: "eo", Name: "Esperanto"},
 	{Code: "es", Name: "Español"},
+	{Code: "fa", Name: "فارسی (Farsi)", RTL: true},
 	{Code: "fr", Name: "Français"},
+	{Code: "he", Name: "עברית (Hebrew)", RTL: true},
 	{Code: "it", Name: "Italiano"},
 	{Code: "nl", Name: "Nederlands"},
 	{Code: "pl", Name: "Polski"},
@@ -34,13 +60,14 @@ var UILocales = []LocaleInfo{
 	{Code: "uk", Name: "Українська"},
 }
 
-// ProjectLanguages lists supported novel/dictionary languages.
+// ProjectLanguages lists supported novel/dictionary languages (including RTL scripts).
 var ProjectLanguages = []LocaleInfo{
 	{Code: "en-us", Name: "English (US)"},
 	{Code: "en-gb", Name: "English (UK)"},
 	{Code: "en-ca", Name: "English (Canada)"},
 	{Code: "en-au", Name: "English (Australia)"},
 	{Code: "en-za", Name: "English (South Africa)"},
+	{Code: "ar", Name: "العربية (Arabic)", RTL: true},
 	{Code: "ca-es", Name: "Català"},
 	{Code: "cs", Name: "Čeština"},
 	{Code: "da-dk", Name: "Dansk"},
@@ -50,7 +77,9 @@ var ProjectLanguages = []LocaleInfo{
 	{Code: "es-ar", Name: "Español (Argentina)"},
 	{Code: "es-mx", Name: "Español (México)"},
 	{Code: "es-ve", Name: "Español (Venezuela)"},
+	{Code: "fa", Name: "فارسی (Farsi)", RTL: true},
 	{Code: "fr", Name: "Français"},
+	{Code: "he", Name: "עברית (Hebrew)", RTL: true},
 	{Code: "hu", Name: "Magyar"},
 	{Code: "it", Name: "Italiano"},
 	{Code: "nb-no", Name: "Norsk"},
@@ -63,6 +92,7 @@ var ProjectLanguages = []LocaleInfo{
 	{Code: "sr", Name: "Srpski"},
 	{Code: "sv", Name: "Svenska"},
 	{Code: "tr", Name: "Türkçe"},
+	{Code: "uk", Name: "Українська"},
 }
 
 // Bundle holds all loaded translation tables.

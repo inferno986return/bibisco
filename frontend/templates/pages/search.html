@@ -1,52 +1,52 @@
 {{ define "content" }}
 <div class="page-header">
   <div>
-    <h2>Project-Wide Find &amp; Replace (Regex Supported)</h2>
-    <div class="breadcrumb">Tag-safe pure-Go <strong>RE2</strong> regular expression engine — supports capture groups like <code>$1</code>, <code>$2</code>, and automatic pre-replace backups.</div>
+    <h2>{{ t .Locale "ui.search.title" }}</h2>
+    <div class="breadcrumb">{{ t .Locale "ui.search.subtitle" }}</div>
   </div>
-  <a href="/regex-guide" class="btn btn-sm">📖 Regex 101 &amp; Syntax Guide</a>
+  <a href="/regex-guide" class="btn btn-sm">📖 {{ t .Locale "ui.nav.regex_guide" }}</a>
 </div>
 
 <div class="card" style="margin-bottom:1.25rem;">
   <form id="global-search-form" hx-post="/search/run" hx-target="#search-results-panel" hx-swap="innerHTML">
     <div class="form-grid-2">
       <div class="form-group">
-        <label for="search-query">Find (Text or Regular Expression)</label>
+        <label for="search-query">{{ t .Locale "ui.search.find_label" }}</label>
         <input id="search-query" type="text" name="query" value="{{ .Data.PrefillQuery }}" placeholder="e.g. \b(Mr|Mrs)\.\s+(\w+)" required autofocus>
       </div>
       <div class="form-group">
-        <label for="search-replace">Replace With</label>
+        <label for="search-replace">{{ t .Locale "ui.search.replace_label" }}</label>
         <input id="search-replace" type="text" name="replacement" value="{{ .Data.PrefillReplace }}" placeholder="e.g. $1 $2">
       </div>
     </div>
 
     <div class="actions-row" style="margin-bottom:0.9rem;gap:1.1rem;">
-      <label class="checkbox-row"><input type="checkbox" name="is_regex" checked> Regular Expression (Regex)</label>
-      <label class="checkbox-row"><input type="checkbox" name="case_sensitive"> Case sensitive</label>
-      <label class="checkbox-row"><input type="checkbox" name="whole_word"> Whole word</label>
-      <label class="checkbox-row"><input type="checkbox" name="only_scenes" checked> Active scenes only</label>
+      <label class="checkbox-row"><input type="checkbox" name="is_regex" checked> {{ t .Locale "ui.search.opt_regex" }}</label>
+      <label class="checkbox-row"><input type="checkbox" name="case_sensitive"> {{ t .Locale "ui.search.opt_case" }}</label>
+      <label class="checkbox-row"><input type="checkbox" name="whole_word"> {{ t .Locale "ui.search.opt_whole" }}</label>
+      <label class="checkbox-row"><input type="checkbox" name="only_scenes" checked> {{ t .Locale "ui.search.opt_scenes_only" }}</label>
     </div>
 
     <div class="actions-row">
-      <button type="submit" class="btn btn-primary">🔎 Search Project</button>
+      <button type="submit" class="btn btn-primary">🔎 {{ t .Locale "ui.search.run_btn" }}</button>
       <button type="button" class="btn btn-danger"
               hx-post="/search/replace"
               hx-include="#global-search-form"
               hx-target="#search-results-panel"
               hx-swap="innerHTML"
-              hx-confirm="Replace all matches across your project? An automatic BEFORE_GLOBAL_REPLACE backup will be created first.">
-        ⚡ Replace All Matches
+              hx-confirm="{{ t .Locale "ui.search.confirm_replace" }}">
+        ⚡ {{ t .Locale "ui.search.replace_all_btn" }}
       </button>
     </div>
   </form>
 
   <details style="margin-top:0.85rem;font-size:0.84rem;color:var(--text-muted);">
-    <summary style="cursor:pointer;font-weight:600;color:var(--text);">Quick Regex Reference (Go RE2 dialect)</summary>
+    <summary style="cursor:pointer;font-weight:600;color:var(--text);">{{ t .Locale "ui.search.quick_ref" }}</summary>
     <div style="margin-top:0.5rem;line-height:1.65;">
-      <code>.</code> any char · <code>\d</code> digit · <code>\w</code> word char · <code>\s</code> space ·
-      <code>[ae]</code> either <em>a</em> or <em>e</em> · <code>?</code> optional · <code>+</code> 1+ · <code>*</code> 0+ ·
-      <code>\b</code> word boundary · <code>a|b</code> OR · <code>(...)</code> capture group → <code>$1</code>, <code>$2</code> in Replace ·
-      <a href="/regex-guide">Full Regex 101 &amp; Writer's Cookbook →</a>
+      <code>.</code> · <code>\d</code> · <code>\w</code> · <code>\s</code> ·
+      <code>[ae]</code> · <code>?</code> · <code>+</code> · <code>*</code> ·
+      <code>\b</code> · <code>a|b</code> · <code>(...)</code> → <code>$1</code>, <code>$2</code> ·
+      <a href="/regex-guide">{{ t .Locale "ui.nav.regex_guide" }} →</a>
     </div>
   </details>
 </div>

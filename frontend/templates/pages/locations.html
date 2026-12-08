@@ -2,17 +2,17 @@
 <div class="page-header">
   <div>
     <h2>{{ t .Locale "common_locations" }}</h2>
-    <div class="breadcrumb">Drag cards to reorder</div>
+    <div class="breadcrumb">{{ t .Locale "ui.common.drag_reorder" }}</div>
   </div>
 </div>
 
 <div class="card" style="margin-bottom:1.4rem;">
   <form method="POST" action="/locations" class="actions-row">
-    <input type="text" name="nation" list="nations-list" placeholder="Nation (optional)" style="width:160px;">
-    <input type="text" name="state" list="states-list" placeholder="State / Region" style="width:160px;">
-    <input type="text" name="city" list="cities-list" placeholder="City" style="width:160px;">
-    <input type="text" name="location" placeholder="Location name *" style="width:210px;" required>
-    <button type="submit" class="btn btn-primary btn-sm">➕ Add Location</button>
+    <input type="text" name="nation" list="nations-list" placeholder="{{ t .Locale "ui.locations.nation_ph" }}" style="width:160px;">
+    <input type="text" name="state" list="states-list" placeholder="{{ t .Locale "ui.locations.state_ph" }}" style="width:160px;">
+    <input type="text" name="city" list="cities-list" placeholder="{{ t .Locale "ui.locations.city_ph" }}" style="width:160px;">
+    <input type="text" name="location" placeholder="{{ t .Locale "ui.locations.name_ph" }}" style="width:210px;" required>
+    <button type="submit" class="btn btn-primary btn-sm">➕ {{ t .Locale "ui.locations.add_btn" }}</button>
   </form>
   <datalist id="nations-list">{{ range .Data.Nations }}<option value="{{ . }}">{{ end }}</datalist>
   <datalist id="states-list">{{ range .Data.States }}<option value="{{ . }}">{{ end }}</datalist>
@@ -27,18 +27,18 @@
           {{ if .ProfileImage }}
             <img class="avatar-thumb" src="/projects/{{ $.ProjectID }}/images/{{ .ProfileImage }}" alt="{{ .Location }}">
           {{ end }}
-          <a href="/locations/{{ .ID }}" class="entity-card-title">{{ .FullName }}</a>
+          <a href="/locations/{{ .ID }}" class="entity-card-title" dir="{{ $.ProjectDir }}">{{ .FullName }}</a>
         </div>
         <span class="badge {{ statusClass .Status }}">{{ statusLabel $.Locale .Status }}</span>
       </div>
-      <div style="font-size:0.84rem;color:var(--text-muted);">{{ plainExcerpt .Description 100 }}</div>
+      <div style="font-size:0.84rem;color:var(--text-muted);" dir="{{ $.ProjectDir }}">{{ plainExcerpt .Description 100 }}</div>
       <div class="entity-card-meta">
-        <span>{{ .Words }} words</span>
-        <a href="/locations/{{ .ID }}" class="btn btn-sm">Edit →</a>
+        <span>{{ .Words }} {{ t $.Locale "ui.stats.words_short" }}</span>
+        <a href="/locations/{{ .ID }}" class="btn btn-sm">{{ t $.Locale "ui.common.edit" }} →</a>
       </div>
     </div>
   {{ else }}
-    <div class="card" style="color:var(--text-muted);">No locations yet. Add one above.</div>
+    <div class="card" style="color:var(--text-muted);">{{ t .Locale "ui.locations.empty" }}</div>
   {{ end }}
 </div>
 {{ end }}

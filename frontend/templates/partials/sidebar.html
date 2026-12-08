@@ -17,7 +17,7 @@
       <li><a href="/characters" class="{{ if eq .ActiveNav "characters" }}active{{ end }}">👤 {{ t .Locale "common_characters" }}</a></li>
       <li><a href="/locations" class="{{ if eq .ActiveNav "locations" }}active{{ end }}">📍 {{ t .Locale "common_locations" }}</a></li>
       <li><a href="/analysis" class="{{ if eq .ActiveNav "analysis" }}active{{ end }}">📊 {{ title (t .Locale "jsp.menu.analysis") }}</a></li>
-      <li><a href="/search" class="{{ if eq .ActiveNav "search" }}active{{ end }}">🔎 {{ t .Locale "search_title" }} (Regex)</a></li>
+      <li><a href="/search" class="{{ if eq .ActiveNav "search" }}active{{ end }}">🔎 {{ t .Locale "ui.nav.search_regex" }}</a></li>
       <li><a href="/export" class="{{ if eq .ActiveNav "export" }}active{{ end }}">📤 {{ t .Locale "common_export" }}</a></li>
       <li class="sidebar-divider"></li>
       <li>
@@ -27,18 +27,24 @@
       </li>
     {{ else }}
       <li><a href="/start" class="{{ if eq .ActiveNav "start" }}active{{ end }}">🏠 {{ t .Locale "jsp.projects.h1" }}</a></li>
-      <li><a href="/samples" class="{{ if eq .ActiveNav "samples" }}active{{ end }}">📚 Samples Gallery</a></li>
+      <li><a href="/samples" class="{{ if eq .ActiveNav "samples" }}active{{ end }}">📚 {{ t .Locale "ui.nav.samples" }}</a></li>
       <li><a href="/projects/new">➕ {{ t .Locale "jsp.start.button.createProject" }}</a></li>
-      <li><a href="/import">📥 Import Project</a></li>
+      <li><a href="/import">📥 {{ t .Locale "ui.nav.import" }}</a></li>
     {{ end }}
     <li class="sidebar-divider"></li>
-    <li><a href="/regex-guide">📖 Regex 101 Guide</a></li>
+    <li><a href="/getting-started" class="{{ if eq .ActiveNav "getting-started" }}active{{ end }}">🧭 {{ t .Locale "ui.nav.getting_started" }}</a></li>
+    <li><a href="/regex-guide" class="{{ if eq .ActiveNav "regex-guide" }}active{{ end }}">📖 {{ t .Locale "ui.nav.regex_guide" }}</a></li>
     <li><a href="/settings" class="{{ if eq .ActiveNav "settings" }}active{{ end }}">⚙️ {{ title (t .Locale "jsp.start.button.settings") }}</a></li>
     <li><a href="/info" class="{{ if eq .ActiveNav "info" }}active{{ end }}">ℹ️ {{ title (t .Locale "jsp.menu.info") }}</a></li>
   </ul>
 
   <div class="sidebar-footer">
-    Bibis-go v{{ .AppVersion }} · GPLv3
+    <div>Bibis-go v{{ .AppVersion }} · GPLv3</div>
+    <div style="margin-top:0.35rem;display:flex;gap:0.5rem;flex-wrap:wrap;">
+      <a href="https://bibisco.com" onclick="window.BibisgoOpenExternal('https://bibisco.com');return false;" style="color:var(--sidebar-active);font-size:0.74rem;">bibisco.com</a>
+      <span>·</span>
+      <a href="https://paypal.me/HalMotley" onclick="window.BibisgoOpenExternal('https://paypal.me/HalMotley');return false;" style="color:var(--sidebar-active);font-size:0.74rem;">PayPal.me</a>
+    </div>
   </div>
 </aside>
 {{ end }}

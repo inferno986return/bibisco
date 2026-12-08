@@ -38,6 +38,8 @@ type ViewData struct {
 	PageTitle     string
 	ActiveNav     string
 	Locale        string
+	UIDir         string
+	ProjectDir    string
 	Theme         string
 	Zoom          string
 	EditorFont    string
@@ -214,6 +216,20 @@ func (s *Server) parseTemplates() error {
 		},
 		"upper": strings.ToUpper,
 		"title": capitalizeFirst,
+		"dir":   i18n.Direction,
+		"isRTL": i18n.IsRTL,
+		"archTitle": func(locale, archType string) string {
+			switch strings.ToLower(archType) {
+			case "premise":
+				return s.i18n.T(locale, "common_premise")
+			case "fabula":
+				return s.i18n.T(locale, "common_fabula")
+			case "setting":
+				return s.i18n.T(locale, "common_setting")
+			default:
+				return capitalizeFirst(archType)
+			}
+		},
 	}
 
 	// Parse shared partials
@@ -267,6 +283,7 @@ func (s *Server) registerRoutes() {
 	s.mux.HandleFunc("POST /project/meta", s.handleProjectUpdateMeta)
 	s.mux.HandleFunc("GET /settings", s.handleSettingsPage)
 	s.mux.HandleFunc("POST /settings", s.handleSettingsSave)
+	s.mux.HandleFunc("GET /getting-started", s.handleGettingStartedPage)
 	s.mux.HandleFunc("GET /info", s.handleInfoPage)
 
 	// Architecture & Strands
@@ -366,10 +383,14 @@ func (s *Server) registerRoutes() {
 
 func (s *Server) buildViewData(ctx context.Context, title, activeNav string, data any) ViewData {
 	props, _ := s.mgr.Global().GetAllProperties(ctx)
+	loc := orDefault(props["locale"], "en")
+	uiDir := i18n.Direction(loc)
 	vd := ViewData{
 		PageTitle:     title,
 		ActiveNav:     activeNav,
-		Locale:        orDefault(props["locale"], "en"),
+		Locale:        loc,
+		UIDir:         uiDir,
+		ProjectDir:    uiDir,
 		Theme:         orDefault(props["theme"], "classic"),
 		Zoom:          orDefault(props["zoomLevel"], "100"),
 		EditorFont:    orDefault(props["font"], "garamond"),
@@ -389,6 +410,7 @@ func (s *Server) buildViewData(ctx context.Context, title, activeNav string, dat
 	if ps, err := s.mgr.ActiveProject(); err == nil {
 		if meta, merr := ps.GetMeta(ctx); merr == nil {
 			vd.Project = meta
+			vd.ProjectDir = i18n.Direction(meta.Language)
 		}
 	}
 	return vd

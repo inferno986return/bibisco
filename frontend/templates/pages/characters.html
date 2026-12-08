@@ -2,11 +2,11 @@
 <div class="page-header">
   <div>
     <h2>{{ t .Locale "common_main_characters" }}</h2>
-    <div class="breadcrumb">Drag cards to reorder</div>
+    <div class="breadcrumb">{{ t .Locale "ui.common.drag_reorder" }}</div>
   </div>
   <form method="POST" action="/characters/main" class="actions-row" style="margin:0;">
-    <input type="text" name="name" placeholder="New main character…" style="width:220px;" required>
-    <button type="submit" class="btn btn-primary btn-sm">➕ Add Main Character</button>
+    <input type="text" name="name" placeholder="{{ t .Locale "ui.characters.new_main_ph" }}" style="width:220px;" required>
+    <button type="submit" class="btn btn-primary btn-sm">➕ {{ t .Locale "ui.characters.add_main" }}</button>
   </form>
 </div>
 
@@ -18,28 +18,28 @@
           {{ if .ProfileImage }}
             <img class="avatar-thumb" src="/projects/{{ $.ProjectID }}/images/{{ .ProfileImage }}" alt="{{ .Name }}">
           {{ end }}
-          <a href="/characters/main/{{ .ID }}" class="entity-card-title">{{ .Name }}</a>
+          <a href="/characters/main/{{ .ID }}" class="entity-card-title" dir="{{ $.ProjectDir }}">{{ .Name }}</a>
         </div>
         <span class="badge {{ statusClass .Status }}">{{ statusLabel $.Locale .Status }}</span>
       </div>
       <div class="entity-card-meta">
-        <span>{{ .Words }} words</span>
-        <a href="/characters/main/{{ .ID }}" class="btn btn-sm">Open →</a>
+        <span>{{ .Words }} {{ t $.Locale "ui.stats.words_short" }}</span>
+        <a href="/characters/main/{{ .ID }}" class="btn btn-sm">{{ t $.Locale "ui.common.open" }} →</a>
       </div>
     </div>
   {{ else }}
-    <div class="card" style="color:var(--text-muted);">No main characters yet.</div>
+    <div class="card" style="color:var(--text-muted);">{{ t .Locale "ui.characters.no_main" }}</div>
   {{ end }}
 </div>
 
 <div class="page-header">
   <div>
     <h2>{{ t .Locale "common_secondary_characters" }}</h2>
-    <div class="breadcrumb">Drag cards to reorder</div>
+    <div class="breadcrumb">{{ t .Locale "ui.common.drag_reorder" }}</div>
   </div>
   <form method="POST" action="/characters/secondary" class="actions-row" style="margin:0;">
-    <input type="text" name="name" placeholder="New secondary character…" style="width:220px;" required>
-    <button type="submit" class="btn btn-primary btn-sm">➕ Add Secondary Character</button>
+    <input type="text" name="name" placeholder="{{ t .Locale "ui.characters.new_sec_ph" }}" style="width:220px;" required>
+    <button type="submit" class="btn btn-primary btn-sm">➕ {{ t .Locale "ui.characters.add_sec" }}</button>
   </form>
 </div>
 
@@ -51,18 +51,18 @@
           {{ if .ProfileImage }}
             <img class="avatar-thumb" src="/projects/{{ $.ProjectID }}/images/{{ .ProfileImage }}" alt="{{ .Name }}">
           {{ end }}
-          <a href="/characters/secondary/{{ .ID }}" class="entity-card-title">{{ .Name }}</a>
+          <a href="/characters/secondary/{{ .ID }}" class="entity-card-title" dir="{{ $.ProjectDir }}">{{ .Name }}</a>
         </div>
         <span class="badge {{ statusClass .Status }}">{{ statusLabel $.Locale .Status }}</span>
       </div>
-      <div style="font-size:0.84rem;color:var(--text-muted);">{{ plainExcerpt .Description 100 }}</div>
+      <div style="font-size:0.84rem;color:var(--text-muted);" dir="{{ $.ProjectDir }}">{{ plainExcerpt .Description 100 }}</div>
       <div class="entity-card-meta">
-        <span>{{ .Words }} words</span>
-        <a href="/characters/secondary/{{ .ID }}" class="btn btn-sm">Edit →</a>
+        <span>{{ .Words }} {{ t $.Locale "ui.stats.words_short" }}</span>
+        <a href="/characters/secondary/{{ .ID }}" class="btn btn-sm">{{ t $.Locale "ui.common.edit" }} →</a>
       </div>
     </div>
   {{ else }}
-    <div class="card" style="color:var(--text-muted);">No secondary characters yet.</div>
+    <div class="card" style="color:var(--text-muted);">{{ t .Locale "ui.characters.no_sec" }}</div>
   {{ end }}
 </div>
 {{ end }}

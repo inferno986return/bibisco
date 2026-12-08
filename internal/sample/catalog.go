@@ -40,7 +40,7 @@ type rawSampleScene struct {
 	HTML  string `json:"html"`
 }
 
-// Catalog returns all 6 bundled public-domain sample projects in gallery display order.
+// Catalog returns all 7 bundled public-domain sample projects in gallery display order.
 func Catalog() []SampleInfo {
 	return []SampleInfo{
 		{
@@ -51,7 +51,17 @@ func Catalog() []SampleInfo {
 			Badge:       "Full Unabridged",
 			Stats:       "6 Chapters · 13 Scenes · ~14k words",
 			Description: "A Wall Street lawyer's placid world unravels when his pale new copyist politely replies, \"I would prefer not to.\"",
-			Highlights:  "Full story bible, character interviews, 1st-person minor POV, Revision 2 demo, and Regex search.",
+			Highlights:  "Full story bible, complete 9-section character sheets, 1st-person minor POV, Revision 2 demo, and Regex search.",
+		},
+		{
+			ID:          "kalila",
+			Title:       "كليلة ودمنة — Kalīla wa-Dimna",
+			Author:      "عبد الله بن المقفع — Ibn al-Muqaffaʿ (c. 750 CE)",
+			Category:    "Arabic Classic (RTL)",
+			Badge:       "Arabic RTL Showcase",
+			Stats:       "6 Chapters · 12 Scenes · العربية (RTL)",
+			Description: "The celebrated classical Arabic collection of political fables and wisdom tales: the Lion and the Ox, Dimna's trial, the Ringdove, the Owls and Crows, the Monkey and Tortoise, and the Ascetic and Weasel.",
+			Highlights:  "Full right-to-left Arabic prose, complete Arabic character sheets & interviews, Arabic locations, strands, and RTL editor/word-count testing.",
 		},
 		{
 			ID:          "dracula",
@@ -59,9 +69,9 @@ func Catalog() []SampleInfo {
 			Author:      "Bram Stoker (1897)",
 			Category:    "Epistolary Gothic",
 			Badge:       "Multi-POV Showcase",
-			Stats:       "5 Chapters · 10 Dated Entries",
-			Description: "Jonathan Harker, Mina Murray, and Dr. Seward's dated 1897 journals from Castle Dracula to Whitby, Carfax Abbey, and Borgo Pass.",
-			Highlights:  "Multi-POV epistolary structure, character & location matrices, and a natural pairing for the Dracula & Alucard themes.",
+			Stats:       "6 Chapters · 14 Dated Entries",
+			Description: "Jonathan Harker, Mina Murray, and Dr. Seward's dated 1897 journals from Castle Dracula to Whitby, Carfax Abbey, Varna, and Borgo Pass.",
+			Highlights:  "Complete 9-section character sheets for 4 protagonists, multi-POV epistolary structure, Revision 2 demo, and Dracula & Alucard themes.",
 		},
 		{
 			ID:          "carmilla",
@@ -71,7 +81,7 @@ func Catalog() []SampleInfo {
 			Badge:       "Full Unabridged",
 			Stats:       "17 Chapters · ~28k words",
 			Description: "Before Dracula, Le Fanu's atmospheric vampire novella set in a lonely Styrian schloss haunted by a mysterious nocturnal guest.",
-			Highlights:  "Prologue + 16 chapters with auto-tagged character & location matrices, Gothic strands, and Styrian settings.",
+			Highlights:  "Prologue + 16 chapters with complete character sheets, auto-tagged character & location matrices, and Gothic strands.",
 		},
 		{
 			ID:          "macbeth",
@@ -81,7 +91,7 @@ func Catalog() []SampleInfo {
 			Badge:       "5 Acts · 28 Scenes",
 			Stats:       "5 Acts · 28 Scenes · ~18k words",
 			Description: "The Scottish play in full five-act dramatic structure: prophecy, regicide, vaulting ambition, and unraveling conscience.",
-			Highlights:  "Showcases multi-scene chapter organization (Acts as Chapters, Scenes as Scenes) and dramatic character appearance tracking.",
+			Highlights:  "Acts as Chapters, Scenes as Scenes, complete character sheets for Macbeth, Lady Macbeth, Banquo & Macduff, and appearance tracking.",
 		},
 		{
 			ID:          "matthew",
@@ -91,7 +101,7 @@ func Catalog() []SampleInfo {
 			Badge:       "Full 28 Chapters",
 			Stats:       "28 Chapters · ~24k words",
 			Description: "Complete public-domain World English Bible text of the Gospel of Matthew with numbered verses and thematic narrative strands.",
-			Highlights:  "Demonstrates long-form 28-chapter structure, verse-level Regex search (e.g. \\b\\d+\\b), and geographic location tracking.",
+			Highlights:  "28-chapter structure, complete character profiles, verse-level Regex search (e.g. \\b\\d+\\b), and geographic location tracking.",
 		},
 		{
 			ID:          "aeneid",
@@ -101,7 +111,7 @@ func Catalog() []SampleInfo {
 			Badge:       "Full 12 Books",
 			Stats:       "12 Books · ~110k words",
 			Description: "Virgil's monumental Roman epic following Aeneas from the ashes of Troy through Carthage and the Underworld to Latium.",
-			Highlights:  "Novel-length stress test (~110,000 words) for fast SQLite performance, project-wide RE2 Regex search, and DOCX/Markdown export.",
+			Highlights:  "Novel-length stress test (~110,000 words) with complete character sheets, fast SQLite search, and DOCX/Markdown export.",
 		},
 	}
 }
@@ -111,6 +121,8 @@ func Install(ctx context.Context, mgr *service.Manager, id string) (*model.Proje
 	switch strings.ToLower(strings.TrimSpace(id)) {
 	case "bartleby":
 		return InstallBartlebySample(ctx, mgr)
+	case "kalila":
+		return installKalilaSample(ctx, mgr)
 	case "dracula":
 		return installDraculaSample(ctx, mgr)
 	case "carmilla":
@@ -150,6 +162,7 @@ func loadGzippedChapters(filename string) ([]rawSampleChapter, error) {
 type sampleBlueprint struct {
 	ProjectTitle string
 	Author       string
+	Language     string
 	Dictionary   []string
 	Premise      string
 	Fabula       string
@@ -162,11 +175,8 @@ type sampleBlueprint struct {
 		Name, Nation, State, City, Desc string
 		Keywords                        []string
 	}
-	MainChars []struct {
-		Name, LifeBefore, Conflict, Evolution, Psych string
-		Keywords                                     []string
-	}
-	SecChars []struct {
+	MainChars []mainCharSheet
+	SecChars  []struct {
 		Name, Desc string
 		Keywords   []string
 	}
@@ -177,8 +187,12 @@ type sampleBlueprint struct {
 }
 
 func installFromBlueprint(ctx context.Context, mgr *service.Manager, bp sampleBlueprint, chapters []rawSampleChapter) (*model.ProjectMeta, error) {
+	lang := bp.Language
+	if lang == "" {
+		lang = "en-us"
+	}
 	projSvc := service.NewProjectService(mgr)
-	meta, err := projSvc.Create(ctx, bp.ProjectTitle, bp.Author, "en-us")
+	meta, err := projSvc.Create(ctx, bp.ProjectTitle, bp.Author, lang)
 	if err != nil {
 		return nil, err
 	}
@@ -215,21 +229,9 @@ func installFromBlueprint(ctx context.Context, mgr *service.Manager, bp sampleBl
 	charSvc := service.NewCharacterService(mgr)
 	mainIDs := make([]int64, len(bp.MainChars))
 	for i, mc := range bp.MainChars {
-		c, err := charSvc.CreateMain(ctx, mc.Name)
+		c, err := populateMainCharacter(ctx, charSvc, mc)
 		if err == nil {
 			mainIDs[i] = c.ID
-			if mc.Psych != "" {
-				_ = charSvc.SaveMainInterviewFreeText(ctx, c.ID, "psychology", true, mc.Psych, model.StatusDone)
-			}
-			if mc.LifeBefore != "" {
-				_, _ = charSvc.SaveMainNarrativeSection(ctx, c.ID, "lifebeforestorybeginning", mc.LifeBefore, model.StatusDone)
-			}
-			if mc.Conflict != "" {
-				_, _ = charSvc.SaveMainNarrativeSection(ctx, c.ID, "conflict", mc.Conflict, model.StatusDone)
-			}
-			if mc.Evolution != "" {
-				_, _ = charSvc.SaveMainNarrativeSection(ctx, c.ID, "evolutionduringthestory", mc.Evolution, model.StatusDone)
-			}
 		}
 	}
 
@@ -251,7 +253,7 @@ func installFromBlueprint(ctx context.Context, mgr *service.Manager, bp sampleBl
 		if err != nil {
 			return nil, err
 		}
-		_, _ = chSvc.SaveReason(ctx, ch.ID, fmt.Sprintf("<p>Narrative progression for <b>%s</b>.</p>", rch.Title), model.StatusDone)
+		_, _ = chSvc.SaveReason(ctx, ch.ID, fmt.Sprintf("<p>Narrative progression, thematic development, and character arcs for <b>%s</b>.</p>", rch.Title), model.StatusDone)
 
 		for _, rsc := range rch.Scenes {
 			sc, err := sceneSvc.Create(ctx, ch.ID, rsc.Title)
@@ -363,24 +365,52 @@ func installCarmillaSample(ctx context.Context, mgr *service.Manager) (*model.Pr
 			{"Ruins & Chapel of Karnstein", "Austria", "Styria", "Karnstein", "<p>The deserted, ivy-choked medieval village and ruined chapel hiding the hidden tomb of Countess Mircalla.</p>", []string{"karnstein", "ruin", "chapel", "tomb", "grave"}},
 			{"Graz", "Austria", "Styria", "Graz", "<p>The regional capital where Baron Vordenburg resides and keeps his ancestral manuscripts.</p>", []string{"gratz", "graz", "vordenburg", "city"}},
 		},
-		MainChars: []struct {
-			Name, LifeBefore, Conflict, Evolution, Psych string
-			Keywords                                     []string
-		}{
+		MainChars: []mainCharSheet{
 			{
-				Name:       "Laura",
-				LifeBefore: "<p>Raised by her retired English father in a remote Styrian castle after her mother's early death.</p>",
-				Conflict:   "<p>Torn between fascination and growing terror toward her enigmatic guest as her own vitality drains away.</p>",
-				Evolution:  "<p>Moves from sheltered innocence to hard-won survival, forever haunted by the memory of Carmilla's footstep.</p>",
-				Psych:      "<p>Imaginative, affectionate, observant, yet deeply lonely in her forest seclusion.</p>",
+				Name: "Laura",
+				PersonalQA: map[int]string{
+					0: "<p>Laura.</p>", 1: "<p>Withheld (her English father's surname is never stated; her mother descended from the Styrian Karnsteins).</p>",
+					2: "<p>None; fondly called 'my dear child' by her father.</p>", 3: "<p>Female.</p>",
+					4: "<p>Nineteen during the central events (recounting a childhood vision from age six).</p>",
+					5: "<p>Styria, Austrian Empire.</p>", 6: "<p>A secluded feudal schloss deep in the Styrian forest.</p>",
+					7: "<p>Privately educated by resident French and Swiss governesses; fluent in English, French, and German.</p>",
+					8: "<p>Young gentlewoman and heiress managing life at her father's estate.</p>",
+					9: "<p>Wealthy enough to maintain a romantic castle and servants in Styria, though modest by London standards.</p>",
+					10: "<p>A picturesque antique schloss with timbered drawbridge, gothic turrets, and wooded grounds.</p>",
+					11: "<p>Her father owns the estate.</p>",
+					12: "<p>Healthy and spirited until Carmilla's arrival drains her into pale, languid exhaustion.</p>",
+				},
+				Physionomy: "<p>Youthful, delicate, and fair-complexioned; grows visibly paler and hollowed beneath the eyes as the nocturnal attacks progress, marked by a faint blue puncture spot just below her throat.</p>",
+				Behaviors:  "<p>Speaks with earnest candour and vivid sensory recall. Enjoys twilight walks on the schloss grounds, reading poetry, and drawing, yet becomes dreamy and reluctant to alarm her father even as dread mounts.</p>",
+				Sociology:  "<p>Deeply devoted to her widowed father and affectionate with Madame Perrodon and Mademoiselle De Lafontaine. Craves a companion her own age—making her intensely vulnerable to Carmilla's ardent intimacy.</p>",
+				Psychology: "<p>Imaginative, affectionate, observant, and deeply lonely in her forest seclusion. Torn between fascination and involuntary recoil whenever Carmilla's tenderness turns feverish.</p>",
+				Ideas:      "<p>Devout Protestant raised in a rational household; loves music, hymns, and woodland scenery, and longs for travel and society beyond her quiet valley.</p>",
+				LifeBefore: "<p>Raised by her retired English father in a remote Styrian castle after her mother's early death, forever marked by a terrifying childhood nightmare at age six of a beautiful lady who comforted and then pierced her breast.</p>",
+				Conflict:   "<p>Torn between magnetic fascination and growing terror toward her enigmatic guest as her own vitality drains away night after night.</p>",
+				Evolution:  "<p>Moves from sheltered innocence to hard-won survival, travelling in Italy afterward yet forever haunted by the imagined sound of Carmilla's light footstep at the drawing-room door.</p>",
 				Keywords:   []string{"laura", "i ", "my father", "dream"},
 			},
 			{
-				Name:       "Carmilla (Mircalla, Countess Karnstein)",
-				LifeBefore: "<p>Centuries-old Styrian noblewoman reborn in undeath under anagrammatic names (Mircalla, Millarca, Carmilla).</p>",
-				Conflict:   "<p>Driven by predatory obsession and bound by strict vampire laws—including her name's letters and her hidden tomb.</p>",
-				Evolution:  "<p>Shifts from languid, tender guest to cornered revenant unmasked by General Spielsdorf and Baron Vordenburg.</p>",
-				Psych:      "<p>Languid, fiercely passionate, secretive, and deeply averse to hymns and funeral prayers.</p>",
+				Name: "Carmilla (Mircalla, Countess Karnstein)",
+				PersonalQA: map[int]string{
+					0: "<p>Carmilla (anagram of her true name, Mircalla, and earlier alias Millarca).</p>",
+					1: "<p>Countess Karnstein.</p>", 2: "<p>Millarca (used at General Spielsdorf's home).</p>",
+					3: "<p>Female.</p>", 4: "<p>Appears eternally around nineteen; actually over 150 years old (portrait dated 1698).</p>",
+					5: "<p>Karnstein, Styria.</p>", 6: "<p>Officially a wandering noble guest; secretly rests in a blood-filled marble tomb beneath Karnstein's ruined chapel.</p>",
+					7: "<p>Aristocratic education of the 17th-century Central European nobility.</p>",
+					8: "<p>Immortal aristocratic revenant / vampire.</p>", 9: "<p>Commands ancestral jewels, an ornate coach, and loyal nocturnal attendants.</p>",
+					10: "<p>Guest chambers in aristocratic castles by night; an overgrown ruined chapel vault by day.</p>",
+					11: "<p>Ancestral domain now lies in ruins.</p>",
+					12: "<p>Supernaturally youthful and strong despite feigned daytime languor; sustained strictly by living blood.</p>",
+				},
+				Physionomy: "<p>Slender, wonderfully graceful, and hauntingly beautiful: rich dark-brown wavy hair falling past her shoulders, large dark lustrous eyes, small refined features, and strikingly sharp needle-like teeth glimpsed in moments of passion.</p>",
+				Behaviors:  "<p>Sleeps late past noon behind locked doors, takes only chocolate, walks with slow languid grace, and speaks in low, musical, fiercely possessive whispers. Recoils violently from funeral hymns and religious symbols.</p>",
+				Sociology:  "<p>Refuses to answer any question about her family, lineage, or travels. Forms intense, exclusive attachments to young noblewomen descended from or connected to her own region, isolating them from protectors.</p>",
+				Psychology: "<p>Languid, fiercely passionate, secretive, capricious, and predatory—capable of sudden icy fury when challenged, yet genuinely obsessive in her longing for Laura's complete surrender.</p>",
+				Ideas:      "<p>Despises Christian liturgy and conventional morality; speaks of death and love as an ecstatic union in which the beloved must 'die into' her life.</p>",
+				LifeBefore: "<p>Born Countess Mircalla Karnstein in late 17th-century Styria; mourned by a Moravian nobleman who hid her tomb from vampire hunters, enabling her centuries-long return under anagrammatic identities.</p>",
+				Conflict:   "<p>Driven by predatory obsession while bound by strict supernatural laws—compelled to use anagrams of her true name, sleep in her grave, and hide her past from suspicion.</p>",
+				Evolution:  "<p>Shifts from languid, tender guest to cornered revenant unmasked by General Spielsdorf and Baron Vordenburg in the ruined chapel of Karnstein.</p>",
 				Keywords:   []string{"carmilla", "mircalla", "millarca"},
 			},
 		},
@@ -388,10 +418,10 @@ func installCarmillaSample(ctx context.Context, mgr *service.Manager) (*model.Pr
 			Name, Desc string
 			Keywords   []string
 		}{
-			{"Laura's Father", "<p>Kind-hearted retired Austrian service widower, initially skeptical of supernatural explanations.</p>", []string{"father", "papa"}},
-			{"General Spielsdorf", "<p>Grief-stricken family friend whose ward Bertha Rheinfeldt fell victim to 'Millarca'.</p>", []string{"general", "spielsdorf", "bertha"}},
-			{"Madame Perrodon & Mademoiselle De Lafontaine", "<p>Laura's affectionate French and Swiss governesses at the schloss.</p>", []string{"perrodon", "lafontaine", "madame"}},
-			{"Baron Vordenburg", "<p>Descendant of the Moravian nobleman who hid Mircalla's grave; authority on vampire lore.</p>", []string{"vordenburg", "baron"}},
+			{"Laura's Father", "<p>Kind-hearted retired Austrian-service Englishman and widower; fiercely protective yet initially rationalist and skeptical of supernatural explanations until General Spielsdorf's testimony.</p>", []string{"father", "papa"}},
+			{"General Spielsdorf", "<p>Grief-stricken retired imperial officer and family friend whose beloved ward Bertha Rheinfeldt fell victim to 'Millarca'; leads the expedition to Karnstein.</p>", []string{"general", "spielsdorf", "bertha"}},
+			{"Madame Perrodon & Mademoiselle De Lafontaine", "<p>Laura's affectionate French and Swiss governesses at the schloss, who first notice Carmilla's strange locked-room absences and Laura's failing health.</p>", []string{"perrodon", "lafontaine", "madame"}},
+			{"Baron Vordenburg", "<p>Scholarly descendant of the Moravian nobleman who loved Mircalla and concealed her grave; supplies the decisive historical key to locating her tomb.</p>", []string{"vordenburg", "baron"}},
 		},
 		DefaultPOV:     "1stOnMajor",
 		DefaultPOVChar: 0,
@@ -431,40 +461,91 @@ func installMacbethSample(ctx context.Context, mgr *service.Manager) (*model.Pro
 			{"Dunsinane Castle & Birnam Wood", "Scotland", "Perthshire", "Dunsinane", "<p>Macbeth's final stronghold as Malcolm's army advances behind boughs cut from Birnam Wood.</p>", []string{"dunsinane", "birnam", "country near"}},
 			{"England (King Edward's Court)", "England", "", "London", "<p>Sanctuary where Malcolm tests Macduff's loyalty and raises an army.</p>", []string{"england"}},
 		},
-		MainChars: []struct {
-			Name, LifeBefore, Conflict, Evolution, Psych string
-			Keywords                                     []string
-		}{
+		MainChars: []mainCharSheet{
 			{
-				Name:       "Macbeth",
-				LifeBefore: "<p>Celebrated Scottish general and Thane of Glamis, praised by King Duncan for valor against Norway and rebels.</p>",
-				Conflict:   "<p>Torn between moral horror at regicide and intoxicating ambition fanned by prophecy.</p>",
-				Evolution:  "<p>Hardens from hesitant conspirator into a blood-soaked, nihilistic tyrant ('a tale told by an idiot').</p>",
-				Psych:      "<p>Fiercely imaginative, courageous in war, yet tormented by visions and desperate for certainty.</p>",
+				Name: "Macbeth",
+				PersonalQA: map[int]string{
+					0: "<p>Macbeth.</p>", 1: "<p>Son of Sinel (Scottish noble house of Glamis).</p>",
+					2: "<p>'Bellona's bridegroom' (by admiring soldiers); later 'the tyrant' and 'hell-hound'.</p>",
+					3: "<p>Male.</p>", 4: "<p>Prime middle age (late 30s to early 40s), seasoned commander.</p>",
+					5: "<p>Scotland.</p>", 6: "<p>Inverness Castle, then the Royal Palace at Forres, and finally Dunsinane Castle.</p>",
+					7: "<p>Noble martial training in warfare, court etiquette, and statecraft.</p>",
+					8: "<p>Thane of Glamis, Thane of Cawdor, General of Scotland, and usurping King of Scotland.</p>",
+					9: "<p>Great aristocratic wealth and royal revenues.</p>",
+					10: "<p>Fortified medieval Scottish stone castles.</p>", 11: "<p>Holds estates by feudal grant and later seizes the crown.</p>",
+					12: "<p>Physically formidable warrior, progressively ravaged by insomnia, hallucinations, and dread.</p>",
+				},
+				Physionomy: "<p>Commanding, battle-hardened soldier with a scarred warrior's frame; as king, grows gaunt, hollow-eyed from sleeplessness, and tense with perpetual vigilance.</p>",
+				Behaviors:  "<p>Speaks in dense, startlingly poetic imagery—even in terror. Starts violently at shadows, addresses invisible daggers and ghosts at state feasts, and shifts from courtly deference to barking tyrannical commands.</p>",
+				Sociology:  "<p>Starts deeply bonded to Lady Macbeth ('my dearest partner of greatness') and respected by Banquo and Duncan; steadily isolates himself through murder until only paid spies and terrified servants remain.</p>",
+				Psychology: "<p>Fiercely imaginative, courageous in war, yet tormented by visions and desperate for absolute certainty. His conscience is acutely alive—which makes his plunge into blood all the more harrowing.</p>",
+				Ideas:      "<p>Haunted by moral law and the afterlife ('we'd jump the life to come'), yet seduced by fatalistic prophecy until he concludes life is 'a tale told by an idiot, signifying nothing'.</p>",
+				LifeBefore: "<p>Celebrated Scottish general and Thane of Glamis, praised by King Duncan for supreme valor against Norwegian invaders and the rebel Macdonwald.</p>",
+				Conflict:   "<p>Torn between moral horror at regicide and intoxicating ambition fanned by prophecy and his wife's challenge to his manhood.</p>",
+				Evolution:  "<p>Hardens from hesitant conspirator into a blood-soaked, numb, nihilistic tyrant who fights with cornered animal courage when Birnam Wood moves to Dunsinane.</p>",
 				Keywords:   []string{"macbeth"},
 			},
 			{
-				Name:       "Lady Macbeth",
-				LifeBefore: "<p>Macbeth's devoted, fiercely ambitious partner at Inverness Castle.</p>",
-				Conflict:   "<p>Forces herself to suppress remorse in order to steel her husband, only for repressed guilt to fracture her mind.</p>",
-				Evolution:  "<p>Transforms from iron-willed architect of Duncan's murder into a shattered sleepwalker crying 'Out, damned spot!'</p>",
-				Psych:      "<p>Sharp, decisive, persuasive in crisis—yet ultimately crushed by isolation and conscience.</p>",
+				Name: "Lady Macbeth",
+				PersonalQA: map[int]string{
+					0: "<p>Lady Macbeth (historically Gruoch; unnamed in the play).</p>", 1: "<p>Macbeth (by marriage).</p>",
+					2: "<p>'My dearest partner of greatness'; later condemned by Malcolm as Macbeth's 'fiend-like queen'.</p>",
+					3: "<p>Female.</p>", 4: "<p>30s.</p>", 5: "<p>Scotland.</p>",
+					6: "<p>Inverness Castle, then Forres and Dunsinane.</p>",
+					7: "<p>High noble upbringing; razor-sharp rhetorical command.</p>",
+					8: "<p>Chatelaine of Inverness and later Queen of Scotland.</p>",
+					9: "<p>Noble and royal wealth.</p>", 10: "<p>Stone castles of Inverness, Forres, and Dunsinane.</p>",
+					11: "<p>Co-holder of Macbeth's estates and crown.</p>",
+					12: "<p>Initially steely and composed; breaks down into chronic somnambulism, mental collapse, and apparent suicide.</p>",
+				},
+				Physionomy: "<p>Regal, poised, and intense in Act I; by Act V, pale, candle-lit, hollow-cheeked, with eyes open yet 'their sense is shut' as she wanders the dark corridors.</p>",
+				Behaviors:  "<p>Masterful hostess who masks murderous intent behind radiant hospitality. In private, challenges Macbeth with sharp, rhythmic rhetoric; in madness, obsessively scrubs imaginary blood from her hands while whispering fragments of the murders.</p>",
+				Sociology:  "<p>Initially Macbeth's closest confidante and strategist; once crowned, Macbeth shuts her out of his new murder plots (Banquo, Lady Macduff), leaving her tragically alone.</p>",
+				Psychology: "<p>Sharp, decisive, persuasive in crisis—invokes dark spirits to 'unsex' herself and suppress remorse, proving that her humanity was never truly absent, only dangerously repressed.</p>",
+				Ideas:      "<p>Initially pragmatic and sceptical of superstition ('a little water clears us of this deed'), before guilt shatters her illusion that the past can be undone.</p>",
+				LifeBefore: "<p>Macbeth's devoted, fiercely ambitious partner at Inverness Castle; hints at having once nursed a child who died young.</p>",
+				Conflict:   "<p>Forces herself to suppress compassion to steel her husband, only for repressed guilt and marital estrangement to fracture her sanity.</p>",
+				Evolution:  "<p>Transforms from iron-willed architect of Duncan's murder into a shattered sleepwalker crying 'Out, damned spot!' and dying unseen behind Dunsinane's walls.</p>",
 				Keywords:   []string{"lady macbeth"},
 			},
 			{
-				Name:       "Banquo",
-				LifeBefore: "<p>Macbeth's noble fellow general, promised by the witches to be the father of kings.</p>",
-				Conflict:   "<p>Suspects Macbeth played 'most foully' for the crown while keeping his own honor intact.</p>",
-				Evolution:  "<p>Murdered by Macbeth's assassins, yet returns as an accusing ghost at the royal feast.</p>",
-				Psych:      "<p>Wise, cautious, skeptical of 'the instruments of darkness'.</p>",
+				Name: "Banquo",
+				PersonalQA: map[int]string{
+					0: "<p>Banquo.</p>", 1: "<p>Thane of Lochaber (noble Scottish house).</p>",
+					2: "<p>Father to a line of kings (by prophecy).</p>", 3: "<p>Male.</p>",
+					4: "<p>Late 30s to 40s.</p>", 5: "<p>Scotland.</p>", 6: "<p>Scottish estates and royal court at Forres.</p>",
+					7: "<p>Noble military and court education.</p>", 8: "<p>Scottish General and royal councillor.</p>",
+					9: "<p>Wealthy Scottish thane.</p>", 10: "<p>Feudal Scottish stronghold.</p>", 11: "<p>Owns ancestral estates.</p>",
+					12: "<p>Vigorous, battle-tested warrior until ambushed by Macbeth's hired murderers.</p>",
+				},
+				Physionomy: "<p>Stalwart, dignified soldier; returns at the royal banquet as a silent, blood-matted apparition with 'twenty trenched gashes on his head'.</p>",
+				Behaviors:  "<p>Measured, watchful, and courteous; prays for protection from 'cursed thoughts' in sleep and rides faithfully with his young son Fleance.</p>",
+				Sociology:  "<p>Macbeth's loyal comrade-in-arms turned wary foil; devoted father to Fleance whose final cry ('Fly, good Fleance, fly!') secures his lineage.</p>",
+				Psychology: "<p>Wise, cautious, morally grounded, and sceptical of 'the instruments of darkness'—tempted by the prophecy yet refusing to compromise his honour.</p>",
+				Ideas:      "<p>Believes integrity and 'bosom franchised and allegiance clear' outweigh any stolen crown.</p>",
+				LifeBefore: "<p>Macbeth's noble fellow general, fighting side by side against the Norwegian army and praised equally by King Duncan.</p>",
+				Conflict:   "<p>Suspects Macbeth played 'most foully' for the crown while balancing cautious survival with unstained honour.</p>",
+				Evolution:  "<p>Murdered by Macbeth's assassins, yet returns as an accusing ghost at the royal feast and as a spectral mirror of eight future kings.</p>",
 				Keywords:   []string{"banquo"},
 			},
 			{
-				Name:       "Macduff",
-				LifeBefore: "<p>Loyal Thane of Fife who discovers Duncan's body and refuses to attend Macbeth's coronation.</p>",
-				Conflict:   "<p>Flees to England for Scotland's sake, paying the devastating price of his family's murder.</p>",
-				Evolution:  "<p>Channels grief into righteous resolve, slaying Macbeth and hailing Malcolm as rightful king.</p>",
-				Psych:      "<p>Steadfast, candid, deeply feeling ('I must also feel it as a man').</p>",
+				Name: "Macduff",
+				PersonalQA: map[int]string{
+					0: "<p>Macduff.</p>", 1: "<p>Thane of Fife.</p>", 2: "<p>'Not of woman born' (delivered by Caesarean section).</p>",
+					3: "<p>Male.</p>", 4: "<p>30s.</p>", 5: "<p>Fife, Scotland.</p>",
+					6: "<p>Castle of Fife (briefly exiled in England during Macbeth's reign).</p>",
+					7: "<p>Noble martial and political upbringing.</p>", 8: "<p>Thane of Fife and liberator of Scotland.</p>",
+					9: "<p>Prosperous Scottish nobleman.</p>", 10: "<p>Fife Castle.</p>", 11: "<p>Hereditary Thane of Fife.</p>",
+					12: "<p>Strong, resilient swordsman steeled by grief.</p>",
+				},
+				Physionomy: "<p>Broad-shouldered, resolute Highland nobleman whose face openly shows shock, grief, and righteous anger.</p>",
+				Behaviors:  "<p>Direct, uncalculating, and deeply human—refuses hollow court flattery, skips Macbeth's coronation, and pulls his hat over his brows when learning of his family's slaughter.</p>",
+				Sociology:  "<p>Devoted husband to Lady Macduff and father to their children; loyal patriot who rallies Prince Malcolm and English allies to save Scotland.</p>",
+				Psychology: "<p>Steadfast, candid, and deeply feeling ('I must also feel it as a man'), offering a moral counterweight to Macbeth's hollow notion of manhood.</p>",
+				Ideas:      "<p>Places Scotland's justice and lawful kingship above personal comfort, yet learns the agonising cost of leaving loved ones unguarded.</p>",
+				LifeBefore: "<p>Loyal Thane of Fife who wakes Inverness Castle the morning after the regicide and discovers King Duncan's murdered body.</p>",
+				Conflict:   "<p>Flees to England for Scotland's sake, paying the devastating price of his wife and children's murder by Macbeth's raiders.</p>",
+				Evolution:  "<p>Channels devastating grief into focused righteous resolve, slaying Macbeth at Dunsinane and hailing Malcolm as rightful King of Scotland.</p>",
 				Keywords:   []string{"macduff"},
 			},
 		},
@@ -472,10 +553,10 @@ func installMacbethSample(ctx context.Context, mgr *service.Manager) (*model.Pro
 			Name, Desc string
 			Keywords   []string
 		}{
-			{"King Duncan", "<p>Gracious, trusting King of Scotland whose murder plunges the realm into darkness.</p>", []string{"duncan"}},
-			{"Malcolm", "<p>Duncan's elder son and rightful heir, who tests Macduff's integrity in England and leads the liberation of Scotland.</p>", []string{"malcolm"}},
-			{"The Three Witches", "<p>The Weird Sisters whose double-edged prophecies catalyze Macbeth's fall.</p>", []string{"witch", "weird"}},
-			{"Lennox & Ross", "<p>Scottish thanes witnessing the kingdom's descent under Macbeth's tyranny.</p>", []string{"lennox", "ross"}},
+			{"King Duncan", "<p>Gracious, trusting King of Scotland whose generosity and gentleness make his midnight murder at Inverness all the more horrific.</p>", []string{"duncan"}},
+			{"Malcolm", "<p>Duncan's elder son and rightful heir, who flees to England, shrewdly tests Macduff's integrity, and leads the liberation army camouflaged with Birnam boughs.</p>", []string{"malcolm"}},
+			{"The Three Witches", "<p>The Weird Sisters of the heath whose double-edged prophecies and cauldron apparitions catalyze Macbeth's rise and ruin.</p>", []string{"witch", "weird"}},
+			{"Lennox & Ross", "<p>Scottish thanes serving as keen eyewitnesses and ironic chorus to the kingdom's descent under Macbeth's tyranny.</p>", []string{"lennox", "ross"}},
 		},
 		DefaultPOV:     "3rdObjective",
 		DefaultPOVChar: -1,
@@ -512,32 +593,74 @@ func installMatthewSample(ctx context.Context, mgr *service.Manager) (*model.Pro
 			{"Bethlehem & Nazareth", "Judea", "", "Bethlehem", "<p>Birthplace in Judea and childhood home in Galilee.</p>", []string{"bethlehem", "nazareth", "egypt", "herod"}},
 			{"Wilderness & Jordan River", "Judea", "", "Jordan", "<p>Site of John's baptism and the forty days of temptation.</p>", []string{"jordan", "wilderness", "bapt"}},
 		},
-		MainChars: []struct {
-			Name, LifeBefore, Conflict, Evolution, Psych string
-			Keywords                                     []string
-		}{
+		MainChars: []mainCharSheet{
 			{
-				Name:       "Jesus of Nazareth",
-				LifeBefore: "<p>Born in Bethlehem of the line of David; raised in Nazareth after the flight into Egypt.</p>",
-				Conflict:   "<p>Proclaims the Kingdom of Heaven while confronting hypocrisy, suffering, and the cross.</p>",
-				Evolution:  "<p>From Galilean teacher and healer to crucified Messiah and risen Lord commissioning the disciples.</p>",
-				Psych:      "<p>Compassionate toward the outcast, authoritative in teaching, resolute in obedience.</p>",
+				Name: "Jesus of Nazareth",
+				PersonalQA: map[int]string{
+					0: "<p>Jesus (Yeshua).</p>", 1: "<p>Of Nazareth; son of Joseph, descendant of David and Abraham.</p>",
+					2: "<p>Immanuel ('God with us'), the Christ (Messiah), Son of Man, Rabbi.</p>",
+					3: "<p>Male.</p>", 4: "<p>Early thirties during his public ministry.</p>",
+					5: "<p>Bethlehem of Judea.</p>", 6: "<p>Raised in Nazareth; bases his ministry in Capernaum by the Sea of Galilee, travelling across Galilee and Judea.</p>",
+					7: "<p>Deep mastery of the Hebrew Scriptures (Torah, Prophets, and Psalms).</p>",
+					8: "<p>Carpenter's son, itinerant teacher, healer, and proclaimed Messiah.</p>",
+					9: "<p>Lives simply without personal property ('the Son of Man has nowhere to lay his head').</p>",
+					10: "<p>Travels on foot across towns, synagogues, hillsides, and fishing boats.</p>",
+					11: "<p>Neither owns nor rents; welcomed into homes of disciples and hosts.</p>",
+					12: "<p>Endures forty days of fasting, ceaseless crowds, and the Passion before the Resurrection.</p>",
+				},
+				Physionomy: "<p>Never described physically in the text, focusing attention wholly on his voice, touch of healing, quiet authority, and luminous transfiguration on the high mountain.</p>",
+				Behaviors:  "<p>Teaches crowds from hillsides and boats using vivid everyday parables—sowers, fishermen, vineyards, lost sheep. Withdraws to lonely hills to pray, welcomes children and outcasts, and speaks directly and fearlessly to authorities.</p>",
+				Sociology:  "<p>Gathers an unlikely circle of twelve disciples—fishermen, a tax collector, and zealots—while eating with sinners and debating Scribes, Pharisees, and Sadducees.</p>",
+				Psychology: "<p>Deeply compassionate toward the weary and marginalized, unflinching against hypocrisy, serene in storm and trial, and steadfast in obedience even in the anguish of Gethsemane.</p>",
+				Ideas:      "<p>Proclaims the Kingdom of Heaven: mercy over ritual display, love of neighbour and enemy, fulfilment of the Law and Prophets, and servant leadership.</p>",
+				LifeBefore: "<p>Born in Bethlehem of the line of David; carried by Joseph and Mary into Egypt to escape Herod's decree, then raised in Nazareth before baptism in the Jordan.</p>",
+				Conflict:   "<p>Proclaims a Kingdom of mercy and justice while confronting entrenched religious hypocrisy, misunderstanding even among his own disciples, and the cross in Jerusalem.</p>",
+				Evolution:  "<p>Moves from Galilean teacher and healer through Transfiguration, Passion, and Crucifixion to the risen Lord commissioning his disciples to all nations.</p>",
 				Keywords:   []string{"jesus"},
 			},
 			{
-				Name:       "Simon Peter",
-				LifeBefore: "<p>Galilean fisherman called alongside his brother Andrew by the Sea of Galilee.</p>",
-				Conflict:   "<p>Bold in confession yet tested by fear when walking on water and in the high priest's courtyard.</p>",
-				Evolution:  "<p>Grows from impulsive fisherman into the foremost spokesman of the Twelve.</p>",
-				Psych:      "<p>Passionate, outspoken, deeply devoted, learning humility through failure.</p>",
+				Name: "Simon Peter",
+				PersonalQA: map[int]string{
+					0: "<p>Simon.</p>", 1: "<p>Bar-Jonah (son of Jonah).</p>",
+					2: "<p>Peter (Petros / Cephas, meaning 'Rock').</p>", 3: "<p>Male.</p>",
+					4: "<p>Adult fisherman (late 20s to 30s).</p>", 5: "<p>Galilee (fishing villages along the Sea of Galilee).</p>",
+					6: "<p>Capernaum, where Jesus heals his mother-in-law.</p>",
+					7: "<p>Practical trade education; unlettered compared to Jerusalem scribes.</p>",
+					8: "<p>Commercial fisherman turned chief apostle and spokesman of the Twelve.</p>",
+					9: "<p>Modest working-class tradesman sharing nets and boats with Andrew, James, and John.</p>",
+					10: "<p>A stone family house in lakeside Capernaum.</p>", 11: "<p>Family household.</p>",
+					12: "<p>Hardy, weather-toughened fisherman.</p>",
+				},
+				Physionomy: "<p>Sturdy, sun-weathered Galilean fisherman accustomed to hauling heavy nets and rowing through sudden lake squalls.</p>",
+				Behaviors:  "<p>Impulsive, outspoken, and first to step forward—leaping onto the stormy water, declaring Jesus the Messiah, protesting talk of the cross, and weeping bitterly in the courtyard after his denial.</p>",
+				Sociology:  "<p>Brother of Andrew; fishing partner of James and John; married (his mother-in-law lives in Capernaum); natural spokesperson for the Twelve.</p>",
+				Psychology: "<p>Passionate, loyal, quick to promise and quick to fear under pressure—learning deep humility through failure and forgiveness.</p>",
+				Ideas:      "<p>Initially expects a triumphant earthly Messiah, gradually grasping the harder way of forgiveness ('seventy times seven') and self-sacrifice.</p>",
+				LifeBefore: "<p>Galilean fisherman casting nets alongside his brother Andrew by the Sea of Galilee when Jesus calls them to become 'fishers of men'.</p>",
+				Conflict:   "<p>Bold in confession ('You are the Christ') yet tested by doubt on the waves and terror in the high priest's courtyard where he denies Jesus three times.</p>",
+				Evolution:  "<p>Grows from impulsive fisherman into the humbled, steadfast witness called to gather with the Eleven on the mountain in Galilee.</p>",
 				Keywords:   []string{"peter", "simon"},
 			},
 			{
-				Name:       "John the Baptist",
-				LifeBefore: "<p>Prophetic voice in the Judean wilderness clad in camel's hair.</p>",
-				Conflict:   "<p>Challenges Herod and religious leaders while preparing the way for the Messiah.</p>",
-				Evolution:  "<p>Baptizes Jesus in the Jordan and bears faithful witness even from prison.</p>",
-				Psych:      "<p>Austere, fearless, unwavering in calling for repentance.</p>",
+				Name: "John the Baptist",
+				PersonalQA: map[int]string{
+					0: "<p>John.</p>", 1: "<p>Son of Zechariah (prophetic ascetic).</p>",
+					2: "<p>The Baptist / The Baptizer.</p>", 3: "<p>Male.</p>",
+					4: "<p>Early thirties.</p>", 5: "<p>Judea.</p>",
+					6: "<p>The wilderness of Judea along the Jordan River; later imprisoned in Herod's fortress.</p>",
+					7: "<p>Steeped in prophetic scripture and wilderness asceticism.</p>",
+					8: "<p>Prophet and forerunner proclaiming repentance and baptism.</p>",
+					9: "<p>Voluntarily poor ascetic.</p>", 10: "<p>Open wilderness camps; later a dungeon cell.</p>",
+					11: "<p>Owns nothing.</p>", 12: "<p>Austere and hardy until executed by Herod Antipas.</p>",
+				},
+				Physionomy: "<p>Lean, sun-burned wilderness prophet dressed in coarse camel's hair cinched with a leather belt.</p>",
+				Behaviors:  "<p>Eats locusts and wild honey, baptizes crowds in the Jordan River, and delivers thunderous calls to repentance without flinching before Pharisees or royalty.</p>",
+				Sociology:  "<p>Surrounded by devoted disciples and huge crowds from Jerusalem and Judea; openly rebukes Herod Antipas for his unlawful marriage to Herodias.</p>",
+				Psychology: "<p>Austere, fearless, humble before Jesus ('I need to be baptized by you'), yet honest enough to send messengers from prison asking for reassurance.</p>",
+				Ideas:      "<p>Insists that true repentance must bear concrete fruit of justice and humility, preparing the highway for the coming Kingdom.</p>",
+				LifeBefore: "<p>Emerges from the Judean wilderness in the spirit of Elijah to prepare the way of the Lord.</p>",
+				Conflict:   "<p>Challenges corrupt religious leaders and King Herod's court, leading to his arrest and eventual martyrdom.</p>",
+				Evolution:  "<p>Baptizes Jesus in the Jordan, witnesses the descending Spirit, and bears faithful testimony even from Herod's prison cell.</p>",
 				Keywords:   []string{"john"},
 			},
 		},
@@ -545,9 +668,9 @@ func installMatthewSample(ctx context.Context, mgr *service.Manager) (*model.Pro
 			Name, Desc string
 			Keywords   []string
 		}{
-			{"Mary & Joseph", "<p>Parents of Jesus in the Nativity narrative and flight to Egypt.</p>", []string{"mary", "joseph"}},
-			{"The Twelve Disciples", "<p>The inner circle called to learn, heal, and carry the message to all nations.</p>", []string{"disciples", "twelve", "judas", "thomas", "james"}},
-			{"Pontius Pilate", "<p>Roman governor of Judea presiding over the trial of Jesus.</p>", []string{"pilate"}},
+			{"Mary & Joseph", "<p>Faithful parents of Jesus in the Nativity narrative, guided by angelic dreams through Bethlehem, the flight into Egypt, and the return to Nazareth.</p>", []string{"mary", "joseph"}},
+			{"The Twelve Disciples", "<p>The inner circle—including Andrew, James, John, Matthew the tax collector, Thomas, and Judas Iscariot—called to learn, heal, and carry the message to all nations.</p>", []string{"disciples", "twelve", "judas", "thomas", "james"}},
+			{"Pontius Pilate", "<p>Roman governor of Judea presiding over the trial of Jesus, symbolically washing his hands as he yields to the crowd's demand.</p>", []string{"pilate"}},
 		},
 		DefaultPOV:     "3rdOmniscient",
 		DefaultPOVChar: -1,
@@ -584,32 +707,74 @@ func installAeneidSample(ctx context.Context, mgr *service.Manager) (*model.Proj
 			{"The Underworld (Cumae & Elysium)", "Italy", "Campania", "Cumae", "<p>The Sibyl's cave, the River Styx, Tartarus, and the Elysian Fields where Anchises reveals Rome's future heroes.</p>", []string{"sibyl", "styx", "elys", "underworld", "shades", "tartarus"}},
 			{"Latium & the Tiber", "Italy", "Lazio", "Latium", "<p>King Latinus' realm and the battleground of the Trojan-Rutulian war.</p>", []string{"latium", "tiber", "latinus", "turnus", "evander", "laurent"}},
 		},
-		MainChars: []struct {
-			Name, LifeBefore, Conflict, Evolution, Psych string
-			Keywords                                     []string
-		}{
+		MainChars: []mainCharSheet{
 			{
-				Name:       "Aeneas",
-				LifeBefore: "<p>Trojan prince, son of Anchises and the goddess Venus, survivor of Troy's ten-year siege.</p>",
-				Conflict:   "<p>Must repeatedly sacrifice personal happiness—especially his love for Dido—to fulfill a heavy civic and divine destiny.</p>",
-				Evolution:  "<p>Matures from grieving exile into a resolute commander and founder-hero, tested to his moral limit in the final duel with Turnus.</p>",
-				Psych:      "<p>Marked by <i>pietas</i>—reverence, endurance, and deep compassion weighed down by destiny.</p>",
+				Name: "Aeneas",
+				PersonalQA: map[int]string{
+					0: "<p>Aeneas.</p>", 1: "<p>Royal Trojan line of Dardanus (son of Anchises and the goddess Venus).</p>",
+					2: "<p>'Pious Aeneas' (Pius Aeneas), Trojan Chief.</p>", 3: "<p>Male.</p>",
+					4: "<p>Mature prime of manhood (mid-30s) following the ten-year Trojan War.</p>",
+					5: "<p>Troy (Mount Ida / Ilium).</p>", 6: "<p>Exiled wanderer at sea, briefly guest in Carthage, finally founder in Latium.</p>",
+					7: "<p>Princely training in arms, seamanship, sacred rites, and governance.</p>",
+					8: "<p>Trojan prince, fleet commander, and destined founder of the Roman lineage.</p>",
+					9: "<p>Carries the rescued household gods (Penates) and royal treasures of Troy.</p>",
+					10: "<p>Warships, coastal camps, and eventually a fortified settlement on the Tiber.</p>",
+					11: "<p>Stateless exile forging a new homeland promised by prophecy.</p>",
+					12: "<p>Heroic strength and endurance; wounded by a stray arrow in Book XII and miraculously healed by Venus.</p>",
+				},
+				Physionomy: "<p>Tall, godlike bearing illuminated by his mother Venus' radiance; broad-shouldered warrior clad in Vulcan's prophetic bronze shield engraved with Rome's future history.</p>",
+				Behaviors:  "<p>Hides private anguish behind steady encouragement for his exhausted crew ('put on a cheerful face, though sick at heart'). Performs every sacred sacrifice meticulously and fights with formidable skill.</p>",
+				Sociology:  "<p>Devoted son to Anchises (carrying him out of burning Troy), protective father to Ascanius, grieving widower of Creusa, tragic lover of Dido, and sworn protector of young Pallas.</p>",
+				Psychology: "<p>Defined by <i>pietas</i>—reverence toward gods, family, and destiny—yet weighed down by deep melancholy and the human sorrow of empire (<i>sunt lacrimae rerum</i>).</p>",
+				Ideas:      "<p>Subordinates personal desire to fate and civic duty, though his final surge of rage upon seeing Pallas' belt on Turnus exposes the fierce human cost of war.</p>",
+				LifeBefore: "<p>Trojan prince, son of Anchises and the goddess Venus, survivor of Troy's ten-year siege who lost his wife Creusa during the escape from the burning city.</p>",
+				Conflict:   "<p>Must repeatedly sacrifice personal happiness—especially his love for Queen Dido—to fulfill a heavy civic and divine destiny in Italy.</p>",
+				Evolution:  "<p>Matures from grieving, storm-tossed exile into a resolute commander and founder-hero, tested to his moral limit in the final duel with Turnus.</p>",
 				Keywords:   []string{"aeneas", "trojan chief", "pious prince"},
 			},
 			{
-				Name:       "Queen Dido",
-				LifeBefore: "<p>Tyrian princess who fled her murderous brother Pygmalion to found Carthage.</p>",
-				Conflict:   "<p>Caught between her vow of fidelity to her slain husband Sychaeus and her consuming passion for Aeneas.</p>",
-				Evolution:  "<p>Transforms from poised, magnanimous ruler into a heartbroken tragic queen cursing the future rivalry of Rome and Carthage.</p>",
-				Psych:      "<p>Regal, generous, proud, and fiercely passionate.</p>",
+				Name: "Queen Dido",
+				PersonalQA: map[int]string{
+					0: "<p>Dido (also called Elissa).</p>", 1: "<p>Royal house of Tyre.</p>",
+					2: "<p>Elissa; Founder-Queen of Carthage.</p>", 3: "<p>Female.</p>",
+					4: "<p>Early-to-mid 30s.</p>", 5: "<p>Tyre (Phoenicia).</p>",
+					6: "<p>Carthage, North Africa.</p>", 7: "<p>Royal Phoenician statecraft, diplomacy, and lawgiving.</p>",
+					8: "<p>Founder and sovereign Queen of Carthage.</p>",
+					9: "<p>Immense Tyrian treasure rescued from Tyre and growing maritime wealth.</p>",
+					10: "<p>A gleaming marble palace overlooking Carthage's rising temples and harbour.</p>",
+					11: "<p>Sovereign ruler of the city she founded.</p>",
+					12: "<p>Vibrant and commanding until consumed by Juno-and-Venus-induced passion and tragic despair.</p>",
+				},
+				Physionomy: "<p>Tall, radiant, and regal—compared to Diana striding among her nymphs; wears Tyrian purple, gold-clasped cloak, and coiled golden hair.</p>",
+				Behaviors:  "<p>Decisive builder and generous lawgiver who welcomes shipwrecked strangers with royal banquets; once abandoned, speaks with volcanic eloquence before ascending her funeral pyre.</p>",
+				Sociology:  "<p>Close to her devoted sister Anna; widowed by her brother Pygmalion's murder of Sychaeus; surrounded by suitors like Iarbas whom she rejected until Aeneas arrived.</p>",
+				Psychology: "<p>Regal, magnanimous, proud, and fiercely passionate—trapped by divine manipulation between her sacred oath to Sychaeus and consuming love for Aeneas.</p>",
+				Ideas:      "<p>Believes fiercely in hospitality, honour, and civic building—and in her dying curse prophesies an avenger (Hannibal) to ignite the Punic Wars.</p>",
+				LifeBefore: "<p>Tyrian princess who outwitted her murderous brother Pygmalion, led her loyal followers across the sea, and founded Carthage on the North African coast.</p>",
+				Conflict:   "<p>Caught between her vow of fidelity to her slain husband Sychaeus, her political authority in Carthage, and her doomed passion for Aeneas.</p>",
+				Evolution:  "<p>Transforms from poised, visionary ruler into a heartbroken tragic queen who turns silently away from Aeneas even among the shades of the Underworld.</p>",
 				Keywords:   []string{"dido", "elissa", "queen"},
 			},
 			{
-				Name:       "Turnus",
-				LifeBefore: "<p>Bold prince of the Rutulians and favored suitor of Princess Lavinia before the Trojans' arrival.</p>",
-				Conflict:   "<p>Defends his claimed bride and homeland against Trojan newcomers while whipped into frenzy by Juno and Alecto.</p>",
-				Evolution:  "<p>Rises as a dazzling Achilles-like warrior on the battlefield before facing inevitable doom under Aeneas' blade.</p>",
-				Psych:      "<p>Brave, impetuous, proud, and tragically outmatched by fate.</p>",
+				Name: "Turnus",
+				PersonalQA: map[int]string{
+					0: "<p>Turnus.</p>", 1: "<p>Son of Daunus and the nymph Venilia.</p>",
+					2: "<p>Prince of the Rutulians; 'another Achilles' in Italy.</p>", 3: "<p>Male.</p>",
+					4: "<p>Twenties (fiery young warrior).</p>", 5: "<p>Ardea, Italy.</p>",
+					6: "<p>Ardea and the allied Latin strongholds of Latium.</p>",
+					7: "<p>Italian princely martial training.</p>", 8: "<p>Prince and war-leader of the Rutulians.</p>",
+					9: "<p>Wealthy Italian prince with chariot, bronze armour, and allied clans.</p>",
+					10: "<p>Ancestral Italian citadel of Ardea.</p>", 11: "<p>Hereditary prince.</p>",
+					12: "<p>Peak athletic prowess until drained of strength by the Dira fury in the final duel.</p>",
+				},
+				Physionomy: "<p>Towering, handsome Italian youth topped by a triple-plumed helmet bearing a fire-breathing Chimaera; flashes across the battlefield like a comet.</p>",
+				Behaviors:  "<p>Bold, theatrical, and fearless in battle—leaping into the Trojan camp single-handed, vaunting over fallen Pallas, and claiming Pallas' gilded sword-belt as a fateful trophy.</p>",
+				Sociology:  "<p>Backed passionately by Queen Amata and his devoted sister, the nymph Juturna; admired by allied warrior Camilla; resents King Latinus' sudden betrothal of Lavinia to Aeneas.</p>",
+				Psychology: "<p>Brave, impetuous, proud, and driven by <i>furor</i>—both noble defender of his homeland and tragic pawn of Juno's wrath.</p>",
+				Ideas:      "<p>Values personal honour, martial glory, and native Italian independence above imperial prophecies.</p>",
+				LifeBefore: "<p>Bold prince of the Rutulians and favoured suitor of Princess Lavinia before the Trojans' ships ever reached the Tiber.</p>",
+				Conflict:   "<p>Defends his claimed bride and homeland against Trojan newcomers while whipped into battle-frenzy by the Fury Alecto.</p>",
+				Evolution:  "<p>Rises as a dazzling Achilles-like champion before awakening from divine illusions, accepting single combat to spare his people, and falling beneath Aeneas' blade.</p>",
 				Keywords:   []string{"turnus", "rutulian"},
 			},
 		},
@@ -617,10 +782,10 @@ func installAeneidSample(ctx context.Context, mgr *service.Manager) (*model.Proj
 			Name, Desc string
 			Keywords   []string
 		}{
-			{"Anchises", "<p>Aeneas' revered father, carried from burning Troy and met again as a guiding shade in Elysium.</p>", []string{"anchises"}},
-			{"Ascanius (Iulus)", "<p>Aeneas' young son and living emblem of the future Julian line of Rome.</p>", []string{"ascanius", "iulus"}},
-			{"Venus & Juno", "<p>Opposing Olympian goddesses shaping the storms, passions, and battles of the epic.</p>", []string{"venus", "juno"}},
-			{"Pallas & King Evander", "<p>Arcadian allies in Italy; Pallas' death at Turnus' hands seals the poem's climax.</p>", []string{"pallas", "evander"}},
+			{"Anchises", "<p>Aeneas' revered father, carried from burning Troy on his son's shoulders and met again as a guiding shade in Elysium revealing Rome's future.</p>", []string{"anchises"}},
+			{"Ascanius (Iulus)", "<p>Aeneas' young son and living emblem of the future Julian line of Rome, showing courage in the defence of the Trojan camp.</p>", []string{"ascanius", "iulus"}},
+			{"Venus & Juno", "<p>Opposing Olympian goddesses whose rivalry drives the storms, passions, alliances, and battles of the epic.</p>", []string{"venus", "juno"}},
+			{"Pallas & King Evander", "<p>Arcadian allies dwelling on the future site of Rome; young Pallas' death at Turnus' hands seals the poem's tragic climax.</p>", []string{"pallas", "evander"}},
 		},
 		DefaultPOV:     "3rdOmniscient",
 		DefaultPOVChar: -1,
@@ -628,8 +793,8 @@ func installAeneidSample(ctx context.Context, mgr *service.Manager) (*model.Proj
 	return installFromBlueprint(ctx, mgr, bp, chapters)
 }
 
-// installDraculaSample builds a chronologically dated 1897 epistolary showcase of Bram Stoker's Dracula
-// tailored for demonstrating multi-POV structure, scene dates, and the Dracula/Alucard themes.
+// installDraculaSample builds a richly detailed, chronologically dated 1897 epistolary showcase
+// of Bram Stoker's Dracula with complete 9-section character sheets, multi-POV chapters, and Revision 2 demo.
 func installDraculaSample(ctx context.Context, mgr *service.Manager) (*model.ProjectMeta, error) {
 	projSvc := service.NewProjectService(mgr)
 	meta, err := projSvc.Create(ctx, "Dracula — 1897 Journal (Sample)", "Bram Stoker", "en-us")
@@ -637,7 +802,7 @@ func installDraculaSample(ctx context.Context, mgr *service.Manager) (*model.Pro
 		return nil, err
 	}
 
-	for _, w := range []string{"Transylvania", "Bistritz", "Carfax", "Whitby", "Nosferatu", "Harker", "Westenra", "Seward", "Holmwood", "Renfield", "szgany", "paprika"} {
+	for _, w := range []string{"Transylvania", "Bistritz", "Carfax", "Whitby", "Nosferatu", "Harker", "Westenra", "Seward", "Holmwood", "Renfield", "szgany", "paprika", "Varna", "Czarina"} {
 		_ = projSvc.AddProjectDictionaryWord(ctx, w)
 	}
 
@@ -646,58 +811,137 @@ func installDraculaSample(ctx context.Context, mgr *service.Manager) (*model.Pro
 		`<p>When young English solicitor <b>Jonathan Harker</b> travels to Transylvania to finalize a London estate purchase for the enigmatic <b>Count Dracula</b>, he unleashes an ancient vampire upon Victorian England—forcing a small band of friends led by <b>Mina Harker</b> and <b>Professor Van Helsing</b> to race against the dark.</p>`,
 		model.StatusDone)
 	_, _ = archSvc.Save(ctx, "fabula",
-		`<p><b>Act I — Transylvania (May–June 1897):</b> Jonathan Harker's journals chronicle his eerie journey via Bistritz and the Borgo Pass, his imprisonment inside Castle Dracula, and the Count's boxes of native earth shipped toward England.</p>`+
-			`<p><b>Act II — Whitby &amp; London (August–September 1897):</b> The ghost ship <i>Demeter</i> runs aground at Whitby; Lucy Westenra falls under the Count's shadow; Dr. Seward observes Renfield's ominous ravings and summons Van Helsing.</p>`+
-			`<p><b>Act III — The Hunt &amp; Borgo Pass (October–November 1897):</b> Mina compiles every diary, letter, and phonograph log into a unified timeline; the Crew of Light sterilizes Carfax Abbey and pursues Dracula's coffin back to Transylvania before sunset on November 6.</p>`,
+		`<p><b>Act I — Transylvania (May–June 1897):</b> Jonathan Harker's journals chronicle his eerie journey via Bistritz and the Borgo Pass, his imprisonment inside Castle Dracula, his encounter with the Three Brides, and the Count's fifty boxes of native earth shipped toward England.</p>`+
+			`<p><b>Act II — Whitby &amp; London (August–September 1897):</b> The ghost ship <i>Demeter</i> runs aground at Whitby; Lucy Westenra falls under the Count's shadow and becomes the Un-Dead 'Bloofer Lady'; Dr. Seward records Renfield's ominous ravings and summons Van Helsing.</p>`+
+			`<p><b>Act III — The Hunt &amp; Borgo Pass (October–November 1897):</b> Mina compiles every diary, letter, and phonograph log into a unified timeline; after Dracula attacks Mina via Renfield's betrayal, the Crew of Light sterilizes Carfax Abbey and pursues the Count's ship to Varna and across the snows of Borgo Pass before sunset on November 6.</p>`,
 		model.StatusDone)
 	_, _ = archSvc.Save(ctx, "setting",
-		`<p><b>May–November 1897:</b> From the forested Carpathian crags of <b>Castle Dracula</b> and the Golden Krone Hotel in <b>Bistritz</b>, across the North Sea to the cliffside abbey of <b>Whitby</b>, the crumbling chapel of <b>Carfax Abbey</b>, and the fog-lit streets and asylum of Victorian <b>London</b>.</p>`,
+		`<p><b>May–November 1897:</b> From the forested Carpathian crags of <b>Castle Dracula</b> and the Golden Krone Hotel in <b>Bistritz</b>, across the North Sea to the cliffside abbey of <b>Whitby</b>, the crumbling chapel of <b>Carfax Abbey</b>, Victorian <b>London</b>, the Black Sea port of <b>Varna</b>, and the frozen mountain road of the <b>Borgo Pass</b>.</p>`,
 		model.StatusDone)
 
 	strandSvc := service.NewStrandService(mgr)
 	sJournal, _ := strandSvc.Create(ctx, "Jonathan Harker's Transylvania Captivity")
-	_, _ = strandSvc.Update(ctx, sJournal.ID, sJournal.Name, `<p>The opening epistolary thread inside Castle Dracula, establishing the Count's powers, limitations, and London plot.</p>`, model.StatusDone)
+	_, _ = strandSvc.Update(ctx, sJournal.ID, sJournal.Name, `<p>The opening epistolary thread inside Castle Dracula, establishing the Count's powers, limitations, Brides, and London plot.</p>`, model.StatusDone)
 	sShadow, _ := strandSvc.Create(ctx, "The Shadow Over Whitby & London")
-	_, _ = strandSvc.Update(ctx, sShadow.ID, sShadow.Name, `<p>The arrival of the Demeter, Lucy's decline, Renfield's prophecy, and Dracula's infiltration of Victorian England.</p>`, model.StatusDone)
+	_, _ = strandSvc.Update(ctx, sShadow.ID, sShadow.Name, `<p>The arrival of the Demeter, Lucy's tragic transformation, Renfield's prophecy, and Dracula's infiltration of Victorian England.</p>`, model.StatusDone)
 	sHunt, _ := strandSvc.Create(ctx, "The Crew of Light & Race to Borgo Pass")
-	_, _ = strandSvc.Update(ctx, sHunt.ID, sHunt.Name, `<p>Mina's archival synthesis, Van Helsing's strategy, sanctifying the earth-boxes, and the final chase before sunset.</p>`, model.StatusDone)
+	_, _ = strandSvc.Update(ctx, sHunt.ID, sHunt.Name, `<p>Mina's archival synthesis, Van Helsing's strategy, sanctifying the earth-boxes, the sea chase to Varna, and the final sunset duel.</p>`, model.StatusDone)
 
 	locSvc := service.NewLocationService(mgr)
 	locBistritz, _ := locSvc.Create(ctx, "Golden Krone Hotel", "Romania", "Transylvania", "Bistritz")
 	_, _ = locSvc.Update(ctx, locBistritz.ID, locBistritz.Location, locBistritz.Nation, locBistritz.State, locBistritz.City, `<p>Old-fashioned inn at the gateway to the Borgo Pass where the landlady urges Jonathan not to go and presses a crucifix around his neck.</p>`, model.StatusDone)
 	locCastle, _ := locSvc.Create(ctx, "Castle Dracula", "Romania", "Transylvania", "Borgo Pass")
-	_, _ = locSvc.Update(ctx, locCastle.ID, locCastle.Location, locCastle.Nation, locCastle.State, locCastle.City, `<p>Vast ruined fortress perched on a sheer Carpathian precipice—locked doors, no mirrors, and fifty earth-boxes waiting in the chapel vault.</p>`, model.StatusDone)
+	_, _ = locSvc.Update(ctx, locCastle.ID, locCastle.Location, locCastle.Nation, locCastle.State, locCastle.City, `<p>Vast ruined fortress perched on a sheer Carpathian precipice—locked doors, no mirrors, three nocturnal Brides, and fifty earth-boxes waiting in the chapel vault.</p>`, model.StatusDone)
 	locWhitby, _ := locSvc.Create(ctx, "Whitby Cliffs & St. Mary's Churchyard", "United Kingdom", "North Yorkshire", "Whitby")
-	_, _ = locSvc.Update(ctx, locWhitby.ID, locWhitby.Location, locWhitby.Nation, locWhitby.State, locWhitby.City, `<p>Dramatic seaside harbor where the Russian schooner <i>Demeter</i> washes ashore during a midnight tempest.</p>`, model.StatusDone)
+	_, _ = locSvc.Update(ctx, locWhitby.ID, locWhitby.Location, locWhitby.Nation, locWhitby.State, locWhitby.City, `<p>Dramatic seaside harbour where the Russian schooner <i>Demeter</i> washes ashore during a midnight tempest beneath the 199 abbey steps.</p>`, model.StatusDone)
 	locCarfax, _ := locSvc.Create(ctx, "Carfax Abbey & Seward's Asylum", "United Kingdom", "Essex", "Purfleet")
 	_, _ = locSvc.Update(ctx, locCarfax.ID, locCarfax.Location, locCarfax.Nation, locCarfax.State, locCarfax.City, `<p>Ancient stone estate with a shadowy medieval chapel purchased by Count Dracula directly adjoining Dr. Seward's lunatic asylum.</p>`, model.StatusDone)
-	locLondon, _ := locSvc.Create(ctx, "Piccadilly & London Docks", "United Kingdom", "Greater London", "London")
-	_, _ = locSvc.Update(ctx, locLondon.ID, locLondon.Location, locLondon.Nation, locLondon.State, locLondon.City, `<p>Dracula's urban lairs and shipping routes out of the Thames toward the Black Sea.</p>`, model.StatusDone)
+	locLondon, _ := locSvc.Create(ctx, "Piccadilly, Hampstead & London Docks", "United Kingdom", "Greater London", "London")
+	_, _ = locSvc.Update(ctx, locLondon.ID, locLondon.Location, locLondon.Nation, locLondon.State, locLondon.City, `<p>Dracula's urban lairs, Hampstead Heath tombs, and Thames shipping routes bound for the Black Sea port of Varna.</p>`, model.StatusDone)
 
 	charSvc := service.NewCharacterService(mgr)
-	mcJonathan, _ := charSvc.CreateMain(ctx, "Jonathan Harker")
-	_ = charSvc.SaveMainInterviewFreeText(ctx, mcJonathan.ID, "psychology", true, `<p>Methodical, brave young solicitor who keeps shorthand journals to cling to sanity while trapped in Castle Dracula.</p>`, model.StatusDone)
-	_, _ = charSvc.SaveMainNarrativeSection(ctx, mcJonathan.ID, "conflict", `<p>Escapes the castle broken by terror, yet rises to defend Mina and lead the final pursuit across the Carpathians.</p>`, model.StatusDone)
+	mcJonathan, _ := populateMainCharacter(ctx, charSvc, mainCharSheet{
+		Name: "Jonathan Harker",
+		PersonalQA: map[int]string{
+			0: "<p>Jonathan.</p>", 1: "<p>Harker.</p>", 2: "<p>None.</p>", 3: "<p>Male.</p>",
+			4: "<p>Mid-twenties (newly qualified solicitor).</p>", 5: "<p>England.</p>",
+			6: "<p>Exeter, Devon (later inherits Mr. Hawkins' practice).</p>",
+			7: "<p>Articled clerkship and full qualification as an English solicitor.</p>",
+			8: "<p>Solicitor specializing in real-estate conveyancing.</p>",
+			9: "<p>Modest middle-class clerk who rises to comfortable independence after Mr. Hawkins' bequest.</p>",
+			10: "<p>A modest Victorian English home in Exeter shared with Mina after their marriage.</p>",
+			11: "<p>Inherits Mr. Hawkins' house and legal business.</p>",
+			12: "<p>Suffers severe brain fever after escaping Castle Dracula; his hair turns prematurely white at the temples during the hunt.</p>",
+		},
+		Physionomy: "<p>Earnest, athletic young Victorian Englishman whose once-dark hair streaks white overnight after sighting a rejuvenated Count Dracula on Piccadilly.</p>",
+		Behaviors:  "<p>Methodical note-taker who writes in Pitman shorthand, notes culinary recipes for Mina even while travelling through Transylvania, and climbs sheer castle walls when cornered.</p>",
+		Sociology:  "<p>Deeply devoted to his fiancée and later wife Mina; loyal protégé to Mr. Peter Hawkins; forms an unbreakable brotherhood with Seward, Arthur, Quincey, and Van Helsing.</p>",
+		Psychology: "<p>Rational, conscientious, and brave under terrifying pressure; uses structured journaling to cling to sanity inside Castle Dracula, then channels trauma into steely resolve.</p>",
+		Ideas:      "<p>Conventional Church of England believer whose Victorian scepticism gives way to hard-won conviction in the reality of ancient evil and redemptive courage.</p>",
+		LifeBefore: "<p>Trained diligently under Exeter solicitor Peter Hawkins, recently qualified, and eagerly anticipating his marriage to Mina Murray before taking the Transylvania assignment.</p>",
+		Conflict:   "<p>Escapes Castle Dracula broken by terror and brain fever, yet must confront his deepest trauma to save Mina from Dracula's blood-bond.</p>",
+		Evolution:  "<p>Grows from naive young clerk trapped in a Gothic nightmare into the resolute hunter who strikes the decisive blow at Borgo Pass.</p>",
+	})
 
-	mcDracula, _ := charSvc.CreateMain(ctx, "Count Dracula")
-	_ = charSvc.SaveMainInterviewFreeText(ctx, mcDracula.ID, "physionomy", true, `<p>Tall, aquiline, dressed wholly in black; pale, icy hands, sharp white teeth, and ears pointed at the tops.</p>`, model.StatusDone)
-	_, _ = charSvc.SaveMainNarrativeSection(ctx, mcDracula.ID, "conflict", `<p>Centuries-old Székely warlord seeking new blood and dominion in the bustling heart of modern London.</p>`, model.StatusDone)
+	mcDracula, _ := populateMainCharacter(ctx, charSvc, mainCharSheet{
+		Name: "Count Dracula",
+		PersonalQA: map[int]string{
+			0: "<p>Vlad (addressed strictly as Count Dracula).</p>", 1: "<p>Dracula (House of the Dragon, Székely boyar lineage).</p>",
+			2: "<p>The Un-Dead, Nosferatu, 'the Master' (by Renfield), Count De Ville (shipping alias).</p>",
+			3: "<p>Male.</p>", 4: "<p>Over four hundred years old; visibly grows younger as he feeds in London.</p>",
+			5: "<p>Transylvania, Carpathian Mountains.</p>",
+			6: "<p>Castle Dracula (Borgo Pass); establishes forward lairs at Carfax Abbey and Piccadilly in London.</p>",
+			7: "<p>Master of medieval warfare, languages, alchemy (rumoured alumnus of the Scholomance), and modern English law and railway timetables.</p>",
+			8: "<p>Former Székely voivode and warlord; immortal vampire predator.</p>",
+			9: "<p>Hoards centuries-old gold coins from across Europe inside his castle vaults.</p>",
+			10: "<p>A vast ruined Carpathian mountain fortress and decaying medieval stone chapels.</p>",
+			11: "<p>Owns Castle Dracula, Carfax Abbey, and several London properties in freehold.</p>",
+			12: "<p>Un-Dead: strength of twenty men, commands wolves, mist, and bats, yet helpless in daylight and bound to native Transylvanian soil.</p>",
+		},
+		Physionomy: "<p>Tall, aquiline, dressed wholly in black without a single speck of colour. Heavy white moustache (turning iron-grey as he rejuvenates), pale icy hands with hairs in the centre of the palms, pointed ears, and gleaming sharp white canines.</p>",
+		Behaviors:  "<p>Impeccably aristocratic host who prepares his own table, casts no mirror reflection, crawls face-down along vertical stone walls like a lizard, and speaks formal, archaic English with fierce pride in his warrior ancestors.</p>",
+		Sociology:  "<p>Commands the Three Brides, local Szgany hauliers, and wolves of the pass, yet remains profoundly solitary—viewing mortals as prey or pawns rather than peers.</p>",
+		Psychology: "<p>Calculating, megalomaniacal, patient across centuries, yet possessed of what Van Helsing diagnoses as a 'child-brain'—rigidly repeating proven habits once his schemes are disrupted.</p>",
+		Ideas:      "<p>Worshipper of power, bloodline, and conquest; studies London maps, shipping directories, and banking laws to turn the world's greatest imperial metropolis into his new hunting ground.</p>",
+		LifeBefore: "<p>Fierce 15th-century Székely general and noble who fought Ottoman armies across the Danube before crossing into undeath.</p>",
+		Conflict:   "<p>Seeks new blood and dominion in the bustling heart of modern London, only to be outmanoeuvred by the combined modern technology and solidarity of the Crew of Light.</p>",
+		Evolution:  "<p>Moves from seemingly omnipotent predator in Transylvania and London to cornered fugitive racing back to his Carpathian lair—finding a brief look of peace only in the instant of his destruction.</p>",
+	})
 
-	mcMina, _ := charSvc.CreateMain(ctx, "Mina Harker (Murray)")
-	_ = charSvc.SaveMainInterviewFreeText(ctx, mcMina.ID, "psychology", true, `<p>Sharp-minded, compassionate schoolmistress whose typewriter, shorthand, and train-timetable mastery become the team's greatest weapon.</p>`, model.StatusDone)
-	_, _ = charSvc.SaveMainNarrativeSection(ctx, mcMina.ID, "evolutionduringthestory", `<p>Turns Dracula's telepathic link against him, guiding the hunters straight to his carriage before sunset.</p>`, model.StatusDone)
+	mcMina, _ := populateMainCharacter(ctx, charSvc, mainCharSheet{
+		Name: "Mina Harker (Murray)",
+		PersonalQA: map[int]string{
+			0: "<p>Wilhelmina (Mina).</p>", 1: "<p>Murray (married name: Harker).</p>",
+			2: "<p>Mina; praised by Van Helsing as having 'a man's brain and a woman's heart'.</p>",
+			3: "<p>Female.</p>", 4: "<p>Early-to-mid twenties.</p>", 5: "<p>England.</p>",
+			6: "<p>Exeter, Devon (temporarily Whitby, Purfleet, and on the Continental pursuit).</p>",
+			7: "<p>Educated assistant schoolmistress trained in shorthand, typewriting, and railway logistics.</p>",
+			8: "<p>Assistant schoolmistress, archivist, and strategic intelligence coordinator of the Crew of Light.</p>",
+			9: "<p>Self-supporting working woman; shares Jonathan's modest inheritance later in the story.</p>",
+			10: "<p>Comfortable Victorian townhouse in Exeter.</p>", 11: "<p>Owned with Jonathan after Mr. Hawkins' death.</p>",
+			12: "<p>Energetic and resilient until Dracula forces his blood upon her, leaving a Sacred Wafer scar on her forehead until his destruction.</p>",
+		},
+		Physionomy: "<p>Composed, bright-eyed young Englishwoman with practical Victorian attire; after Dracula's assault, bears a crimson burn mark on her forehead that vanishes the instant the Count dies.</p>",
+		Behaviors:  "<p>Relentlessly organised—transcribes shorthand diaries, wax phonograph cylinders, and newspaper clippings into triplicate typed dossiers, memorizes Bradshaw's train timetables, and comforts grieving friends with calm empathy.</p>",
+		Sociology:  "<p>Devoted wife to Jonathan, loving best friend to Lucy Westenra, and the emotional and intellectual anchor uniting Van Helsing, Seward, Arthur, and Quincey.</p>",
+		Psychology: "<p>Sharp-minded, compassionate, courageous, and astonishingly level-headed—even insisting the men promise to kill her if she turns, and even expressing pity for Dracula's trapped soul.</p>",
+		Ideas:      "<p>Embraces modern tools (typewriters, carbon paper, telegraphs, trains) alongside deep Christian faith and unwavering friendship.</p>",
+		LifeBefore: "<p>Orphaned young woman who built an independent career as an assistant schoolmistress while mastering shorthand and typewriting to assist Jonathan's future legal practice.</p>",
+		Conflict:   "<p>Infected by Dracula's blood-baptism and threatened with becoming Un-Dead herself, she refuses to be sidelined and turns the psychic tether into the hunters' compass.</p>",
+		Evolution:  "<p>Evolves from anxious fiancée waiting in Whitby into the indispensable strategist who deduces Dracula's sea route to Varna and guides the hunters straight to his carriage before sunset.</p>",
+	})
 
-	mcVanHelsing, _ := charSvc.CreateMain(ctx, "Prof. Abraham Van Helsing")
-	_ = charSvc.SaveMainInterviewFreeText(ctx, mcVanHelsing.ID, "psychology", true, `<p>Dutch physician, metaphysician, and polymath willing to accept evidence beyond rigid Victorian materialism.</p>`, model.StatusDone)
+	mcVanHelsing, _ := populateMainCharacter(ctx, charSvc, mainCharSheet{
+		Name: "Prof. Abraham Van Helsing",
+		PersonalQA: map[int]string{
+			0: "<p>Abraham.</p>", 1: "<p>Van Helsing.</p>",
+			2: "<p>'The Professor', 'Friend John's mentor'.</p>", 3: "<p>Male.</p>",
+			4: "<p>Late fifties to sixties.</p>", 5: "<p>Amsterdam, Netherlands.</p>",
+			6: "<p>Amsterdam (frequently crossing the Channel to London at Dr. Seward's call).</p>",
+			7: "<p>M.D., D.Ph., D.Lit., lawyer, metaphysician, and polymath scholar.</p>",
+			8: "<p>Physician, medical professor, philosopher, and expert on obscure maladies and vampire lore.</p>",
+			9: "<p>Financially independent and internationally respected scholar.</p>",
+			10: "<p>Scholarly home and study in Amsterdam.</p>", 11: "<p>Owns his home and extensive library.</p>",
+			12: "<p>Sturdy, tireless energy despite long nights of vigils and Continental rail travel.</p>",
+		},
+		Physionomy: "<p>Medium build, broad shoulders, square jaw, bushy eyebrows over piercing dark-blue eyes, and a high forehead crowned with reddish-grey hair.</p>",
+		Behaviors:  "<p>Speaks emphatic, colourful English shaped by Dutch syntax; alternates between clinical precision, sudden bursts of eccentric laughter to release unbearable tension, and solemn reverence when preparing garlic, crucifixes, and the Sacred Host.</p>",
+		Sociology:  "<p>Mentor and dear friend to Dr. John Seward (who once sucked poison from his wound); privately bears the sorrow of a wife lost to madness and a deceased son.</p>",
+		Psychology: "<p>Open-minded scientist willing to accept evidence beyond rigid Victorian materialism ('there are always mysteries in life'), fiercely protective, courageous, and deeply humane.</p>",
+		Ideas:      "<p>Unites empirical medicine, forensic deduction, folklore, and devout Catholic faith—believing that humility before the unknown is the true mark of wisdom.</p>",
+		LifeBefore: "<p>Built a storied career in Amsterdam as physician, legal scholar, and philosopher while enduring private family tragedy that deepened his compassion for the afflicted.</p>",
+		Conflict:   "<p>Must persuade skeptical modern gentlemen to believe in an ancient monster before Lucy's soul and Mina's life are lost forever.</p>",
+		Evolution:  "<p>Moves from secretive solo consultant trying to save Lucy to commander of a united crusade—personally destroying the Three Brides inside Castle Dracula's vault.</p>",
+	})
 
 	scLucy, _ := charSvc.CreateSecondary(ctx, "Lucy Westenra")
-	_, _ = charSvc.UpdateSecondary(ctx, scLucy.ID, scLucy.Name, `<p>Mina's radiant best friend in Whitby, courted by three suitors and targeted first by the Count.</p>`, model.StatusDone)
+	_, _ = charSvc.UpdateSecondary(ctx, scLucy.ID, scLucy.Name, `<p>Mina's radiant, warm-hearted best friend in Whitby, courted in a single day by Arthur Holmwood, Dr. Seward, and Quincey Morris. Targeted first by Count Dracula during her sleepwalking, she undergoes a heartbreaking decline and becomes the nocturnal 'Bloofer Lady' before being granted peace.</p>`, model.StatusDone)
 	scSeward, _ := charSvc.CreateSecondary(ctx, "Dr. John Seward")
-	_, _ = charSvc.UpdateSecondary(ctx, scSeward.ID, scSeward.Name, `<p>Asylum director recording observations on wax phonograph cylinders; Van Helsing's former student.</p>`, model.StatusDone)
+	_, _ = charSvc.UpdateSecondary(ctx, scSeward.ID, scSeward.Name, `<p>Earnest young asylum director at Purfleet recording clinical diaries on wax phonograph cylinders. Devoted suitor to Lucy, Van Helsing's former student, and observer of Renfield's prophetic ravings.</p>`, model.StatusDone)
 	scRenfield, _ := charSvc.CreateSecondary(ctx, "R. M. Renfield")
-	_, _ = charSvc.UpdateSecondary(ctx, scRenfield.ID, scRenfield.Name, `<p>Zoophagous patient at Seward's asylum who senses the Master's approach ('The blood is the life!').</p>`, model.StatusDone)
+	_, _ = charSvc.UpdateSecondary(ctx, scRenfield.ID, scRenfield.Name, `<p>Zoophagous patient at Seward's asylum who consumes flies, spiders, and sparrows believing 'the blood is the life!' Drawn into Dracula's thrall, he invites the Count inside the asylum—only to rebel at the last moment to try to save Mina.</p>`, model.StatusDone)
 	scArthurQuincey, _ := charSvc.CreateSecondary(ctx, "Arthur Holmwood & Quincey Morris")
-	_, _ = charSvc.UpdateSecondary(ctx, scArthurQuincey.ID, scArthurQuincey.Name, `<p>Lord Godalming and the brave Texan adventurer who pledge their lives to destroy the Count.</p>`, model.StatusDone)
+	_, _ = charSvc.UpdateSecondary(ctx, scArthurQuincey.ID, scArthurQuincey.Name, `<p>Arthur Holmwood (Lord Godalming), Lucy's grieving fiancé who funds the expedition, and Quincey P. Morris, the fearless Texan adventurer who gives his life striking the fatal bowie-knife blow at Borgo Pass.</p>`, model.StatusDone)
 
 	refJon := model.CharacterRef{Kind: "main", ID: mcJonathan.ID}
 	refDrac := model.CharacterRef{Kind: "main", ID: mcDracula.ID}
@@ -709,15 +953,16 @@ func installDraculaSample(ctx context.Context, mgr *service.Manager) (*model.Pro
 	refAQ := model.CharacterRef{Kind: "secondary", ID: scArthurQuincey.ID}
 
 	type dracScene struct {
-		title     string
-		html      string
-		locID     int64
-		povType   string
-		povCharID int64
-		povKind   string
-		chars     []model.CharacterRef
-		strands   []int64
-		sceneTime string
+		title      string
+		html       string
+		locID      int64
+		povType    string
+		povCharID  int64
+		povKind    string
+		chars      []model.CharacterRef
+		strands    []int64
+		sceneTime  string
+		addDemoRev bool
 	}
 	type dracChapter struct {
 		title  string
@@ -752,7 +997,8 @@ func installDraculaSample(ctx context.Context, mgr *service.Manager) (*model.Pro
 		},
 		{
 			title:  "Prisoner of Castle Dracula",
-			reason: "<p>Reveal Dracula's supernatural nature step by step—no reflection, crawling down the sheer stone wall, and the fifty boxes of earth.</p>",
+			reason: "<p>Reveal Dracula's supernatural nature step by step—no reflection, the Three Brides, crawling down the sheer stone wall, and the fifty boxes of earth.</p>",
+			notes:  "<p>Scene 1 includes a cloned Revision 2 so you can test switching revisions in the editor toolbar.</p>",
 			scenes: []dracScene{
 				{
 					title: "5 May — Welcome to My House",
@@ -761,6 +1007,7 @@ func installDraculaSample(ctx context.Context, mgr *service.Manager) (*model.Pro
 						`<p>Later, as the wolves howled outside the battlements, his eyes blazed red and he smiled: “Listen to them—the children of the night. What music they make!”</p>`,
 					locID: locCastle.ID, povType: "1stOnMajor", povCharID: mcJonathan.ID, povKind: "main",
 					chars: []model.CharacterRef{refJon, refDrac}, strands: []int64{sJournal.ID}, sceneTime: "1897-05-05T02:00",
+					addDemoRev: true,
 				},
 				{
 					title: "8 May — The Shaving Glass & Locked Doors",
@@ -769,6 +1016,13 @@ func installDraculaSample(ctx context.Context, mgr *service.Manager) (*model.Pro
 						`<p>I tried every door in the castle. Every single one is locked and bolted. <b>The castle is a veritable prison, and I am a prisoner!</b></p>`,
 					locID: locCastle.ID, povType: "1stOnMajor", povCharID: mcJonathan.ID, povKind: "main",
 					chars: []model.CharacterRef{refJon, refDrac}, strands: []int64{sJournal.ID}, sceneTime: "1897-05-08T08:00",
+				},
+				{
+					title: "15 May — The Three Brides in the Moonlight",
+					html: `<p><i>15 May, night.</i>—Disobeying the Count's warning, I wandered into the older south wing where the moonlight poured through tall leaded windows and fell asleep on an antique couch.</p>` +
+						`<p>I awoke to see three young ladies standing in the silver light—two dark with piercing eyes, one fair with golden wavy hair and ruby lips. They whispered over me with a wicked, burning languor, until the door burst open and the Count hurled them back in blazing fury: “How dare you touch him, any of you? This man belongs to me!”</p>`,
+					locID: locCastle.ID, povType: "1stOnMajor", povCharID: mcJonathan.ID, povKind: "main",
+					chars: []model.CharacterRef{refJon, refDrac}, strands: []int64{sJournal.ID}, sceneTime: "1897-05-15T23:45",
 				},
 				{
 					title: "30 June — The Vault of Fifty Earth-Boxes",
@@ -781,7 +1035,7 @@ func installDraculaSample(ctx context.Context, mgr *service.Manager) (*model.Pro
 		},
 		{
 			title:  "The Demeter at Whitby",
-			reason: "<p>Shift POV to Mina Murray in England as the Count's ship crashes into Whitby Harbor during a violent storm.</p>",
+			reason: "<p>Shift POV to Mina Murray in England as the Count's ship crashes into Whitby Harbour during a violent storm and Lucy falls under his spell.</p>",
 			scenes: []dracScene{
 				{
 					title: "8 August — The Ghost Ship Runs Aground",
@@ -799,31 +1053,55 @@ func installDraculaSample(ctx context.Context, mgr *service.Manager) (*model.Pro
 			},
 		},
 		{
-			title:  "Carfax Abbey & the Council of War",
-			reason: "<p>Unite Van Helsing, Seward, Arthur, Quincey, Jonathan, and Mina as they piece together the diaries and plan the counterattack.</p>",
+			title:  "Lucy Westenra & the Un-Dead of Hampstead",
+			reason: "<p>Show Van Helsing's desperate medical and folkloric battle to save Lucy, culminating in the churchyard confrontation that proves Dracula's reality to the hunters.</p>",
 			scenes: []dracScene{
 				{
-					title: "20 September — Dr. Seward's Phonograph & Van Helsing's Diagnosis",
-					html: `<p><i>20 September (Dr. Seward's Diary).</i>—Renfield grew frantic tonight, crying that “the Master is at hand.” Professor Van Helsing examined the records and laid bare a truth that defies our modern clinics: we are not fighting a mere malady, but the <i>Nosferatu</i>—the Un-Dead—who has taken root in the ancient chapel of Carfax directly next door.</p>`,
+					title: "18 September — Garlic Flowers & the Shattered Window",
+					html: `<p><i>18 September (Dr. Seward's Phonograph Diary).</i>—Professor Van Helsing braided wreaths of garlic blossom around Lucy’s room and bade us watch until dawn. Yet a huge grey wolf hurled itself through the tall drawing-room pane, shattering the glass in a roar of wind, and before we could bar the doors the shadow had struck its final blow.</p>`,
+					locID: locLondon.ID, povType: "1stOnMajor", povCharID: scSeward.ID, povKind: "secondary",
+					chars: []model.CharacterRef{refSew, refVH, refLucy, refAQ, refDrac}, strands: []int64{sShadow.ID}, sceneTime: "1897-09-18T02:00",
+				},
+				{
+					title: "29 September — The Tomb in Hampstead Churchyard",
+					html: `<p><i>29 September (Dr. Seward's Diary).</i>—Children on Hampstead Heath have been found wandering pale at dusk, whispering of a 'bloofer lady'. Tonight Van Helsing led Arthur, Quincey, and me to the Westenra vault—and when the white figure glided back through the yew trees with eyes like hell-fire, not one of us doubted anymore. Before dawn, Arthur drove the stake home and saw the true, peaceful Lucy return to her face at last.</p>`,
+					locID: locLondon.ID, povType: "1stOnMajor", povCharID: scSeward.ID, povKind: "secondary",
+					chars: []model.CharacterRef{refSew, refVH, refLucy, refAQ}, strands: []int64{sShadow.ID, sHunt.ID}, sceneTime: "1897-09-29T01:30",
+				},
+			},
+		},
+		{
+			title:  "Carfax Abbey & the Council of War",
+			reason: "<p>Unite Van Helsing, Seward, Arthur, Quincey, Jonathan, and Mina as they piece together the diaries, suffer Dracula's counterstrike through Renfield, and purge Carfax Abbey.</p>",
+			scenes: []dracScene{
+				{
+					title: "1 October — Renfield's Warning & the Baptism of Blood",
+					html: `<p><i>1 October (Dr. Seward's Diary).</i>—Renfield begged to be released before nightfall, warning that 'the Master is at hand'—yet too late we realised he had already invited the Count across the asylum threshold. Breaking down Jonathan and Mina's door, we found Jonathan locked in a supernatural stupor and the Count forcing Mina to drink from his opened breast before vanishing in swirling mist.</p>`,
 					locID: locCarfax.ID, povType: "1stOnMajor", povCharID: scSeward.ID, povKind: "secondary",
-					chars: []model.CharacterRef{refSew, refVH, refRenf, refAQ}, strands: []int64{sShadow.ID, sHunt.ID}, sceneTime: "1897-09-20T21:00",
+					chars: []model.CharacterRef{refSew, refVH, refRenf, refMina, refJon, refDrac}, strands: []int64{sShadow.ID, sHunt.ID}, sceneTime: "1897-10-01T23:00",
 				},
 				{
 					title: "3 October — Sanctifying the Earth-Boxes",
-					html: `<p><i>3 October (Mina Harker's Journal).</i>—I have typed out Jonathan’s shorthand journal, Dr. Seward’s wax cylinders, and all our letters in strict chronological order. Armed with our combined timeline, Jonathan, Arthur, Quincey, Dr. Seward, and Professor Van Helsing entered the dark vault of Carfax Abbey by lantern-light to lay the Sacred Wafer in every box of Transylvanian soil—forcing the Count out of London.</p>`,
-					locID: locLondon.ID, povType: "1stOnMajor", povCharID: mcMina.ID, povKind: "main",
+					html: `<p><i>3 October (Mina Harker's Journal).</i>—I have typed out Jonathan’s shorthand journal, Dr. Seward’s wax cylinders, and all our letters in strict chronological order. Armed with our combined timeline, Jonathan, Arthur, Quincey, Dr. Seward, and Professor Van Helsing entered the dark vault of Carfax Abbey by lantern-light to lay the Sacred Wafer in every box of Transylvanian soil—forcing the Count to flee London with his single remaining box.</p>`,
+					locID: locCarfax.ID, povType: "1stOnMajor", povCharID: mcMina.ID, povKind: "main",
 					chars: []model.CharacterRef{refMina, refJon, refVH, refSew, refAQ, refDrac}, strands: []int64{sHunt.ID}, sceneTime: "1897-10-03T19:00",
 				},
 			},
 		},
 		{
-			title:  "Race to Borgo Pass",
-			reason: "<p>Bring every character and narrative strand to a breathless climax against the setting sun in Transylvania.</p>",
+			title:  "Race to Varna & Borgo Pass",
+			reason: "<p>Use Mina's hypnotic link and railway timetables to track the Czarina Catherine across Europe and bring every character to a breathless climax against the setting sun in Transylvania.</p>",
 			scenes: []dracScene{
+				{
+					title: "24 October — Hypnosis & the Czarina Catherine",
+					html: `<p><i>24 October (Mina Harker's Journal).</i>—At sunrise and sunset, when the Count's power ebbs, Professor Van Helsing puts me under hypnosis. Through his dark link I hear the lapping of water against wooden ribs, the creak of canvas, and the wash of waves—the Count has escaped aboard the <i>Czarina Catherine</i> bound for the Black Sea! Comparing shipping telegraphs and Continental rail charts, we race overland by Orient Express to cut him off before he reaches his castle.</p>`,
+					locID: locLondon.ID, povType: "1stOnMajor", povCharID: mcMina.ID, povKind: "main",
+					chars: []model.CharacterRef{refMina, refJon, refVH, refSew, refAQ}, strands: []int64{sHunt.ID}, sceneTime: "1897-10-24T06:30",
+				},
 				{
 					title: "6 November — Before Sunset at Castle Dracula",
 					html: `<p><i>6 November (Mina Harker's Journal).</i>—Snow sweeps down the Borgo Pass as the red disk of the sun sinks toward the Carpathian ridge. Below us, the Szgany gallop furiously toward the castle gates bearing the Count’s final earth-box.</p>` +
-						`<p>Jonathan and Quincey spur their horses into the ring of gypsies, pry open the great pine lid, and—just as the last rim of sunlight touches the peaks—Jonathan’s Kukri knife flashes at the throat while Quincey’s bowie knife plunges into the heart. In a single breath, the whole body crumbles into dust, and a look of peace settles where only terror had reigned.</p>`,
+						`<p>Jonathan and Quincey spur their horses into the ring of gypsies, pry open the great pine lid, and—just as the last rim of sunlight touches the peaks—Jonathan’s Kukri knife flashes at the throat while Quincey’s bowie knife plunges into the heart. In a single breath, the whole body crumbles into dust, the crimson scar vanishes from my forehead, and a look of peace settles where only terror had reigned.</p>`,
 					locID: locCastle.ID, povType: "1stOnMajor", povCharID: mcMina.ID, povKind: "main",
 					chars: []model.CharacterRef{refMina, refJon, refVH, refSew, refAQ, refDrac}, strands: []int64{sHunt.ID, sJournal.ID}, sceneTime: "1897-11-06T16:15",
 				},
@@ -862,6 +1140,9 @@ func installDraculaSample(ctx context.Context, mgr *service.Manager) (*model.Pro
 				CharacterRefs:    scSpec.chars,
 				StrandIDs:        scSpec.strands,
 			})
+			if scSpec.addDemoRev {
+				_, _ = sceneSvc.CreateRevision(ctx, sc.ID)
+			}
 		}
 	}
 

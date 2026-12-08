@@ -7,13 +7,13 @@
   {{ range .Data.Items }}
     <div class="entity-card">
       <div class="entity-card-head">
-        <a href="/architecture/{{ .Type }}" class="entity-card-title">{{ title .Type }}</a>
+        <a href="/architecture/{{ .Type }}" class="entity-card-title">{{ archTitle $.Locale .Type }}</a>
         <span class="badge {{ statusClass .Status }}">{{ statusLabel $.Locale .Status }}</span>
       </div>
-      <div style="font-size:0.86rem;color:var(--text-muted);">{{ plainExcerpt .HTML 140 }}</div>
+      <div style="font-size:0.86rem;color:var(--text-muted);" dir="{{ $.ProjectDir }}">{{ plainExcerpt .HTML 140 }}</div>
       <div class="entity-card-meta">
-        <span>{{ .Words }} words</span>
-        <a href="/architecture/{{ .Type }}" class="btn btn-sm">Edit →</a>
+        <span>{{ .Words }} {{ t $.Locale "ui.stats.words_short" }}</span>
+        <a href="/architecture/{{ .Type }}" class="btn btn-sm">{{ t $.Locale "ui.common.edit" }} →</a>
       </div>
     </div>
   {{ end }}
@@ -22,8 +22,8 @@
 <div class="page-header">
   <h2>{{ t .Locale "common_strands" }}</h2>
   <form method="POST" action="/strands" class="actions-row" style="margin:0;">
-    <input type="text" name="name" placeholder="New narrative strand…" style="width:220px;" required>
-    <button type="submit" class="btn btn-primary btn-sm">➕ Add Strand</button>
+    <input type="text" name="name" placeholder="{{ t .Locale "ui.architecture.new_strand_ph" }}" style="width:220px;" required>
+    <button type="submit" class="btn btn-primary btn-sm">➕ {{ t .Locale "ui.architecture.add_strand" }}</button>
   </form>
 </div>
 
@@ -31,17 +31,17 @@
   {{ range .Data.Strands }}
     <div class="entity-card" data-item-id="{{ .ID }}">
       <div class="entity-card-head">
-        <a href="/strands/{{ .ID }}" class="entity-card-title">{{ .Name }}</a>
+        <a href="/strands/{{ .ID }}" class="entity-card-title" dir="{{ $.ProjectDir }}">{{ .Name }}</a>
         <span class="badge {{ statusClass .Status }}">{{ statusLabel $.Locale .Status }}</span>
       </div>
-      <div style="font-size:0.86rem;color:var(--text-muted);">{{ plainExcerpt .Description 120 }}</div>
+      <div style="font-size:0.86rem;color:var(--text-muted);" dir="{{ $.ProjectDir }}">{{ plainExcerpt .Description 120 }}</div>
       <div class="entity-card-meta">
-        <span>{{ .Words }} words</span>
-        <a href="/strands/{{ .ID }}" class="btn btn-sm">Edit →</a>
+        <span>{{ .Words }} {{ t $.Locale "ui.stats.words_short" }}</span>
+        <a href="/strands/{{ .ID }}" class="btn btn-sm">{{ t $.Locale "ui.common.edit" }} →</a>
       </div>
     </div>
   {{ else }}
-    <div class="card" style="color:var(--text-muted);">No narrative strands yet. Add one above to track subplots.</div>
+    <div class="card" style="color:var(--text-muted);">{{ t .Locale "ui.architecture.no_strands" }}</div>
   {{ end }}
 </div>
 {{ end }}

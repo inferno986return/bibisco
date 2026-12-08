@@ -90,6 +90,14 @@ func TestScrivener3Import(t *testing.T) {
         </BinderItem>
       </Children>
     </BinderItem>
+    <BinderItem UUID="TMPL-0" Type="Folder">
+      <Title>Template Sheets</Title>
+      <Children>
+        <BinderItem UUID="TMPL-CHAR" Type="Text">
+          <Title>Character Sketch</Title>
+        </BinderItem>
+      </Children>
+    </BinderItem>
   </Binder>
 </ScrivenerProject>`
 

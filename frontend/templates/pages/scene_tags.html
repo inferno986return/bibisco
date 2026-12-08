@@ -4,18 +4,18 @@
 {{ $rev := $sc.ActiveRevision }}
 <div class="page-header">
   <div>
-    <div class="breadcrumb"><a href="/chapters/{{ $ch.ID }}">{{ $ch.Title }}</a> / <a href="/chapters/{{ $ch.ID }}/scenes/{{ $sc.ID }}">{{ $sc.Title }}</a> / Tags</div>
-    <h2>Scene Tags — {{ $sc.Title }} (Rev {{ $sc.ActiveRevisionNo }})</h2>
+    <div class="breadcrumb"><a href="/chapters/{{ $ch.ID }}">{{ $ch.Title }}</a> / <a href="/chapters/{{ $ch.ID }}/scenes/{{ $sc.ID }}">{{ $sc.Title }}</a> / {{ t .Locale "ui.scene.tags" }}</div>
+    <h2>{{ t .Locale "ui.scene.tags_title" }} — {{ $sc.Title }} ({{ t .Locale "ui.scene.rev_short" }} {{ $sc.ActiveRevisionNo }})</h2>
   </div>
-  <a href="/chapters/{{ $ch.ID }}/scenes/{{ $sc.ID }}" class="btn">← Back to Scene</a>
+  <a href="/chapters/{{ $ch.ID }}/scenes/{{ $sc.ID }}" class="btn">← {{ t .Locale "ui.scene.back_to_scene" }}</a>
 </div>
 
 <form method="POST" action="/chapters/{{ $ch.ID }}/scenes/{{ $sc.ID }}/tags" class="card">
   <div class="form-grid-2">
     <div class="form-group">
-      <label for="location_id">Location</label>
+      <label for="location_id">{{ t .Locale "ui.locations.location" }}</label>
       <select id="location_id" name="location_id">
-        <option value="">— None —</option>
+        <option value="">— {{ t .Locale "ui.size.none" }} —</option>
         {{ range .Data.Locations }}
           <option value="{{ .ID }}" {{ if eq (derefInt64 $rev.LocationID) .ID }}selected{{ end }}>{{ .FullName }}</option>
         {{ end }}
@@ -23,9 +23,9 @@
     </div>
 
     <div class="form-group">
-      <label for="pov_type">Point of View</label>
+      <label for="pov_type">{{ t .Locale "ui.analysis.pov" }}</label>
       <select id="pov_type" name="pov_type">
-        <option value="">— None —</option>
+        <option value="">— {{ t .Locale "ui.size.none" }} —</option>
         {{ range .Data.POVTypes }}
           <option value="{{ . }}" {{ if eq $rev.POVType . }}selected{{ end }}>{{ povLabel $.Locale . }}</option>
         {{ end }}
@@ -33,62 +33,62 @@
     </div>
 
     <div class="form-group">
-      <label for="pov_character">POV Character (for 1st / 3rd Limited)</label>
+      <label for="pov_character">{{ t .Locale "ui.scene.pov_character" }}</label>
       <select id="pov_character" name="pov_character">
-        <option value="">— None —</option>
+        <option value="">— {{ t .Locale "ui.size.none" }} —</option>
         {{ range .Data.MainCharacters }}
-          <option value="main:{{ .ID }}" {{ if and (eq $rev.POVCharacterKind "main") (eq (derefInt64 $rev.POVCharacterID) .ID) }}selected{{ end }}>[Main] {{ .Name }}</option>
+          <option value="main:{{ .ID }}" {{ if and (eq $rev.POVCharacterKind "main") (eq (derefInt64 $rev.POVCharacterID) .ID) }}selected{{ end }}>[{{ t $.Locale "ui.characters.main_short" }}] {{ .Name }}</option>
         {{ end }}
         {{ range .Data.SecCharacters }}
-          <option value="secondary:{{ .ID }}" {{ if and (eq $rev.POVCharacterKind "secondary") (eq (derefInt64 $rev.POVCharacterID) .ID) }}selected{{ end }}>[Secondary] {{ .Name }}</option>
+          <option value="secondary:{{ .ID }}" {{ if and (eq $rev.POVCharacterKind "secondary") (eq (derefInt64 $rev.POVCharacterID) .ID) }}selected{{ end }}>[{{ t $.Locale "ui.characters.secondary_short" }}] {{ .Name }}</option>
         {{ end }}
       </select>
     </div>
 
     <div class="form-group">
-      <label for="scene_time">Scene Date / Time</label>
+      <label for="scene_time">{{ t .Locale "ui.scene.date_time" }}</label>
       <div class="input-row">
         <select name="time_gregorian" style="width:140px;">
-          <option value="1" {{ if $rev.TimeGregorian }}selected{{ end }}>Gregorian</option>
-          <option value="0" {{ if not $rev.TimeGregorian }}selected{{ end }}>Free-text</option>
+          <option value="1" {{ if $rev.TimeGregorian }}selected{{ end }}>{{ t .Locale "ui.scene.gregorian" }}</option>
+          <option value="0" {{ if not $rev.TimeGregorian }}selected{{ end }}>{{ t .Locale "ui.scene.freetext" }}</option>
         </select>
-        <input id="scene_time" type="text" name="scene_time" value="{{ $rev.SceneTime }}" placeholder="e.g. 1899-12-31T23:55 or Year 3, Day 4">
+        <input id="scene_time" type="text" name="scene_time" value="{{ $rev.SceneTime }}" placeholder="{{ t .Locale "ui.scene.date_ph" }}">
       </div>
     </div>
   </div>
 
   <div class="form-grid-2" style="margin-top:0.75rem;">
     <div class="form-group">
-      <label>Characters in Scene</label>
+      <label>{{ t .Locale "ui.scene.characters_in_scene" }}</label>
       {{ range .Data.MainCharacters }}
         <label class="checkbox-row">
           <input type="checkbox" name="characters" value="main:{{ .ID }}" {{ if hasCharRef $rev.CharacterRefs "main" .ID }}checked{{ end }}>
-          {{ .Name }} <span class="badge badge-muted">Main</span>
+          {{ .Name }} <span class="badge badge-muted">{{ t $.Locale "ui.characters.main_short" }}</span>
         </label>
       {{ end }}
       {{ range .Data.SecCharacters }}
         <label class="checkbox-row">
           <input type="checkbox" name="characters" value="secondary:{{ .ID }}" {{ if hasCharRef $rev.CharacterRefs "secondary" .ID }}checked{{ end }}>
-          {{ .Name }} <span class="badge badge-muted">Secondary</span>
+          {{ .Name }} <span class="badge badge-muted">{{ t $.Locale "ui.characters.secondary_short" }}</span>
         </label>
       {{ end }}
     </div>
 
     <div class="form-group">
-      <label>Narrative Strands</label>
+      <label>{{ t .Locale "common_strands" }}</label>
       {{ range .Data.Strands }}
         <label class="checkbox-row">
           <input type="checkbox" name="strands" value="{{ .ID }}" {{ if hasInt64 $rev.StrandIDs .ID }}checked{{ end }}>
           {{ .Name }}
         </label>
       {{ else }}
-        <p style="font-size:0.85rem;color:var(--text-muted);">No strands created yet (add them in Architecture).</p>
+        <p style="font-size:0.85rem;color:var(--text-muted);">{{ t .Locale "ui.scene.no_strands" }}</p>
       {{ end }}
     </div>
   </div>
 
   <div style="margin-top:1rem;">
-    <button type="submit" class="btn btn-primary">💾 Save Scene Tags</button>
+    <button type="submit" class="btn btn-primary">💾 {{ t .Locale "ui.scene.save_tags" }}</button>
   </div>
 </form>
 {{ end }}

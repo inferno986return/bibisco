@@ -2,14 +2,14 @@
 {{ $st := .Data.Strand }}
 <div class="page-header">
   <div>
-    <div class="breadcrumb"><a href="/architecture">{{ t .Locale "common_architecture" }}</a> / Strand</div>
-    <h2>{{ $st.Name }}</h2>
+    <div class="breadcrumb"><a href="/architecture">{{ t .Locale "common_architecture" }}</a> / {{ t .Locale "ui.architecture.strand" }}</div>
+    <h2 dir="{{ .ProjectDir }}">{{ $st.Name }}</h2>
   </div>
   <div class="actions-row">
-    <form method="POST" action="/strands/{{ $st.ID }}/delete" style="margin:0;" onsubmit="return confirm('Delete this strand?');">
-      <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+    <form method="POST" action="/strands/{{ $st.ID }}/delete" style="margin:0;" onsubmit="return confirm('{{ t .Locale "ui.architecture.confirm_delete_strand" }}');">
+      <button type="submit" class="btn btn-danger btn-sm">{{ t .Locale "ui.common.delete" }}</button>
     </form>
-    <a href="/architecture" class="btn">← Back</a>
+    <a href="/architecture" class="btn">← {{ t .Locale "ui.common.back" }}</a>
   </div>
 </div>
 
@@ -17,8 +17,8 @@
   <div class="workspace-main">
     <form hx-post="/strands/{{ $st.ID }}" hx-target="#save-status-indicator" hx-swap="innerHTML">
       <div class="form-group" style="max-width:460px;">
-        <label for="strand-name">Strand Name</label>
-        <input id="strand-name" type="text" name="name" value="{{ $st.Name }}" required>
+        <label for="strand-name">{{ t .Locale "ui.architecture.strand_name" }}</label>
+        <input id="strand-name" type="text" name="name" value="{{ $st.Name }}" dir="{{ .ProjectDir }}" required>
       </div>
       {{ template "editor_shell" (dict "View" . "HTML" $st.Description "Status" $st.Status "Words" $st.Words "Chars" $st.Characters "HasStatus" true) }}
     </form>

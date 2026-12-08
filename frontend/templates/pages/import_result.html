@@ -1,25 +1,25 @@
 {{ define "content" }}
 <div class="page-header">
-  <h2>Import Complete</h2>
-  <a href="/project" class="btn btn-primary">Open Imported Project →</a>
+  <h2>{{ t .Locale "ui.import.complete_title" }}</h2>
+  <a href="/project" class="btn btn-primary">{{ t .Locale "ui.import.open_project" }} →</a>
 </div>
 
 {{ if .Data.BibiscoReport }}
 {{ $r := .Data.BibiscoReport }}
 <div class="card" style="max-width:680px;">
-  <h3 style="margin-top:0;">Imported "{{ $r.ProjectName }}"</h3>
+  <h3 style="margin-top:0;">{{ $r.ProjectName }}</h3>
   <ul>
-    <li>Chapters: <strong>{{ $r.ChaptersImported }}</strong></li>
-    <li>Scenes: <strong>{{ $r.ScenesImported }}</strong></li>
-    <li>Main Characters: <strong>{{ $r.MainCharsImported }}</strong></li>
-    <li>Secondary Characters: <strong>{{ $r.SecCharsImported }}</strong></li>
-    <li>Locations: <strong>{{ $r.LocationsImported }}</strong></li>
-    <li>Narrative Strands: <strong>{{ $r.StrandsImported }}</strong></li>
-    <li>Images copied: <strong>{{ $r.ImagesImported }}</strong></li>
+    <li>{{ t .Locale "common_chapters" }}: <strong>{{ $r.ChaptersImported }}</strong></li>
+    <li>{{ t .Locale "ui.stats.scenes" }}: <strong>{{ $r.ScenesImported }}</strong></li>
+    <li>{{ t .Locale "common_main_characters" }}: <strong>{{ $r.MainCharsImported }}</strong></li>
+    <li>{{ t .Locale "common_secondary_characters" }}: <strong>{{ $r.SecCharsImported }}</strong></li>
+    <li>{{ t .Locale "common_locations" }}: <strong>{{ $r.LocationsImported }}</strong></li>
+    <li>{{ t .Locale "common_strands" }}: <strong>{{ $r.StrandsImported }}</strong></li>
+    <li>{{ t .Locale "ui.images.images" }}: <strong>{{ $r.ImagesImported }}</strong></li>
   </ul>
   {{ if $r.SkippedSECollections }}
     <div class="alert alert-success" style="margin-top:0.75rem;">
-      Note: Paid Supporters Edition collections were skipped cleanly:
+      {{ t .Locale "ui.import.skipped_se" }}:
       <code>{{ range $i, $s := $r.SkippedSECollections }}{{ if $i }}, {{ end }}{{ $s }}{{ end }}</code>
     </div>
   {{ end }}
@@ -29,12 +29,12 @@
 {{ if .Data.ScrivReport }}
 {{ $r := .Data.ScrivReport }}
 <div class="card" style="max-width:680px;">
-  <h3 style="margin-top:0;">Imported Scrivener Project "{{ $r.ProjectName }}"</h3>
+  <h3 style="margin-top:0;">{{ $r.ProjectName }}</h3>
   <ul>
-    <li>Chapters: <strong>{{ $r.ChaptersImported }}</strong></li>
-    <li>Scenes: <strong>{{ $r.ScenesImported }}</strong></li>
-    <li>Secondary Characters: <strong>{{ $r.CharactersImported }}</strong></li>
-    <li>Locations: <strong>{{ $r.LocationsImported }}</strong></li>
+    <li>{{ t .Locale "common_chapters" }}: <strong>{{ $r.ChaptersImported }}</strong></li>
+    <li>{{ t .Locale "ui.stats.scenes" }}: <strong>{{ $r.ScenesImported }}</strong></li>
+    <li>{{ t .Locale "common_secondary_characters" }}: <strong>{{ $r.CharactersImported }}</strong></li>
+    <li>{{ t .Locale "common_locations" }}: <strong>{{ $r.LocationsImported }}</strong></li>
   </ul>
 </div>
 {{ end }}
@@ -42,14 +42,14 @@
 {{ if .Data.DocReport }}
 {{ $r := .Data.DocReport }}
 <div class="card" style="max-width:680px;">
-  <h3 style="margin-top:0;">Imported {{ $r.Format }} Manuscript "{{ $r.ProjectName }}"</h3>
+  <h3 style="margin-top:0;">{{ $r.Format }} — {{ $r.ProjectName }}</h3>
   <ul>
-    <li>Chapters: <strong>{{ $r.ChaptersImported }}</strong></li>
-    <li>Scenes: <strong>{{ $r.ScenesImported }}</strong></li>
-    <li>Total Words: <strong>{{ $r.TotalWords }}</strong></li>
+    <li>{{ t .Locale "common_chapters" }}: <strong>{{ $r.ChaptersImported }}</strong></li>
+    <li>{{ t .Locale "ui.stats.scenes" }}: <strong>{{ $r.ScenesImported }}</strong></li>
+    <li>{{ t .Locale "ui.stats.words" }}: <strong>{{ $r.TotalWords }}</strong></li>
   </ul>
   {{ range $r.Warnings }}
-    <div class="alert alert-success" style="margin-top:0.75rem;">Note: {{ . }}</div>
+    <div class="alert alert-success" style="margin-top:0.75rem;">{{ . }}</div>
   {{ end }}
 </div>
 {{ end }}

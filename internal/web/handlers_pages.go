@@ -317,3 +317,31 @@ func (s *Server) handleInfoPage(w http.ResponseWriter, r *http.Request) {
 	})
 	s.renderPage(w, r, "info", vd)
 }
+
+type tutorialStepDef struct {
+	ID           string
+	Path         string
+	TitleKey     string
+	BodyKey      string
+	TipKey       string
+	NeedsProject bool
+}
+
+func (s *Server) handleGettingStartedPage(w http.ResponseWriter, r *http.Request) {
+	ctx := r.Context()
+	steps := []tutorialStepDef{
+		{ID: "welcome", Path: "/samples", TitleKey: "ui.tour.s1.title", BodyKey: "ui.tour.s1.body", TipKey: "ui.tour.s1.tip"},
+		{ID: "dashboard", Path: "/project", TitleKey: "ui.tour.s2.title", BodyKey: "ui.tour.s2.body", TipKey: "ui.tour.s2.tip", NeedsProject: true},
+		{ID: "architecture", Path: "/architecture", TitleKey: "ui.tour.s3.title", BodyKey: "ui.tour.s3.body", TipKey: "ui.tour.s3.tip", NeedsProject: true},
+		{ID: "characters", Path: "/characters", TitleKey: "ui.tour.s4.title", BodyKey: "ui.tour.s4.body", TipKey: "ui.tour.s4.tip", NeedsProject: true},
+		{ID: "locations", Path: "/locations", TitleKey: "ui.tour.s5.title", BodyKey: "ui.tour.s5.body", TipKey: "ui.tour.s5.tip", NeedsProject: true},
+		{ID: "chapters", Path: "/chapters", TitleKey: "ui.tour.s6.title", BodyKey: "ui.tour.s6.body", TipKey: "ui.tour.s6.tip", NeedsProject: true},
+		{ID: "search", Path: "/search", TitleKey: "ui.tour.s7.title", BodyKey: "ui.tour.s7.body", TipKey: "ui.tour.s7.tip", NeedsProject: true},
+		{ID: "export", Path: "/export", TitleKey: "ui.tour.s8.title", BodyKey: "ui.tour.s8.body", TipKey: "ui.tour.s8.tip", NeedsProject: true},
+		{ID: "settings", Path: "/settings", TitleKey: "ui.tour.s9.title", BodyKey: "ui.tour.s9.body", TipKey: "ui.tour.s9.tip"},
+	}
+	vd := s.buildViewData(ctx, "Getting Started", "getting-started", map[string]any{
+		"Steps": steps,
+	})
+	s.renderPage(w, r, "getting_started", vd)
+}

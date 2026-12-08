@@ -157,8 +157,265 @@
     }
   });
 
+  // Support Banner dismiss (persisted in localStorage; links always remain in Info & Sidebar)
+  function initSupportBanner() {
+    const banner = document.getElementById('support-banner');
+    const dismissBtn = document.getElementById('support-banner-dismiss');
+    if (!banner) return;
+    try {
+      if (localStorage.getItem('bibisgo_support_banner_dismissed') === '1') {
+        banner.classList.add('hidden');
+      }
+      if (dismissBtn) {
+        dismissBtn.addEventListener('click', function () {
+          banner.classList.add('hidden');
+          try { localStorage.setItem('bibisgo_support_banner_dismissed', '1'); } catch (_) {}
+        });
+      }
+    } catch (_) {}
+  }
+
+  // Hal-Proof Guided Getting Started Tour (non-blocking, forgiving, cross-page)
+  const TOUR_ACTIVE_KEY = 'bibisgo_tour_active';
+  const TOUR_STEP_KEY = 'bibisgo_tour_step';
+  const TOUR_DONE_KEY = 'bibisgo_tour_completed';
+
+  function getTourSteps() {
+    const el = document.getElementById('guided-tour-data');
+    if (!el) return [];
+    try { return JSON.parse(el.textContent || '[]'); } catch (_) { return []; }
+  }
+
+  function getCompletedSet() {
+    try {
+      const raw = localStorage.getItem(TOUR_DONE_KEY);
+      return new Set(raw ? JSON.parse(raw) : []);
+    } catch (_) {
+      return new Set();
+    }
+  }
+
+  function saveCompletedSet(set) {
+    try { localStorage.setItem(TOUR_DONE_KEY, JSON.stringify(Array.from(set))); } catch (_) {}
+  }
+
+  function markStepCompleted(idx) {
+    const set = getCompletedSet();
+    set.add(idx);
+    saveCompletedSet(set);
+  }
+
+  function renderTourBanner() {
+    const banner = document.getElementById('guided-tour-banner');
+    if (!banner) return;
+    const steps = getTourSteps();
+    if (!steps.length) return;
+
+    let active = false;
+    let stepIdx = 0;
+    try {
+      active = localStorage.getItem(TOUR_ACTIVE_KEY) === '1';
+      stepIdx = parseInt(localStorage.getItem(TOUR_STEP_KEY) || '0', 10) || 0;
+    } catch (_) {}
+
+    if (!active) {
+      banner.classList.add('hidden');
+      return;
+    }
+    if (stepIdx < 0) stepIdx = 0;
+    if (stepIdx >= steps.length) stepIdx = steps.length - 1;
+
+    const step = steps[stepIdx];
+    const ds = document.body.dataset;
+    const hasProject = ds.hasProject === 'true';
+    const pct = Math.round(((stepIdx + 1) / steps.length) * 100);
+    const targetPath = (step.needsProject && !hasProject) ? '/samples' : step.path;
+    const onTargetPage = window.location.pathname === targetPath || (targetPath !== '/' && window.location.pathname.startsWith(targetPath + '/'));
+
+    if (onTargetPage) {
+      markStepCompleted(stepIdx);
+    }
+
+    banner.innerHTML = '';
+    const head = document.createElement('div');
+    head.className = 'tour-banner-head';
+
+    const titleWrap = document.createElement('div');
+    titleWrap.innerHTML = `<strong>🧭 ${ds.tourGuideLabel || 'Getting Started'} — ${ds.tourStepLabel || 'Step'} ${stepIdx + 1} ${ds.tourOfLabel || 'of'} ${steps.length}:</strong> `;
+    const stepTitleSpan = document.createElement('span');
+    stepTitleSpan.style.fontWeight = '650';
+    stepTitleSpan.textContent = step.title;
+    titleWrap.appendChild(stepTitleSpan);
+    head.appendChild(titleWrap);
+
+    const nav = document.createElement('div');
+    nav.className = 'actions-row';
+
+    if (!onTargetPage) {
+      const goLink = document.createElement('a');
+      goLink.href = targetPath;
+      goLink.className = 'btn btn-primary btn-sm';
+      goLink.textContent = (ds.tourGoLabel || 'Take me there') + ' →';
+      nav.appendChild(goLink);
+    }
+
+    if (stepIdx > 0) {
+      const prevBtn = document.createElement('button');
+      prevBtn.type = 'button';
+      prevBtn.className = 'btn btn-sm';
+      prevBtn.textContent = '← ' + (ds.tourPrevLabel || 'Prev');
+      prevBtn.addEventListener('click', () => window.BibisgoGoTourStep(stepIdx - 1));
+      nav.appendChild(prevBtn);
+    }
+
+    if (stepIdx + 1 < steps.length) {
+      const nextBtn = document.createElement('button');
+      nextBtn.type = 'button';
+      nextBtn.className = 'btn btn-primary btn-sm';
+      nextBtn.textContent = (ds.tourNextLabel || 'Next') + ' →';
+      nextBtn.addEventListener('click', () => {
+        markStepCompleted(stepIdx);
+        window.BibisgoGoTourStep(stepIdx + 1);
+      });
+      nav.appendChild(nextBtn);
+    } else {
+      const finishBtn = document.createElement('button');
+      finishBtn.type = 'button';
+      finishBtn.className = 'btn btn-primary btn-sm';
+      finishBtn.textContent = '✅ ' + (ds.tourDoneLabel || 'Finish Tour');
+      finishBtn.addEventListener('click', () => {
+        markStepCompleted(stepIdx);
+        window.BibisgoExitTour();
+        showToast('🎉 ' + (ds.tourDoneLabel || 'Tour complete!'));
+      });
+      nav.appendChild(finishBtn);
+    }
+
+    const exitBtn = document.createElement('button');
+    exitBtn.type = 'button';
+    exitBtn.className = 'btn btn-sm';
+    exitBtn.textContent = ds.tourExitLabel || 'Exit';
+    exitBtn.addEventListener('click', () => window.BibisgoExitTour());
+    nav.appendChild(exitBtn);
+
+    head.appendChild(nav);
+    banner.appendChild(head);
+
+    const bar = document.createElement('div');
+    bar.className = 'tour-progress-bar';
+    const fill = document.createElement('div');
+    fill.className = 'tour-progress-fill';
+    fill.style.width = pct + '%';
+    bar.appendChild(fill);
+    banner.appendChild(bar);
+
+    const bodyP = document.createElement('div');
+    bodyP.style.fontSize = '0.9rem';
+    bodyP.style.marginBottom = '0.35rem';
+    bodyP.textContent = step.body;
+    banner.appendChild(bodyP);
+
+    if (step.tip) {
+      const tipDiv = document.createElement('div');
+      tipDiv.style.fontSize = '0.82rem';
+      tipDiv.style.color = 'var(--text-muted)';
+      tipDiv.textContent = '💡 ' + step.tip;
+      banner.appendChild(tipDiv);
+    }
+
+    banner.classList.remove('hidden');
+  }
+
+  function syncGuideChecklist() {
+    const grid = document.getElementById('guide-steps-grid');
+    if (!grid) return;
+    const steps = getTourSteps();
+    const completed = getCompletedSet();
+    const total = steps.length || 9;
+
+    grid.querySelectorAll('[data-guide-step]').forEach(function (card) {
+      const idx = parseInt(card.dataset.guideStep, 10);
+      const isDone = completed.has(idx);
+      card.classList.toggle('completed', isDone);
+      const chk = card.querySelector('[data-guide-check]');
+      if (chk) {
+        chk.checked = isDone;
+        if (!chk.dataset.bound) {
+          chk.dataset.bound = '1';
+          chk.addEventListener('change', function () {
+            const set = getCompletedSet();
+            if (chk.checked) set.add(idx);
+            else set.delete(idx);
+            saveCompletedSet(set);
+            syncGuideChecklist();
+          });
+        }
+      }
+    });
+
+    const badge = document.getElementById('guide-progress-badge');
+    const fill = document.getElementById('guide-progress-fill');
+    if (badge) badge.textContent = `${completed.size} / ${total}`;
+    if (fill) fill.style.width = Math.round((completed.size / total) * 100) + '%';
+  }
+
+  window.BibisgoStartTour = function (stepIdx) {
+    const steps = getTourSteps();
+    const idx = Math.max(0, Math.min((steps.length || 1) - 1, stepIdx || 0));
+    try {
+      localStorage.setItem(TOUR_ACTIVE_KEY, '1');
+      localStorage.setItem(TOUR_STEP_KEY, String(idx));
+    } catch (_) {}
+    const step = steps[idx];
+    const hasProject = document.body.dataset.hasProject === 'true';
+    const targetPath = step ? ((step.needsProject && !hasProject) ? '/samples' : step.path) : '/samples';
+    if (window.location.pathname !== targetPath) {
+      window.location.href = targetPath;
+    } else {
+      renderTourBanner();
+    }
+  };
+
+  window.BibisgoGoTourStep = function (stepIdx) {
+    const steps = getTourSteps();
+    const idx = Math.max(0, Math.min((steps.length || 1) - 1, stepIdx));
+    try {
+      localStorage.setItem(TOUR_ACTIVE_KEY, '1');
+      localStorage.setItem(TOUR_STEP_KEY, String(idx));
+    } catch (_) {}
+    const step = steps[idx];
+    const hasProject = document.body.dataset.hasProject === 'true';
+    const targetPath = step ? ((step.needsProject && !hasProject) ? '/samples' : step.path) : '/samples';
+    if (window.location.pathname !== targetPath) {
+      window.location.href = targetPath;
+    } else {
+      renderTourBanner();
+      syncGuideChecklist();
+    }
+  };
+
+  window.BibisgoExitTour = function () {
+    try { localStorage.setItem(TOUR_ACTIVE_KEY, '0'); } catch (_) {}
+    renderTourBanner();
+    syncGuideChecklist();
+  };
+
+  window.BibisgoResetTour = function () {
+    try {
+      localStorage.removeItem(TOUR_DONE_KEY);
+      localStorage.removeItem(TOUR_STEP_KEY);
+      localStorage.setItem(TOUR_ACTIVE_KEY, '0');
+    } catch (_) {}
+    renderTourBanner();
+    syncGuideChecklist();
+    showToast('Tutorial progress reset');
+  };
+
   document.addEventListener('DOMContentLoaded', function () {
     initSortableGrids(document);
+    initSupportBanner();
+    renderTourBanner();
+    syncGuideChecklist();
   });
   document.body.addEventListener('htmx:afterSwap', function (evt) {
     initSortableGrids(evt.target);

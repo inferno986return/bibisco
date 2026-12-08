@@ -40,6 +40,24 @@ func TestWordAndCharacterCountParity(t *testing.T) {
 	if c0 := Count("<p><br></p>", WordCountMode1Word); c0.Words != 0 || c0.Characters != 0 {
 		t.Fatalf("expected zero counts for empty html, got %+v", c0)
 	}
+
+	// Arabic (RTL, with punctuation & diacritics)
+	cAr := Count(`<p>قال الملك دبشليم لبيدبا الفيلسوف: «اضرب لي مثلاً!»</p>`, WordCountMode1Word)
+	if cAr.Words != 8 {
+		t.Fatalf("Arabic word count: expected 8 words, got %d (%+v)", cAr.Words, cAr)
+	}
+
+	// Hebrew (RTL)
+	cHe := Count(`<p>שלום עולם, זהו סיפור חדש!</p>`, WordCountMode1Word)
+	if cHe.Words != 5 {
+		t.Fatalf("Hebrew word count: expected 5 words, got %d (%+v)", cHe.Words, cHe)
+	}
+
+	// Farsi / Persian (RTL, including پ چ ژ گ)
+	cFa := Count(`<p>پروانه در باغ گل‌های زیبا پرواز می‌کرد.</p>`, WordCountMode1Word)
+	if cFa.Words != 7 {
+		t.Fatalf("Farsi word count: expected 7 words, got %d (%+v)", cFa.Words, cFa)
+	}
 }
 
 func TestRegexFindAndReplaceTagSafe(t *testing.T) {

@@ -2,10 +2,10 @@
 {{ $it := .Data.Item }}
 <div class="page-header">
   <div>
-    <div class="breadcrumb"><a href="/architecture">{{ t .Locale "common_architecture" }}</a> / {{ title $it.Type }}</div>
-    <h2>{{ title $it.Type }}</h2>
+    <div class="breadcrumb"><a href="/architecture">{{ t .Locale "common_architecture" }}</a> / {{ archTitle .Locale $it.Type }}</div>
+    <h2>{{ archTitle .Locale $it.Type }}</h2>
   </div>
-  <a href="/architecture" class="btn">← Back</a>
+  <a href="/architecture" class="btn">← {{ t .Locale "ui.common.back" }}</a>
 </div>
 
 <div class="workspace-split">

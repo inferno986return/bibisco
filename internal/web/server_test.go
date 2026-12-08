@@ -342,7 +342,7 @@ func TestEndToEndHTTPAndHTMXWorkflow(t *testing.T) {
 		t.Fatalf("expected Vim mode disabled by default: %d", rec.Code)
 	}
 
-	// 19. Dracula theme + Esperanto localization + optional Vim mode enabled
+	// 19. Dracula theme + Esperanto localization + optional Vim mode enabled + Support banner + Top-right Save Settings
 	rec = doReq("POST", "/settings", url.Values{
 		"locale":         {"eo"},
 		"theme":          {"dracula"},
@@ -352,13 +352,45 @@ func TestEndToEndHTTPAndHTMXWorkflow(t *testing.T) {
 		t.Fatalf("POST /settings (eo/dracula/vim) failed: %d", rec.Code)
 	}
 	if rec := doReq("GET", "/project", nil, false); rec.Code != http.StatusOK ||
-		!strings.Contains(rec.Body.String(), `lang="eo" data-theme="dracula"`) ||
-		!strings.Contains(rec.Body.String(), "Ĉapitroj") {
-		t.Fatalf("Esperanto + Dracula theme not applied: %d", rec.Code)
+		!strings.Contains(rec.Body.String(), `lang="eo" dir="ltr" data-theme="dracula"`) ||
+		!strings.Contains(rec.Body.String(), "Ĉapitroj") ||
+		!strings.Contains(rec.Body.String(), "Tekstaj signoj") ||
+		!strings.Contains(rec.Body.String(), "https://paypal.me/HalMotley") ||
+		!strings.Contains(rec.Body.String(), "https://bibisco.com") {
+		t.Fatalf("Esperanto + Dracula + Support banner + Text Characters stats check failed: %d", rec.Code)
+	}
+	if rec := doReq("GET", "/settings", nil, false); rec.Code != http.StatusOK ||
+		!strings.Contains(rec.Body.String(), `form="settings-form"`) ||
+		!strings.Contains(rec.Body.String(), "Konservi agordojn") ||
+		!strings.Contains(rec.Body.String(), "Aspekto kaj lingvo") ||
+		strings.Contains(rec.Body.String(), "ui.settings.") {
+		t.Fatalf("Esperanto settings page failed or left untranslated keys: %d", rec.Code)
 	}
 	if rec := doReq("GET", "/chapters/1/scenes/1", nil, false); rec.Code != http.StatusOK ||
 		!strings.Contains(rec.Body.String(), `data-vim-mode="true"`) ||
 		!strings.Contains(rec.Body.String(), "-- NORMAL --") {
 		t.Fatalf("expected Vim mode enabled after setting toggle: %d", rec.Code)
+	}
+
+	// 20. Kalīla wa-Dimna Arabic RTL sample + RTL UI languages (Arabic, Hebrew, Farsi) + Getting Started tutorial
+	if rec := doReq("POST", "/samples/kalila/install", nil, false); rec.Code != http.StatusSeeOther || rec.Header().Get("Location") != "/project" {
+		t.Fatalf("POST /samples/kalila/install failed: %d", rec.Code)
+	}
+	// Even with LTR UI (Esperanto), Arabic project editor must open with dir="rtl"
+	if rec := doReq("GET", "/chapters/1/scenes/1", nil, false); rec.Code != http.StatusOK ||
+		!strings.Contains(rec.Body.String(), `data-project-dir="rtl"`) ||
+		!strings.Contains(rec.Body.String(), `dir="rtl"`) {
+		t.Fatalf("Arabic project scene editor missing RTL direction: %d", rec.Code)
+	}
+
+	for _, rtlLoc := range []string{"ar", "he", "fa"} {
+		_ = doReq("POST", "/settings", url.Values{"locale": {rtlLoc}, "theme": {"classic"}}, false)
+		rec := doReq("GET", "/getting-started", nil, false)
+		if rec.Code != http.StatusOK || !strings.Contains(rec.Body.String(), `lang="`+rtlLoc+`" dir="rtl"`) {
+			t.Fatalf("RTL UI (%s) failed on /getting-started: %d", rtlLoc, rec.Code)
+		}
+		if strings.Contains(rec.Body.String(), "ui.guide.") || strings.Contains(rec.Body.String(), "ui.tour.") {
+			t.Fatalf("RTL UI (%s) leaked raw i18n keys on /getting-started", rtlLoc)
+		}
 	}
 }

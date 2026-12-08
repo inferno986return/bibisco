@@ -4,33 +4,33 @@
 <div class="page-header">
   <div>
     <h2>{{ title (t .Locale "jsp.menu.analysis") }}</h2>
-    <div class="breadcrumb">{{ len $rep.Chapters }} chapter(s) · {{ $rep.TotalWords }} words · {{ $rep.TotalCharacters }} characters</div>
+    <div class="breadcrumb">{{ len $rep.Chapters }} {{ t .Locale "ui.chapters.count_label" }} · {{ $rep.TotalWords }} {{ t .Locale "ui.stats.words_short" }} · {{ $rep.TotalCharacters }} {{ t .Locale "ui.stats.chars_short" }}</div>
   </div>
 </div>
 
 <div class="tabs">
-  <a href="/analysis?tab=chapters" class="tab-link {{ if eq $tab "chapters" }}active{{ end }}">Chapters Length</a>
-  <a href="/analysis?tab=characters" class="tab-link {{ if eq $tab "characters" }}active{{ end }}">Character Distribution</a>
-  <a href="/analysis?tab=appearances" class="tab-link {{ if eq $tab "appearances" }}active{{ end }}">Character Appearances</a>
-  <a href="/analysis?tab=locations" class="tab-link {{ if eq $tab "locations" }}active{{ end }}">Locations</a>
-  <a href="/analysis?tab=pov" class="tab-link {{ if eq $tab "pov" }}active{{ end }}">Point of View</a>
-  <a href="/analysis?tab=strands" class="tab-link {{ if eq $tab "strands" }}active{{ end }}">Narrative Strands</a>
+  <a href="/analysis?tab=chapters" class="tab-link {{ if eq $tab "chapters" }}active{{ end }}">{{ t .Locale "ui.analysis.tab_chapters" }}</a>
+  <a href="/analysis?tab=characters" class="tab-link {{ if eq $tab "characters" }}active{{ end }}">{{ t .Locale "ui.analysis.tab_char_dist" }}</a>
+  <a href="/analysis?tab=appearances" class="tab-link {{ if eq $tab "appearances" }}active{{ end }}">{{ t .Locale "ui.analysis.tab_char_app" }}</a>
+  <a href="/analysis?tab=locations" class="tab-link {{ if eq $tab "locations" }}active{{ end }}">{{ t .Locale "common_locations" }}</a>
+  <a href="/analysis?tab=pov" class="tab-link {{ if eq $tab "pov" }}active{{ end }}">{{ t .Locale "ui.analysis.pov" }}</a>
+  <a href="/analysis?tab=strands" class="tab-link {{ if eq $tab "strands" }}active{{ end }}">{{ t .Locale "common_strands" }}</a>
 </div>
 
 {{ if eq $tab "chapters" }}
   <div class="card" style="margin-bottom:1.25rem;">
-    <h3 style="margin-top:0;">Chapters Length (Words)</h3>
+    <h3 style="margin-top:0;">{{ t .Locale "ui.analysis.chapters_length_words" }}</h3>
     {{ if $rep.Chapters }}
       {{ .Data.SVGChart }}
     {{ else }}
-      <p style="color:var(--text-muted);">Create chapters and scenes to see word count analysis.</p>
+      <p style="color:var(--text-muted);">{{ t .Locale "ui.analysis.empty_chapters" }}</p>
     {{ end }}
   </div>
 
   {{ if $rep.Chapters }}
   <div class="table-wrap">
     <table class="data-table">
-      <thead><tr><th>#</th><th>Chapter</th><th>Words</th><th>Characters</th></tr></thead>
+      <thead><tr><th>#</th><th>{{ t .Locale "ui.chapters.chapter" }}</th><th>{{ t .Locale "ui.stats.words" }}</th><th>{{ t .Locale "ui.stats.text_characters" }}</th></tr></thead>
       <tbody>
         {{ range $rep.Chapters }}
           <tr>
@@ -47,15 +47,15 @@
 
 {{ else if eq $tab "characters" }}
   <div class="card">
-    <h3 style="margin-top:0;">Character Distribution Across Chapters</h3>
+    <h3 style="margin-top:0;">{{ t .Locale "ui.analysis.char_dist_title" }}</h3>
     {{ if $rep.CharacterDistribution }}
     <div class="table-wrap">
       <table class="data-table">
         <thead>
           <tr>
-            <th>Character</th>
-            {{ range $rep.Chapters }}<th class="matrix-cell" title="{{ .Title }}">Ch {{ .Position }}</th>{{ end }}
-            <th>Coverage</th>
+            <th>{{ t .Locale "ui.characters.character" }}</th>
+            {{ range $rep.Chapters }}<th class="matrix-cell" title="{{ .Title }}">{{ t $.Locale "ui.analysis.ch_short" }} {{ .Position }}</th>{{ end }}
+            <th>{{ t .Locale "ui.analysis.coverage" }}</th>
           </tr>
         </thead>
         <tbody>
@@ -63,7 +63,7 @@
             <tr>
               <td>{{ .Label }} <span class="badge badge-muted">{{ .Kind }}</span></td>
               {{ range .Presence }}
-                <td class="matrix-cell">{{ if . }}<span class="matrix-dot" title="Present"></span>{{ else }}<span class="matrix-empty">·</span>{{ end }}</td>
+                <td class="matrix-cell">{{ if . }}<span class="matrix-dot" title="{{ t $.Locale "ui.analysis.present" }}"></span>{{ else }}<span class="matrix-empty">·</span>{{ end }}</td>
               {{ end }}
               <td><strong>{{ pct .Percentage }}</strong> ({{ .Count }})</td>
             </tr>
@@ -72,18 +72,18 @@
       </table>
     </div>
     {{ else }}
-      <p style="color:var(--text-muted);">No characters found.</p>
+      <p style="color:var(--text-muted);">{{ t .Locale "ui.analysis.no_chars" }}</p>
     {{ end }}
   </div>
 
 {{ else if eq $tab "appearances" }}
   {{ range $rep.CharacterAppearances }}
     <div class="card" style="margin-bottom:1rem;">
-      <h3 style="margin-top:0;">{{ .CharacterName }} <span class="badge badge-muted">{{ .Kind }} · {{ len .Appearances }} scene(s)</span></h3>
+      <h3 style="margin-top:0;">{{ .CharacterName }} <span class="badge badge-muted">{{ .Kind }} · {{ len .Appearances }} {{ t $.Locale "ui.chapters.scenes_label" }}</span></h3>
       {{ if .Appearances }}
       <div class="table-wrap">
         <table class="data-table">
-          <thead><tr><th>Chapter</th><th>Scene</th><th>Location</th><th>Scene Time</th></tr></thead>
+          <thead><tr><th>{{ t $.Locale "ui.chapters.chapter" }}</th><th>{{ t $.Locale "ui.scene.scene" }}</th><th>{{ t $.Locale "ui.locations.location" }}</th><th>{{ t $.Locale "ui.scene.date_time" }}</th></tr></thead>
           <tbody>
             {{ range .Appearances }}
               <tr>
@@ -97,24 +97,24 @@
         </table>
       </div>
       {{ else }}
-        <p style="color:var(--text-muted);margin:0;">Not tagged in any scenes yet.</p>
+        <p style="color:var(--text-muted);margin:0;">{{ t $.Locale "ui.analysis.not_tagged" }}</p>
       {{ end }}
     </div>
   {{ else }}
-    <div class="card" style="color:var(--text-muted);">No characters found.</div>
+    <div class="card" style="color:var(--text-muted);">{{ t .Locale "ui.analysis.no_chars" }}</div>
   {{ end }}
 
 {{ else if eq $tab "locations" }}
   <div class="card">
-    <h3 style="margin-top:0;">Location Distribution Across Chapters</h3>
+    <h3 style="margin-top:0;">{{ t .Locale "ui.analysis.loc_dist_title" }}</h3>
     {{ if $rep.LocationDistribution }}
     <div class="table-wrap">
       <table class="data-table">
         <thead>
           <tr>
-            <th>Location</th>
-            {{ range $rep.Chapters }}<th class="matrix-cell" title="{{ .Title }}">Ch {{ .Position }}</th>{{ end }}
-            <th>Coverage</th>
+            <th>{{ t .Locale "ui.locations.location" }}</th>
+            {{ range $rep.Chapters }}<th class="matrix-cell" title="{{ .Title }}">{{ t $.Locale "ui.analysis.ch_short" }} {{ .Position }}</th>{{ end }}
+            <th>{{ t .Locale "ui.analysis.coverage" }}</th>
           </tr>
         </thead>
         <tbody>
@@ -131,21 +131,21 @@
       </table>
     </div>
     {{ else }}
-      <p style="color:var(--text-muted);">No locations tagged in scenes yet.</p>
+      <p style="color:var(--text-muted);">{{ t .Locale "ui.analysis.no_locs" }}</p>
     {{ end }}
   </div>
 
 {{ else if eq $tab "pov" }}
   <div class="card">
-    <h3 style="margin-top:0;">Point of View Distribution Across Chapters</h3>
+    <h3 style="margin-top:0;">{{ t .Locale "ui.analysis.pov_dist_title" }}</h3>
     {{ if $rep.POVDistribution }}
     <div class="table-wrap">
       <table class="data-table">
         <thead>
           <tr>
-            <th>Point of View</th>
-            {{ range $rep.Chapters }}<th class="matrix-cell" title="{{ .Title }}">Ch {{ .Position }}</th>{{ end }}
-            <th>Coverage</th>
+            <th>{{ t .Locale "ui.analysis.pov" }}</th>
+            {{ range $rep.Chapters }}<th class="matrix-cell" title="{{ .Title }}">{{ t $.Locale "ui.analysis.ch_short" }} {{ .Position }}</th>{{ end }}
+            <th>{{ t .Locale "ui.analysis.coverage" }}</th>
           </tr>
         </thead>
         <tbody>
@@ -162,21 +162,21 @@
       </table>
     </div>
     {{ else }}
-      <p style="color:var(--text-muted);">No Points of View tagged on scenes yet.</p>
+      <p style="color:var(--text-muted);">{{ t .Locale "ui.analysis.no_pov" }}</p>
     {{ end }}
   </div>
 
 {{ else if eq $tab "strands" }}
   <div class="card">
-    <h3 style="margin-top:0;">Narrative Strand Distribution Across Chapters</h3>
+    <h3 style="margin-top:0;">{{ t .Locale "ui.analysis.strand_dist_title" }}</h3>
     {{ if $rep.StrandDistribution }}
     <div class="table-wrap">
       <table class="data-table">
         <thead>
           <tr>
-            <th>Narrative Strand</th>
-            {{ range $rep.Chapters }}<th class="matrix-cell" title="{{ .Title }}">Ch {{ .Position }}</th>{{ end }}
-            <th>Coverage</th>
+            <th>{{ t .Locale "ui.architecture.strand" }}</th>
+            {{ range $rep.Chapters }}<th class="matrix-cell" title="{{ .Title }}">{{ t $.Locale "ui.analysis.ch_short" }} {{ .Position }}</th>{{ end }}
+            <th>{{ t .Locale "ui.analysis.coverage" }}</th>
           </tr>
         </thead>
         <tbody>
@@ -193,7 +193,7 @@
       </table>
     </div>
     {{ else }}
-      <p style="color:var(--text-muted);">No narrative strands created yet.</p>
+      <p style="color:var(--text-muted);">{{ t .Locale "ui.analysis.no_strands" }}</p>
     {{ end }}
   </div>
 {{ end }}

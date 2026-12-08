@@ -1,34 +1,44 @@
 {{ define "content" }}
 <div class="page-header">
-  <h2>About Bibis-go</h2>
+  <h2>{{ t .Locale "ui.info.title" }}</h2>
 </div>
 
-<div class="card" style="max-width:740px;">
+<div class="form-grid-2" style="margin-bottom:1.25rem;">
+  <div class="card">
+    <h3 style="margin-top:0;">📚 {{ t .Locale "ui.support.bibisco_card_title" }}</h3>
+    <p style="font-size:0.9rem;color:var(--text-muted);">
+      {{ t .Locale "ui.support.bibisco_card_body" }}
+    </p>
+    <a href="https://bibisco.com" class="btn btn-primary" onclick="window.BibisgoOpenExternal('https://bibisco.com');return false;">❤️ {{ t .Locale "ui.support.bibisco_ce" }}</a>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0;">☕ {{ t .Locale "ui.support.hal_card_title" }}</h3>
+    <p style="font-size:0.9rem;color:var(--text-muted);">
+      {{ t .Locale "ui.support.hal_card_body" }}
+    </p>
+    <a href="https://paypal.me/HalMotley" class="btn btn-primary" onclick="window.BibisgoOpenExternal('https://paypal.me/HalMotley');return false;">💛 {{ t .Locale "ui.support.paypal_hal" }}</a>
+  </div>
+</div>
+
+<div class="card" style="max-width:780px;">
   <h3 style="margin-top:0;">Bibis-go v{{ .AppVersion }}</h3>
+  <p>{{ t .Locale "ui.info.about_p1" }}</p>
   <p>
-    <strong>Bibis-go</strong> is an open-source Go + Wails v2 + pure-Go SQLite (<code>modernc.org/sqlite</code>) port of
-    <strong>bibisco Community Edition</strong>, designed for low memory usage, transactional SQLite safety,
-    zero Node.js build overhead, and built-in Regular Expression Find &amp; Replace.
+    {{ t .Locale "ui.info.about_p2" }}
+    <a href="https://bibisco.com" onclick="window.BibisgoOpenExternal('https://bibisco.com');return false;">bibisco.com</a>.
   </p>
   <p>
-    Original bibisco Copyright &copy; 2014–2024 Andrea Feccomandi. Please consider supporting the original developer by purchasing
-    bibisco Supporters Edition at
-    <a href="#" onclick="window.BibisgoOpenExternal('https://bibisco.com');return false;">bibisco.com</a>.
+    {{ t .Locale "ui.info.about_p3" }}
+    <a href="https://draculatheme.com/spec" onclick="window.BibisgoOpenExternal('https://draculatheme.com/spec');return false;">Dracula Theme</a> ·
+    <a href="https://draculatheme.com/pro" onclick="window.BibisgoOpenExternal('https://draculatheme.com/pro');return false;">Dracula Pro</a>.
   </p>
-  <p>
-    Includes the free <strong>Dracula Classic</strong> and <strong>Alucard Classic</strong> color schemes from the
-    <a href="#" onclick="window.BibisgoOpenExternal('https://draculatheme.com/spec');return false;">Dracula Theme Specification</a>.
-    Please consider supporting the Dracula creators by purchasing
-    <a href="#" onclick="window.BibisgoOpenExternal('https://draculatheme.com/pro');return false;">Dracula Pro</a>.
-  </p>
-  <p>
-    Licensed under the <strong>GNU General Public License v3.0 (GPLv3)</strong>.
-  </p>
+  <p>{{ t .Locale "ui.info.license" }}</p>
   <hr style="border:none;border-top:1px solid var(--border);margin:1rem 0;">
   <div style="font-size:0.86rem;color:var(--text-muted);">
-    <div><strong>Config directory:</strong> <code>{{ .Data.DataDir }}</code></div>
-    <div><strong>Logs directory:</strong> <code>{{ .Data.LogsDir }}</code>
-      <button type="button" class="btn btn-sm" style="margin-left:0.5rem;" onclick="window.BibisgoReveal('{{ .Data.LogsDir }}')">Reveal</button>
+    <div><strong>{{ t .Locale "ui.info.config_dir" }}:</strong> <code>{{ .Data.DataDir }}</code></div>
+    <div style="margin-top:0.35rem;"><strong>{{ t .Locale "ui.info.logs_dir" }}:</strong> <code>{{ .Data.LogsDir }}</code>
+      <button type="button" class="btn btn-sm" style="margin-inline-start:0.5rem;" onclick="window.BibisgoReveal('{{ .Data.LogsDir }}')">{{ t .Locale "ui.common.reveal" }}</button>
     </div>
   </div>
 </div>

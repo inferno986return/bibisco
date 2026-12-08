@@ -1,18 +1,18 @@
 {{ define "content" }}
 <div class="page-header">
-  <h2>Welcome to Bibis-go</h2>
+  <h2>{{ t .Locale "ui.welcome.title" }}</h2>
 </div>
 
 {{ if .ErrorMsg }}<div class="alert alert-error">{{ .ErrorMsg }}</div>{{ end }}
 
 <div class="card" style="max-width:680px;">
   <p style="margin-top:0;color:var(--text-muted);">
-    Choose your interface language and where Bibis-go should store your SQLite novel projects and automatic backups.
+    {{ t .Locale "ui.welcome.subtitle" }}
   </p>
 
   <form method="POST" action="/welcome">
     <div class="form-group">
-      <label for="locale">Interface Language</label>
+      <label for="locale">{{ t .Locale "ui.settings.interface_language" }}</label>
       <select id="locale" name="locale">
         {{ range .Data.UILocales }}
           <option value="{{ .Code }}" {{ if eq $.Locale .Code }}selected{{ end }}>{{ .Name }}</option>
@@ -21,22 +21,22 @@
     </div>
 
     <div class="form-group">
-      <label for="projectsDirectory">Projects Directory</label>
+      <label for="projectsDirectory">{{ t .Locale "ui.settings.projects_dir" }}</label>
       <div class="input-row">
         <input id="projectsDirectory" type="text" name="projectsDirectory" value="{{ .Data.ProjectsDirectory }}" required>
-        <button type="button" class="btn" onclick="window.BibisgoPickDirectory('projectsDirectory')">Browse…</button>
+        <button type="button" class="btn" onclick="window.BibisgoPickDirectory('projectsDirectory')">{{ t .Locale "ui.common.browse" }}</button>
       </div>
     </div>
 
     <div class="form-group">
-      <label for="backupDirectory">Backups Directory (optional, recommended)</label>
+      <label for="backupDirectory">{{ t .Locale "ui.welcome.backup_dir_opt" }}</label>
       <div class="input-row">
         <input id="backupDirectory" type="text" name="backupDirectory" value="{{ .Data.BackupDirectory }}">
-        <button type="button" class="btn" onclick="window.BibisgoPickDirectory('backupDirectory')">Browse…</button>
+        <button type="button" class="btn" onclick="window.BibisgoPickDirectory('backupDirectory')">{{ t .Locale "ui.common.browse" }}</button>
       </div>
     </div>
 
-    <button type="submit" class="btn btn-primary">Save & Continue →</button>
+    <button type="submit" class="btn btn-primary">{{ t .Locale "ui.welcome.save_continue" }} →</button>
   </form>
 </div>
 {{ end }}

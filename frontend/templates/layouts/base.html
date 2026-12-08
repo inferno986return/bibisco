@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ .Locale }}" data-theme="{{ .Theme }}" data-zoom="{{ .Zoom }}">
+<html lang="{{ .Locale }}" dir="{{ .UIDir }}" data-theme="{{ .Theme }}" data-zoom="{{ .Zoom }}">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,15 +11,50 @@
   <script src="/static/vendor/htmx.min.js"></script>
   <script src="/static/vendor/quill/quill.js"></script>
 </head>
-<body>
+<body data-has-project="{{ if .Project }}true{{ else }}false{{ end }}"
+      data-tour-step-label="{{ t .Locale "ui.tour.step" }}"
+      data-tour-of-label="{{ t .Locale "ui.tour.of" }}"
+      data-tour-prev-label="{{ t .Locale "ui.common.prev" }}"
+      data-tour-next-label="{{ t .Locale "ui.common.next" }}"
+      data-tour-go-label="{{ t .Locale "ui.tour.go_here" }}"
+      data-tour-done-label="{{ t .Locale "ui.tour.finish" }}"
+      data-tour-exit-label="{{ t .Locale "ui.tour.exit" }}"
+      data-tour-guide-label="{{ t .Locale "ui.nav.getting_started" }}">
   <div id="app-shell" class="app-shell">
     {{ template "sidebar" . }}
     <main id="main-content" class="main-content">
+      <div id="support-banner" class="support-banner" role="region" aria-label="{{ t .Locale "ui.support.banner_label" }}">
+        <div class="support-banner-text">
+          💛 <strong>{{ t .Locale "ui.support.banner_title" }}</strong>
+          {{ t .Locale "ui.support.banner_body" }}
+        </div>
+        <div class="support-banner-actions">
+          <a href="https://bibisco.com" class="btn btn-sm" onclick="window.BibisgoOpenExternal('https://bibisco.com');return false;">📚 {{ t .Locale "ui.support.bibisco_ce" }}</a>
+          <a href="https://paypal.me/HalMotley" class="btn btn-primary btn-sm" onclick="window.BibisgoOpenExternal('https://paypal.me/HalMotley');return false;">☕ {{ t .Locale "ui.support.paypal_hal" }}</a>
+          <button type="button" class="support-banner-dismiss" id="support-banner-dismiss" title="{{ t .Locale "ui.common.dismiss" }}" aria-label="{{ t .Locale "ui.common.dismiss" }}">✕</button>
+        </div>
+      </div>
+
+      <div id="guided-tour-banner" class="tour-banner hidden" role="region" aria-label="{{ t .Locale "ui.nav.getting_started" }}"></div>
+
       {{ block "content" . }}{{ end }}
     </main>
   </div>
   <div id="modal-root"></div>
   <div id="toast-root" class="toast-root" aria-live="polite"></div>
+  <script id="guided-tour-data" type="application/json">
+    [
+      {"id":"welcome","path":"/samples","title":{{ jsonVal (t .Locale "ui.tour.s1.title") }},"body":{{ jsonVal (t .Locale "ui.tour.s1.body") }},"tip":{{ jsonVal (t .Locale "ui.tour.s1.tip") }}},
+      {"id":"dashboard","path":"/project","title":{{ jsonVal (t .Locale "ui.tour.s2.title") }},"body":{{ jsonVal (t .Locale "ui.tour.s2.body") }},"tip":{{ jsonVal (t .Locale "ui.tour.s2.tip") }},"needsProject":true},
+      {"id":"architecture","path":"/architecture","title":{{ jsonVal (t .Locale "ui.tour.s3.title") }},"body":{{ jsonVal (t .Locale "ui.tour.s3.body") }},"tip":{{ jsonVal (t .Locale "ui.tour.s3.tip") }},"needsProject":true},
+      {"id":"characters","path":"/characters","title":{{ jsonVal (t .Locale "ui.tour.s4.title") }},"body":{{ jsonVal (t .Locale "ui.tour.s4.body") }},"tip":{{ jsonVal (t .Locale "ui.tour.s4.tip") }},"needsProject":true},
+      {"id":"locations","path":"/locations","title":{{ jsonVal (t .Locale "ui.tour.s5.title") }},"body":{{ jsonVal (t .Locale "ui.tour.s5.body") }},"tip":{{ jsonVal (t .Locale "ui.tour.s5.tip") }},"needsProject":true},
+      {"id":"chapters","path":"/chapters","title":{{ jsonVal (t .Locale "ui.tour.s6.title") }},"body":{{ jsonVal (t .Locale "ui.tour.s6.body") }},"tip":{{ jsonVal (t .Locale "ui.tour.s6.tip") }},"needsProject":true},
+      {"id":"search","path":"/search","title":{{ jsonVal (t .Locale "ui.tour.s7.title") }},"body":{{ jsonVal (t .Locale "ui.tour.s7.body") }},"tip":{{ jsonVal (t .Locale "ui.tour.s7.tip") }},"needsProject":true},
+      {"id":"export","path":"/export","title":{{ jsonVal (t .Locale "ui.tour.s8.title") }},"body":{{ jsonVal (t .Locale "ui.tour.s8.body") }},"tip":{{ jsonVal (t .Locale "ui.tour.s8.tip") }},"needsProject":true},
+      {"id":"settings","path":"/settings","title":{{ jsonVal (t .Locale "ui.tour.s9.title") }},"body":{{ jsonVal (t .Locale "ui.tour.s9.body") }},"tip":{{ jsonVal (t .Locale "ui.tour.s9.tip") }}}
+    ]
+  </script>
   <script src="/static/js/app.js"></script>
   <script src="/static/js/editor.js"></script>
 </body>

@@ -7,6 +7,7 @@ import (
 
 	"bibisgo/internal/config"
 	"bibisgo/internal/db"
+	"bibisgo/internal/model"
 	"bibisgo/internal/sample"
 	"bibisgo/internal/service"
 	"bibisgo/internal/textutil"
@@ -76,7 +77,7 @@ func TestInstallBartlebySample(t *testing.T) {
 	}
 }
 
-func TestInstallAllSixSamples(t *testing.T) {
+func TestInstallAllSevenSamplesAndCompleteCharacterSheets(t *testing.T) {
 	ctx := context.Background()
 	tmp := t.TempDir()
 	t.Setenv("BIBISGO_DATA_DIR", filepath.Join(tmp, "appdata"))
@@ -89,13 +90,14 @@ func TestInstallAllSixSamples(t *testing.T) {
 	_ = mgr.ConfigureDirectories(ctx, filepath.Join(tmp, "projects"), filepath.Join(tmp, "backups"))
 
 	cat := sample.Catalog()
-	if len(cat) != 6 {
-		t.Fatalf("expected 6 samples in catalog, got %d", len(cat))
+	if len(cat) != 7 {
+		t.Fatalf("expected 7 samples in catalog, got %d", len(cat))
 	}
 
 	expectedMinChapters := map[string]int{
 		"bartleby": 6,
-		"dracula":  5,
+		"kalila":   6,
+		"dracula":  6,
 		"carmilla": 17,
 		"macbeth":  5,
 		"matthew":  28,
@@ -106,12 +108,31 @@ func TestInstallAllSixSamples(t *testing.T) {
 		if err != nil {
 			t.Fatalf("Install(%s): %v", info.ID, err)
 		}
+		if info.ID == "kalila" && meta.Language != "ar" {
+			t.Fatalf("expected kalila sample language 'ar', got %q", meta.Language)
+		}
 		sum, err := service.NewProjectService(mgr).GetSummary(ctx)
 		if err != nil {
 			t.Fatalf("GetSummary(%s): %v", info.ID, err)
 		}
 		if sum.ChaptersCount < expectedMinChapters[info.ID] || sum.TotalWords == 0 {
 			t.Fatalf("sample %s (%s) unexpected summary: %+v", info.ID, meta.Name, sum)
+		}
+		// Verify every Main Character in every sample has a 100% completed character sheet
+		mainChars, err := service.NewCharacterService(mgr).ListMain(ctx)
+		if err != nil {
+			t.Fatalf("ListMain(%s): %v", info.ID, err)
+		}
+		if len(mainChars) == 0 {
+			t.Fatalf("sample %s expected main characters", info.ID)
+		}
+		for _, mc := range mainChars {
+			if mc.Status != model.StatusDone {
+				t.Fatalf("sample %s main character %q expected status 'done', got %q", info.ID, mc.Name, mc.Status)
+			}
+			if mc.Words < 50 {
+				t.Fatalf("sample %s main character %q expected detailed character sheet (>=50 words), got %d", info.ID, mc.Name, mc.Words)
+			}
 		}
 	}
 }

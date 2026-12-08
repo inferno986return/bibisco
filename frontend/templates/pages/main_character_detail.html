@@ -6,24 +6,24 @@
       <img class="avatar-thumb" style="width:56px;height:56px;" src="/projects/{{ .ProjectID }}/images/{{ $c.ProfileImage }}" alt="{{ $c.Name }}">
     {{ end }}
     <div>
-      <div class="breadcrumb"><a href="/characters">{{ t .Locale "common_characters" }}</a> / Main Character</div>
-      <h2>{{ $c.Name }} <span class="badge {{ statusClass $c.Status }}" style="vertical-align:middle;">{{ statusLabel .Locale $c.Status }}</span></h2>
+      <div class="breadcrumb"><a href="/characters">{{ t .Locale "common_characters" }}</a> / {{ t .Locale "ui.characters.main_single" }}</div>
+      <h2 dir="{{ .ProjectDir }}">{{ $c.Name }} <span class="badge {{ statusClass $c.Status }}" style="vertical-align:middle;">{{ statusLabel .Locale $c.Status }}</span></h2>
     </div>
   </div>
   <div class="actions-row">
-    <a href="/images/main_character/{{ $c.ID }}" class="btn btn-sm">🖼️ Images ({{ len $c.Images }})</a>
+    <a href="/images/main_character/{{ $c.ID }}" class="btn btn-sm">🖼️ {{ t .Locale "ui.images.images" }} ({{ len $c.Images }})</a>
     <form method="POST" action="/characters/main/{{ $c.ID }}/rename" class="actions-row" style="margin:0;">
-      <input type="text" name="name" value="{{ $c.Name }}" style="width:170px;" required>
-      <button type="submit" class="btn btn-sm">Rename</button>
+      <input type="text" name="name" value="{{ $c.Name }}" style="width:170px;" dir="{{ .ProjectDir }}" required>
+      <button type="submit" class="btn btn-sm">{{ t .Locale "ui.common.rename" }}</button>
     </form>
-    <form method="POST" action="/characters/main/{{ $c.ID }}/delete" style="margin:0;" onsubmit="return confirm('Delete main character {{ $c.Name }}?');">
-      <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+    <form method="POST" action="/characters/main/{{ $c.ID }}/delete" style="margin:0;" onsubmit="return confirm('{{ t .Locale "ui.characters.confirm_delete_main" }}');">
+      <button type="submit" class="btn btn-danger btn-sm">{{ t .Locale "ui.common.delete" }}</button>
     </form>
-    <a href="/characters" class="btn btn-sm">← Back</a>
+    <a href="/characters" class="btn btn-sm">← {{ t .Locale "ui.common.back" }}</a>
   </div>
 </div>
 
-<h3 style="margin-top:0;">Character Interviews (Q&amp;A or Free-Text)</h3>
+<h3 style="margin-top:0;">{{ t .Locale "ui.characters.interviews_heading" }}</h3>
 <div class="card-grid" style="margin-bottom:1.75rem;">
   {{ range $c.Sections }}
     <div class="entity-card">
@@ -32,35 +32,35 @@
         <span class="badge {{ statusClass .Status }}">{{ statusLabel $.Locale .Status }}</span>
       </div>
       <div class="entity-card-meta">
-        <span>{{ if .FreeTextEnabled }}Free-text mode{{ else }}Interview ({{ len .Answers }} questions){{ end }}</span>
-        <a href="/characters/main/{{ $c.ID }}/interview/{{ .SectionKey }}" class="btn btn-sm">Open →</a>
+        <span>{{ if .FreeTextEnabled }}{{ t $.Locale "ui.characters.freetext_mode" }}{{ else }}{{ t $.Locale "ui.characters.interview_mode" }} ({{ len .Answers }} {{ t $.Locale "ui.characters.questions_label" }}){{ end }}</span>
+        <a href="/characters/main/{{ $c.ID }}/interview/{{ .SectionKey }}" class="btn btn-sm">{{ t $.Locale "ui.common.open" }} →</a>
       </div>
     </div>
   {{ end }}
 </div>
 
-<h3>Character Arc</h3>
+<h3>{{ t .Locale "ui.characters.arc_heading" }}</h3>
 <div class="card-grid">
   <div class="entity-card">
     <div class="entity-card-head">
       <a href="/characters/main/{{ $c.ID }}/section/lifebeforestorybeginning" class="entity-card-title">{{ t .Locale "common_characters_lifebeforestorybeginning" }}</a>
       <span class="badge {{ statusClass $c.LifeBeforeStatus }}">{{ statusLabel .Locale $c.LifeBeforeStatus }}</span>
     </div>
-    <div class="entity-card-meta"><span>{{ $c.LifeBeforeWords }} words</span><a href="/characters/main/{{ $c.ID }}/section/lifebeforestorybeginning" class="btn btn-sm">Edit →</a></div>
+    <div class="entity-card-meta"><span>{{ $c.LifeBeforeWords }} {{ t .Locale "ui.stats.words_short" }}</span><a href="/characters/main/{{ $c.ID }}/section/lifebeforestorybeginning" class="btn btn-sm">{{ t .Locale "ui.common.edit" }} →</a></div>
   </div>
   <div class="entity-card">
     <div class="entity-card-head">
       <a href="/characters/main/{{ $c.ID }}/section/conflict" class="entity-card-title">{{ t .Locale "common_characters_conflict" }}</a>
       <span class="badge {{ statusClass $c.ConflictStatus }}">{{ statusLabel .Locale $c.ConflictStatus }}</span>
     </div>
-    <div class="entity-card-meta"><span>{{ $c.ConflictWords }} words</span><a href="/characters/main/{{ $c.ID }}/section/conflict" class="btn btn-sm">Edit →</a></div>
+    <div class="entity-card-meta"><span>{{ $c.ConflictWords }} {{ t .Locale "ui.stats.words_short" }}</span><a href="/characters/main/{{ $c.ID }}/section/conflict" class="btn btn-sm">{{ t .Locale "ui.common.edit" }} →</a></div>
   </div>
   <div class="entity-card">
     <div class="entity-card-head">
       <a href="/characters/main/{{ $c.ID }}/section/evolutionduringthestory" class="entity-card-title">{{ t .Locale "common_characters_evolutionduringthestory" }}</a>
       <span class="badge {{ statusClass $c.EvolutionStatus }}">{{ statusLabel .Locale $c.EvolutionStatus }}</span>
     </div>
-    <div class="entity-card-meta"><span>{{ $c.EvolutionWords }} words</span><a href="/characters/main/{{ $c.ID }}/section/evolutionduringthestory" class="btn btn-sm">Edit →</a></div>
+    <div class="entity-card-meta"><span>{{ $c.EvolutionWords }} {{ t .Locale "ui.stats.words_short" }}</span><a href="/characters/main/{{ $c.ID }}/section/evolutionduringthestory" class="btn btn-sm">{{ t .Locale "ui.common.edit" }} →</a></div>
   </div>
 </div>
 {{ end }}

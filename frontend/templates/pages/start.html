@@ -4,22 +4,24 @@
     <h2>{{ t .Locale "jsp.projects.h1" }}</h2>
   </div>
   <div class="actions-row">
+    <a href="/getting-started" class="btn">🧭 {{ t .Locale "ui.nav.getting_started" }}</a>
     <a href="/projects/new" class="btn btn-primary">➕ {{ t .Locale "jsp.start.button.createProject" }}</a>
-    <a href="/samples" class="btn">📚 Samples Gallery (6 Classics)</a>
-    <a href="/import" class="btn">📥 Import Project</a>
+    <a href="/samples" class="btn">📚 {{ t .Locale "ui.nav.samples" }}</a>
+    <a href="/import" class="btn">📥 {{ t .Locale "ui.nav.import" }}</a>
   </div>
 </div>
 
 {{ if not .Data.Projects }}
   <div class="card" style="text-align:center;padding:2.5rem;">
-    <h3 style="margin-top:0;">Ready to write your novel?</h3>
-    <p style="color:var(--text-muted);max-width:520px;margin:0.5rem auto 1.4rem;">
-      Create a new SQLite project, import a manuscript (<code>.docx</code>, <code>.odt</code>, <code>.pages</code>, <code>.scriv</code>, or <code>.bibisco2</code>), or explore the bundled <em>Bartleby, the Scrivener</em> demo novel.
+    <h3 style="margin-top:0;">{{ t .Locale "ui.start.empty_title" }}</h3>
+    <p style="color:var(--text-muted);max-width:560px;margin:0.5rem auto 1.4rem;">
+      {{ t .Locale "ui.start.empty_body" }}
     </p>
     <div class="actions-row" style="justify-content:center;">
-      <a href="/projects/new" class="btn btn-primary">Create New Novel</a>
-      <a href="/samples" class="btn">📚 Browse 6 Sample Novels</a>
-      <a href="/import" class="btn">Import Project</a>
+      <a href="/getting-started" class="btn btn-primary">🧭 {{ t .Locale "ui.nav.getting_started" }}</a>
+      <a href="/projects/new" class="btn">{{ t .Locale "ui.start.create_novel" }}</a>
+      <a href="/samples" class="btn">📚 {{ t .Locale "ui.start.browse_samples" }}</a>
+      <a href="/import" class="btn">📥 {{ t .Locale "ui.nav.import" }}</a>
     </div>
   </div>
 {{ else }}
@@ -34,10 +36,10 @@
         </div>
         <div class="actions-row">
           <form method="POST" action="/projects/{{ .ID }}/open" style="margin:0;">
-            <button type="submit" class="btn btn-primary btn-sm">Open</button>
+            <button type="submit" class="btn btn-primary btn-sm">{{ t $.Locale "ui.common.open" }}</button>
           </form>
-          <form method="POST" action="/projects/{{ .ID }}/delete" style="margin:0;" onsubmit="return confirm('Delete project {{ .Name }} permanently from disk?');">
-            <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+          <form method="POST" action="/projects/{{ .ID }}/delete" style="margin:0;" onsubmit="return confirm('{{ t $.Locale "ui.start.confirm_delete" }}');">
+            <button type="submit" class="btn btn-danger btn-sm">{{ t $.Locale "ui.common.delete" }}</button>
           </form>
         </div>
       </div>

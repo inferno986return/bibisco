@@ -5,7 +5,7 @@
     <div class="breadcrumb"><a href="/characters">{{ t .Locale "common_characters" }}</a> / <a href="/characters/main/{{ $c.ID }}">{{ $c.Name }}</a></div>
     <h2>{{ $c.Name }} — {{ t .Locale (sectionTitleKey .Data.Section) }}</h2>
   </div>
-  <a href="{{ .Data.BackURL }}" class="btn">← Back</a>
+  <a href="{{ .Data.BackURL }}" class="btn">← {{ t .Locale "ui.common.back" }}</a>
 </div>
 
 <div class="workspace-split">

@@ -7,6 +7,7 @@ import (
 	"strconv"
 	"strings"
 
+	"bibisgo/internal/i18n"
 	"bibisgo/internal/model"
 	"bibisgo/internal/service"
 )
@@ -162,7 +163,7 @@ func (s *Server) handleMainCharInterviewAnswerSave(w http.ResponseWriter, r *htt
 		if mc != nil {
 			words, chars = mc.Words, mc.Characters
 		}
-		s.renderPartial(w, "save_status", map[string]any{"Words": words, "Characters": chars, "Status": status})
+		s.renderPartial(w, "save_status", map[string]any{"Locale": s.currentLocale(r), "Words": words, "Characters": chars, "Status": status})
 		return
 	}
 	http.Redirect(w, r, fmt.Sprintf("/characters/main/%d/interview/%s?q=%d", id, sectionKey, qIdx), http.StatusSeeOther)
@@ -189,7 +190,7 @@ func (s *Server) handleMainCharInterviewFreeTextSave(w http.ResponseWriter, r *h
 		if mc != nil {
 			words, chars = mc.Words, mc.Characters
 		}
-		s.renderPartial(w, "save_status", map[string]any{"Words": words, "Characters": chars, "Status": status})
+		s.renderPartial(w, "save_status", map[string]any{"Locale": s.currentLocale(r), "Words": words, "Characters": chars, "Status": status})
 		return
 	}
 	http.Redirect(w, r, fmt.Sprintf("/characters/main/%d/interview/%s", id, sectionKey), http.StatusSeeOther)
@@ -264,7 +265,7 @@ func (s *Server) handleMainCharNarrativeSave(w http.ResponseWriter, r *http.Requ
 	}
 	if r.Header.Get("HX-Request") == "true" {
 		s.triggerToast(w, "Saved")
-		s.renderPartial(w, "save_status", map[string]any{"Words": mc.Words, "Characters": mc.Characters, "Status": r.FormValue("status")})
+		s.renderPartial(w, "save_status", map[string]any{"Locale": s.currentLocale(r), "Words": mc.Words, "Characters": mc.Characters, "Status": r.FormValue("status")})
 		return
 	}
 	http.Redirect(w, r, fmt.Sprintf("/characters/main/%d/section/%s", id, sec), http.StatusSeeOther)
@@ -328,7 +329,7 @@ func (s *Server) handleSecCharSave(w http.ResponseWriter, r *http.Request) {
 	}
 	if r.Header.Get("HX-Request") == "true" {
 		s.triggerToast(w, "Saved")
-		s.renderPartial(w, "save_status", map[string]any{"Words": sc.Words, "Characters": sc.Characters, "Status": sc.Status})
+		s.renderPartial(w, "save_status", map[string]any{"Locale": s.currentLocale(r), "Words": sc.Words, "Characters": sc.Characters, "Status": sc.Status})
 		return
 	}
 	http.Redirect(w, r, fmt.Sprintf("/characters/secondary/%d", id), http.StatusSeeOther)
@@ -429,7 +430,7 @@ func (s *Server) handleLocationSave(w http.ResponseWriter, r *http.Request) {
 	}
 	if r.Header.Get("HX-Request") == "true" {
 		s.triggerToast(w, "Saved")
-		s.renderPartial(w, "save_status", map[string]any{"Words": loc.Words, "Characters": loc.Characters, "Status": loc.Status})
+		s.renderPartial(w, "save_status", map[string]any{"Locale": s.currentLocale(r), "Words": loc.Words, "Characters": loc.Characters, "Status": loc.Status})
 		return
 	}
 	http.Redirect(w, r, fmt.Sprintf("/locations/%d", id), http.StatusSeeOther)
@@ -587,6 +588,7 @@ func (s *Server) handleExplorerMenu(w http.ResponseWriter, r *http.Request) {
 	locs, _ := service.NewLocationService(s.mgr).List(ctx)
 
 	s.renderPartial(w, "explorer_menu", map[string]any{
+		"Locale":         s.currentLocale(r),
 		"Architecture":   archItems,
 		"Strands":        strands,
 		"Chapters":       chapters,
@@ -680,8 +682,16 @@ func (s *Server) handleExplorerItem(w http.ResponseWriter, r *http.Request) {
 		}
 	}
 
+	projDir := "ltr"
+	if ps, err := s.mgr.ActiveProject(); err == nil {
+		if meta, merr := ps.GetMeta(ctx); merr == nil {
+			projDir = i18n.Direction(meta.Language)
+		}
+	}
 	s.renderPartial(w, "explorer_detail", map[string]any{
-		"Title":    title,
-		"Sections": sections,
+		"Locale":     s.currentLocale(r),
+		"ProjectDir": projDir,
+		"Title":      title,
+		"Sections":   sections,
 	})
 }

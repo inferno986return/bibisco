@@ -1,11 +1,13 @@
 {{ define "content" }}
 {{ $ch := .Data.Chapter }}
+{{ $modeLabel := t .Locale "ui.chapters.reason" }}
+{{ if eq .Data.Mode "notes" }}{{ $modeLabel = t .Locale "ui.chapters.notes" }}{{ end }}
 <div class="page-header">
   <div>
-    <div class="breadcrumb"><a href="/chapters">{{ t .Locale "common_chapters" }}</a> / <a href="/chapters/{{ $ch.ID }}">{{ $ch.Title }}</a> / {{ title .Data.Mode }}</div>
-    <h2>{{ $ch.Title }} — {{ title .Data.Mode }}</h2>
+    <div class="breadcrumb"><a href="/chapters">{{ t .Locale "common_chapters" }}</a> / <a href="/chapters/{{ $ch.ID }}">{{ $ch.Title }}</a> / {{ $modeLabel }}</div>
+    <h2>{{ $ch.Title }} — {{ $modeLabel }}</h2>
   </div>
-  <a href="{{ .Data.BackURL }}" class="btn">← Back</a>
+  <a href="{{ .Data.BackURL }}" class="btn">← {{ t .Locale "ui.common.back" }}</a>
 </div>
 
 <div class="workspace-split">
