@@ -77,12 +77,16 @@ I am too impatient for `vim` but I appreciate that power users love them.
 * Fine-grained Location attributes as I don't like there's just 4 text boxes for Location Name, City, State / Region, and Nation:
     * address,
     * post code/zip code
+    * telephone number (with US-supported 555 and the UK fictional phone number ranges)
     * geographic co-ordinates with an icon which opens in Google Maps
     * what3words (for real-life locations) with an icon which opens in what3words
     * building purpose
+    * interior or exterior
+* Sub-locations? Something more elegant for managing stories with a lot of locations
 * Need to show a red asterisk for mandatory fields
+* On the language dropdown - native endonym (name of language in selected language)
 * Spanish (Castilian) and Spanish (Latin American) with localisation for both individually
-* Hungarian
+* Hungarian, Greek and the Balkan languages (Albanian, Croatian, Serbian)
 * Section on the left for an opinionated selection of Novelwriting Resources and other tools with links to websites, Amazon/Audible/Google Play Books lists, etc. - Bookfox, Google Docs, Google Keep, Kindlepreneur, Overleaf, Scrivener, Scapple, How to Write An Awesome Novel by Rick Wood, How to Write a Novel Using the Snowflake Method, How to Write an Explosive Scene using the Snowflake Method, Save the Cat (a bunch of these), On Writing, What I Talk About When I Talk About Running,
 
 ### And for the Antigravity run after
