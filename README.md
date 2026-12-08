@@ -10,20 +10,23 @@ We are at v0.1! Testing can be easily carried out via WSL (or an actual Bash/zsh
 
 The goal is to reach original Community Edition feature parity and expand upon it with new ideas.
 
-What's new:
+### What's new:
 
 * Favicon in browser - the bibisco icon in the browser
 * Import pre-existing bibisco SQLite (.bibisco2), Microsoft Word (.docx), LibreOffice OpenDocument (.odt), Apple Pages (.pages), and Scrivener (.scriv)
+* Getting started - a Hal-proof guided tutorial mode
 * 7 public-domain samples within a dedicated Sample Gallery (like how Microsoft Office has templates): Bartleby - the Scrivener, Book of Matthew WEB, Carmilla, Dracula, Kalīla wa-Dimna (Arabic sample), Macbeth, The Aeneid
 * Dracula and Alucard colour schemes - the free ones on https://draculatheme.com/spec, but we recommend supporting them too by purchasing Dracula Pro
 * Getting started - a Hal-proof guided tutorial mode
-* Started the Esperanto localisation
-* Vim keybindings in text editor (disabled by default in Settings - haven't tested it)
-* Right-to-left languages - Arabic, Hebrew, Farsi in the UI and in projects.
+* Vim keybindings in text editor (disabled by default in Settings - haven't tested it as I am too lazy to learn `vim`)
+* A wide selection of languages, including Right-to-Left languages in the UI and in projects. - Arabic, Czech, Dutch, Esperanto, French, German, Hebrew, Hungarian, Italian, Farsi, Russian, Spanish, Turkish, Ukraianian, and many more...
+* Support banner - support the original bibisico Commercial Edition and my PayPal.me link: https://paypal.me/HalMotley
+* (Premium) Find and replace with support for regular expressions (i.e. regex). I am not keen on paywalling this since text processing tools like `grep` are over 50 years old
+* (Premium) Analysis mode (since Antigravity included this by default and I like it)
 
 ## Current known bugs
 
-[need more testing]
+* Saving the Location field should update on the page without existing the record and re-opening it
 
 ## Original features
 
@@ -37,10 +40,10 @@ Original bibisco Community Edition feature list as per the website:
 * Import your draft (DOCX, ODT) ✅
 * Export (pdf, docx, txt, archive) ✅
 * Automatic backups ✅
-* Analysis (Supporters Edition only)
-* Mind maps (Supporters Edition only)
-* Timeline (Supporters Edition only)
-* Novel outline (Supporters Edition only)
+* Analysis (Supporters Edition only) ❌
+* Mind maps (Supporters Edition only) ❌
+* Timeline (Supporters Edition only) ❌
+* Novel outline (Supporters Edition only) ❌
 * Groups (Supporters Edition Only) ❌
 * Unlimited notes (Supporters Edition Only) ❌
 * Objects (magic wand, gun, treasure map..) (Supporters Edition Only) ❌
@@ -71,20 +74,24 @@ I am too impatient for `vim` but I appreciate that power users love them.
 
 ### For my next Antigravity run
 
-* Fix the bugs! - Esperanto does not fully localise all text strings - please check the localisation actually translates all the UI text strings, Scrivener import has characters stat very high, yet no characters
-* Questions should use proper question sentences with sentence casing - What is their first name?
-* Move the save settings button to the top-right
-* The samples could do with being completed and with more detail within the character sheets
-* Support banner - support the original bibisico Commercial Edition and my PayPal.me link: https://paypal.me/HalMotley
-* New Arabic sample to test Arabic with - Kalīla wa-Dimna
+* Fine-grained Location attributes as I don't like there's just 4 text boxes for Location Name, City, State / Region, and Nation:
+    * address,
+    * post code/zip code
+    * geographic co-ordinates with an icon which opens in Google Maps
+    * what3words (for real-life locations) with an icon which opens in what3words
+    * building purpose
+* Need to show a red asterisk for mandatory fields
+* Spanish (Castilian) and Spanish (Latin American) with localisation for both individually
+* Hungarian
+* Section on the left for an opinionated selection of Novelwriting Resources and other tools with links to websites, Amazon/Audible/Google Play Books lists, etc. - Bookfox, Google Docs, Google Keep, Kindlepreneur, Overleaf, Scrivener, Scapple, How to Write An Awesome Novel by Rick Wood, How to Write a Novel Using the Snowflake Method, How to Write an Explosive Scene using the Snowflake Method, Save the Cat (a bunch of these), On Writing, What I Talk About When I Talk About Running,
 
 ### And for the Antigravity run after
 
-* Preview mode - you can just read your novel like a book with preview
 * Fonts - replace EB Garamond with Garamontio (whilst moving the imported projects to it) and add some additional fonts: Andika, Bookerly (if on system), Cascadia Mono, Helvetica (if on system), Helvetica Neue (if on system), Iowan Old Style (if on system), Literata, Roboto, Segoe UI Variable (if on system), Sitka (if on system), Source Serif 4
-* Getting started - a Hal-proof guided tutorial mode
 * Move the font selector to the editor in addition to the universal default font.
 * Importers for Microsoft Word 1999-2003 (.doc), Rich Text Format (.rtf), and LyX / LaTeX files
+* Built-in dictionary definitions for words and a custom per-project (or even global) glossary using a free dictionary source
+* Internal hyperlink system where you can jump around, say a Location is mentioned in the Chapter and you can link to it. It's toggeable and doesn't show when exported.
 
 ## Rejected features (for now)
 
@@ -92,6 +99,7 @@ Unless otherwise noted, these are rejected as they are paid features and I don't
 
 * I like a daily streak system like Duolingo to bully into writing 😉
 * Export the Timeline/Events to iCal format making them visible in just about any e-mail calendar (Outlook, Gmail, etc.)
+* Preview mode - you can just read your novel like a book with preview inspired by Kindle and Google Play Books
 
 ## Pull requests
 https://github.com/andreafeccomandi/bibisco/pulls
