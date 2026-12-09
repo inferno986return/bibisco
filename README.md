@@ -26,6 +26,7 @@ The goal is to reach original Community Edition feature parity and expand upon i
 
 ## Current known bugs
 
+* Multiple languages including Dutch and Turkish still not applying universally once selected
 * Saving the Location field should update on the page without existing the record and re-opening it
 
 ## Original features
@@ -75,14 +76,14 @@ I am too impatient for `vim` but I appreciate that power users love them.
 ### For my next Antigravity run
 
 * Fine-grained Location attributes as I don't like there's just 4 text boxes for Location Name, City, State / Region, and Nation:
-    * address,
+    * address
     * post code/zip code
     * telephone number (with US-supported 555 and the UK fictional phone number ranges)
     * geographic co-ordinates with an icon which opens in Google Maps
     * what3words (for real-life locations) with an icon which opens in what3words
     * building purpose
     * interior or exterior
-* Sub-locations? Something more elegant for managing stories with a lot of locations
+* Sub-locations? Something more elegant for managing stories with a lot of locations with a hierarchy to them
 * Need to show a red asterisk for mandatory fields
 * On the language dropdown - native endonym (name of language in selected language)
 * Spanish (Castilian) and Spanish (Latin American) with localisation for both individually
@@ -96,6 +97,7 @@ I am too impatient for `vim` but I appreciate that power users love them.
 * Importers for Microsoft Word 1999-2003 (.doc), Rich Text Format (.rtf), and LyX / LaTeX files
 * Built-in dictionary definitions for words and a custom per-project (or even global) glossary using a free dictionary source
 * Internal hyperlink system where you can jump around, say a Location is mentioned in the Chapter and you can link to it. It's toggeable and doesn't show when exported.
+* Random name generator with a list of male and female names
 
 ## Rejected features (for now)
 
