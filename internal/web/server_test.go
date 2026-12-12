@@ -579,6 +579,23 @@ func TestEndToEndHTTPAndHTMXWorkflow(t *testing.T) {
 		!strings.Contains(rec.Body.String(), "Elicitation") ||
 		!strings.Contains(rec.Body.String(), "Cyber Kill Chain") ||
 		!strings.Contains(rec.Body.String(), "MITRE ATT&amp;CK") ||
+		!strings.Contains(rec.Body.String(), "Maslow’s Hierarchy of Needs") ||
+		!strings.Contains(rec.Body.String(), "Self-Transcendence") ||
+		!strings.Contains(rec.Body.String(), "Pyramid of Pain") ||
+		!strings.Contains(rec.Body.String(), "Diamond Model of Intrusion Analysis") ||
+		!strings.Contains(rec.Body.String(), "OWASP Top 10") ||
+		!strings.Contains(rec.Body.String(), "Endpoint Hardening") ||
+		!strings.Contains(rec.Body.String(), "OT &amp; IoT") ||
+		!strings.Contains(rec.Body.String(), "APTs (Advanced Persistent Threats)") ||
+		!strings.Contains(rec.Body.String(), "The Matrix Reloaded") ||
+		!strings.Contains(rec.Body.String(), "Ocean’s 8") ||
+		!strings.Contains(rec.Body.String(), "Kali Linux") ||
+		!strings.Contains(rec.Body.String(), "Parrot OS") ||
+		!strings.Contains(rec.Body.String(), "Hack The Box") ||
+		!strings.Contains(rec.Body.String(), "TryHackMe") ||
+		!strings.Contains(rec.Body.String(), "Ransomware") ||
+		!strings.Contains(rec.Body.String(), "Trojan") ||
+		!strings.Contains(rec.Body.String(), "Worm") ||
 		!strings.Contains(rec.Body.String(), "nmap") ||
 		!strings.Contains(rec.Body.String(), "Low-Tech Hacking") ||
 		!strings.Contains(rec.Body.String(), "FM 21-76") ||
@@ -589,21 +606,60 @@ func TestEndToEndHTTPAndHTMXWorkflow(t *testing.T) {
 		!strings.Contains(rec.Body.String(), "Visual Novels") ||
 		!strings.Contains(rec.Body.String(), "Video Games") ||
 		!strings.Contains(rec.Body.String(), "Esperanto") ||
+		!strings.Contains(rec.Body.String(), "Interslavic") ||
 		!strings.Contains(rec.Body.String(), "Nadsat") ||
 		!strings.Contains(rec.Body.String(), "Klingon") ||
+		!strings.Contains(rec.Body.String(), "Shavian") ||
+		!strings.Contains(rec.Body.String(), "Deseret") ||
+		!strings.Contains(rec.Body.String(), "Schadenfreude") ||
 		!strings.Contains(rec.Body.String(), "Saudade") ||
 		!strings.Contains(rec.Body.String(), "Writer’s Block") ||
 		!strings.Contains(rec.Body.String(), "Tarot Story-Situation Oracle") {
 		t.Fatalf("GET /writing-tips missing expected craft sections/attributions/store links: %d", rec.Code)
 	}
+	if rec := doReq("GET", "/start", nil, false); rec.Code != http.StatusOK ||
+		!strings.Contains(rec.Body.String(), "Create a New Project") {
+		t.Fatalf("GET /start missing capitalised Create a New Project: %d", rec.Code)
+	}
+	if rec := doReq("GET", "/foods/1", nil, true); rec.Code != http.StatusOK ||
+		!strings.Contains(rec.Body.String(), `form="food-edit-form"`) ||
+		!strings.Contains(rec.Body.String(), "🗑️") {
+		t.Fatalf("GET /foods/1 missing top Save button or Delete icon: %d", rec.Code)
+	}
 	if rec := doReq("GET", "/settings", nil, false); rec.Code != http.StatusOK ||
-		!strings.Contains(rec.Body.String(), `value="courier-prime"`) {
-		t.Fatalf("GET /settings missing Courier Prime font option: %d", rec.Code)
+		!strings.Contains(rec.Body.String(), `value="solarized-light"`) ||
+		!strings.Contains(rec.Body.String(), `value="solarized-dark"`) ||
+		!strings.Contains(rec.Body.String(), `value="courier-prime"`) ||
+		!strings.Contains(rec.Body.String(), `value="literata"`) ||
+		!strings.Contains(rec.Body.String(), `value="ubuntu"`) ||
+		!strings.Contains(rec.Body.String(), `value="source-serif-4"`) ||
+		!strings.Contains(rec.Body.String(), `value="cascadia-mono"`) ||
+		!strings.Contains(rec.Body.String(), `(macOS system font)`) ||
+		!strings.Contains(rec.Body.String(), `id="settings-font-preview"`) {
+		t.Fatalf("GET /settings missing Solarized themes or expanded font options: %d", rec.Code)
+	}
+	for _, fontPath := range []string{
+		"/static/fonts/Literata-Regular-latin.woff2",
+		"/static/fonts/CourierPrime-Regular-latin.woff2",
+		"/static/fonts/Ubuntu-Regular-latin.woff2",
+		"/static/fonts/SourceSerif4-Regular-latin.woff2",
+		"/static/fonts/Garamontio-Regular-latin.woff2",
+		"/static/fonts/Andika-Regular-latin.woff2",
+		"/static/fonts/CascadiaMono-Regular-latin.woff2",
+		"/static/fonts/Roboto-Regular-latin.woff2",
+	} {
+		if rec := doReq("GET", fontPath, nil, false); rec.Code != http.StatusOK || !strings.HasPrefix(rec.Body.String(), "wOF2") {
+			t.Fatalf("GET %s failed or invalid WOFF2: %d", fontPath, rec.Code)
+		}
 	}
 	if rec := doReq("GET", "/static/css/bibisgo.css", nil, false); rec.Code != http.StatusOK ||
 		!strings.Contains(rec.Body.String(), ".tips-panel.hidden") ||
-		!strings.Contains(rec.Body.String(), ".editor-font-courier-prime") {
-		t.Fatalf("GET /static/css/bibisgo.css missing .tips-panel.hidden or Courier Prime rule: %d", rec.Code)
+		!strings.Contains(rec.Body.String(), `html[data-theme="solarized-light"]`) ||
+		!strings.Contains(rec.Body.String(), `html[data-theme="solarized-dark"]`) ||
+		!strings.Contains(rec.Body.String(), ".editor-font-courier-prime") ||
+		!strings.Contains(rec.Body.String(), ".editor-font-literata") ||
+		!strings.Contains(rec.Body.String(), ".editor-font-ubuntu") {
+		t.Fatalf("GET /static/css/bibisgo.css missing Solarized theme or font rules: %d", rec.Code)
 	}
 	if rec := doReq("GET", "/static/js/writing_tips.js", nil, false); rec.Code != http.StatusOK ||
 		!strings.Contains(rec.Body.String(), "The Fool") ||

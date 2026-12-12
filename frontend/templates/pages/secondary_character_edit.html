@@ -12,8 +12,9 @@
   </div>
   <div class="actions-row">
     <a href="/images/secondary_character/{{ $c.ID }}" class="btn btn-sm">🖼️ {{ t .Locale "ui.images.images" }} ({{ len $c.Images }})</a>
+    <button type="submit" form="sec-char-edit-form" class="btn btn-primary btn-sm">💾 {{ title (t .Locale "jsp.common.button.save") }}</button>
     <form method="POST" action="/characters/secondary/{{ $c.ID }}/delete" style="margin:0;" onsubmit="return confirm('{{ t .Locale "ui.characters.confirm_delete_sec" }}');">
-      <button type="submit" class="btn btn-danger btn-sm">{{ t .Locale "ui.common.delete" }}</button>
+      <button type="submit" class="btn btn-danger btn-sm">🗑️ {{ t .Locale "ui.common.delete" }}</button>
     </form>
     <a href="/characters" class="btn btn-sm">← {{ t .Locale "ui.common.back" }}</a>
   </div>
@@ -21,7 +22,7 @@
 
 <div class="workspace-split">
   <div class="workspace-main">
-    <form hx-post="/characters/secondary/{{ $c.ID }}" hx-target="#save-status-indicator" hx-swap="innerHTML">
+    <form id="sec-char-edit-form" hx-post="/characters/secondary/{{ $c.ID }}" hx-target="#save-status-indicator" hx-swap="innerHTML">
       <div class="form-group" style="max-width:420px;">
         <label for="sec-name">{{ t .Locale "ui.common.name" }}<span class="required-star" aria-hidden="true">*</span></label>
         <input id="sec-name" type="text" name="name" value="{{ $c.Name }}" dir="{{ .ProjectDir }}" required>

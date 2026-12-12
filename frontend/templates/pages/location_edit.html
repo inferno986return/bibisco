@@ -18,8 +18,9 @@
   </div>
   <div class="actions-row">
     <a href="/images/location/{{ $l.ID }}" class="btn btn-sm">🖼️ {{ t .Locale "ui.images.images" }} ({{ len $l.Images }})</a>
+    <button type="submit" form="location-edit-form" class="btn btn-primary btn-sm">💾 {{ title (t .Locale "jsp.common.button.save") }}</button>
     <form method="POST" action="/locations/{{ $l.ID }}/delete" style="margin:0;" onsubmit="return confirm('{{ t .Locale "ui.locations.confirm_delete" }}');">
-      <button type="submit" class="btn btn-danger btn-sm">{{ t .Locale "ui.common.delete" }}</button>
+      <button type="submit" class="btn btn-danger btn-sm">🗑️ {{ t .Locale "ui.common.delete" }}</button>
     </form>
     <a href="/locations" class="btn btn-sm">← {{ t .Locale "ui.common.back" }}</a>
   </div>
@@ -27,7 +28,7 @@
 
 <div class="workspace-split">
   <div class="workspace-main">
-    <form hx-post="/locations/{{ $l.ID }}" hx-target="#save-status-indicator" hx-swap="innerHTML">
+    <form id="location-edit-form" hx-post="/locations/{{ $l.ID }}" hx-target="#save-status-indicator" hx-swap="innerHTML">
       <div class="card" style="margin-bottom:1rem;">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;margin-bottom:0.65rem;flex-wrap:wrap;">
           <h3 style="margin:0;font-size:1rem;">📍 {{ t .Locale "ui.locations.details_heading" }}</h3>

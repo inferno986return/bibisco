@@ -1713,10 +1713,13 @@
   "ui.tips.tab_romance": "Romansa i ljubav",
   "ui.tips.tab_dystopia": "Дистопија и побуна",
   "ui.tips.tab_verisimilitude": "Уверљивост",
-  "ui.tips.tab_scoundrels": "Вагабунди и хаковање",
+  "ui.tips.tab_scoundrels": "Вагабунди и преваре",
   "ui.tips.tab_survival": "Преживљавање и приручници",
   "ui.tips.tab_epistolary": "Епистоларне приче",
   "ui.tips.tab_scripts": "Сценарији и игре",
   "ui.tips.tab_languages": "Вештачки језици и речи",
-  "ui.tips.tab_writersblock": "Писачка блокада"
+  "ui.tips.tab_writersblock": "Писачка блокада",
+  "ui.settings.theme_solarized_light": "Solarized (светла)",
+  "ui.settings.theme_solarized_dark": "Solarized (тамна)",
+  "ui.tips.tab_hacking": "Хаковање и инфосек"
 }

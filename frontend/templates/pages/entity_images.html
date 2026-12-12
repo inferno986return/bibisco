@@ -51,7 +51,7 @@
         {{ end }}
         <form method="POST" action="/images/{{ $.Data.EntityType }}/{{ $.Data.EntityID }}/delete" style="margin:0;" onsubmit="return confirm('{{ t $.Locale "ui.images.confirm_delete" }}');">
           <input type="hidden" name="filename" value="{{ .Filename }}">
-          <button type="submit" class="btn btn-danger btn-sm">{{ t $.Locale "ui.common.delete" }}</button>
+          <button type="submit" class="btn btn-danger btn-sm">🗑️ {{ t $.Locale "ui.common.delete" }}</button>
         </form>
       </div>
     </div>

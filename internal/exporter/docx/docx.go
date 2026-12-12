@@ -62,20 +62,44 @@ func Render(doc *exporter.Document) ([]byte, error) {
 
 func fontName(key string) string {
 	switch strings.ToLower(key) {
+	case "andika":
+		return "Andika"
 	case "arial":
 		return "Arial"
 	case "baskerville":
 		return "Baskerville"
+	case "bookerly":
+		return "Bookerly"
+	case "cascadia-mono":
+		return "Cascadia Mono"
 	case "courier":
 		return "Courier New"
 	case "courier-prime":
 		return "Courier Prime"
+	case "garamontio":
+		return "Garamontio"
 	case "georgia":
 		return "Georgia"
+	case "helvetica":
+		return "Helvetica Neue"
+	case "iowan-old-style":
+		return "Iowan Old Style"
+	case "literata":
+		return "Literata"
 	case "palatino":
 		return "Palatino Linotype"
+	case "roboto":
+		return "Roboto"
+	case "segoe-ui-variable":
+		return "Segoe UI Variable"
+	case "sitka":
+		return "Sitka Text"
+	case "source-serif-4":
+		return "Source Serif 4"
 	case "times":
 		return "Times New Roman"
+	case "ubuntu":
+		return "Ubuntu"
 	default:
 		return "Garamond"
 	}

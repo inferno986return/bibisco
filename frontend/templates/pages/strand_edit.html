@@ -6,16 +6,17 @@
     <h2 id="strand-heading" dir="{{ .ProjectDir }}">{{ $st.Name }}</h2>
   </div>
   <div class="actions-row">
+    <button type="submit" form="strand-edit-form" class="btn btn-primary btn-sm">💾 {{ title (t .Locale "jsp.common.button.save") }}</button>
     <form method="POST" action="/strands/{{ $st.ID }}/delete" style="margin:0;" onsubmit="return confirm('{{ t .Locale "ui.architecture.confirm_delete_strand" }}');">
-      <button type="submit" class="btn btn-danger btn-sm">{{ t .Locale "ui.common.delete" }}</button>
+      <button type="submit" class="btn btn-danger btn-sm">🗑️ {{ t .Locale "ui.common.delete" }}</button>
     </form>
-    <a href="/architecture" class="btn">← {{ t .Locale "ui.common.back" }}</a>
+    <a href="/architecture" class="btn btn-sm">← {{ t .Locale "ui.common.back" }}</a>
   </div>
 </div>
 
 <div class="workspace-split">
   <div class="workspace-main">
-    <form hx-post="/strands/{{ $st.ID }}" hx-target="#save-status-indicator" hx-swap="innerHTML">
+    <form id="strand-edit-form" hx-post="/strands/{{ $st.ID }}" hx-target="#save-status-indicator" hx-swap="innerHTML">
       <div class="form-group" style="max-width:460px;">
         <label for="strand-name">{{ t .Locale "ui.architecture.strand_name" }}<span class="required-star" aria-hidden="true">*</span></label>
         <input id="strand-name" type="text" name="name" value="{{ $st.Name }}" dir="{{ .ProjectDir }}" required>

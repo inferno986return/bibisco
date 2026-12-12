@@ -1733,10 +1733,13 @@
   "ui.tips.tab_romance": "Romance e amor",
   "ui.tips.tab_dystopia": "Distopia e rebelião",
   "ui.tips.tab_verisimilitude": "Verossimilhança",
-  "ui.tips.tab_scoundrels": "Malandros e hacking",
+  "ui.tips.tab_scoundrels": "Malandros e golpes",
   "ui.tips.tab_survival": "Sobrevivência e manuais",
   "ui.tips.tab_epistolary": "Histórias epistolares",
   "ui.tips.tab_scripts": "Roteiros e jogos",
   "ui.tips.tab_languages": "Conlangs e palavras",
-  "ui.tips.tab_writersblock": "Bloqueio criativo"
+  "ui.tips.tab_writersblock": "Bloqueio criativo",
+  "ui.settings.theme_solarized_light": "Solarized Claro",
+  "ui.settings.theme_solarized_dark": "Solarized Escuro",
+  "ui.tips.tab_hacking": "Hacking e infosec"
 }

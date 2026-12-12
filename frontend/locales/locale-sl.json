@@ -1735,10 +1735,13 @@
   "ui.tips.tab_romance": "Romantika in ljubezen",
   "ui.tips.tab_dystopia": "Distopija in upor",
   "ui.tips.tab_verisimilitude": "Verjetnost",
-  "ui.tips.tab_scoundrels": "Lopovi in hekanje",
+  "ui.tips.tab_scoundrels": "Lopovi in prevare",
   "ui.tips.tab_survival": "Preživetje in priročniki",
   "ui.tips.tab_epistolary": "Epistolarne zgodbe",
   "ui.tips.tab_scripts": "Scenariji in igre",
   "ui.tips.tab_languages": "Umetni jeziki in besede",
-  "ui.tips.tab_writersblock": "Ustvarjalna blokada"
+  "ui.tips.tab_writersblock": "Ustvarjalna blokada",
+  "ui.settings.theme_solarized_light": "Solarized (svetla)",
+  "ui.settings.theme_solarized_dark": "Solarized (temna)",
+  "ui.tips.tab_hacking": "Hekanje in kibernetska varnost"
 }

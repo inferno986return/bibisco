@@ -39,7 +39,7 @@
             <button type="submit" class="btn btn-primary btn-sm">{{ t $.Locale "ui.common.open" }}</button>
           </form>
           <form method="POST" action="/projects/{{ .ID }}/delete" style="margin:0;" onsubmit="return confirm('{{ t $.Locale "ui.start.confirm_delete" }}');">
-            <button type="submit" class="btn btn-danger btn-sm">{{ t $.Locale "ui.common.delete" }}</button>
+            <button type="submit" class="btn btn-danger btn-sm">🗑️ {{ t $.Locale "ui.common.delete" }}</button>
           </form>
         </div>
       </div>

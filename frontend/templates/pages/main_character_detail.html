@@ -17,7 +17,7 @@
       <button type="submit" class="btn btn-sm">{{ t .Locale "ui.common.rename" }}</button>
     </form>
     <form method="POST" action="/characters/main/{{ $c.ID }}/delete" style="margin:0;" onsubmit="return confirm('{{ t .Locale "ui.characters.confirm_delete_main" }}');">
-      <button type="submit" class="btn btn-danger btn-sm">{{ t .Locale "ui.common.delete" }}</button>
+      <button type="submit" class="btn btn-danger btn-sm">🗑️ {{ t .Locale "ui.common.delete" }}</button>
     </form>
     <a href="/characters" class="btn btn-sm">← {{ t .Locale "ui.common.back" }}</a>
   </div>

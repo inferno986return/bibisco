@@ -17,6 +17,7 @@
         {{ if $sec.FreeTextEnabled }}{{ t .Locale "ui.characters.switch_qa" }}{{ else }}{{ t .Locale "ui.characters.switch_freetext" }}{{ end }}
       </button>
     </form>
+    <button type="submit" form="interview-edit-form" class="btn btn-primary btn-sm">💾 {{ title (t .Locale "jsp.common.button.save") }}</button>
     <a href="/characters/main/{{ $c.ID }}" class="btn btn-sm">← {{ t .Locale "ui.characters.back_character" }}</a>
   </div>
 </div>
@@ -132,7 +133,7 @@
     {{ end }}
 
     {{ if $sec.FreeTextEnabled }}
-      <form hx-post="/characters/main/{{ $c.ID }}/interview/{{ $sec.SectionKey }}/freetext" hx-target="#save-status-indicator" hx-swap="innerHTML">
+      <form id="interview-edit-form" hx-post="/characters/main/{{ $c.ID }}/interview/{{ $sec.SectionKey }}/freetext" hx-target="#save-status-indicator" hx-swap="innerHTML">
         {{ template "editor_shell" (dict "View" . "HTML" $sec.FreeTextHTML "Status" $sec.Status "Words" $sec.FreeTextWords "Chars" $sec.FreeTextChars "HasStatus" true) }}
       </form>
     {{ else }}
@@ -161,7 +162,7 @@
         </div>
       </div>
 
-      <form hx-post="/characters/main/{{ $c.ID }}/interview/{{ $sec.SectionKey }}/answer" hx-target="#save-status-indicator" hx-swap="innerHTML">
+      <form id="interview-edit-form" hx-post="/characters/main/{{ $c.ID }}/interview/{{ $sec.SectionKey }}/answer" hx-target="#save-status-indicator" hx-swap="innerHTML">
         <input type="hidden" name="question_index" value="{{ $qIdx }}">
         {{ template "editor_shell" (dict "View" . "HTML" $ans.AnswerHTML "Status" $sec.Status "Words" $ans.Words "Chars" $ans.Characters "HasStatus" true) }}
       </form>

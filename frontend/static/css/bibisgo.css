@@ -15,6 +15,74 @@
 @font-face { font-family: 'Palatino'; src: url('/static/fonts/PalatinoLinotype-Bold.woff2') format('woff2'); font-weight: 700; font-style: normal; }
 @font-face { font-family: 'Palatino'; src: url('/static/fonts/PalatinoLinotype-BoldItalic.woff2') format('woff2'); font-weight: 700; font-style: italic; }
 
+@font-face { font-family: 'Andika'; src: url('/static/fonts/Andika-Regular-latin-ext.woff2') format('woff2'); font-weight: 400; font-style: normal; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Andika'; src: url('/static/fonts/Andika-Regular-latin.woff2') format('woff2'); font-weight: 400; font-style: normal; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Andika'; src: url('/static/fonts/Andika-Italic-latin-ext.woff2') format('woff2'); font-weight: 400; font-style: italic; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Andika'; src: url('/static/fonts/Andika-Italic-latin.woff2') format('woff2'); font-weight: 400; font-style: italic; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Andika'; src: url('/static/fonts/Andika-Bold-latin-ext.woff2') format('woff2'); font-weight: 700; font-style: normal; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Andika'; src: url('/static/fonts/Andika-Bold-latin.woff2') format('woff2'); font-weight: 700; font-style: normal; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Andika'; src: url('/static/fonts/Andika-BoldItalic-latin-ext.woff2') format('woff2'); font-weight: 700; font-style: italic; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Andika'; src: url('/static/fonts/Andika-BoldItalic-latin.woff2') format('woff2'); font-weight: 700; font-style: italic; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+@font-face { font-family: 'Cascadia Mono'; src: url('/static/fonts/CascadiaMono-Regular-latin-ext.woff2') format('woff2'); font-weight: 400; font-style: normal; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Cascadia Mono'; src: url('/static/fonts/CascadiaMono-Regular-latin.woff2') format('woff2'); font-weight: 400; font-style: normal; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Cascadia Mono'; src: url('/static/fonts/CascadiaMono-Italic-latin-ext.woff2') format('woff2'); font-weight: 400; font-style: italic; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Cascadia Mono'; src: url('/static/fonts/CascadiaMono-Italic-latin.woff2') format('woff2'); font-weight: 400; font-style: italic; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Cascadia Mono'; src: url('/static/fonts/CascadiaMono-Bold-latin-ext.woff2') format('woff2'); font-weight: 700; font-style: normal; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Cascadia Mono'; src: url('/static/fonts/CascadiaMono-Bold-latin.woff2') format('woff2'); font-weight: 700; font-style: normal; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Cascadia Mono'; src: url('/static/fonts/CascadiaMono-BoldItalic-latin-ext.woff2') format('woff2'); font-weight: 700; font-style: italic; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Cascadia Mono'; src: url('/static/fonts/CascadiaMono-BoldItalic-latin.woff2') format('woff2'); font-weight: 700; font-style: italic; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+@font-face { font-family: 'Courier Prime'; src: url('/static/fonts/CourierPrime-Regular-latin-ext.woff2') format('woff2'); font-weight: 400; font-style: normal; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Courier Prime'; src: url('/static/fonts/CourierPrime-Regular-latin.woff2') format('woff2'); font-weight: 400; font-style: normal; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Courier Prime'; src: url('/static/fonts/CourierPrime-Italic-latin-ext.woff2') format('woff2'); font-weight: 400; font-style: italic; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Courier Prime'; src: url('/static/fonts/CourierPrime-Italic-latin.woff2') format('woff2'); font-weight: 400; font-style: italic; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Courier Prime'; src: url('/static/fonts/CourierPrime-Bold-latin-ext.woff2') format('woff2'); font-weight: 700; font-style: normal; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Courier Prime'; src: url('/static/fonts/CourierPrime-Bold-latin.woff2') format('woff2'); font-weight: 700; font-style: normal; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Courier Prime'; src: url('/static/fonts/CourierPrime-BoldItalic-latin-ext.woff2') format('woff2'); font-weight: 700; font-style: italic; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Courier Prime'; src: url('/static/fonts/CourierPrime-BoldItalic-latin.woff2') format('woff2'); font-weight: 700; font-style: italic; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+@font-face { font-family: 'Garamontio'; src: url('/static/fonts/Garamontio-Regular-latin.woff2') format('woff2'); font-weight: 400; font-style: normal; }
+@font-face { font-family: 'Garamontio'; src: url('/static/fonts/Garamontio-Italic-latin.woff2') format('woff2'); font-weight: 400; font-style: italic; }
+@font-face { font-family: 'Garamontio'; src: url('/static/fonts/Garamontio-Bold-latin.woff2') format('woff2'); font-weight: 700; font-style: normal; }
+@font-face { font-family: 'Garamontio'; src: url('/static/fonts/Garamontio-BoldItalic-latin.woff2') format('woff2'); font-weight: 700; font-style: italic; }
+
+@font-face { font-family: 'Literata'; src: url('/static/fonts/Literata-Regular-latin-ext.woff2') format('woff2'); font-weight: 400; font-style: normal; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Literata'; src: url('/static/fonts/Literata-Regular-latin.woff2') format('woff2'); font-weight: 400; font-style: normal; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Literata'; src: url('/static/fonts/Literata-Italic-latin-ext.woff2') format('woff2'); font-weight: 400; font-style: italic; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Literata'; src: url('/static/fonts/Literata-Italic-latin.woff2') format('woff2'); font-weight: 400; font-style: italic; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Literata'; src: url('/static/fonts/Literata-Bold-latin-ext.woff2') format('woff2'); font-weight: 700; font-style: normal; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Literata'; src: url('/static/fonts/Literata-Bold-latin.woff2') format('woff2'); font-weight: 700; font-style: normal; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Literata'; src: url('/static/fonts/Literata-BoldItalic-latin-ext.woff2') format('woff2'); font-weight: 700; font-style: italic; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Literata'; src: url('/static/fonts/Literata-BoldItalic-latin.woff2') format('woff2'); font-weight: 700; font-style: italic; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+@font-face { font-family: 'Roboto'; src: url('/static/fonts/Roboto-Regular-latin-ext.woff2') format('woff2'); font-weight: 400; font-style: normal; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Roboto'; src: url('/static/fonts/Roboto-Regular-latin.woff2') format('woff2'); font-weight: 400; font-style: normal; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Roboto'; src: url('/static/fonts/Roboto-Italic-latin-ext.woff2') format('woff2'); font-weight: 400; font-style: italic; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Roboto'; src: url('/static/fonts/Roboto-Italic-latin.woff2') format('woff2'); font-weight: 400; font-style: italic; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Roboto'; src: url('/static/fonts/Roboto-Bold-latin-ext.woff2') format('woff2'); font-weight: 700; font-style: normal; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Roboto'; src: url('/static/fonts/Roboto-Bold-latin.woff2') format('woff2'); font-weight: 700; font-style: normal; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Roboto'; src: url('/static/fonts/Roboto-BoldItalic-latin-ext.woff2') format('woff2'); font-weight: 700; font-style: italic; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Roboto'; src: url('/static/fonts/Roboto-BoldItalic-latin.woff2') format('woff2'); font-weight: 700; font-style: italic; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+@font-face { font-family: 'Source Serif 4'; src: url('/static/fonts/SourceSerif4-Regular-latin-ext.woff2') format('woff2'); font-weight: 400; font-style: normal; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Source Serif 4'; src: url('/static/fonts/SourceSerif4-Regular-latin.woff2') format('woff2'); font-weight: 400; font-style: normal; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Source Serif 4'; src: url('/static/fonts/SourceSerif4-Italic-latin-ext.woff2') format('woff2'); font-weight: 400; font-style: italic; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Source Serif 4'; src: url('/static/fonts/SourceSerif4-Italic-latin.woff2') format('woff2'); font-weight: 400; font-style: italic; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Source Serif 4'; src: url('/static/fonts/SourceSerif4-Bold-latin-ext.woff2') format('woff2'); font-weight: 700; font-style: normal; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Source Serif 4'; src: url('/static/fonts/SourceSerif4-Bold-latin.woff2') format('woff2'); font-weight: 700; font-style: normal; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Source Serif 4'; src: url('/static/fonts/SourceSerif4-BoldItalic-latin-ext.woff2') format('woff2'); font-weight: 700; font-style: italic; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Source Serif 4'; src: url('/static/fonts/SourceSerif4-BoldItalic-latin.woff2') format('woff2'); font-weight: 700; font-style: italic; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+@font-face { font-family: 'Ubuntu'; src: url('/static/fonts/Ubuntu-Regular-latin-ext.woff2') format('woff2'); font-weight: 400; font-style: normal; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Ubuntu'; src: url('/static/fonts/Ubuntu-Regular-latin.woff2') format('woff2'); font-weight: 400; font-style: normal; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Ubuntu'; src: url('/static/fonts/Ubuntu-Italic-latin-ext.woff2') format('woff2'); font-weight: 400; font-style: italic; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Ubuntu'; src: url('/static/fonts/Ubuntu-Italic-latin.woff2') format('woff2'); font-weight: 400; font-style: italic; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Ubuntu'; src: url('/static/fonts/Ubuntu-Bold-latin-ext.woff2') format('woff2'); font-weight: 700; font-style: normal; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Ubuntu'; src: url('/static/fonts/Ubuntu-Bold-latin.woff2') format('woff2'); font-weight: 700; font-style: normal; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Ubuntu'; src: url('/static/fonts/Ubuntu-BoldItalic-latin-ext.woff2') format('woff2'); font-weight: 700; font-style: italic; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Ubuntu'; src: url('/static/fonts/Ubuntu-BoldItalic-latin.woff2') format('woff2'); font-weight: 700; font-style: italic; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
 :root,
 html[data-theme="classic"] {
   --bg: #f8f7f4;
@@ -157,6 +225,70 @@ html[data-theme="alucard"] {
   --toast-bg: #1F1F1F;
   --toast-text: #FFFBEB;
   --shadow: 0 2px 8px rgba(108, 102, 75, 0.12);
+}
+
+/* Official Solarized Light palette by Ethan Schoonover (https://ethanschoonover.com/solarized/) */
+html[data-theme="solarized-light"] {
+  --bg: #eee8d5;
+  --surface: #fdf6e3;
+  --surface-alt: #f4eedb;
+  --sidebar-bg: #e4ddc9;
+  --sidebar-text: #073642;
+  --sidebar-heading: #268bd2;
+  --sidebar-active: #268bd2;
+  --sidebar-active-text: #073642;
+  --sidebar-hover-bg: rgba(38, 139, 210, 0.1);
+  --sidebar-active-bg: #d9d1bc;
+  --sidebar-divider: #d3cbb7;
+  --sidebar-muted: #657b83;
+  --border: #d8d0ba;
+  --text: #586e75;
+  --text-muted: #657b83;
+  --accent: #268bd2;
+  --accent-hover: #1d70aa;
+  --accent-soft: rgba(38, 139, 210, 0.14);
+  --btn-primary-text: #fdf6e3;
+  --danger: #dc322f;
+  --danger-hover: #b82522;
+  --todo: #dc322f;
+  --tocomplete: #b58900;
+  --done: #859900;
+  --badge-text: #fdf6e3;
+  --toast-bg: #073642;
+  --toast-text: #fdf6e3;
+  --shadow: 0 2px 8px rgba(0, 43, 54, 0.08);
+}
+
+/* Official Solarized Dark palette by Ethan Schoonover (https://ethanschoonover.com/solarized/) */
+html[data-theme="solarized-dark"] {
+  --bg: #002b36;
+  --surface: #073642;
+  --surface-alt: #00212b;
+  --sidebar-bg: #00212b;
+  --sidebar-text: #93a1a1;
+  --sidebar-heading: #2aa198;
+  --sidebar-active: #268bd2;
+  --sidebar-active-text: #fdf6e3;
+  --sidebar-hover-bg: rgba(7, 54, 66, 0.78);
+  --sidebar-active-bg: #073642;
+  --sidebar-divider: #0f4352;
+  --sidebar-muted: #586e75;
+  --border: #124959;
+  --text: #93a1a1;
+  --text-muted: #839496;
+  --accent: #2aa198;
+  --accent-hover: #268bd2;
+  --accent-soft: rgba(42, 161, 152, 0.18);
+  --btn-primary-text: #002b36;
+  --danger: #dc322f;
+  --danger-hover: #cb4b16;
+  --todo: #dc322f;
+  --tocomplete: #b58900;
+  --done: #859900;
+  --badge-text: #fdf6e3;
+  --toast-bg: #073642;
+  --toast-text: #fdf6e3;
+  --shadow: 0 2px 10px rgba(0, 20, 26, 0.45);
 }
 
 html { font-size: 15px; }
@@ -525,16 +657,20 @@ body.editor-fullscreen .editor-shell {
 }
 html[data-theme="dark"] .ql-snow .ql-stroke,
 html[data-theme="darkhc"] .ql-snow .ql-stroke,
-html[data-theme="dracula"] .ql-snow .ql-stroke { stroke: var(--text); }
+html[data-theme="dracula"] .ql-snow .ql-stroke,
+html[data-theme="solarized-dark"] .ql-snow .ql-stroke { stroke: var(--text); }
 html[data-theme="dark"] .ql-snow .ql-fill,
 html[data-theme="darkhc"] .ql-snow .ql-fill,
-html[data-theme="dracula"] .ql-snow .ql-fill { fill: var(--text); }
+html[data-theme="dracula"] .ql-snow .ql-fill,
+html[data-theme="solarized-dark"] .ql-snow .ql-fill { fill: var(--text); }
 html[data-theme="dark"] .ql-snow .ql-picker,
 html[data-theme="darkhc"] .ql-snow .ql-picker,
-html[data-theme="dracula"] .ql-snow .ql-picker { color: var(--text); }
+html[data-theme="dracula"] .ql-snow .ql-picker,
+html[data-theme="solarized-dark"] .ql-snow .ql-picker { color: var(--text); }
 html[data-theme="dark"] .ql-snow .ql-picker-options,
 html[data-theme="darkhc"] .ql-snow .ql-picker-options,
-html[data-theme="dracula"] .ql-snow .ql-picker-options {
+html[data-theme="dracula"] .ql-snow .ql-picker-options,
+html[data-theme="solarized-dark"] .ql-snow .ql-picker-options {
   background: var(--surface);
   border-color: var(--border);
 }
@@ -549,15 +685,37 @@ html[data-theme="dracula"] .ql-snow .ql-picker-options {
   color: var(--text);
 }
 
-/* Typography Preferences on Editor */
-.editor-font-garamond .ql-editor { font-family: 'Garamond', Georgia, serif; }
-.editor-font-baskerville .ql-editor { font-family: 'Baskerville', Georgia, serif; }
-.editor-font-palatino .ql-editor { font-family: 'Palatino', Georgia, serif; }
-.editor-font-georgia .ql-editor { font-family: Georgia, serif; }
-.editor-font-times .ql-editor { font-family: "Times New Roman", Times, serif; }
-.editor-font-courier .ql-editor { font-family: "Courier New", Courier, monospace; }
-.editor-font-courier-prime .ql-editor { font-family: "Courier Prime", "Courier New", Courier, monospace; }
-.editor-font-arial .ql-editor { font-family: Arial, Helvetica, sans-serif; }
+/* Typography Preferences on Editor (target both .ql-container & .ql-editor so Quill's default font never leaks) */
+.editor-font-andika .ql-container, .editor-font-andika .ql-editor { font-family: 'Andika', system-ui, sans-serif; }
+.editor-font-arial .ql-container, .editor-font-arial .ql-editor { font-family: Arial, Helvetica, sans-serif; }
+.editor-font-baskerville .ql-container, .editor-font-baskerville .ql-editor { font-family: 'Baskerville', Georgia, serif; }
+.editor-font-bookerly .ql-container, .editor-font-bookerly .ql-editor { font-family: "Bookerly", Georgia, serif; }
+.editor-font-cascadia-mono .ql-container, .editor-font-cascadia-mono .ql-editor { font-family: 'Cascadia Mono', "Cascadia Code", Consolas, monospace; }
+.editor-font-courier .ql-container, .editor-font-courier .ql-editor { font-family: "Courier New", Courier, monospace; }
+.editor-font-courier-prime .ql-container, .editor-font-courier-prime .ql-editor { font-family: 'Courier Prime', "Courier New", Courier, monospace; }
+.editor-font-garamond .ql-container, .editor-font-garamond .ql-editor { font-family: 'Garamond', Georgia, serif; }
+.editor-font-garamontio .ql-container, .editor-font-garamontio .ql-editor { font-family: 'Garamontio', 'Garamond', Georgia, serif; }
+.editor-font-georgia .ql-container, .editor-font-georgia .ql-editor { font-family: Georgia, serif; }
+.editor-font-helvetica .ql-container, .editor-font-helvetica .ql-editor { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; }
+.editor-font-iowan-old-style .ql-container, .editor-font-iowan-old-style .ql-editor { font-family: "Iowan Old Style", Georgia, serif; }
+.editor-font-literata .ql-container, .editor-font-literata .ql-editor { font-family: 'Literata', Georgia, serif; }
+.editor-font-palatino .ql-container, .editor-font-palatino .ql-editor { font-family: 'Palatino', Georgia, serif; }
+.editor-font-roboto .ql-container, .editor-font-roboto .ql-editor { font-family: 'Roboto', system-ui, sans-serif; }
+.editor-font-segoe-ui-variable .ql-container, .editor-font-segoe-ui-variable .ql-editor { font-family: "Segoe UI Variable", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; }
+.editor-font-sitka .ql-container, .editor-font-sitka .ql-editor { font-family: "Sitka Text", "Sitka", Georgia, serif; }
+.editor-font-source-serif-4 .ql-container, .editor-font-source-serif-4 .ql-editor { font-family: 'Source Serif 4', "Source Serif Pro", Georgia, serif; }
+.editor-font-times .ql-container, .editor-font-times .ql-editor { font-family: "Times New Roman", Times, serif; }
+.editor-font-ubuntu .ql-container, .editor-font-ubuntu .ql-editor { font-family: 'Ubuntu', system-ui, sans-serif; }
+
+.font-preview-box {
+  margin-top: 0.5rem;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--surface-alt);
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
 
 .editor-size-small .ql-editor { font-size: 0.95rem; }
 .editor-size-medium .ql-editor { font-size: 1.15rem; }

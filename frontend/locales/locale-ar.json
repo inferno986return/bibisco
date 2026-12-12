@@ -645,10 +645,13 @@
   "ui.tips.tab_romance": "الرومانسية والحب",
   "ui.tips.tab_dystopia": "الديستوبيا والتمرد",
   "ui.tips.tab_verisimilitude": "المحاكاة والواقعية",
-  "ui.tips.tab_scoundrels": "المحتالون والاختراق",
+  "ui.tips.tab_scoundrels": "المحتالون والخداع",
   "ui.tips.tab_survival": "البقاء والمهارات الميدانية",
   "ui.tips.tab_epistolary": "القصص الرسائلية",
   "ui.tips.tab_scripts": "السيناريو والألعاب",
   "ui.tips.tab_languages": "اللغات المصطنعة والكلمات",
-  "ui.tips.tab_writersblock": "قفلة الكاتب"
+  "ui.tips.tab_writersblock": "قفلة الكاتب",
+  "ui.settings.theme_solarized_light": "Solarized (فاتح)",
+  "ui.settings.theme_solarized_dark": "Solarized (داكن)",
+  "ui.tips.tab_hacking": "الاختراق والأمن السيبراني"
 }

@@ -645,10 +645,13 @@
   "ui.tips.tab_romance": "عاشقانه و عشق",
   "ui.tips.tab_dystopia": "پادآرمان‌شهر و شورش",
   "ui.tips.tab_verisimilitude": "باورپذیری",
-  "ui.tips.tab_scoundrels": "شیادان و هک",
+  "ui.tips.tab_scoundrels": "شیادان و فریب",
   "ui.tips.tab_survival": "بقا و مهارت‌های میدانی",
   "ui.tips.tab_epistolary": "داستان‌های نامه‌ای",
   "ui.tips.tab_scripts": "فیلمنامه و بازی‌ها",
   "ui.tips.tab_languages": "زبان‌های ساختگی و واژه‌ها",
-  "ui.tips.tab_writersblock": "انسداد نویسندگی"
+  "ui.tips.tab_writersblock": "انسداد نویسندگی",
+  "ui.settings.theme_solarized_light": "Solarized (روشن)",
+  "ui.settings.theme_solarized_dark": "Solarized (تیره)",
+  "ui.tips.tab_hacking": "هک و امنیت سایبری"
 }

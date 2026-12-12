@@ -645,10 +645,13 @@
   "ui.tips.tab_romance": "רומנטיקה ואהבה",
   "ui.tips.tab_dystopia": "דיסטופיה ומרד",
   "ui.tips.tab_verisimilitude": "אמינות וריאליזם",
-  "ui.tips.tab_scoundrels": "נוכלים והאקינג",
+  "ui.tips.tab_scoundrels": "נוכלים והונאות",
   "ui.tips.tab_survival": "הישרדות ומדריכי שטח",
   "ui.tips.tab_epistolary": "סיפורי מכתבים",
   "ui.tips.tab_scripts": "תסריטים ומשחקים",
   "ui.tips.tab_languages": "שפות מתוכננות ומילים",
-  "ui.tips.tab_writersblock": "מחסום כתיבה"
+  "ui.tips.tab_writersblock": "מחסום כתיבה",
+  "ui.settings.theme_solarized_light": "Solarized (בהיר)",
+  "ui.settings.theme_solarized_dark": "Solarized (כהה)",
+  "ui.tips.tab_hacking": "האקינג ואבטחת מידע"
 }

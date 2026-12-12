@@ -30,11 +30,14 @@
           <option value="darkhc" {{ if eq (index $p "theme") "darkhc" }}selected{{ end }}>{{ t .Locale "ui.settings.theme_darkhc" }}</option>
           <option value="dracula" {{ if eq (index $p "theme") "dracula" }}selected{{ end }}>{{ t .Locale "ui.settings.theme_dracula" }}</option>
           <option value="alucard" {{ if eq (index $p "theme") "alucard" }}selected{{ end }}>{{ t .Locale "ui.settings.theme_alucard" }}</option>
+          <option value="solarized-light" {{ if eq (index $p "theme") "solarized-light" }}selected{{ end }}>{{ t .Locale "ui.settings.theme_solarized_light" }}</option>
+          <option value="solarized-dark" {{ if eq (index $p "theme") "solarized-dark" }}selected{{ end }}>{{ t .Locale "ui.settings.theme_solarized_dark" }}</option>
         </select>
         <div style="font-size:0.78rem;color:var(--text-muted);margin-top:0.35rem;">
           {{ t .Locale "ui.settings.dracula_note" }}
           <a href="#" onclick="window.BibisgoOpenExternal('https://draculatheme.com/spec');return false;">Dracula Theme</a> ·
-          <a href="#" onclick="window.BibisgoOpenExternal('https://draculatheme.com/pro');return false;">Dracula Pro</a>
+          <a href="#" onclick="window.BibisgoOpenExternal('https://draculatheme.com/pro');return false;">Dracula Pro</a> ·
+          <a href="#" onclick="window.BibisgoOpenExternal('https://ethanschoonover.com/solarized/');return false;">Solarized</a>
         </div>
       </div>
       <div class="form-group">
@@ -50,17 +53,66 @@
     <div class="card">
       <h3 style="margin-top:0;">{{ t .Locale "ui.settings.rich_text_editor" }}</h3>
       <div class="form-group">
-        <label>{{ t .Locale "ui.settings.font_family" }}</label>
-        <select name="font">
-          <option value="garamond" {{ if eq (index $p "font") "garamond" }}selected{{ end }}>EB Garamond</option>
+        <label for="settings-font-select">{{ t .Locale "ui.settings.font_family" }}</label>
+        <select id="settings-font-select" name="font">
+          <option value="andika" {{ if eq (index $p "font") "andika" }}selected{{ end }}>Andika</option>
+          <option value="arial" {{ if eq (index $p "font") "arial" }}selected{{ end }}>Arial (system font)</option>
           <option value="baskerville" {{ if eq (index $p "font") "baskerville" }}selected{{ end }}>Baskerville</option>
-          <option value="palatino" {{ if eq (index $p "font") "palatino" }}selected{{ end }}>Palatino</option>
-          <option value="georgia" {{ if eq (index $p "font") "georgia" }}selected{{ end }}>Georgia</option>
-          <option value="times" {{ if eq (index $p "font") "times" }}selected{{ end }}>Times New Roman</option>
-          <option value="courier" {{ if eq (index $p "font") "courier" }}selected{{ end }}>Courier</option>
+          <option value="bookerly" {{ if eq (index $p "font") "bookerly" }}selected{{ end }}>Bookerly (Kindle / if installed)</option>
+          <option value="cascadia-mono" {{ if eq (index $p "font") "cascadia-mono" }}selected{{ end }}>Cascadia Mono</option>
+          <option value="courier" {{ if eq (index $p "font") "courier" }}selected{{ end }}>Courier (system font)</option>
           <option value="courier-prime" {{ if eq (index $p "font") "courier-prime" }}selected{{ end }}>Courier Prime</option>
-          <option value="arial" {{ if eq (index $p "font") "arial" }}selected{{ end }}>Arial</option>
+          <option value="garamond" {{ if eq (index $p "font") "garamond" }}selected{{ end }}>EB Garamond</option>
+          <option value="garamontio" {{ if eq (index $p "font") "garamontio" }}selected{{ end }}>Garamontio</option>
+          <option value="georgia" {{ if eq (index $p "font") "georgia" }}selected{{ end }}>Georgia (system font)</option>
+          <option value="helvetica" {{ if eq (index $p "font") "helvetica" }}selected{{ end }}>Helvetica / Helvetica Neue (macOS system font)</option>
+          <option value="iowan-old-style" {{ if eq (index $p "font") "iowan-old-style" }}selected{{ end }}>Iowan Old Style (macOS system font)</option>
+          <option value="literata" {{ if eq (index $p "font") "literata" }}selected{{ end }}>Literata</option>
+          <option value="palatino" {{ if eq (index $p "font") "palatino" }}selected{{ end }}>Palatino</option>
+          <option value="roboto" {{ if eq (index $p "font") "roboto" }}selected{{ end }}>Roboto</option>
+          <option value="segoe-ui-variable" {{ if eq (index $p "font") "segoe-ui-variable" }}selected{{ end }}>Segoe UI Variable (Windows system font)</option>
+          <option value="sitka" {{ if eq (index $p "font") "sitka" }}selected{{ end }}>Sitka (Windows system font)</option>
+          <option value="source-serif-4" {{ if eq (index $p "font") "source-serif-4" }}selected{{ end }}>Source Serif 4</option>
+          <option value="times" {{ if eq (index $p "font") "times" }}selected{{ end }}>Times New Roman (system font)</option>
+          <option value="ubuntu" {{ if eq (index $p "font") "ubuntu" }}selected{{ end }}>Ubuntu</option>
         </select>
+        <div id="settings-font-preview" class="font-preview-box">
+          The quick brown fox jumps over the lazy dog — <em>italic</em>, <strong>bold</strong>, and <strong><em>bold italic</em></strong>. 0123456789
+        </div>
+        <script>
+          (function () {
+            var sel = document.getElementById('settings-font-select');
+            var box = document.getElementById('settings-font-preview');
+            if (!sel || !box) return;
+            var stacks = {
+              'andika': "'Andika', system-ui, sans-serif",
+              'arial': "Arial, Helvetica, sans-serif",
+              'baskerville': "'Baskerville', Georgia, serif",
+              'bookerly': '"Bookerly", Georgia, serif',
+              'cascadia-mono': "'Cascadia Mono', 'Cascadia Code', Consolas, monospace",
+              'courier': '"Courier New", Courier, monospace',
+              'courier-prime': "'Courier Prime', 'Courier New', Courier, monospace",
+              'garamond': "'Garamond', Georgia, serif",
+              'garamontio': "'Garamontio', 'Garamond', Georgia, serif",
+              'georgia': "Georgia, serif",
+              'helvetica': '"Helvetica Neue", Helvetica, Arial, sans-serif',
+              'iowan-old-style': '"Iowan Old Style", Georgia, serif',
+              'literata': "'Literata', Georgia, serif",
+              'palatino': "'Palatino', Georgia, serif",
+              'roboto': "'Roboto', system-ui, sans-serif",
+              'segoe-ui-variable': '"Segoe UI Variable", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif',
+              'sitka': '"Sitka Text", "Sitka", Georgia, serif',
+              'source-serif-4': "'Source Serif 4', 'Source Serif Pro', Georgia, serif",
+              'times': '"Times New Roman", Times, serif',
+              'ubuntu': "'Ubuntu', system-ui, sans-serif"
+            };
+            function apply() {
+              box.style.fontFamily = stacks[sel.value] || stacks.garamond;
+            }
+            sel.addEventListener('change', apply);
+            apply();
+          })();
+        </script>
       </div>
       <div class="form-group">
         <label>{{ t .Locale "ui.settings.editor_font_size" }}</label>

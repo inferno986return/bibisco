@@ -7,10 +7,13 @@
     <div class="breadcrumb"><a href="/chapters/{{ $ch.ID }}">{{ $ch.Title }}</a> / <a href="/chapters/{{ $ch.ID }}/scenes/{{ $sc.ID }}">{{ $sc.Title }}</a> / {{ t .Locale "ui.scene.tags" }}</div>
     <h2>{{ t .Locale "ui.scene.tags_title" }} — {{ $sc.Title }} ({{ t .Locale "ui.scene.rev_short" }} {{ $sc.ActiveRevisionNo }})</h2>
   </div>
-  <a href="/chapters/{{ $ch.ID }}/scenes/{{ $sc.ID }}" class="btn">← {{ t .Locale "ui.scene.back_to_scene" }}</a>
+  <div class="actions-row">
+    <button type="submit" form="scene-tags-form" class="btn btn-primary btn-sm">💾 {{ t .Locale "ui.scene.save_tags" }}</button>
+    <a href="/chapters/{{ $ch.ID }}/scenes/{{ $sc.ID }}" class="btn btn-sm">← {{ t .Locale "ui.scene.back_to_scene" }}</a>
+  </div>
 </div>
 
-<form method="POST" action="/chapters/{{ $ch.ID }}/scenes/{{ $sc.ID }}/tags" class="card">
+<form id="scene-tags-form" method="POST" action="/chapters/{{ $ch.ID }}/scenes/{{ $sc.ID }}/tags" class="card">
   <div class="form-grid-2">
     <div class="form-group">
       <label for="location_id">{{ t .Locale "ui.locations.location" }}</label>

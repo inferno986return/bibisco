@@ -7,12 +7,15 @@
     <div class="breadcrumb"><a href="/chapters">{{ t .Locale "common_chapters" }}</a> / <a href="/chapters/{{ $ch.ID }}">{{ $ch.Title }}</a> / {{ $modeLabel }}</div>
     <h2>{{ $ch.Title }} — {{ $modeLabel }}</h2>
   </div>
-  <a href="{{ .Data.BackURL }}" class="btn">← {{ t .Locale "ui.common.back" }}</a>
+  <div class="actions-row">
+    <button type="submit" form="chapter-info-form" class="btn btn-primary btn-sm">💾 {{ title (t .Locale "jsp.common.button.save") }}</button>
+    <a href="{{ .Data.BackURL }}" class="btn btn-sm">← {{ t .Locale "ui.common.back" }}</a>
+  </div>
 </div>
 
 <div class="workspace-split">
   <div class="workspace-main">
-    <form hx-post="{{ .Data.SaveURL }}" hx-target="#save-status-indicator" hx-swap="innerHTML">
+    <form id="chapter-info-form" hx-post="{{ .Data.SaveURL }}" hx-target="#save-status-indicator" hx-swap="innerHTML">
       {{ template "editor_shell" (dict "View" . "HTML" .Data.HTML "Status" .Data.Status "Words" .Data.Words "Chars" .Data.Chars "HasStatus" .Data.HasStatus) }}
     </form>
   </div>

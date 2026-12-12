@@ -1503,10 +1503,13 @@
   "ui.tips.tab_romance": "Romantika és szerelem",
   "ui.tips.tab_dystopia": "Disztópia és lázadás",
   "ui.tips.tab_verisimilitude": "Hitelesség",
-  "ui.tips.tab_scoundrels": "Csirkefogók és hacking",
+  "ui.tips.tab_scoundrels": "Csirkefogók és átverések",
   "ui.tips.tab_survival": "Túlélés és kézikönyvek",
   "ui.tips.tab_epistolary": "Levélregények",
   "ui.tips.tab_scripts": "Forgatókönyvek és játékok",
   "ui.tips.tab_languages": "Mesterséges nyelvek",
-  "ui.tips.tab_writersblock": "Írói válság"
+  "ui.tips.tab_writersblock": "Írói válság",
+  "ui.settings.theme_solarized_light": "Solarized (világos)",
+  "ui.settings.theme_solarized_dark": "Solarized (sötét)",
+  "ui.tips.tab_hacking": "Hacking és infosec"
 }

@@ -5,12 +5,15 @@
     <div class="breadcrumb"><a href="/architecture">{{ t .Locale "common_architecture" }}</a> / {{ archTitle .Locale $it.Type }}</div>
     <h2>{{ archTitle .Locale $it.Type }}</h2>
   </div>
-  <a href="/architecture" class="btn">← {{ t .Locale "ui.common.back" }}</a>
+  <div class="actions-row">
+    <button type="submit" form="arch-edit-form" class="btn btn-primary btn-sm">💾 {{ title (t .Locale "jsp.common.button.save") }}</button>
+    <a href="/architecture" class="btn btn-sm">← {{ t .Locale "ui.common.back" }}</a>
+  </div>
 </div>
 
 <div class="workspace-split">
   <div class="workspace-main">
-    <form hx-post="{{ .Data.SaveURL }}" hx-target="#save-status-indicator" hx-swap="innerHTML">
+    <form id="arch-edit-form" hx-post="{{ .Data.SaveURL }}" hx-target="#save-status-indicator" hx-swap="innerHTML">
       {{ template "editor_shell" (dict "View" . "HTML" $it.HTML "Status" $it.Status "Words" $it.Words "Chars" $it.Characters "HasStatus" true) }}
     </form>
   </div>
