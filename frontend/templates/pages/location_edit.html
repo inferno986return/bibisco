@@ -6,7 +6,13 @@
       <img class="avatar-thumb" src="/projects/{{ .ProjectID }}/images/{{ $l.ProfileImage }}" alt="{{ $l.Location }}">
     {{ end }}
     <div>
-      <div class="breadcrumb"><a href="/locations">{{ t .Locale "common_locations" }}</a> / {{ t .Locale "ui.locations.location" }}</div>
+      <div class="breadcrumb">
+        <a href="/locations">{{ t .Locale "common_locations" }}</a>
+        {{ range .Data.Ancestors }}
+          / <a href="/locations/{{ .ID }}" dir="{{ $.ProjectDir }}">{{ .Location }}</a>
+        {{ end }}
+        / {{ t .Locale "ui.locations.location" }}
+      </div>
       <h2 id="location-heading" dir="{{ .ProjectDir }}">{{ $l.FullName }}</h2>
     </div>
   </div>
@@ -22,19 +28,230 @@
 <div class="workspace-split">
   <div class="workspace-main">
     <form hx-post="/locations/{{ $l.ID }}" hx-target="#save-status-indicator" hx-swap="innerHTML">
-      <div class="form-grid-2" style="margin-bottom:0.85rem;">
-        <div class="form-group"><label>{{ t .Locale "ui.locations.name_label" }}</label><input type="text" name="location" value="{{ $l.Location }}" dir="{{ .ProjectDir }}" required></div>
-        <div class="form-group"><label>{{ t .Locale "ui.locations.city_label" }}</label><input type="text" name="city" list="cities-list" value="{{ $l.City }}" dir="{{ .ProjectDir }}"></div>
-        <div class="form-group"><label>{{ t .Locale "ui.locations.state_label" }}</label><input type="text" name="state" list="states-list" value="{{ $l.State }}" dir="{{ .ProjectDir }}"></div>
-        <div class="form-group"><label>{{ t .Locale "ui.locations.nation_label" }}</label><input type="text" name="nation" list="nations-list" value="{{ $l.Nation }}" dir="{{ .ProjectDir }}"></div>
+      <div class="card" style="margin-bottom:1rem;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;margin-bottom:0.65rem;flex-wrap:wrap;">
+          <h3 style="margin:0;font-size:1rem;">📍 {{ t .Locale "ui.locations.details_heading" }}</h3>
+          <span style="font-size:0.78rem;color:var(--text-muted);"><span class="required-star">*</span> {{ t .Locale "ui.common.required_field" }}</span>
+        </div>
+
+        <div class="form-grid-2" style="margin-bottom:0.65rem;">
+          <div class="form-group">
+            <label for="loc-name">{{ t .Locale "ui.locations.name_label" }}<span class="required-star" aria-hidden="true">*</span></label>
+            <input id="loc-name" type="text" name="location" value="{{ $l.Location }}" dir="{{ .ProjectDir }}" required>
+          </div>
+          <div class="form-group">
+            <label for="loc-parent">{{ t .Locale "ui.locations.parent_label" }}</label>
+            <select id="loc-parent" name="parent_id">
+              <option value="">— {{ t .Locale "ui.locations.top_level" }} —</option>
+              {{ $curParent := derefInt64 $l.ParentID }}
+              {{ range .Data.ParentCandidates }}
+                <option value="{{ .ID }}" {{ if eq .ID $curParent }}selected{{ end }}>{{ if .ParentName }}{{ .ParentName }} › {{ end }}{{ .FullName }}</option>
+              {{ end }}
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="loc-purpose">{{ t .Locale "ui.locations.purpose_label" }}</label>
+            <input id="loc-purpose" type="text" name="building_purpose" value="{{ $l.BuildingPurpose }}" dir="{{ .ProjectDir }}" placeholder="{{ t .Locale "ui.locations.purpose_ph" }}">
+          </div>
+          <div class="form-group">
+            <label for="loc-setting">{{ t .Locale "ui.locations.setting_type_label" }}</label>
+            <select id="loc-setting" name="setting_type">
+              <option value="" {{ if eq $l.SettingType "" }}selected{{ end }}>— {{ t .Locale "ui.locations.setting_unspecified" }} —</option>
+              <option value="interior" {{ if eq $l.SettingType "interior" }}selected{{ end }}>{{ t .Locale "ui.locations.setting_interior" }}</option>
+              <option value="exterior" {{ if eq $l.SettingType "exterior" }}selected{{ end }}>{{ t .Locale "ui.locations.setting_exterior" }}</option>
+              <option value="both" {{ if eq $l.SettingType "both" }}selected{{ end }}>{{ t .Locale "ui.locations.setting_both" }}</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-grid-3" style="margin-bottom:0.65rem;">
+          <div class="form-group">
+            <label for="loc-address">{{ t .Locale "ui.locations.address_label" }}</label>
+            <input id="loc-address" type="text" name="address" value="{{ $l.Address }}" dir="{{ .ProjectDir }}" placeholder="{{ t .Locale "ui.locations.address_ph" }}">
+          </div>
+          <div class="form-group">
+            <label for="loc-postal">{{ t .Locale "ui.locations.postal_label" }}</label>
+            <input id="loc-postal" type="text" name="postal_code" value="{{ $l.PostalCode }}" dir="{{ .ProjectDir }}" placeholder="{{ t .Locale "ui.locations.postal_ph" }}">
+          </div>
+          <div class="form-group">
+            <label for="loc-city">{{ t .Locale "ui.locations.city_label" }}</label>
+            <input id="loc-city" type="text" name="city" list="cities-list" value="{{ $l.City }}" dir="{{ .ProjectDir }}">
+          </div>
+          <div class="form-group">
+            <label for="loc-state">{{ t .Locale "ui.locations.state_label" }}</label>
+            <input id="loc-state" type="text" name="state" list="states-list" value="{{ $l.State }}" dir="{{ .ProjectDir }}">
+          </div>
+          <div class="form-group">
+            <label for="loc-nation">{{ t .Locale "ui.locations.nation_label" }}</label>
+            <input id="loc-nation" type="text" name="nation" list="nations-list" value="{{ $l.Nation }}" dir="{{ .ProjectDir }}">
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-bottom:0.85rem;">
+          <label for="loc-phone">{{ t .Locale "ui.locations.phone_label" }}</label>
+          <input id="loc-phone" type="text" name="phone" value="{{ $l.Phone }}" placeholder="555-0142 / 020 7946 0123" style="max-width:440px;">
+          <div class="phone-helper-row">
+            <button type="button" class="btn btn-sm" id="btn-gen-us-555" title="{{ t .Locale "ui.locations.phone_us_tip" }}">🇺🇸 Generate US 555</button>
+            <select id="sel-gen-uk-drama" class="phone-uk-select" title="{{ t .Locale "ui.locations.phone_uk_tip" }}">
+              <option value="">🇬🇧 Insert UK Drama Number…</option>
+              <option value="020 7946 0">London (020 7946 0xxx)</option>
+              <option value="0113 496 0">Leeds (0113 496 0xxx)</option>
+              <option value="0114 496 0">Sheffield (0114 496 0xxx)</option>
+              <option value="0115 496 0">Nottingham (0115 496 0xxx)</option>
+              <option value="0116 496 0">Leicester (0116 496 0xxx)</option>
+              <option value="0117 496 0">Bristol (0117 496 0xxx)</option>
+              <option value="0118 496 0">Reading (0118 496 0xxx)</option>
+              <option value="0121 496 0">Birmingham (0121 496 0xxx)</option>
+              <option value="0131 496 0">Edinburgh (0131 496 0xxx)</option>
+              <option value="0141 496 0">Glasgow (0141 496 0xxx)</option>
+              <option value="0151 496 0">Liverpool (0151 496 0xxx)</option>
+              <option value="0161 496 0">Manchester (0161 496 0xxx)</option>
+              <option value="029 2018 0">Cardiff (029 2018 0xxx)</option>
+              <option value="028 9649 6">Belfast (028 9649 6xxx)</option>
+              <option value="07700 900">UK Mobile (07700 900xxx)</option>
+            </select>
+          </div>
+          <div style="font-size:0.76rem;color:var(--text-muted);margin-top:0.25rem;">{{ t .Locale "ui.locations.phone_hint" }}</div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="loc-coords">{{ t .Locale "ui.locations.coords_label" }}</label>
+            <div class="input-row">
+              <input id="loc-coords" type="text" name="coordinates" value="{{ $l.Coordinates }}" placeholder="51.5074, -0.1278" style="flex:1;min-width:0;">
+              <button type="button" class="btn btn-sm" id="btn-open-gmaps" title="{{ t .Locale "ui.locations.open_maps" }}">🗺️ Maps</button>
+            </div>
+            <div style="font-size:0.75rem;color:var(--text-muted);margin-top:0.2rem;">{{ t .Locale "ui.locations.coords_hint" }}</div>
+          </div>
+
+          <div class="form-group">
+            <label for="loc-w3w">{{ t .Locale "ui.locations.w3w_label" }}</label>
+            <div class="input-row">
+              <input id="loc-w3w" type="text" name="what3words" value="{{ $l.What3Words }}" placeholder="///filled.count.soap" style="flex:1;min-width:0;">
+              <button type="button" class="btn btn-sm" id="btn-open-w3w" title="{{ t .Locale "ui.locations.open_w3w" }}"><span style="color:var(--danger);font-weight:800;">///</span> w3w</button>
+            </div>
+            <div style="font-size:0.75rem;color:var(--text-muted);margin-top:0.2rem;">{{ t .Locale "ui.locations.w3w_hint" }}</div>
+          </div>
+        </div>
       </div>
+
       <datalist id="nations-list">{{ range .Data.Nations }}<option value="{{ . }}">{{ end }}</datalist>
       <datalist id="states-list">{{ range .Data.States }}<option value="{{ . }}">{{ end }}</datalist>
       <datalist id="cities-list">{{ range .Data.Cities }}<option value="{{ . }}">{{ end }}</datalist>
 
       {{ template "editor_shell" (dict "View" . "HTML" $l.Description "Status" $l.Status "Words" $l.Words "Chars" $l.Characters "HasStatus" true) }}
     </form>
+
+    <!-- Sub-locations hierarchy panel -->
+    <div id="add-sublocation" class="card" style="margin-top:1.1rem;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;flex-wrap:wrap;margin-bottom:0.75rem;">
+        <h3 style="margin:0;font-size:1rem;">🗂️ {{ t .Locale "ui.locations.sublocations_heading" }} ({{ len $l.SubLocations }})</h3>
+      </div>
+
+      {{ if gt (len $l.SubLocations) 0 }}
+        <div class="card-grid" style="margin-bottom:0.9rem;">
+          {{ range $l.SubLocations }}
+            <div class="entity-card">
+              <div class="entity-card-head">
+                <a href="/locations/{{ .ID }}" class="entity-card-title" dir="{{ $.ProjectDir }}">{{ .Location }}</a>
+                <span class="badge {{ statusClass .Status }}">{{ statusLabel $.Locale .Status }}</span>
+              </div>
+              <div style="font-size:0.82rem;color:var(--text-muted);">
+                {{ if .SettingType }}<span class="badge badge-muted">{{ .SettingType }}</span> {{ end }}
+                {{ if .BuildingPurpose }}<span dir="{{ $.ProjectDir }}">{{ .BuildingPurpose }}</span>{{ end }}
+              </div>
+              <div class="entity-card-meta">
+                <span>{{ .Words }} {{ t $.Locale "ui.stats.words_short" }}</span>
+                <a href="/locations/{{ .ID }}" class="btn btn-sm">{{ t $.Locale "ui.common.open" }} →</a>
+              </div>
+            </div>
+          {{ end }}
+        </div>
+      {{ else }}
+        <p style="margin:0 0 0.75rem;font-size:0.86rem;color:var(--text-muted);">{{ t .Locale "ui.locations.no_sublocations" }}</p>
+      {{ end }}
+
+      <form method="POST" action="/locations" class="actions-row" style="align-items:flex-end;">
+        <input type="hidden" name="parent_id" value="{{ $l.ID }}">
+        <div class="form-group" style="margin:0;min-width:210px;">
+          <label for="sub-loc-name">{{ t .Locale "ui.locations.add_sublocation" }}<span class="required-star" aria-hidden="true">*</span></label>
+          <input id="sub-loc-name" type="text" name="location" placeholder="{{ t .Locale "ui.locations.sublocation_ph" }}" dir="{{ .ProjectDir }}" required>
+        </div>
+        <div class="form-group" style="margin:0;min-width:160px;">
+          <label for="sub-loc-purpose">{{ t .Locale "ui.locations.purpose_label" }}</label>
+          <input id="sub-loc-purpose" type="text" name="building_purpose" placeholder="{{ t .Locale "ui.locations.purpose_ph" }}" dir="{{ .ProjectDir }}">
+        </div>
+        <div class="form-group" style="margin:0;">
+          <label for="sub-loc-setting">{{ t .Locale "ui.locations.setting_type_label" }}</label>
+          <select id="sub-loc-setting" name="setting_type">
+            <option value="">— {{ t .Locale "ui.locations.setting_unspecified" }} —</option>
+            <option value="interior">{{ t .Locale "ui.locations.setting_interior" }}</option>
+            <option value="exterior">{{ t .Locale "ui.locations.setting_exterior" }}</option>
+            <option value="both">{{ t .Locale "ui.locations.setting_both" }}</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary btn-sm">➕ {{ t .Locale "ui.locations.add_sublocation" }}</button>
+      </form>
+    </div>
   </div>
   <aside id="explorer-drawer" class="explorer-drawer hidden"></aside>
 </div>
+
+<script>
+(function () {
+  function rand3() { return String(Math.floor(Math.random() * 1000)).padStart(3, '0'); }
+  var phoneInput = document.getElementById('loc-phone');
+  var usBtn = document.getElementById('btn-gen-us-555');
+  var ukSel = document.getElementById('sel-gen-uk-drama');
+
+  function markDirty(el) {
+    if (!el) return;
+    el.dispatchEvent(new Event('input', { bubbles: true }));
+  }
+
+  if (usBtn && phoneInput) {
+    usBtn.addEventListener('click', function () {
+      var suffix = String(100 + Math.floor(Math.random() * 100)); // Official NANP 555-0100..555-0199 fiction range
+      phoneInput.value = '555-0' + suffix;
+      markDirty(phoneInput);
+    });
+  }
+  if (ukSel && phoneInput) {
+    ukSel.addEventListener('change', function () {
+      if (!ukSel.value) return;
+      phoneInput.value = ukSel.value + rand3();
+      markDirty(phoneInput);
+      ukSel.selectedIndex = 0;
+    });
+  }
+
+  var gmapsBtn = document.getElementById('btn-open-gmaps');
+  var coordsInput = document.getElementById('loc-coords');
+  if (gmapsBtn && coordsInput) {
+    gmapsBtn.addEventListener('click', function () {
+      var v = coordsInput.value.trim();
+      if (!v) {
+        if (window.BibisgoToast) window.BibisgoToast('Enter geographic coordinates first (e.g. 51.5074, -0.1278)');
+        coordsInput.focus();
+        return;
+      }
+      window.BibisgoOpenExternal('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(v));
+    });
+  }
+
+  var w3wBtn = document.getElementById('btn-open-w3w');
+  var w3wInput = document.getElementById('loc-w3w');
+  if (w3wBtn && w3wInput) {
+    w3wBtn.addEventListener('click', function () {
+      var v = w3wInput.value.trim().replace(/^\/+/, '');
+      if (!v) {
+        if (window.BibisgoToast) window.BibisgoToast('Enter a what3words address first (e.g. filled.count.soap)');
+        w3wInput.focus();
+        return;
+      }
+      window.BibisgoOpenExternal('https://what3words.com/' + encodeURIComponent(v));
+    });
+  }
+})();
+</script>
 {{ end }}

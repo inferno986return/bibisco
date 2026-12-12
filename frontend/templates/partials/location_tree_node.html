@@ -1,0 +1,63 @@
+{{ define "location_tree_node" }}
+{{ $l := .Loc }}
+{{ $v := .View }}
+<div class="location-node{{ if gt .Depth 0 }} location-subnode{{ end }}" data-item-id="{{ $l.ID }}">
+  <div class="entity-card">
+    <div class="entity-card-head">
+      <div style="display:flex;align-items:center;gap:0.65rem;flex-wrap:wrap;">
+        {{ if $l.ProfileImage }}
+          <img class="avatar-thumb" src="/projects/{{ $v.ProjectID }}/images/{{ $l.ProfileImage }}" alt="{{ $l.Location }}">
+        {{ end }}
+        <a href="/locations/{{ $l.ID }}" class="entity-card-title" dir="{{ $v.ProjectDir }}">{{ $l.FullName }}</a>
+        {{ if $l.SettingType }}
+          <span class="badge badge-muted">{{ if eq $l.SettingType "interior" }}{{ t $v.Locale "ui.locations.setting_interior" }}{{ else if eq $l.SettingType "exterior" }}{{ t $v.Locale "ui.locations.setting_exterior" }}{{ else }}{{ t $v.Locale "ui.locations.setting_both" }}{{ end }}</span>
+        {{ end }}
+        {{ if $l.BuildingPurpose }}
+          <span class="badge badge-muted" dir="{{ $v.ProjectDir }}">{{ $l.BuildingPurpose }}</span>
+        {{ end }}
+      </div>
+      <span class="badge {{ statusClass $l.Status }}">{{ statusLabel $v.Locale $l.Status }}</span>
+    </div>
+
+    {{ if or $l.Address $l.PostalCode $l.Phone $l.Coordinates $l.What3Words }}
+      <div class="loc-meta-strip">
+        {{ if or $l.Address $l.PostalCode }}
+          <span dir="{{ $v.ProjectDir }}">🏠 {{ $l.Address }}{{ if and $l.Address $l.PostalCode }}, {{ end }}{{ $l.PostalCode }}</span>
+        {{ end }}
+        {{ if $l.Phone }}
+          <span>☎️ {{ $l.Phone }}</span>
+        {{ end }}
+        {{ if $l.GoogleMapsURL }}
+          <a href="{{ $l.GoogleMapsURL }}" onclick="window.BibisgoOpenExternal('{{ $l.GoogleMapsURL }}');return false;" class="store-pill" title="{{ t $v.Locale "ui.locations.open_maps" }}">🗺️ {{ $l.Coordinates }}</a>
+        {{ end }}
+        {{ if $l.What3WordsURL }}
+          <a href="{{ $l.What3WordsURL }}" onclick="window.BibisgoOpenExternal('{{ $l.What3WordsURL }}');return false;" class="store-pill" title="{{ t $v.Locale "ui.locations.open_w3w" }}"><span style="color:var(--danger);font-weight:800;">///</span>{{ $l.CleanWhat3Words }}</a>
+        {{ end }}
+      </div>
+    {{ end }}
+
+    {{ if $l.Description }}
+      <div style="font-size:0.84rem;color:var(--text-muted);" dir="{{ $v.ProjectDir }}">{{ plainExcerpt $l.Description 100 }}</div>
+    {{ end }}
+
+    <div class="entity-card-meta">
+      <span>
+        {{ $l.Words }} {{ t $v.Locale "ui.stats.words_short" }}
+        {{ if gt (len $l.SubLocations) 0 }} · <strong>{{ len $l.SubLocations }}</strong> {{ t $v.Locale "ui.locations.sublocations_count" }}{{ end }}
+      </span>
+      <div class="actions-row">
+        <a href="/locations/{{ $l.ID }}#add-sublocation" class="btn btn-sm" title="{{ t $v.Locale "ui.locations.add_sublocation" }}">➕ {{ t $v.Locale "ui.locations.sublocation_short" }}</a>
+        <a href="/locations/{{ $l.ID }}" class="btn btn-sm">{{ t $v.Locale "ui.common.edit" }} →</a>
+      </div>
+    </div>
+  </div>
+
+  {{ if gt (len $l.SubLocations) 0 }}
+    <div class="sublocation-children">
+      {{ range $l.SubLocations }}
+        {{ template "location_tree_node" (dict "Loc" . "View" $v "Depth" (add $.Depth 1)) }}
+      {{ end }}
+    </div>
+  {{ end }}
+</div>
+{{ end }}

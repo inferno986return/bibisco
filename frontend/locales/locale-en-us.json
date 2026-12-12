@@ -35,5 +35,10 @@
   "characterInfo_question_psychology_63": "OCEAN — Conscientiousness: How disciplined, organized, dutiful, and goal-focused are they versus impulsive, flexible, or chaotic?",
   "characterInfo_question_psychology_64": "OCEAN — Extraversion: How energized are they by people, spotlight, and action versus solitude, quiet reflection, and small circles?",
   "characterInfo_question_psychology_65": "OCEAN — Agreeableness: How compassionate, cooperative, and trusting are they versus competitive, skeptical, blunt, or self-interested?",
-  "ui.ocean.conscientiousness_high": "Organized / Disciplined"
+  "ui.ocean.conscientiousness_high": "Organized / Disciplined",
+  "ui.locations.coords_label": "Geographic Coordinates",
+  "ui.locations.hierarchy_hint": "Organize top-level places and nested sub-locations, or drag cards to reorder.",
+  "ui.locations.open_maps": "Open coordinates in Google Maps",
+  "ui.locations.postal_label": "ZIP / Postal Code",
+  "ui.foods.empty": "No food or drink entries yet. Define signature dishes, feasts, street snacks, or recipes to ground your world and humanize your characters."
 }

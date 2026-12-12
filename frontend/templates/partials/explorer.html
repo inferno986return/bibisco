@@ -56,6 +56,15 @@
     {{ end }}
   </ul>
   {{ end }}
+
+  {{ if .Foods }}
+  <div style="font-size:0.78rem;color:var(--text-muted);text-transform:uppercase;">{{ t .Locale "ui.nav.foods" }}</div>
+  <ul class="explorer-list">
+    {{ range .Foods }}
+      <li><button type="button" hx-get="/explorer/food/{{ .ID }}" hx-target="#explorer-drawer">{{ .Name }}</button></li>
+    {{ end }}
+  </ul>
+  {{ end }}
 </div>
 {{ end }}
 

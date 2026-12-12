@@ -58,26 +58,88 @@ func installEstherSample(ctx context.Context, mgr *service.Manager) (*model.Proj
 		model.StatusDone)
 
 	locSvc := service.NewLocationService(mgr)
-	locPalace, _ := locSvc.Create(ctx, "שושן הבירה — ארמון המלך", "פרס ומדי", "עילם", "שושן")
-	_, _ = locSvc.Update(ctx, locPalace.ID, locPalace.Location, locPalace.Nation, locPalace.State, locPalace.City,
-		`<p>הארמון המלכותי המפואר של אחשוורוש: עמודי שש, רצפת בהט ושש ודר וסוחרת, כלי זהב ושרביט הזהב בחצר הפנימית.</p>`,
-		model.StatusDone)
-	locGate, _ := locSvc.Create(ctx, "שער המלך", "פרס ומדי", "עילם", "שושן")
-	_, _ = locSvc.Update(ctx, locGate.ID, locGate.Location, locGate.Nation, locGate.State, locGate.City,
-		`<p>צומת השלטון והמודיעין שבו יושב מרדכי, שומע את קשר בגתן ותרש, מסרב לכרוע להמן, ולובש שק ואפר בעת הגזירה.</p>`,
-		model.StatusDone)
-	locHarem, _ := locSvc.Create(ctx, "בית הנשים", "פרס ומדי", "עילם", "שושן")
-	_, _ = locSvc.Update(ctx, locHarem.ID, locHarem.Location, locHarem.Nation, locHarem.State, locHarem.City,
-		`<p>אגף הנשים בארמון תחת השגחת חגיי שומר הנשים, שם שוהה אסתר שנים־עשר חודש לפני שתיקרא אל המלך.</p>`,
-		model.StatusDone)
-	locBanquet, _ := locSvc.Create(ctx, "חצר ביתן המלך — אולם המשתה", "פרס ומדי", "עילם", "שושן")
-	_, _ = locSvc.Update(ctx, locBanquet.ID, locBanquet.Location, locBanquet.Nation, locBanquet.State, locBanquet.City,
-		`<p>חדר משתה היין שבו אסתר מארחת את אחשוורוש ואת המן פעמיים ומובילה ביד אמן לחשיפת המזימה.</p>`,
-		model.StatusDone)
-	locHamanHouse, _ := locSvc.Create(ctx, "בית המן האגגי", "פרס ומדי", "עילם", "שושן")
-	_, _ = locSvc.Update(ctx, locHamanHouse.ID, locHamanHouse.Location, locHamanHouse.Nation, locHamanHouse.State, locHamanHouse.City,
-		`<p>אחוזת המן, שם הוא מתפאר בעושרו בפני זרש אשתו ואוהביו ומקים בחצר עץ בגובה חמישים אמה — שיועבר לבסוף לשימושו שלו.</p>`,
-		model.StatusDone)
+	locPalace, _ := locSvc.CreateWithParent(ctx, nil, "שושן הבירה — ארמון המלך", "פרס ומדי", "עילם", "שושן", "ארמון מלוכה ובירה אימפריאלית", "both")
+	_, _ = locSvc.UpdateDetails(ctx, locPalace.ID, service.LocationUpdateInput{
+		Location:        locPalace.Location,
+		Nation:          locPalace.Nation,
+		State:           locPalace.State,
+		City:            locPalace.City,
+		Address:         "אקרופוליס שושן (שוש העתיקה)",
+		Coordinates:     "32.1890, 48.2436",
+		BuildingPurpose: "ארמון מלוכה ובירה אימפריאלית",
+		SettingType:     "both",
+		HTML:            `<p>הארמון המלכותי המפואר של אחשוורוש: עמודי שש, רצפת בהט ושש ודר וסוחרת, כלי זהב ושרביט הזהב בחצר הפנימית.</p>`,
+		Status:          model.StatusDone,
+	})
+	// Hierarchical Sub-locations nested cleanly under Shushan Royal Palace!
+	locGate, _ := locSvc.CreateWithParent(ctx, &locPalace.ID, "שער המלך", "", "", "", "שער פיקוח, משפט ומודיעין", "exterior")
+	_, _ = locSvc.UpdateDetails(ctx, locGate.ID, service.LocationUpdateInput{
+		ParentID:        &locPalace.ID,
+		Location:        locGate.Location,
+		Nation:          locGate.Nation,
+		State:           locGate.State,
+		City:            locGate.City,
+		BuildingPurpose: "שער פיקוח, משפט ומודיעין",
+		SettingType:     "exterior",
+		HTML:            `<p>צומת השלטון והמודיעין שבו יושב מרדכי, שומע את קשר בגתן ותרש, מסרב לכרוע להמן, ולובש שק ואפר בעת הגזירה.</p>`,
+		Status:          model.StatusDone,
+	})
+	locHarem, _ := locSvc.CreateWithParent(ctx, &locPalace.ID, "בית הנשים", "", "", "", "אגף מגורי הנשים והתמרוקים", "interior")
+	_, _ = locSvc.UpdateDetails(ctx, locHarem.ID, service.LocationUpdateInput{
+		ParentID:        &locPalace.ID,
+		Location:        locHarem.Location,
+		Nation:          locHarem.Nation,
+		State:           locHarem.State,
+		City:            locHarem.City,
+		BuildingPurpose: "אגף מגורי הנשים והתמרוקים",
+		SettingType:     "interior",
+		HTML:            `<p>אגף הנשים בארמון תחת השגחת חגיי שומר הנשים, שם שוהה אסתר שנים־עשר חודש לפני שתיקרא אל המלך.</p>`,
+		Status:          model.StatusDone,
+	})
+	locBanquet, _ := locSvc.CreateWithParent(ctx, &locPalace.ID, "חצר ביתן המלך — אולם המשתה", "", "", "", "גינת ביתן המלך ואולם המשתאות", "both")
+	_, _ = locSvc.UpdateDetails(ctx, locBanquet.ID, service.LocationUpdateInput{
+		ParentID:        &locPalace.ID,
+		Location:        locBanquet.Location,
+		Nation:          locBanquet.Nation,
+		State:           locBanquet.State,
+		City:            locBanquet.City,
+		BuildingPurpose: "גינת ביתן המלך ואולם המשתאות",
+		SettingType:     "both",
+		HTML:            `<p>חדר משתה היין שבו אסתר מארחת את אחשוורוש ואת המן פעמיים ומובילה ביד אמן לחשיפת המזימה.</p>`,
+		Status:          model.StatusDone,
+	})
+	locHamanHouse, _ := locSvc.CreateWithParent(ctx, nil, "בית המן האגגי", "פרס ומדי", "עילם", "שושן", "אחוזת שר פרטית", "both")
+	_, _ = locSvc.UpdateDetails(ctx, locHamanHouse.ID, service.LocationUpdateInput{
+		Location:        locHamanHouse.Location,
+		Nation:          locHamanHouse.Nation,
+		State:           locHamanHouse.State,
+		City:            locHamanHouse.City,
+		BuildingPurpose: "אחוזת שר פרטית",
+		SettingType:     "both",
+		HTML:            `<p>אחוזת המן, שם הוא מתפאר בעושרו בפני זרש אשתו ואוהביו ומקים בחצר עץ בגובה חמישים אמה — שיועבר לבסוף לשימושו שלו.</p>`,
+		Status:          model.StatusDone,
+	})
+
+	// Food & Drink entries (including the Purim Hamantaschen recipe & Royal Persian Wine Banquet!)
+	populateSampleFoods(ctx, mgr, []sampleFoodSpec{
+		{
+			Name:              "אוזני המן — Purim Hamantaschen (Optional!)",
+			Category:          "Holiday & Ritual Food",
+			Origin:            "מסורת פורים יהודית (Jewish Purim Tradition)",
+			SensoryNotes:      "בצק חמאה פריך בניחוח הדרים ווניל עם מלית פרג מתוקה, משמש או שוקולד",
+			StorySignificance: "מסמל את מפלת המן ואת השמחה וההיפוך של פורים (אוזני המן רשות לגמרי — אבל טעימות במיוחד לצד קריאת המגילה!).",
+			RecipeNotes:       "350g flour, 100g icing sugar, 200g cold butter, 1 egg + 1 yolk, citrus zest, 1 tsp vanilla, pinch of salt. Fillings: sweet mohn (poppy seed), lekvar (prune), apricot jam, or dark chocolate. Chill shaped triangles 20 min before baking at 180°C (350°F) for 12–15 min!",
+			HTML:              "<p>מאפה משולש מסורתי לחג הפורים (<i>אוזני המן / Hamantaschen</i>). המתכון המלא בעברית ובאנגלית מופיע גם בפרק הנספח של הפרויקט.</p>",
+		},
+		{
+			Name:              "משתה היין המלכותי — Royal Wine of Shushan",
+			Category:          "Feast & Banquet",
+			Origin:            "ארמון שושן, פרס ומדי",
+			SensoryNotes:      "יין מלכות רב כיד המלך, מוגש בכלי זהב שונים מכלים לכלים, לצד פירות ותבלינים פרסיים",
+			StorySignificance: "המגילה נפתחת במשתה בן 180 יום ומוכרעת בשני משתאות היין של אסתר — אוכל ויין הם זירת הכוח האמיתית בחצר אחשוורוש.",
+			HTML:              "<p>כל נקודת מפנה במגילת אסתר מתרחשת סביב שולחן המשתה: הדחת ושתי, הכתרת אסתר, הסכמת המלך להמן, וחשיפתו הדרמטית של המן במשתה השני.</p>",
+		},
+	})
 
 	charSvc := service.NewCharacterService(mgr)
 

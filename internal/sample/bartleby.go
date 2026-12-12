@@ -67,27 +67,100 @@ func InstallBartlebySample(ctx context.Context, mgr *service.Manager) (*model.Pr
 		`<p>Visual and thematic motif of enclosure: brick walls outside the windows, the green folding screen, the locked Sunday chambers, the granite walls of the Tombs, and undelivered dead letters.</p>`,
 		model.StatusDone)
 
-	// 3. Locations
+	// 3. Locations (with fine-grained attributes, real Wall Street coordinates, US 555 office phone, and nested Sub-location!)
 	locSvc := service.NewLocationService(mgr)
-	locChambers, _ := locSvc.Create(ctx, "Law Chambers, No. — Wall Street", "United States", "New York", "New York City")
-	_, _ = locSvc.Update(ctx, locChambers.ID, locChambers.Location, locChambers.Nation, locChambers.State, locChambers.City,
-		`<p>Upstairs legal chambers divided by ground-glass folding doors. One window looks onto a whitewashed air-shaft; the other faces a lofty black brick wall just ten feet away. Bartleby’s desk sits tucked behind a high green folding screen.</p>`,
-		model.StatusDone)
+	locChambers, _ := locSvc.CreateWithParent(ctx, nil, "Law Chambers, No. — Wall Street", "United States", "New York", "New York City", "Legal Conveyancing Office", "interior")
+	_, _ = locSvc.UpdateDetails(ctx, locChambers.ID, service.LocationUpdateInput{
+		Location:        locChambers.Location,
+		Nation:          locChambers.Nation,
+		State:           locChambers.State,
+		City:            locChambers.City,
+		Address:         "Wall Street (Second Floor)",
+		PostalCode:      "10005",
+		Phone:           "555-0153",
+		Coordinates:     "40.7074, -74.0113",
+		BuildingPurpose: "Legal Conveyancing Office",
+		SettingType:     "interior",
+		HTML:            `<p>Upstairs legal chambers divided by ground-glass folding doors. One window looks onto a whitewashed air-shaft; the other faces a lofty black brick wall just ten feet away. Bartleby’s desk sits tucked behind a high green folding screen.</p>`,
+		Status:          model.StatusDone,
+	})
+	// Sub-location nested inside the Law Chambers
+	locScreen, _ := locSvc.CreateWithParent(ctx, &locChambers.ID, "Bartleby’s Corner (Behind the Green Folding Screen)", "", "", "", "Copyist’s Alcove & Secret Hermitage", "interior")
+	_, _ = locSvc.UpdateDetails(ctx, locScreen.ID, service.LocationUpdateInput{
+		ParentID:        &locChambers.ID,
+		Location:        locScreen.Location,
+		Nation:          locScreen.Nation,
+		State:           locScreen.State,
+		City:            locScreen.City,
+		BuildingPurpose: "Copyist’s Alcove & Secret Hermitage",
+		SettingType:     "interior",
+		HTML:            `<p>A cramped corner by a dim side window three feet from a dead black brick wall—isolating Bartleby from sight while keeping him within earshot of the lawyer’s voice.</p>`,
+		Status:          model.StatusDone,
+	})
 
-	locTrinity, _ := locSvc.Create(ctx, "Trinity Church", "United States", "New York", "New York City")
-	_, _ = locSvc.Update(ctx, locTrinity.ID, locTrinity.Location, locTrinity.Nation, locTrinity.State, locTrinity.City,
-		`<p>Historic church at the head of Wall Street. The narrator’s Sunday walk toward Trinity Church triggers his fateful detour to the locked chambers.</p>`,
-		model.StatusDone)
+	locTrinity, _ := locSvc.CreateWithParent(ctx, nil, "Trinity Church", "United States", "New York", "New York City", "Episcopal Parish Church", "both")
+	_, _ = locSvc.UpdateDetails(ctx, locTrinity.ID, service.LocationUpdateInput{
+		Location:        locTrinity.Location,
+		Nation:          locTrinity.Nation,
+		State:           locTrinity.State,
+		City:            locTrinity.City,
+		Address:         "89 Broadway",
+		PostalCode:      "10006",
+		Coordinates:     "40.7081, -74.0121",
+		BuildingPurpose: "Episcopal Parish Church",
+		SettingType:     "both",
+		HTML:            `<p>Historic church at the head of Wall Street. The narrator’s Sunday walk toward Trinity Church triggers his fateful detour to the locked chambers.</p>`,
+		Status:          model.StatusDone,
+	})
 
-	locTombs, _ := locSvc.Create(ctx, "The Tombs (Halls of Justice)", "United States", "New York", "New York City")
-	_, _ = locSvc.Update(ctx, locTombs.ID, locTombs.Location, locTombs.Nation, locTombs.State, locTombs.City,
-		`<p>New York’s imposing municipal prison, built in severe Egyptian-revival masonry. Its enclosed grassy yard, surrounded by towering stone walls, becomes Bartleby’s final resting place.</p>`,
-		model.StatusDone)
+	locTombs, _ := locSvc.CreateWithParent(ctx, nil, "The Tombs (Halls of Justice)", "United States", "New York", "New York City", "Municipal Prison", "both")
+	_, _ = locSvc.UpdateDetails(ctx, locTombs.ID, service.LocationUpdateInput{
+		Location:        locTombs.Location,
+		Nation:          locTombs.Nation,
+		State:           locTombs.State,
+		City:            locTombs.City,
+		Address:         "Centre Street & Leonard Street",
+		PostalCode:      "10013",
+		Coordinates:     "40.7163, -74.0017",
+		BuildingPurpose: "Municipal Prison",
+		SettingType:     "both",
+		HTML:            `<p>New York’s imposing municipal prison, built in severe Egyptian-revival masonry. Its enclosed grassy yard, surrounded by towering stone walls, becomes Bartleby’s final resting place.</p>`,
+		Status:          model.StatusDone,
+	})
 
-	locDeadLetter, _ := locSvc.Create(ctx, "Dead Letter Office", "United States", "District of Columbia", "Washington")
-	_, _ = locSvc.Update(ctx, locDeadLetter.ID, locDeadLetter.Location, locDeadLetter.Nation, locDeadLetter.State, locDeadLetter.City,
-		`<p>The postal bureau where undeliverable letters—containing rings, banknotes, pardons, and hopes—are sorted and burned each year. Rumored to be Bartleby’s former workplace.</p>`,
-		model.StatusDone)
+	locDeadLetter, _ := locSvc.CreateWithParent(ctx, nil, "Dead Letter Office", "United States", "District of Columbia", "Washington", "Federal Postal Sorting Bureau", "interior")
+	_, _ = locSvc.UpdateDetails(ctx, locDeadLetter.ID, service.LocationUpdateInput{
+		Location:        locDeadLetter.Location,
+		Nation:          locDeadLetter.Nation,
+		State:           locDeadLetter.State,
+		City:            locDeadLetter.City,
+		Coordinates:     "38.8951, -77.0226",
+		BuildingPurpose: "Federal Postal Sorting Bureau",
+		SettingType:     "interior",
+		HTML:            `<p>The postal bureau where undeliverable letters—containing rings, banknotes, pardons, and hopes—are sorted and burned each year. Rumored to be Bartleby’s former workplace.</p>`,
+		Status:          model.StatusDone,
+	})
+
+	// 3b. Food & Drink (iconic meals revealing character in Wall Street chambers)
+	populateSampleFoods(ctx, mgr, []sampleFoodSpec{
+		{
+			Name:              "Ginger-Nuts",
+			Category:          "Pastry & Dessert",
+			Origin:            "Mid-19th-Century New York Bakeries",
+			SensoryNotes:      "Small, round, crisp, warmly spiced with fiery ground ginger and dark molasses",
+			StorySignificance: "Bartleby’s sole daily sustenance—ironically fiery and spicy, yet producing not the slightest heat or temper in his pale, tranquil nature.",
+			RecipeNotes:       "250g flour, 100g butter, 100g brown sugar, 4 tbsp dark molasses/treacle, 2 tsp ground ginger, 1/2 tsp baking soda, pinch of salt. Bake at 180°C (350°F) for 10–12 min until crisp.",
+			HTML:              "<p>The office errand boy is literally nicknamed <b>Ginger Nut</b> for fetching bags of these spiced penny-cakes for the clerks—and especially for Bartleby, who never leaves the chambers for dinner.</p>",
+		},
+		{
+			Name:              "Turkey’s Noon Roast & Ale",
+			Category:          "Main Dish",
+			Origin:            "Lower Manhattan Chophouses",
+			SensoryNotes:      "Hearty midday mutton or beef roast washed down with heavy brown ale",
+			StorySignificance: "Splits Turkey’s personality neatly in two at 12:00 sharp: calm, immaculate scrivener before noon; flushed, blotted, and combustible afterward.",
+			HTML:              "<p>Melville uses midday dining habits as comic clockwork—Turkey’s glowing afternoon face and Nippers’ morning indigestion balance each other out across the workday.</p>",
+		},
+	})
 
 	// 4. Main Characters (Complete Character Sheets: all 6 interview sections + all 3 arc sections)
 	charSvc := service.NewCharacterService(mgr)
@@ -117,6 +190,18 @@ func InstallBartlebySample(ctx context.Context, mgr *service.Manager) (*model.Pr
 		LifeBefore: `<p>Built a snug, lucrative conveyancing practice in New York, deliberately avoiding courtroom theatrics in favor of quiet bonds, mortgages, and title deeds. His appointment as Master in Chancery brought sudden extra copying work—prompting him to hire Bartleby.</p>`,
 		Conflict:   `<p>Caught between his desire to protect his professional reputation and peace of mind, and an inescapable moral bond with a destitute clerk who politely refuses every practical offer of help.</p>`,
 		Evolution:  `<p>Moves from amused tolerance, to exasperation, to guilty flight when he moves offices, and finally to a humbled, tragic empathy at the Tombs—closing the story with the lament: <i>“Ah Bartleby! Ah humanity!”</i></p>`,
+		Ocean: &model.OceanProfile{
+			Openness:              44,
+			Conscientiousness:     82,
+			Extraversion:          56,
+			Agreeableness:         74,
+			Neuroticism:           58,
+			OpennessNote:          "Prefers safe routines and quiet conveyancing over courtroom drama.",
+			ConscientiousnessNote: "Prides himself on prudence, method, and respectable order.",
+			ExtraversionNote:      "Genial host and conversationalist who still prizes quiet comfort.",
+			AgreeablenessNote:     "Genuinely compassionate toward Bartleby, yet shrinks from social scandal.",
+			NeuroticismNote:       "Steadily rattled by Bartleby’s polite defiance and lingering guilt.",
+		},
 	})
 
 	mcBartleby, _ := populateMainCharacter(ctx, charSvc, mainCharSheet{
@@ -144,6 +229,18 @@ func InstallBartlebySample(ctx context.Context, mgr *service.Manager) (*model.Pr
 		LifeBefore: `<p>A complete mystery during his life; only a posthumous rumor suggests he was once a subordinate clerk in the Dead Letter Office in Washington, sorting rings, banknotes, pardons, and letters addressed to the dead, before being dismissed upon a change in administration.</p>`,
 		Conflict:   `<p>Total, passive withdrawal from the demands of utilitarian work and society, refusing to bend or relocate even when his own survival is at stake.</p>`,
 		Evolution:  `<p>A stark, methodical descent into stillness: from tireless copyist, to refusing proofreading, to giving up copying altogether, to haunting the banisters after the lawyer flees, and finally to silent prisoner refusing food at the base of the granite prison wall.</p>`,
+		Ocean: &model.OceanProfile{
+			Openness:              35,
+			Conscientiousness:     68,
+			Extraversion:          4,
+			Agreeableness:         40,
+			Neuroticism:           22,
+			OpennessNote:          "Utterly detached from novelty, travel, or conventional ambition.",
+			ConscientiousnessNote: "Initially writes with tireless precision before ceasing all labour.",
+			ExtraversionNote:      "Extreme solitude—never dines out, never chats, lives behind a screen.",
+			AgreeablenessNote:     "Never hostile or rude, yet immovable in his refusal to cooperate.",
+			NeuroticismNote:       "Eerily calm and unruffled—never raises his voice or panics.",
+		},
 	})
 
 	// 5. Secondary Characters

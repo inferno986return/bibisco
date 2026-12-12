@@ -1,5 +1,10 @@
 package model
 
+import (
+	"net/url"
+	"strings"
+)
+
 const (
 	StatusTodo       = "todo"
 	StatusToComplete = "tocomplete"
@@ -82,6 +87,7 @@ type ProjectSummary struct {
 	MainCharactersCount  int
 	SecondaryCharsCount  int
 	LocationsCount       int
+	FoodsCount           int
 	StrandsCount         int
 	ArchitectureComplete int
 }
@@ -243,19 +249,54 @@ type SecondaryCharacter struct {
 }
 
 type Location struct {
-	ID           int64         `json:"id"`
-	Location     string        `json:"location"`
-	Nation       string        `json:"nation"`
-	State        string        `json:"state"`
-	City         string        `json:"city"`
-	Description  string        `json:"description"`
-	ProfileImage string        `json:"profileImage"`
-	Position     int           `json:"position"`
-	Status       string        `json:"status"`
-	Words        int           `json:"words"`
-	Characters   int           `json:"characters"`
-	UpdatedAt    string        `json:"updatedAt"`
-	Images       []EntityImage `json:"images,omitempty"`
+	ID              int64         `json:"id"`
+	ParentID        *int64        `json:"parentId,omitempty"`
+	ParentName      string        `json:"parentName,omitempty"`
+	Location        string        `json:"location"`
+	Nation          string        `json:"nation"`
+	State           string        `json:"state"`
+	City            string        `json:"city"`
+	Address         string        `json:"address"`
+	PostalCode      string        `json:"postalCode"`
+	Phone           string        `json:"phone"`
+	Coordinates     string        `json:"coordinates"`
+	What3Words      string        `json:"what3words"`
+	BuildingPurpose string        `json:"buildingPurpose"`
+	SettingType     string        `json:"settingType"` // "", "interior", "exterior", "both"
+	Description     string        `json:"description"`
+	ProfileImage    string        `json:"profileImage"`
+	Position        int           `json:"position"`
+	Status          string        `json:"status"`
+	Words           int           `json:"words"`
+	Characters      int           `json:"characters"`
+	UpdatedAt       string        `json:"updatedAt"`
+	Images          []EntityImage `json:"images,omitempty"`
+	SubLocations    []Location    `json:"subLocations,omitempty"`
+}
+
+// CleanWhat3Words strips any leading slashes or whitespace from a what3words address.
+func (l Location) CleanWhat3Words() string {
+	s := strings.TrimSpace(l.What3Words)
+	s = strings.TrimLeft(s, "/")
+	return strings.TrimSpace(s)
+}
+
+// GoogleMapsURL returns a Google Maps URL for the location's geographic coordinates (or empty if unset).
+func (l Location) GoogleMapsURL() string {
+	c := strings.TrimSpace(l.Coordinates)
+	if c == "" {
+		return ""
+	}
+	return "https://www.google.com/maps/search/?api=1&query=" + url.QueryEscape(c)
+}
+
+// What3WordsURL returns a what3words.com URL for the location's 3-word address (or empty if unset).
+func (l Location) What3WordsURL() string {
+	w := l.CleanWhat3Words()
+	if w == "" {
+		return ""
+	}
+	return "https://what3words.com/" + url.PathEscape(w)
 }
 
 func (l Location) FullName() string {
@@ -273,6 +314,23 @@ func (l Location) FullName() string {
 		out += p
 	}
 	return out
+}
+
+// Food represents a dish, drink, banquet, or culinary tradition inside the novel's world.
+type Food struct {
+	ID                int64  `json:"id"`
+	Name              string `json:"name"`
+	Category          string `json:"category"`          // e.g. Main Dish, Pastry, Drink, Feast, Street Food, Holiday Food
+	Origin            string `json:"origin"`            // Culture, region, or household origin
+	SensoryNotes      string `json:"sensoryNotes"`      // Taste, aroma, texture, visual appeal
+	StorySignificance string `json:"storySignificance"` // Character ties, symbolism, class/mood signal
+	RecipeNotes       string `json:"recipeNotes"`       // Ingredients & preparation notes / optional recipe
+	Description       string `json:"description"`       // Rich HTML story notes
+	Position          int    `json:"position"`
+	Status            string `json:"status"`
+	Words             int    `json:"words"`
+	Characters        int    `json:"characters"`
+	UpdatedAt         string `json:"updatedAt"`
 }
 
 type EntityImage struct {

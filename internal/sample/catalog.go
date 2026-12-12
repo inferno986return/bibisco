@@ -171,6 +171,18 @@ func loadGzippedChapters(filename string) ([]rawSampleChapter, error) {
 	return chapters, nil
 }
 
+type sampleLocMeta struct {
+	Address, PostalCode, Phone, Coordinates, What3Words, Purpose, SettingType string
+}
+
+type sampleSubLoc struct {
+	ParentIdx   int
+	Name        string
+	Purpose     string
+	SettingType string
+	Desc        string
+}
+
 type sampleBlueprint struct {
 	ProjectTitle string
 	Author       string
@@ -187,8 +199,11 @@ type sampleBlueprint struct {
 		Name, Nation, State, City, Desc string
 		Keywords                        []string
 	}
-	MainChars []mainCharSheet
-	SecChars  []struct {
+	LocationMeta map[int]sampleLocMeta
+	SubLocations []sampleSubLoc
+	Foods        []sampleFoodSpec
+	MainChars    []mainCharSheet
+	SecChars     []struct {
 		Name, Desc string
 		Keywords   []string
 	}
@@ -231,11 +246,47 @@ func installFromBlueprint(ctx context.Context, mgr *service.Manager, bp sampleBl
 	locSvc := service.NewLocationService(mgr)
 	locIDs := make([]int64, len(bp.Locations))
 	for i, l := range bp.Locations {
-		loc, err := locSvc.Create(ctx, l.Name, l.Nation, l.State, l.City)
+		metaLoc := bp.LocationMeta[i]
+		loc, err := locSvc.CreateWithParent(ctx, nil, l.Name, l.Nation, l.State, l.City, metaLoc.Purpose, metaLoc.SettingType)
 		if err == nil {
-			_, _ = locSvc.Update(ctx, loc.ID, loc.Location, loc.Nation, loc.State, loc.City, l.Desc, model.StatusDone)
+			_, _ = locSvc.UpdateDetails(ctx, loc.ID, service.LocationUpdateInput{
+				Location:        loc.Location,
+				Nation:          loc.Nation,
+				State:           loc.State,
+				City:            loc.City,
+				Address:         metaLoc.Address,
+				PostalCode:      metaLoc.PostalCode,
+				Phone:           metaLoc.Phone,
+				Coordinates:     metaLoc.Coordinates,
+				What3Words:      metaLoc.What3Words,
+				BuildingPurpose: metaLoc.Purpose,
+				SettingType:     metaLoc.SettingType,
+				HTML:            l.Desc,
+				Status:          model.StatusDone,
+			})
 			locIDs[i] = loc.ID
 		}
+	}
+	for _, sl := range bp.SubLocations {
+		if sl.ParentIdx >= 0 && sl.ParentIdx < len(locIDs) && locIDs[sl.ParentIdx] > 0 {
+			pid := locIDs[sl.ParentIdx]
+			if child, err := locSvc.CreateWithParent(ctx, &pid, sl.Name, "", "", "", sl.Purpose, sl.SettingType); err == nil {
+				_, _ = locSvc.UpdateDetails(ctx, child.ID, service.LocationUpdateInput{
+					ParentID:        &pid,
+					Location:        child.Location,
+					Nation:          child.Nation,
+					State:           child.State,
+					City:            child.City,
+					BuildingPurpose: sl.Purpose,
+					SettingType:     sl.SettingType,
+					HTML:            sl.Desc,
+					Status:          model.StatusDone,
+				})
+			}
+		}
+	}
+	if len(bp.Foods) > 0 {
+		populateSampleFoods(ctx, mgr, bp.Foods)
 	}
 
 	charSvc := service.NewCharacterService(mgr)
@@ -377,6 +428,25 @@ func installCarmillaSample(ctx context.Context, mgr *service.Manager) (*model.Pr
 			{"Ruins & Chapel of Karnstein", "Austria", "Styria", "Karnstein", "<p>The deserted, ivy-choked medieval village and ruined chapel hiding the hidden tomb of Countess Mircalla.</p>", []string{"karnstein", "ruin", "chapel", "tomb", "grave"}},
 			{"Graz", "Austria", "Styria", "Graz", "<p>The regional capital where Baron Vordenburg resides and keeps his ancestral manuscripts.</p>", []string{"gratz", "graz", "vordenburg", "city"}},
 		},
+		LocationMeta: map[int]sampleLocMeta{
+			0: {Coordinates: "47.0707, 15.4395", Purpose: "Feudal Forest Castle", SettingType: "both"},
+			1: {Purpose: "Abandoned Gothic Chapel & Ruins", SettingType: "both"},
+			2: {Coordinates: "47.0707, 15.4395", Purpose: "Regional Capital City", SettingType: "both"},
+		},
+		SubLocations: []sampleSubLoc{
+			{ParentIdx: 0, Name: "Laura’s Bedchamber", Purpose: "Private Bedroom", SettingType: "interior", Desc: "<p>High-windowed castle bedroom where Laura suffers the recurring dream of the dark cat-like intruder and the needle-sharp sting.</p>"},
+			{ParentIdx: 1, Name: "Marble Tomb of Countess Mircalla", Purpose: "Hidden Crypt Vault", SettingType: "interior", Desc: "<p>Overgrown stone monument inside the ruined chapel hiding Countess Mircalla Karnstein’s blood-filled coffin.</p>"},
+		},
+		Foods: []sampleFoodSpec{
+			{
+				Name:              "Carmilla’s Afternoon Chocolate",
+				Category:          "Drink & Beverage",
+				Origin:            "Austrian Aristocratic Households (19th Century)",
+				SensoryNotes:      "Rich, bitter-sweet steaming hot drinking chocolate served in fine porcelain after noon",
+				StorySignificance: "Carmilla never joins the family for breakfast or hearty meals—taking only a single cup of chocolate each afternoon, an early uncanny clue to her true nature.",
+				HTML:              "<p>Le Fanu uses Carmilla’s delicate refusal of ordinary food to create quiet Gothic unease long before the vampire revelation.</p>",
+			},
+		},
 		MainChars: []mainCharSheet{
 			{
 				Name: "Laura",
@@ -400,6 +470,7 @@ func installCarmillaSample(ctx context.Context, mgr *service.Manager) (*model.Pr
 				LifeBefore: "<p>Raised by her retired English father in a remote Styrian castle after her mother's early death, forever marked by a terrifying childhood nightmare at age six of a beautiful lady who comforted and then pierced her breast.</p>",
 				Conflict:   "<p>Torn between magnetic fascination and growing terror toward her enigmatic guest as her own vitality drains away night after night.</p>",
 				Evolution:  "<p>Moves from sheltered innocence to hard-won survival, travelling in Italy afterward yet forever haunted by the imagined sound of Carmilla's light footstep at the drawing-room door.</p>",
+				Ocean:      &model.OceanProfile{Openness: 76, Conscientiousness: 64, Extraversion: 42, Agreeableness: 84, Neuroticism: 66, AgreeablenessNote: "Trusting and starved for friendship in forest isolation."},
 				Keywords:   []string{"laura", "i ", "my father", "dream"},
 			},
 			{
@@ -423,6 +494,7 @@ func installCarmillaSample(ctx context.Context, mgr *service.Manager) (*model.Pr
 				LifeBefore: "<p>Born Countess Mircalla Karnstein in late 17th-century Styria; mourned by a Moravian nobleman who hid her tomb from vampire hunters, enabling her centuries-long return under anagrammatic identities.</p>",
 				Conflict:   "<p>Driven by predatory obsession while bound by strict supernatural laws—compelled to use anagrams of her true name, sleep in her grave, and hide her past from suspicion.</p>",
 				Evolution:  "<p>Shifts from languid, tender guest to cornered revenant unmasked by General Spielsdorf and Baron Vordenburg in the ruined chapel of Karnstein.</p>",
+				Ocean:      &model.OceanProfile{Openness: 68, Conscientiousness: 52, Extraversion: 48, Agreeableness: 16, Neuroticism: 74, AgreeablenessNote: "Intensely possessive and predatory behind aristocratic charm."},
 				Keywords:   []string{"carmilla", "mircalla", "millarca"},
 			},
 		},
@@ -473,6 +545,35 @@ func installMacbethSample(ctx context.Context, mgr *service.Manager) (*model.Pro
 			{"Dunsinane Castle & Birnam Wood", "Scotland", "Perthshire", "Dunsinane", "<p>Macbeth's final stronghold as Malcolm's army advances behind boughs cut from Birnam Wood.</p>", []string{"dunsinane", "birnam", "country near"}},
 			{"England (King Edward's Court)", "England", "", "London", "<p>Sanctuary where Malcolm tests Macduff's loyalty and raises an army.</p>", []string{"england"}},
 		},
+		LocationMeta: map[int]sampleLocMeta{
+			0: {Coordinates: "57.4762, -4.2255", Purpose: "Fortified Highland Castle", SettingType: "both"},
+			1: {Coordinates: "57.6095, -3.6122", Purpose: "Stormy Moorland & Cavern", SettingType: "exterior"},
+			2: {Coordinates: "57.6095, -3.6122", Purpose: "Royal Scottish Palace", SettingType: "interior"},
+			3: {Coordinates: "56.4694, -3.2797", Purpose: "Hilltop Fortress & Forest", SettingType: "both"},
+			4: {Coordinates: "51.5007, -0.1246", Purpose: "Royal English Court", SettingType: "interior"},
+		},
+		SubLocations: []sampleSubLoc{
+			{ParentIdx: 0, Name: "King Duncan’s Guest Chamber", Purpose: "Royal Bedchamber", SettingType: "interior", Desc: "<p>Upper stone chamber where King Duncan sleeps peacefully after praising Inverness’s sweet air—and where Macbeth commits regicide.</p>"},
+			{ParentIdx: 2, Name: "The Great Banquet Hall at Forres", Purpose: "State Dining Hall", SettingType: "interior", Desc: "<p>Torchlit feast hall where Banquo’s blood-matted ghost takes Macbeth’s royal stool before the terrified Scottish thanes.</p>"},
+		},
+		Foods: []sampleFoodSpec{
+			{
+				Name:              "The Haunted Royal Banquet at Forres",
+				Category:          "Feast & Banquet",
+				Origin:            "11th-Century Scottish Royal Court",
+				SensoryNotes:      "Spiced ale, roasted venison, trencher bread, and clinking goblets silenced by Macbeth’s terror",
+				StorySignificance: "Hospitality and shared food symbolise lawful kingship—Macbeth’s inability to sit peacefully at his own feast exposes his guilt to the entire nobility.",
+				HTML:              "<p><i>“May good digestion wait on appetite, and health on both!”</i> — Macbeth’s ironic toast moments before Banquo’s ghost shatters the banquet.</p>",
+			},
+			{
+				Name:              "The Witches’ Cauldron Brew",
+				Category:          "Holiday & Ritual Food",
+				Origin:            "Scottish Heath & Dark Cavern",
+				SensoryNotes:      "Bubbling, acrid smoke and grotesque magical ingredients — a twisted anti-feast",
+				StorySignificance: "Acts as a dark inversion of a nourishing meal: feeding Macbeth’s hubris with equivocating prophecies.",
+				HTML:              "<p><i>“Double, double toil and trouble; Fire burn and cauldron bubble.”</i></p>",
+			},
+		},
 		MainChars: []mainCharSheet{
 			{
 				Name: "Macbeth",
@@ -495,6 +596,7 @@ func installMacbethSample(ctx context.Context, mgr *service.Manager) (*model.Pro
 				LifeBefore: "<p>Celebrated Scottish general and Thane of Glamis, praised by King Duncan for supreme valor against Norwegian invaders and the rebel Macdonwald.</p>",
 				Conflict:   "<p>Torn between moral horror at regicide and intoxicating ambition fanned by prophecy and his wife's challenge to his manhood.</p>",
 				Evolution:  "<p>Hardens from hesitant conspirator into a blood-soaked, numb, nihilistic tyrant who fights with cornered animal courage when Birnam Wood moves to Dunsinane.</p>",
+				Ocean:      &model.OceanProfile{Openness: 74, Conscientiousness: 58, Extraversion: 62, Agreeableness: 18, Neuroticism: 92, NeuroticismNote: "Haunted by vivid hallucinations, insomnia, and escalating paranoia."},
 				Keywords:   []string{"macbeth"},
 			},
 			{
@@ -518,6 +620,7 @@ func installMacbethSample(ctx context.Context, mgr *service.Manager) (*model.Pro
 				LifeBefore: "<p>Macbeth's devoted, fiercely ambitious partner at Inverness Castle; hints at having once nursed a child who died young.</p>",
 				Conflict:   "<p>Forces herself to suppress compassion to steel her husband, only for repressed guilt and marital estrangement to fracture her sanity.</p>",
 				Evolution:  "<p>Transforms from iron-willed architect of Duncan's murder into a shattered sleepwalker crying 'Out, damned spot!' and dying unseen behind Dunsinane's walls.</p>",
+				Ocean:      &model.OceanProfile{Openness: 60, Conscientiousness: 84, Extraversion: 70, Agreeableness: 14, Neuroticism: 86, NeuroticismNote: "Represses guilt under iron will until somnambulism breaks her mind."},
 				Keywords:   []string{"lady macbeth"},
 			},
 			{
@@ -604,6 +707,34 @@ func installMatthewSample(ctx context.Context, mgr *service.Manager) (*model.Pro
 			{"Jerusalem & the Temple", "Judea", "", "Jerusalem", "<p>The holy city where the final week, Temple debates, trial, and Crucifixion unfold.</p>", []string{"jerusalem", "temple", "gethsemane", "golgotha", "pilate"}},
 			{"Bethlehem & Nazareth", "Judea", "", "Bethlehem", "<p>Birthplace in Judea and childhood home in Galilee.</p>", []string{"bethlehem", "nazareth", "egypt", "herod"}},
 			{"Wilderness & Jordan River", "Judea", "", "Jordan", "<p>Site of John's baptism and the forty days of temptation.</p>", []string{"jordan", "wilderness", "bapt"}},
+		},
+		LocationMeta: map[int]sampleLocMeta{
+			0: {Coordinates: "32.8803, 35.5753", Purpose: "Galilean Fishing Town & Lake", SettingType: "both"},
+			1: {Coordinates: "31.7781, 35.2354", Purpose: "Holy City & Second Temple", SettingType: "both"},
+			2: {Coordinates: "31.7054, 35.2024", Purpose: "Judean Birthplace & Galilean Village", SettingType: "both"},
+			3: {Coordinates: "31.8369, 35.5469", Purpose: "Desert River Crossing", SettingType: "exterior"},
+		},
+		SubLocations: []sampleSubLoc{
+			{ParentIdx: 1, Name: "Garden of Gethsemane", Purpose: "Olive Grove on the Mount of Olives", SettingType: "exterior", Desc: "<p>Quiet olive grove outside Jerusalem’s walls where Jesus prays in anguish before his arrest.</p>"},
+			{ParentIdx: 1, Name: "The Upper Room (Passover Table)", Purpose: "Private Dining Chamber", SettingType: "interior", Desc: "<p>Room in Jerusalem prepared for the Last Supper with the Twelve.</p>"},
+		},
+		Foods: []sampleFoodSpec{
+			{
+				Name:              "Five Barley Loaves & Two Fish",
+				Category:          "Feast & Banquet",
+				Origin:            "Sea of Galilee, 1st-Century Judea",
+				SensoryNotes:      "Warm rustic flatbread and salted Galilean lake fish broken and shared on green grass",
+				StorySignificance: "Abundance born from humble generosity—turning a meagre peasant lunch into a meal feeding five thousand.",
+				HTML:              "<p>A vivid storytelling anchor linking everyday Galilean fishermen’s food to compassion and miraculous provision (Matthew 14).</p>",
+			},
+			{
+				Name:              "Locusts & Wild Honey",
+				Category:          "Ration & Travel Food",
+				Origin:            "Judean Wilderness",
+				SensoryNotes:      "Sparse, crunchy desert fare sweetened with raw wildflower honey",
+				StorySignificance: "Instantly characterizes John the Baptist as an austere wilderness prophet untouched by Herod’s luxury palace.",
+				HTML:              "<p>A classic example of defining an entire character’s worldview in four words of food description (Matthew 3:4).</p>",
+			},
 		},
 		MainChars: []mainCharSheet{
 			{
@@ -719,6 +850,25 @@ func installAeneidSample(ctx context.Context, mgr *service.Manager) (*model.Proj
 			{"The Underworld (Cumae & Elysium)", "Italy", "Campania", "Cumae", "<p>The Sibyl's cave, the River Styx, Tartarus, and the Elysian Fields where Anchises reveals Rome's future heroes.</p>", []string{"sibyl", "styx", "elys", "underworld", "shades", "tartarus"}},
 			{"Latium & the Tiber", "Italy", "Lazio", "Latium", "<p>King Latinus' realm and the battleground of the Trojan-Rutulian war.</p>", []string{"latium", "tiber", "latinus", "turnus", "evander", "laurent"}},
 		},
+		LocationMeta: map[int]sampleLocMeta{
+			0: {Coordinates: "36.8529, 10.3233", Purpose: "Rising Phoenician Capital & Harbour", SettingType: "both"},
+			1: {Coordinates: "39.9575, 26.2389", Purpose: "Fallen Bronze-Age Citadel", SettingType: "both"},
+			2: {Coordinates: "40.8489, 14.0539", Purpose: "Sibyl’s Cave & Realm of Shades", SettingType: "both"},
+			3: {Coordinates: "41.7556, 12.2889", Purpose: "Italian River Valley & Settlement", SettingType: "exterior"},
+		},
+		SubLocations: []sampleSubLoc{
+			{ParentIdx: 0, Name: "Queen Dido’s Marble Banquet Hall", Purpose: "Royal Reception Hall", SettingType: "interior", Desc: "<p>Lantern-lit Phoenician hall where Aeneas recounts the fall of Troy over golden goblets of wine.</p>"},
+		},
+		Foods: []sampleFoodSpec{
+			{
+				Name:              "Trojan Flatbread “Tables” (Latium Beach Feast)",
+				Category:          "Ration & Travel Food",
+				Origin:            "Mouth of the Tiber, Latium (Book VII)",
+				SensoryNotes:      "Crisp wheaten trencher-cakes piled with wild forest fruits and roasted game",
+				StorySignificance: "Turns a terrifying Harpy curse (“you will eat your own tables from hunger!”) into joyful comic relief when young Ascanius laughs: “Look! We are eating our tables!”—signalling they have reached their promised home.",
+				HTML:              "<p>One of antiquity’s cleverest plot reversals built entirely around a simple camp meal (Aeneid Book VII).</p>",
+			},
+		},
 		MainChars: []mainCharSheet{
 			{
 				Name: "Aeneas",
@@ -742,6 +892,7 @@ func installAeneidSample(ctx context.Context, mgr *service.Manager) (*model.Proj
 				LifeBefore: "<p>Trojan prince, son of Anchises and the goddess Venus, survivor of Troy's ten-year siege who lost his wife Creusa during the escape from the burning city.</p>",
 				Conflict:   "<p>Must repeatedly sacrifice personal happiness—especially his love for Queen Dido—to fulfill a heavy civic and divine destiny in Italy.</p>",
 				Evolution:  "<p>Matures from grieving, storm-tossed exile into a resolute commander and founder-hero, tested to his moral limit in the final duel with Turnus.</p>",
+				Ocean:      &model.OceanProfile{Openness: 58, Conscientiousness: 95, Extraversion: 54, Agreeableness: 66, Neuroticism: 52, ConscientiousnessNote: "Supreme Roman pietas—places duty to gods, father, and destiny above personal desire."},
 				Keywords:   []string{"aeneas", "trojan chief", "pious prince"},
 			},
 			{
@@ -840,16 +991,66 @@ func installDraculaSample(ctx context.Context, mgr *service.Manager) (*model.Pro
 	_, _ = strandSvc.Update(ctx, sHunt.ID, sHunt.Name, `<p>Mina's archival synthesis, Van Helsing's strategy, sanctifying the earth-boxes, the sea chase to Varna, and the final sunset duel.</p>`, model.StatusDone)
 
 	locSvc := service.NewLocationService(mgr)
-	locBistritz, _ := locSvc.Create(ctx, "Golden Krone Hotel", "Romania", "Transylvania", "Bistritz")
-	_, _ = locSvc.Update(ctx, locBistritz.ID, locBistritz.Location, locBistritz.Nation, locBistritz.State, locBistritz.City, `<p>Old-fashioned inn at the gateway to the Borgo Pass where the landlady urges Jonathan not to go and presses a crucifix around his neck.</p>`, model.StatusDone)
-	locCastle, _ := locSvc.Create(ctx, "Castle Dracula", "Romania", "Transylvania", "Borgo Pass")
-	_, _ = locSvc.Update(ctx, locCastle.ID, locCastle.Location, locCastle.Nation, locCastle.State, locCastle.City, `<p>Vast ruined fortress perched on a sheer Carpathian precipice—locked doors, no mirrors, three nocturnal Brides, and fifty earth-boxes waiting in the chapel vault.</p>`, model.StatusDone)
-	locWhitby, _ := locSvc.Create(ctx, "Whitby Cliffs & St. Mary's Churchyard", "United Kingdom", "North Yorkshire", "Whitby")
-	_, _ = locSvc.Update(ctx, locWhitby.ID, locWhitby.Location, locWhitby.Nation, locWhitby.State, locWhitby.City, `<p>Dramatic seaside harbour where the Russian schooner <i>Demeter</i> washes ashore during a midnight tempest beneath the 199 abbey steps.</p>`, model.StatusDone)
-	locCarfax, _ := locSvc.Create(ctx, "Carfax Abbey & Seward's Asylum", "United Kingdom", "Essex", "Purfleet")
-	_, _ = locSvc.Update(ctx, locCarfax.ID, locCarfax.Location, locCarfax.Nation, locCarfax.State, locCarfax.City, `<p>Ancient stone estate with a shadowy medieval chapel purchased by Count Dracula directly adjoining Dr. Seward's lunatic asylum.</p>`, model.StatusDone)
-	locLondon, _ := locSvc.Create(ctx, "Piccadilly, Hampstead & London Docks", "United Kingdom", "Greater London", "London")
-	_, _ = locSvc.Update(ctx, locLondon.ID, locLondon.Location, locLondon.Nation, locLondon.State, locLondon.City, `<p>Dracula's urban lairs, Hampstead Heath tombs, and Thames shipping routes bound for the Black Sea port of Varna.</p>`, model.StatusDone)
+	locBistritz, _ := locSvc.CreateWithParent(ctx, nil, "Golden Krone Hotel", "Romania", "Transylvania", "Bistritz", "Historic Coaching Inn", "both")
+	_, _ = locSvc.UpdateDetails(ctx, locBistritz.ID, service.LocationUpdateInput{
+		Location: locBistritz.Location, Nation: locBistritz.Nation, State: locBistritz.State, City: locBistritz.City,
+		Coordinates: "47.1325, 24.4961", BuildingPurpose: "Historic Coaching Inn", SettingType: "both",
+		HTML: `<p>Old-fashioned inn at the gateway to the Borgo Pass where the landlady urges Jonathan not to go and presses a crucifix around his neck.</p>`, Status: model.StatusDone,
+	})
+	locCastle, _ := locSvc.CreateWithParent(ctx, nil, "Castle Dracula", "Romania", "Transylvania", "Borgo Pass", "Carpathian Mountain Fortress", "both")
+	_, _ = locSvc.UpdateDetails(ctx, locCastle.ID, service.LocationUpdateInput{
+		Location: locCastle.Location, Nation: locCastle.Nation, State: locCastle.State, City: locCastle.City,
+		Coordinates: "47.2350, 25.0110", BuildingPurpose: "Carpathian Mountain Fortress", SettingType: "both",
+		HTML: `<p>Vast ruined fortress perched on a sheer Carpathian precipice—locked doors, no mirrors, three nocturnal Brides, and fifty earth-boxes waiting in the chapel vault.</p>`, Status: model.StatusDone,
+	})
+	// Sub-location inside Castle Dracula!
+	if locVault, err := locSvc.CreateWithParent(ctx, &locCastle.ID, "Ruined Chapel Vault (Fifty Earth-Boxes)", "", "", "", "Subterranean Crypt", "interior"); err == nil {
+		_, _ = locSvc.UpdateDetails(ctx, locVault.ID, service.LocationUpdateInput{
+			ParentID: &locCastle.ID, Location: locVault.Location, Nation: locVault.Nation, State: locVault.State, City: locVault.City,
+			BuildingPurpose: "Subterranean Crypt", SettingType: "interior",
+			HTML: `<p>Chilling stone vault deep beneath the castle where Count Dracula rests by day inside great wooden boxes of native Transylvanian earth.</p>`, Status: model.StatusDone,
+		})
+	}
+	locWhitby, _ := locSvc.CreateWithParent(ctx, nil, "Whitby Cliffs & St. Mary's Churchyard", "United Kingdom", "North Yorkshire", "Whitby", "Coastal Abbey & Harbour", "exterior")
+	_, _ = locSvc.UpdateDetails(ctx, locWhitby.ID, service.LocationUpdateInput{
+		Location: locWhitby.Location, Nation: locWhitby.Nation, State: locWhitby.State, City: locWhitby.City,
+		PostalCode: "YO22 4DE", Coordinates: "54.4888, -0.6079", BuildingPurpose: "Coastal Abbey & Harbour", SettingType: "exterior",
+		HTML: `<p>Dramatic seaside harbour where the Russian schooner <i>Demeter</i> washes ashore during a midnight tempest beneath the 199 abbey steps.</p>`, Status: model.StatusDone,
+	})
+	locCarfax, _ := locSvc.CreateWithParent(ctx, nil, "Carfax Abbey & Seward's Asylum", "United Kingdom", "Essex", "Purfleet", "Gothic Stone Estate & Psychiatric Asylum", "both")
+	_, _ = locSvc.UpdateDetails(ctx, locCarfax.ID, service.LocationUpdateInput{
+		Location: locCarfax.Location, Nation: locCarfax.Nation, State: locCarfax.State, City: locCarfax.City,
+		Phone: "020 7946 0897", Coordinates: "51.4810, 0.2370", BuildingPurpose: "Gothic Stone Estate & Psychiatric Asylum", SettingType: "both",
+		HTML: `<p>Ancient stone estate with a shadowy medieval chapel purchased by Count Dracula directly adjoining Dr. Seward's lunatic asylum.</p>`, Status: model.StatusDone,
+	})
+	locLondon, _ := locSvc.CreateWithParent(ctx, nil, "Piccadilly, Hampstead & London Docks", "United Kingdom", "Greater London", "London", "Victorian Metropolis & Shipping Port", "both")
+	_, _ = locSvc.UpdateDetails(ctx, locLondon.ID, service.LocationUpdateInput{
+		Location: locLondon.Location, Nation: locLondon.Nation, State: locLondon.State, City: locLondon.City,
+		Address: "347 Piccadilly", PostalCode: "W1J 7BX", Phone: "020 7946 0189", Coordinates: "51.5090, -0.1357",
+		BuildingPurpose: "Victorian Metropolis & Shipping Port", SettingType: "both",
+		HTML: `<p>Dracula's urban lairs, Hampstead Heath tombs, and Thames shipping routes bound for the Black Sea port of Varna.</p>`, Status: model.StatusDone,
+	})
+
+	// Food & Drink in Dracula (Jonathan Harker famously notes recipes for Mina in Chapter 1!)
+	populateSampleFoods(ctx, mgr, []sampleFoodSpec{
+		{
+			Name:              "Paprika Hendl & Impletata (Harker’s Transylvania Supper)",
+			Category:          "Main Dish",
+			Origin:            "Klausenburgh & Bistritz, Transylvania",
+			SensoryNotes:      "Rich, smoky Hungarian red paprika chicken that leaves you pleasantly thirsty, paired with Golden Mediasch wine",
+			StorySignificance: "Jonathan Harker cheerfully jots down '(Mem., get recipe for Mina)'—humanising him as a loving, ordinary Englishman right before the Gothic nightmare closes in.",
+			RecipeNotes:       "Brown chicken pieces in butter/lard with diced onions, add 2 tbsp sweet Hungarian paprika, simmer gently in stock with sour cream stirred in off the heat. Serve with buttered egg noodles (nokedli).",
+			HTML:              "<p>Bram Stoker opens <i>Dracula</i> with travel food notes—Paprika Hendl, eggplant stuffed with forcemeat (<i>impletata</i>), and Robber Steak—so the reader feels grounded in real life before the wolves howl.</p>",
+		},
+		{
+			Name:              "Robber Steak & Golden Mediasch Wine",
+			Category:          "Main Dish",
+			Origin:            "Golden Krone Hotel, Bistritz",
+			SensoryNotes:      "Skewered bits of bacon, onion, and beef seasoned with red pepper and roasted over an open fire, with crisp golden Transylvanian wine",
+			StorySignificance: "Jonathan’s last warm, jovial meal among ordinary mortals before boarding the midnight coach to the Borgo Pass.",
+			HTML:              "<p><i>“I had for dinner, or rather supper, a chicken done up some way with red pepper, which was very good but thirsty.”</i></p>",
+		},
+	})
 
 	charSvc := service.NewCharacterService(mgr)
 	mcJonathan, _ := populateMainCharacter(ctx, charSvc, mainCharSheet{
@@ -898,6 +1099,7 @@ func installDraculaSample(ctx context.Context, mgr *service.Manager) (*model.Pro
 		LifeBefore: "<p>Fierce 15th-century Székely general and noble who fought Ottoman armies across the Danube before crossing into undeath.</p>",
 		Conflict:   "<p>Seeks new blood and dominion in the bustling heart of modern London, only to be outmanoeuvred by the combined modern technology and solidarity of the Crew of Light.</p>",
 		Evolution:  "<p>Moves from seemingly omnipotent predator in Transylvania and London to cornered fugitive racing back to his Carpathian lair—finding a brief look of peace only in the instant of his destruction.</p>",
+		Ocean:      &model.OceanProfile{Openness: 74, Conscientiousness: 88, Extraversion: 36, Agreeableness: 5, Neuroticism: 62, ConscientiousnessNote: "Studies London timetables, banking laws, and estates with centuries of patience.", AgreeablenessNote: "Predatory aristocrat who views mortals strictly as pawns or prey."},
 	})
 
 	mcMina, _ := populateMainCharacter(ctx, charSvc, mainCharSheet{
@@ -921,6 +1123,7 @@ func installDraculaSample(ctx context.Context, mgr *service.Manager) (*model.Pro
 		LifeBefore: "<p>Orphaned young woman who built an independent career as an assistant schoolmistress while mastering shorthand and typewriting to assist Jonathan's future legal practice.</p>",
 		Conflict:   "<p>Infected by Dracula's blood-baptism and threatened with becoming Un-Dead herself, she refuses to be sidelined and turns the psychic tether into the hunters' compass.</p>",
 		Evolution:  "<p>Evolves from anxious fiancée waiting in Whitby into the indispensable strategist who deduces Dracula's sea route to Varna and guides the hunters straight to his carriage before sunset.</p>",
+		Ocean:      &model.OceanProfile{Openness: 82, Conscientiousness: 96, Extraversion: 58, Agreeableness: 88, Neuroticism: 32, ConscientiousnessNote: "Compiles shorthand diaries, phonograph logs, and train timetables into master timelines."},
 	})
 
 	mcVanHelsing, _ := populateMainCharacter(ctx, charSvc, mainCharSheet{

@@ -23,7 +23,7 @@
   <div class="workspace-main">
     <form hx-post="/characters/secondary/{{ $c.ID }}" hx-target="#save-status-indicator" hx-swap="innerHTML">
       <div class="form-group" style="max-width:420px;">
-        <label for="sec-name">{{ t .Locale "ui.common.name" }}</label>
+        <label for="sec-name">{{ t .Locale "ui.common.name" }}<span class="required-star" aria-hidden="true">*</span></label>
         <input id="sec-name" type="text" name="name" value="{{ $c.Name }}" dir="{{ .ProjectDir }}" required>
       </div>
       {{ template "editor_shell" (dict "View" . "HTML" $c.Description "Status" $c.Status "Words" $c.Words "Chars" $c.Characters "HasStatus" true) }}

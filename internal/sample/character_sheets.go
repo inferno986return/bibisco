@@ -64,3 +64,33 @@ func populateMainCharacter(ctx context.Context, charSvc *service.CharacterServic
 	}
 	return charSvc.GetMain(ctx, c.ID)
 }
+
+type sampleFoodSpec struct {
+	Name              string
+	Category          string
+	Origin            string
+	SensoryNotes      string
+	StorySignificance string
+	RecipeNotes       string
+	HTML              string
+}
+
+func populateSampleFoods(ctx context.Context, mgr *service.Manager, items []sampleFoodSpec) {
+	foodSvc := service.NewFoodService(mgr)
+	for _, it := range items {
+		f, err := foodSvc.Create(ctx, it.Name, it.Category, it.Origin)
+		if err != nil {
+			continue
+		}
+		_, _ = foodSvc.Update(ctx, f.ID, service.FoodInput{
+			Name:              it.Name,
+			Category:          it.Category,
+			Origin:            it.Origin,
+			SensoryNotes:      it.SensoryNotes,
+			StorySignificance: it.StorySignificance,
+			RecipeNotes:       it.RecipeNotes,
+			HTML:              it.HTML,
+			Status:            model.StatusDone,
+		})
+	}
+}

@@ -98,7 +98,7 @@
     <input type="hidden" name="doc_path" value="{{ $d.SourcePath }}">
     <div class="form-grid-2">
       <div class="form-group">
-        <label>{{ t .Locale "ui.project.title" }}</label>
+        <label>{{ t .Locale "ui.project.title" }}<span class="required-star" aria-hidden="true">*</span></label>
         <input type="text" name="name" value="{{ $d.ProjectName }}" required>
       </div>
       <div class="form-group">
@@ -139,7 +139,7 @@
     <input type="hidden" name="scriv_path" value="{{ $p.SourcePath }}">
     <div class="form-grid-2">
       <div class="form-group">
-        <label>{{ t .Locale "ui.project.title" }}</label>
+        <label>{{ t .Locale "ui.project.title" }}<span class="required-star" aria-hidden="true">*</span></label>
         <input type="text" name="name" value="{{ $p.ProjectName }}" required>
       </div>
       <div class="form-group">

@@ -1,156 +1,160 @@
 # Bibis-go
 
-*Bibis-go* is an experimental fork of the free bibisco Community Edition to port the app from the Electron framework to the Go programming language with Wails, so I can learn how to make complex apps in Go using Google Gemini and Antigravity.
+**Bibis-go** is a lightweight, experimental Go + Wails + SQLite fork of the free [bibisco Community Edition](https://bibisco.com/) novel-writing software—built to port the application off the Electron framework while learning how to build complex apps in Go with Google Gemini and Antigravity.
 
-The goal is to make a lightweight application that uses substantially less system resources than the original bibisco which uses the Electron framework. Ironically, I only became aware of bibisco because of the demonstration gallery on the Electron framework website: https://www.electronjs.org/apps
+The goal is a fast, low-memory application that uses substantially fewer system resources than the original Electron-based bibisco. **A core aim of this project is to reach bibisco Community Edition feature parity and add unique, interesting features to expand upon bibisco without encroaching on the upstream paid Supporters Edition.** *(Ironically, I only became aware of bibisco through the [Electron apps showcase](https://www.electronjs.org/apps)!)*
 
-## Current status
+---
 
-We are at v0.1! Testing can be easily carried out via WSL (or an actual Bash/zsh terminal on GNU/Linux or macOS, respectively) using this command, then taking the localhost address to your web browser of choice: `go run ./cmd/bibisgo-web`
+## Quick Start
 
-The goal is to reach original Community Edition feature parity and expand upon it with new ideas.
+Bibis-go ships with both a standalone local web server (easy to test via WSL, GNU/Linux, macOS, or Windows) and a native Wails v2 desktop shell—with **zero Node/npm runtime required** (HTMX, Quill v2, locales, templates, and fonts are embedded directly into the Go binary).
 
-### What's new:
+### Run in your browser
 
-* Favicon in browser - the bibisco icon in the browser
-* Import pre-existing bibisco SQLite (.bibisco2), Microsoft Word (.docx), LibreOffice OpenDocument (.odt), Apple Pages (.pages), and Scrivener (.scriv)
-* Getting started - a Hal-proof guided tutorial mode
-* 8 public-domain samples within a dedicated Sample Gallery (like how Microsoft Office has templates): Bartleby - the Scrivener, Book of Esther (Tanakh Hebrew RTL sample + optional Hamantaschen recipe), Book of Matthew WEB, Carmilla, Dracula, Kalīla wa-Dimna (Arabic RTL sample), Macbeth, The Aeneid
-* Writing Tips & Storycraft Reference section: Extra Credits Myers-Briggs + OCEAN (Big Five) character psychology, Hero's Journey, Fool's Journey, Classical Unities & Aristotle's *Poetics*, Save the Cat! 15-beat sheet (with interactive word-count calculator) & 10 genres, Booker/Vonnegut story types, an interactive 78-card Tarot story-situation oracle, and curated craft resources
-* OCEAN (Big Five) personality sliders, notes, and 5 dedicated OCEAN questions integrated into the main character Psychology questionnaire
-* Dracula and Alucard colour schemes - the free ones on https://draculatheme.com/spec, but we recommend supporting them too by purchasing Dracula Pro
-* Vim keybindings in text editor (disabled by default in Settings - haven't tested it as I am too lazy to learn `vim`)
-* A wide selection of 21 fully translated UI languages (including Right-to-Left languages in the UI and in projects) - Arabic, Czech, Dutch, English (UK & US), Esperanto, Farsi, French, German, Hebrew, Hungarian, Italian, Polish, Portuguese (Brazil & Portugal), Russian, Serbian, Slovenian, Spanish, Turkish, and Ukrainian
-* Support banner - support the original bibisico Commercial Edition and my PayPal.me link: https://paypal.me/HalMotley
-* (Premium) Find and replace with support for regular expressions (i.e. regex). I am not keen on paywalling this since text processing tools like `grep` are over 50 years old
-* (Premium) Analysis mode (since Antigravity included this by default and I like it)
+```bash
+go run ./cmd/bibisgo-web
+```
 
-## Current known bugs
-Needs more testing, please report issues
+Open the printed `http://127.0.0.1:...` address in your browser of choice.
 
-* ~~Multiple languages including Dutch and Turkish still not applying universally once selected~~ ✅ Fixed (all 21 UI locales now have 100% UI key coverage, plus Hungarian added to UI Languages)
-* ~~Saving the Location field should update on the page without existing the record and re-opening it~~ ✅ Fixed (live HTMX out-of-band swap updates Location, Secondary Character, and Strand headings, page title, and autocomplete datalists immediately on save)
+### Run tests
 
-## Original features
+```bash
+go test ./...
+```
 
-Original bibisco Community Edition feature list as per the website:
+### Build the desktop app (Wails v2)
 
-* Unlimited projects ✅
-* Premise, fabula, setting, storylines ✅
-* Character interviews ✅
-* Locations ✅
-* Chapters and scenes ✅
-* Import your draft (DOCX, ODT) ✅
-* Export (pdf, docx, txt, archive) ✅
-* Automatic backups ✅
-* Analysis (Supporters Edition only) ❌
-* Mind maps (Supporters Edition only) ❌
-* Timeline (Supporters Edition only) ❌
-* Novel outline (Supporters Edition only) ❌
-* Groups (Supporters Edition Only) ❌
-* Unlimited notes (Supporters Edition Only) ❌
-* Objects (magic wand, gun, treasure map..) (Supporters Edition Only) ❌
-* Profile picture for characters, places and objects (Supporters Edition Only) ❌
-* Custom questions for characters and locations (Supporters Edition Only) ❌
-* Prologue, epilogue and parts (Supporters Edition Only) ❌
-* Chapters: move scenes to another chapter (Supporters Edition Only) ❌
-* Search, Find/replace (Supporters Edition Only) ❌
-* Sequel creation (Supporters Edition Only) ❌
-* Distraction free mode (Supporters Edition Only) ❌
-* Insert images into the text, comments, footnotes (Supporters Edition Only) ❌
-* Novel reading mode (Supporters Edition Only) ❌
-* Writing goals (Supporters Edition Only) ❌
-* Revision comparison (Supporters Edition Only) ❌
-* Duplicate projects, chapters, scenes and elements (Supporters Edition Only) ❌
-* Export as manuscript, print book (KDP) and ebook (EPUB) (Supporters Edition Only) ❌
-* Additional fonts (Supporters Edition Only) ❌
+```bash
+wails build
+```
 
-## Planned features
+---
 
-I don't want to encroach on the original's feature set as the original developer didn't have to open-source the tool under GPLv3. However, I will look at the issues, pull requests, and any rejected planned features.
+## Current Status (`v0.1`)
 
-I do want find and replace with regular expressions, so I'll test for that. Maybe ideas from Scrivener, Scapple, OneNote, and other organisation tools. I disagree with Andrea's decision to payment find and replace (after all, `grep` is 53 year old UNIX command!).
+We are at **v0.1** and pushing toward public release! Needs real-world testing—please report issues if you spot any bugs.
 
-I am uninterested in automatic PDF/EPUB export, as I believe books should be typeset manually using Affinity Publisher (or Adobe InDesign) and my bespoke tool `ebookbuild`, respectively.
+### What's New in Bibis-go
 
-I am too impatient for `vim`, but I appreciate that power users love them.
+#### Writing, Characters & Worldbuilding
+* **OCEAN (Big Five) Personality Profiles** — Interactive 0–100 trait sliders, trait notes, visual character-sheet bars, and 5 dedicated OCEAN questions integrated directly into the Main Character Psychology questionnaire (plus Project Explorer and Story Bible export).
+* **Fine-Grained Locations & Hierarchical Sub-locations** — Street address, post/ZIP code, telephone number (with one-click **US fictional `555-01xx`** and **UK Ofcom drama number** helpers), geographic co-ordinates (with a clickable **Google Maps** icon), **what3words** (with a clickable `///` icon), building purpose, Interior/Exterior setting type, and nested sub-location trees.
+* **Food & Drink Section** — Define dishes, drinks, banquets, sensory notes, story significance, and optional recipes directly inside your novel (integrated into the Project Dashboard, Project Explorer drawer, FTS5 search, and Story Bible exports).
+* **Getting Started Guided Tour** — A Hal-proof, non-blocking interactive tutorial mode.
+* **Red Asterisks (`*`) for Mandatory Fields** across creation and editing forms.
 
-### For my next Antigravity run
+#### Writing Tips & Bundled Sample Gallery
+* **Writing Tips & Storycraft Reference (`/writing-tips`)** — Tabbed craft hub covering:
+  * **MBTI (Extra Credits Method) & OCEAN** — Treating Myers-Briggs as a creative tool, ensemble contrast engine, and Inferior Functions under stress.
+  * **The Hero's Journey** (Joseph Campbell & Christopher Vogler) & **The Fool's Journey** (Eden Gray & Rachel Pollack).
+  * **Aristotle's *Poetics* & the Classical Unities** — Action, Time, Place, *hamartia*, *peripeteia*, *anagnorisis*, and *catharsis*.
+  * **Save the Cat!** — All 15 beats with an interactive **Novel Word-Count Calculator**, all 10 genres, and a **Hero vs. Villain Genre Perspective Clash Builder**.
+  * **The Snowflake Method & Pantsing vs. Plotting** — Randy Ingermanson's 10 fractal steps (with direct links to his blog & starter guide) contrasted with Stephen King's "seat-of-the-pants" situational writing style.
+  * **Types of Story** — Christopher Booker's Seven Basic Plots, Kurt Vonnegut's Shapes of Stories, and the 6 classic conflicts.
+  * **Food in Storytelling** — Academic & creator commentary (Thomas C. Foster, Roland Barthes, Claude Lévi-Strauss, Mikhail Bakhtin, Marcel Proust, Tim Hickson / *Hello Future Me*, Nakari Speardane, Studio Ghibli, George R. R. Martin, *Tasting History*, *Binging with Babish*, and *The Godfather* cookbook) on how meals humanise characters.
+  * **Interactive 78-Card Tarot Story Oracle** — 1-, 3-, 4-, and 5-card story-situation spreads with reversals, clipboard copy, and a searchable 78-card reference.
+  * **Attributed Craft Books & Resources** — Crediting every author with links to **Amazon, Kindle, Audible, Spotify, Google Play Books**, and free public-domain editions.
+* **8 Bundled Public-Domain Sample Projects** — One-click SQLite showcase templates (like Microsoft Office templates) updated with Food & Drink entries, fine-grained Locations & Sub-locations, and OCEAN character sheets:
+  1. *Bartleby, the Scrivener* (Herman Melville)
+  2. *Book of Esther / מגילת אסתר* (Tanakh — Westminster Leningrad Codex, Hebrew RTL + optional Purim Hamantaschen recipe)
+  3. *Kalīla wa-Dimna / كليلة ودمنة* (Ibn al-Muqaffaʿ, Arabic RTL)
+  4. *Dracula (1897 Journal Edition)* (Bram Stoker)
+  5. *Carmilla* (J. Sheridan Le Fanu)
+  6. *Macbeth* (William Shakespeare)
+  7. *The Gospel of Matthew (WEB)* (World English Bible)
+  8. *The Aeneid* (Virgil, trans. John Dryden)
 
-* Fine-grained Location attributes as I don't like there's just 4 text boxes for Location Name, City, State / Region, and Nation:
-    * address
-    * post code/zip code
-    * telephone number (with US-supported 555 and the UK fictional phone number ranges)
-    * geographic co-ordinates with an icon which opens in Google Maps
-    * what3words (for real-life locations) with an icon which opens in what3words
-    * building purpose
-    * interior or exterior
-* Sub-locations? Something more elegant for managing stories with a lot of locations with a hierarchy to them
-* Need to show a red asterisk for mandatory fields
-* On the language dropdown - native endonym (name of language in selected language)
-* Spanish (Castilian) and Spanish (Latin American) with localisation for both individually
-* Hungarian, Greek and the Balkan languages (Albanian, Croatian, Serbian)
-* Section on the left for an opinionated selection of Novelwriting Resources and other tools with links to websites, Amazon/Audible/Google Play Books lists, etc. - Bookfox, Google Docs, Google Keep, Kindlepreneur, Overleaf, Scrivener, Scapple, How to Write An Awesome Novel by Rick Wood, How to Write a Novel Using the Snowflake Method, How to Write an Explosive Scene using the Snowflake Method, Save the Cat (a bunch of these), On Writing, What I Talk About When I Talk About Running,
+#### Languages, Themes, Importers & Tools
+* **21 Fully Translated UI Languages (including Full RTL Support)** — Arabic, Czech, Dutch, English (UK & US), Esperanto, Farsi, French, German, Hebrew, Hungarian, Italian, Polish, Portuguese (Brazil & Portugal), Russian, Serbian, Slovenian, Spanish, Turkish, and Ukrainian—all with `Native Endonym (English Name)` dropdown labels and full LTR/RTL UI & per-project editor direction.
+* **5 Colour Schemes** — Classic, Dark, Dark High-Contrast, plus the official free **Dracula** and **Alucard** palettes from [draculatheme.com/spec](https://draculatheme.com/spec) (we recommend supporting them too by purchasing [Dracula Pro](https://draculatheme.com/pro)).
+* **Importers & Exporters** — Import existing bibisco SQLite (`.bibisco2`), Microsoft Word (`.docx`), LibreOffice OpenDocument (`.odt`), Apple Pages (`.pages`), and Scrivener (`.scriv`). Export manuscripts & story bibles to `.docx`, Markdown (`.md`), plain text (`.txt`), and portable `.bibisgo` / `.bibisco2` ZIP archives.
+* **Optional Vim Keybindings** in the text editor (disabled by default in Settings—haven't tested it myself as I am too lazy to learn `vim`, but power users love it!).
+* **Find & Replace with Regex** — Tag-safe Go RE2 project-wide search & replace with automatic pre-replace backups and a built-in Regex 101 guide. *(I am not keen on paywalling this since text-processing tools like `grep` are over 50 years old!)*
+* **Analysis Mode** — Pure-Go SVG chapter-length charts and character/location/POV/strand distribution matrices *(included from the start and I really like it)*.
+* **Browser Favicon** & **Support Banner** linking to the original bibisco Commercial Edition and my [PayPal.me](https://paypal.me/HalMotley).
 
-### And for the Antigravity run after
+---
 
-* Fonts - replace EB Garamond with Garamontio (whilst moving the imported projects to it) and add some additional fonts: Andika, Bookerly (if on system), Cascadia Mono, Helvetica (if on system), Helvetica Neue (if on system), Iowan Old Style (if on system), Literata, Roboto, Segoe UI Variable (if on system), Sitka (if on system), Source Serif 4
-* Move the font selector to the editor in addition to the universal default font.
-* Importers for Microsoft Word 1999-2003 (.doc), Rich Text Format (.rtf), and LyX / LaTeX files
-* Built-in dictionary definitions for words and a custom per-project (or even global) glossary using a free dictionary source
-* Internal hyperlink system where you can jump around, say a Location is mentioned in the Chapter and you can link to it. It's toggeable and doesn't show when exported.
-* Random name generator with a list of male and female names
-* Other records, including recipes
+## Upstream bibisco Feature Parity
 
-## Rejected features (for now)
+Original bibisco Community Edition vs. Supporters Edition checklist (respecting upstream's paid product):
 
-Unless otherwise noted, these are rejected as they are paid features and I don't want to encroach on the upstream's paid product. I do, however, disagree with the idea that find and replace should be paywalled:
+| Feature | Status in Bibis-go |
+| :--- | :---: |
+| Unlimited projects | ✅ |
+| Premise, fabula, setting, storylines (strands) | ✅ |
+| Character interviews & arcs (+ OCEAN Big Five) | ✅ |
+| Locations (+ fine-grained attributes & sub-locations) | ✅ |
+| Chapters, scenes, revisions & scene tags | ✅ |
+| Import draft (`.docx`, `.odt`, `.pages`, `.scriv`, `.bibisco2`) | ✅ |
+| Export (`.docx`, `.md`, `.txt`, `.bibisgo` / `.bibisco2` archive) | ✅ *(PDF export planned for parity)* |
+| Automatic backups | ✅ |
+| Find & Replace with Regex *(Supporters Edition upstream)* | ✅ |
+| Analysis charts & distribution matrices *(Supporters Edition upstream)* | ✅ |
+| Mind maps, Timeline, Novel outline, Groups, Unlimited notes, Objects, Custom questions, Prologue/epilogue/parts, Move scenes between chapters, Sequel creation, Distraction-free mode, Inline images/comments/footnotes, Reading mode, Writing goals, Revision comparison, Duplicate elements, KDP/EPUB export, Additional fonts *(Supporters Edition only)* | ❌ *(intentionally left to upstream)* |
 
-* I like a daily streak system like Duolingo to bully into writing 😉
-* Export the Timeline/Events to iCal format making them visible in just about any e-mail calendar (Outlook, Gmail, etc.)
-* Preview mode - you can just read your novel like a book with preview inspired by Kindle and Google Play Books
+---
 
-## Pull requests
-https://github.com/andreafeccomandi/bibisco/pulls
+## Planned Features (Roadmap)
 
-* [x] **removed countdown from cancel button** by MichaelNZ85 (https://github.com/andreafeccomandi/bibisco/pull/377) - "The ten-second countdown on the nag screen is extremely petty and annoying. More users will be willing to use the product if this is removed. Therefore I have removed it"
+I don't want to encroach on the original's paid feature set as the original developer didn't have to open-source the tool under GPLv3. Instead, Bibis-go focuses on Community Edition parity, community issues/PRs, and unique new ideas that don't encroach on the Supporters Edition.
+
+*(Personally, I believe finished books should be typeset manually using Affinity Publisher or Adobe InDesign—and my bespoke tool `ebookbuild` for EPUBs—though basic PDF export is still on the list for Community Edition parity!)*
+
+### Up Next
+* **PDF Export** — Needed for original Community Edition feature parity (`pdf`, `docx`, `txt`, archive) despite my personal preference for manual typesetting.
+* Separate **Spanish (Castilian)** and **Spanish (Latin American)** UI localisations.
+* Additional UI languages: **Greek** and Balkan languages (**Albanian**, **Croatian**).
+* **Typography & Fonts** — Replace EB Garamond with Garamontio (migrating imported projects) and add Andika, Bookerly (if on system), Cascadia Mono, Helvetica / Helvetica Neue (if on system), Iowan Old Style (if on system), Literata, Roboto, Segoe UI Variable (if on system), Sitka (if on system), and Source Serif 4.
+* **Per-editor font selector** in addition to the universal default font.
+* Importers for **Microsoft Word 1997–2003 (`.doc`)**, **Rich Text Format (`.rtf`)**, and **LyX / LaTeX** files.
+* **Built-in dictionary definitions** and a custom per-project (or global) glossary using a free dictionary source.
+* **Toggleable internal hyperlinks** (jump directly from a chapter mention to a Location, Character, or Food record—hidden when exported).
+* **Random name generator** with curated male/female/regional name lists.
+
+### Rejected Features (For Now)
+Unless otherwise noted, these are set aside because they overlap with paid features and I don't want to encroach on the upstream paid product:
+* Duolingo-style daily streak system to bully me into writing 😉
+* Export Timeline/Events to `.ical` format for Outlook / Gmail / Apple Calendar
+* Preview mode inspired by Kindle and Google Play Books
+
+---
+
+## Upstream Pull Requests & Issues Tracked
+
+Community ideas from [andreafeccomandi/bibisco](https://github.com/andreafeccomandi/bibisco):
+
+### Pull Requests
+* [x] **Removed countdown from cancel button** by MichaelNZ85 ([#377](https://github.com/andreafeccomandi/bibisco/pull/377)) — No 10-second nag-screen countdown in Bibis-go.
 
 ### Issues
-https://github.com/andreafeccomandi/bibisco/issues
+* [x] **Scrivener Project import** by ianwill93 ([#328](https://github.com/andreafeccomandi/bibisco/issues/328))
+* [x] **Request for Hungarian translation / Contribution** by Waldraun ([#398](https://github.com/andreafeccomandi/bibisco/issues/398))
+* [x] **Vim keybindings** by oliver9345 ([#344](https://github.com/andreafeccomandi/bibisco/issues/344))
+* [x] **Add support for right-to-left languages (Arabic, Hebrew, Farsi)** by aviyam ([#365](https://github.com/andreafeccomandi/bibisco/issues/365))
+* [ ] **Stats about active hours** by ripetti ([#379](https://github.com/andreafeccomandi/bibisco/issues/379))
+* [ ] **Motivation system** by ripetti ([#380](https://github.com/andreafeccomandi/bibisco/issues/380))
+* [ ] **[IDEA] Timeline/Event to `.ical`** by nitatemic ([#310](https://github.com/andreafeccomandi/bibisco/issues/310))
+* [ ] **Nested Bulleted List & HTML Code-View** by vabaimova ([#259](https://github.com/andreafeccomandi/bibisco/issues/259))
 
-There are 100 open issues right now that are full of ideas:
-
-* [x] **Scrivener Project import** by ianwill93 (https://github.com/andreafeccomandi/bibisco/issues/328) - "I think it'd be nice for Scrivener users to be able to use a Linux optimized app instead of relying on Wine hacks to get new updates working. If Bibisco had this (even behind the Supporter edition), I think it'd encourage migration from writers like myself."
-* [x] **Request for Hungarian translation / Contribution** by Waldraun (https://github.com/andreafeccomandi/bibisco/issues/398) - "Hi, I would like to contribute to bibisco by creating a Hungarian translation for the user interface. Could you please guide me on how to get started? Which repository or specific file (e.g., a JSON or properties file) should I use as a base template for the translation? Thank you for this great software!"
-* [] **Stats about active hours** (https://github.com/andreafeccomandi/bibisco/issues/379) by 
-ripetti - "An idea: bibisco would be able to create stats about most active working ours not only days of weeks and dates. It would be interesting."
-* [] **Motivation system** (https://github.com/andreafeccomandi/bibisco/issues/380) by ripetti
-- "An idea: Bibisco would motivate authors to write more. For instance show stars over dates based on planned word count has been achived or not. One-two-three stars. Also: Show a statistic about percentages of planned and realised written words. More also: Bibisco would send mails (or push messages whatever) to indicate to write daily word count Maybe I'm not the only one who has difficulty with starting to write day by day 😊"
-* [x] **Vim keybindings** (https://github.com/andreafeccomandi/bibisco/issues/344) by oliver9345
-- "The ability to set the text editor to have the basic vim keybindings would be nice."
-* [] **[IDEA] Timeline/Event to .ical** (https://github.com/andreafeccomandi/bibisco/issues/310) by nitatemic - "I like to put my story timeline in a calendar (Google Calendar or Apple Calendar style) to better situate myself in the story. So it might be nice to have a button to export an event (or the whole timeline) into an .ical file that can be imported into a calendar. Not sure if this is useful for many people, but here is an idea I had."
-* [] **Nested Bulleted List** (https://github.com/andreafeccomandi/bibisco/issues/259) by vabaimova -
-    * "Currently in a text editor box you can only do one level of bullets and I would love to be able to do nested bullets like this: * top level thing * next level thing * another level This particular format helps me to figure stuff out and would be especially useful for planning out story elements. Right now the only way to achieve this is to create the nested list in another text editor and then copy it into Bibisco but that makes it super inconvenient."
-    * "Yeah, I stumbled over that as well. It would be helpful to have more structure in it. Additional, for that might be a bit easier to develop, might be a "Code-View". I guess that Bibisco runs on a WYSIWYG-Editor for HTML, so accessing the code directly could give some workaround and might enable some other, more special things not everybody would need. Thinking of c&p of other html-based tools, screen writing programs, etc."
-* [x] **Request: add support for right to left languages (Arabic, Hebrew, Farsi)** (https://github.com/andreafeccomandi/bibisco/issues/365) by aviyam - "Would appreciate support for right to left languages. I am willing to work on the Hebrew translation to support it."
-
-
-The only level change I've found that works in Bibisco is when you copy in a nested list from elsewhere and you can press Enter multiple times to unindent, but nothing else."
+---
 
 ## Support
 
-Please support the original full-version of bibisco, the licence is a single payment of just GBP£59 (CAD$109, USD$69, EUR€69) for 2 years of updates.
+Please support the original full version of **bibisco** at [bibisco.com](https://bibisco.com/)—the licence is a single payment of GBP £59 (CAD $109, USD $69, EUR €69) for 2 years of updates. Andrea Feccomandi also writes a Substack called [*Notes on Writing a Novel*](https://bibisco.substack.com/).
 
-Also, if Go + Wails really is better then I am happy for this project to be used by the original developer Andrea Feccomandi in a closed-source manner (as long as I get credit).
+Also, if Go + Wails really is better, I am happy for this project to be used by Andrea Feccomandi in a closed-source manner (as long as I get credit).
 
-Andrea Feccomandi has a Substack called *Notes on Writing a Novel*: https://bibisco.substack.com/
+If you're enjoying **Bibis-go**, you can also support my fork via [PayPal.me/HalMotley](https://paypal.me/HalMotley).
 
-## Licencing
+## Licensing
 
-As a derivative project of the original bibisco, Bibis-go inherits the strong copyleft GNU General Public License v3. 
+As a derivative project of the original bibisco, Bibis-go inherits the strong copyleft **GNU General Public License v3**.
 
-See LICENSE.md for more information. The Markdown format is courtesy of: https://github.com/IQAndreas/markdown-licenses/blob/master/gnu-gpl-v3.0.md
+See [LICENCE.md](LICENCE.md) for more information *(Markdown format courtesy of [IQAndreas/markdown-licenses](https://github.com/IQAndreas/markdown-licenses/blob/master/gnu-gpl-v3.0.md))*.
 
 ## Contributions
 
-This is a hobby project for me so I don't plan on a formal agreement for contributions. 
+This is a hobby project for me, so I don't plan on a formal agreement for contributions. Bug reports, translation fixes, and pull requests are welcome!

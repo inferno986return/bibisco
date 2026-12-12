@@ -447,14 +447,21 @@ func TestEndToEndHTTPAndHTMXWorkflow(t *testing.T) {
 		t.Fatalf("Main character detail missing saved OCEAN snapshot: %d", rec.Code)
 	}
 
-	// Location HTMX save must return live OOB heading + datalists + updateTitle trigger
+	// Location HTMX save with fine-grained attributes must live-update heading/title & persist all fields
 	rec = doReq("POST", "/locations/1", url.Values{
-		"location": {"Throne Room"},
-		"city":     {"Susa"},
-		"state":    {"Elam"},
-		"nation":   {"Persia"},
-		"html":     {"<p>Marble pillars and gold.</p>"},
-		"status":   {"done"},
+		"location":         {"Throne Room"},
+		"city":             {"Susa"},
+		"state":            {"Elam"},
+		"nation":           {"Persia"},
+		"address":          {"1 Royal Courtyard"},
+		"postal_code":      {"NW1 6XE"},
+		"phone":            {"020 7946 0123"},
+		"coordinates":      {"32.1890, 48.2436"},
+		"what3words":       {"///filled.count.soap"},
+		"building_purpose": {"Royal Palace"},
+		"setting_type":     {"interior"},
+		"html":             {"<p>Marble pillars and gold.</p>"},
+		"status":           {"done"},
 	}, true)
 	if rec.Code != http.StatusOK ||
 		!strings.Contains(rec.Body.String(), `id="location-heading" hx-swap-oob="true"`) ||
@@ -463,17 +470,93 @@ func TestEndToEndHTTPAndHTMXWorkflow(t *testing.T) {
 		t.Fatalf("Location HTMX save did not live-update heading/title: %d %s hdr=%s", rec.Code, rec.Body.String(), rec.Header().Get("HX-Trigger"))
 	}
 
-	// Writing Tips page + static Tarot/calculator JS + CSS hidden fix + attributions + StC Villain Lens
+	// Create a nested Sub-location under Location 1 and verify hierarchy + fine-grained fields + red asterisk
+	rec = doReq("POST", "/locations", url.Values{
+		"parent_id":        {"1"},
+		"location":         {"Inner Courtyard"},
+		"building_purpose": {"Private Audience Hall"},
+		"setting_type":     {"exterior"},
+	}, false)
+	if rec.Code != http.StatusSeeOther {
+		t.Fatalf("POST sub-location failed: %d", rec.Code)
+	}
+	if rec := doReq("GET", "/locations", nil, false); rec.Code != http.StatusOK ||
+		!strings.Contains(rec.Body.String(), "sublocation-children") ||
+		!strings.Contains(rec.Body.String(), "Inner Courtyard") ||
+		!strings.Contains(rec.Body.String(), "020 7946 0123") ||
+		!strings.Contains(rec.Body.String(), "google.com/maps/search") ||
+		!strings.Contains(rec.Body.String(), "what3words.com/filled.count.soap") ||
+		!strings.Contains(rec.Body.String(), `class="required-star"`) {
+		t.Fatalf("GET /locations missing hierarchy/fine-grained fields/Maps/what3words/required-star: %d", rec.Code)
+	}
+	if rec := doReq("GET", "/locations/1", nil, false); rec.Code != http.StatusOK ||
+		!strings.Contains(rec.Body.String(), "Inner Courtyard") ||
+		!strings.Contains(rec.Body.String(), "phone-helper-row") ||
+		!strings.Contains(rec.Body.String(), "btn-gen-us-555") ||
+		!strings.Contains(rec.Body.String(), "sel-gen-uk-drama") ||
+		!strings.Contains(rec.Body.String(), "btn-open-gmaps") ||
+		!strings.Contains(rec.Body.String(), "btn-open-w3w") {
+		t.Fatalf("GET /locations/1 missing sub-locations or fine-grained helpers: %d", rec.Code)
+	}
+
+	// Food & Drink CRUD + HTMX live heading update + Explorer drawer
+	if rec := doReq("GET", "/foods", nil, false); rec.Code != http.StatusOK ||
+		!strings.Contains(rec.Body.String(), "Hamantaschen") {
+		t.Fatalf("GET /foods missing Esther Hamantaschen entry: %d", rec.Code)
+	}
+	rec = doReq("POST", "/foods", url.Values{
+		"name":     {"Clemenza's Sunday Sauce"},
+		"category": {"Main Dish"},
+		"origin":   {"New York / Sicily"},
+	}, false)
+	if rec.Code != http.StatusSeeOther {
+		t.Fatalf("POST /foods failed: %d", rec.Code)
+	}
+	rec = doReq("POST", "/foods/1", url.Values{
+		"name":               {"Purim Hamantaschen Deluxe"},
+		"category":           {"Holiday & Ritual Food"},
+		"origin":             {"Shushan"},
+		"sensory_notes":      {"Crisp citrus butter dough"},
+		"story_significance": {"Celebrates Purim reversal"},
+		"recipe_notes":       {"Chill dough 20 min before baking"},
+		"html":               {"<p>Classic triangular Purim pastry.</p>"},
+		"status":             {"done"},
+	}, true)
+	if rec.Code != http.StatusOK ||
+		!strings.Contains(rec.Body.String(), `id="food-heading" hx-swap-oob="true"`) ||
+		!strings.Contains(rec.Body.String(), "Purim Hamantaschen Deluxe") {
+		t.Fatalf("POST /foods/1 HTMX live update failed: %d %s", rec.Code, rec.Body.String())
+	}
+	if rec := doReq("GET", "/explorer/food/1", nil, true); rec.Code != http.StatusOK ||
+		!strings.Contains(rec.Body.String(), "Purim Hamantaschen Deluxe") {
+		t.Fatalf("GET /explorer/food/1 failed: %d", rec.Code)
+	}
+
+	// Writing Tips page + Snowflake Method, Randy's blog, Food in Storytelling, Godfather cookbook, Spotify & Google Play
 	if rec := doReq("GET", "/writing-tips", nil, false); rec.Code != http.StatusOK ||
 		!strings.Contains(rec.Body.String(), "Extra Credits") ||
 		!strings.Contains(rec.Body.String(), "Hero’s Journey") ||
 		!strings.Contains(rec.Body.String(), "Fool’s Journey") ||
 		!strings.Contains(rec.Body.String(), "Aristotle") ||
 		!strings.Contains(rec.Body.String(), "Save the Cat!") ||
+		!strings.Contains(rec.Body.String(), "Snowflake Method") ||
+		!strings.Contains(rec.Body.String(), "Randy Ingermanson") ||
+		!strings.Contains(rec.Body.String(), "advancedfictionwriting.com/blog/") ||
+		!strings.Contains(rec.Body.String(), "advancedfictionwriting.com/articles/snowflake-method/") ||
+		!strings.Contains(rec.Body.String(), "seat-of-the-pants") ||
+		!strings.Contains(rec.Body.String(), "Stephen King") ||
+		!strings.Contains(rec.Body.String(), "Corleone Family Cookbook") ||
+		!strings.Contains(rec.Body.String(), "Thomas C. Foster") ||
+		!strings.Contains(rec.Body.String(), "Roland Barthes") ||
+		!strings.Contains(rec.Body.String(), "Claude Lévi-Strauss") ||
+		!strings.Contains(rec.Body.String(), "Mikhail Bakhtin") ||
+		!strings.Contains(rec.Body.String(), "Hello Future Me") ||
 		!strings.Contains(rec.Body.String(), "stc-hero-genre") ||
 		!strings.Contains(rec.Body.String(), "stc-villain-genre") ||
 		!strings.Contains(rec.Body.String(), "amazon.com") ||
 		!strings.Contains(rec.Body.String(), "audible.com") ||
+		!strings.Contains(rec.Body.String(), "open.spotify.com") ||
+		!strings.Contains(rec.Body.String(), "play.google.com") ||
 		!strings.Contains(rec.Body.String(), "i=digital-text") ||
 		!strings.Contains(rec.Body.String(), "Tarot Story-Situation Oracle") {
 		t.Fatalf("GET /writing-tips missing expected craft sections/attributions/store links: %d", rec.Code)

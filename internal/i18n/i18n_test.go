@@ -88,7 +88,7 @@ func TestFullUILocalizationCoverage(t *testing.T) {
 		t.Fatalf("Load locales: %v", err)
 	}
 
-	reT := regexp.MustCompile(`\bt\s+(?:\$?\.(?:View\.)?Locale)\s+"([^"]+)"`)
+	reT := regexp.MustCompile(`\bt\s+(?:\$?(?:v|\.(?:View\.)?)?\.?Locale)\s+"([^"]+)"`)
 	keys := make(map[string]bool)
 
 	err = fs.WalkDir(frontend.TemplatesFS, "templates", func(path string, d fs.DirEntry, err error) error {

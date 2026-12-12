@@ -19,6 +19,7 @@
   <div class="stat-card"><div class="stat-label">{{ t .Locale "common_main_characters" }}</div><div class="stat-value">{{ $sum.MainCharactersCount }}</div></div>
   <div class="stat-card"><div class="stat-label">{{ t .Locale "common_secondary_characters" }}</div><div class="stat-value">{{ $sum.SecondaryCharsCount }}</div></div>
   <div class="stat-card"><div class="stat-label">{{ t .Locale "common_locations" }}</div><div class="stat-value">{{ $sum.LocationsCount }}</div></div>
+  <div class="stat-card"><div class="stat-label">{{ t .Locale "ui.nav.foods" }}</div><div class="stat-value">{{ $sum.FoodsCount }}</div></div>
 </div>
 
 <div class="form-grid-2">
@@ -26,7 +27,7 @@
     <h3 style="margin-top:0;">{{ t .Locale "ui.project.metadata" }}</h3>
     <form method="POST" action="/project/meta">
       <div class="form-group">
-        <label for="meta-name">{{ t .Locale "ui.project.title" }}</label>
+        <label for="meta-name">{{ t .Locale "ui.project.title" }}<span class="required-star" aria-hidden="true">*</span></label>
         <input id="meta-name" type="text" name="name" value="{{ $sum.Meta.Name }}" dir="{{ .ProjectDir }}" required>
       </div>
       <div class="form-group">

@@ -16,6 +16,7 @@
       <li><a href="/chapters" class="{{ if eq .ActiveNav "chapters" }}active{{ end }}">📑 {{ t .Locale "common_chapters" }}</a></li>
       <li><a href="/characters" class="{{ if eq .ActiveNav "characters" }}active{{ end }}">👤 {{ t .Locale "common_characters" }}</a></li>
       <li><a href="/locations" class="{{ if eq .ActiveNav "locations" }}active{{ end }}">📍 {{ t .Locale "common_locations" }}</a></li>
+      <li><a href="/foods" class="{{ if eq .ActiveNav "foods" }}active{{ end }}">🍽️ {{ t .Locale "ui.nav.foods" }}</a></li>
       <li><a href="/analysis" class="{{ if eq .ActiveNav "analysis" }}active{{ end }}">📊 {{ title (t .Locale "jsp.menu.analysis") }}</a></li>
       <li><a href="/search" class="{{ if eq .ActiveNav "search" }}active{{ end }}">🔎 {{ t .Locale "ui.nav.search_regex" }}</a></li>
       <li><a href="/export" class="{{ if eq .ActiveNav "export" }}active{{ end }}">📤 {{ t .Locale "common_export" }}</a></li>

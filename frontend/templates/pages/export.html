@@ -23,7 +23,7 @@
 
 <form method="POST" action="/export/run" class="card" style="max-width:720px;">
   <div class="form-group">
-    <label for="exportDir">{{ t .Locale "ui.export.dest_folder" }}</label>
+    <label for="exportDir">{{ t .Locale "ui.export.dest_folder" }}<span class="required-star" aria-hidden="true">*</span></label>
     <div class="input-row">
       <input id="exportDir" type="text" name="export_dir" value="{{ .Data.ExportDir }}" required>
       <button type="button" class="btn btn-sm" onclick="window.BibisgoPickDirectory('exportDir')">{{ t .Locale "ui.common.browse" }}</button>

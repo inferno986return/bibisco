@@ -350,6 +350,14 @@ func (s *Server) registerRoutes() {
 	s.mux.HandleFunc("POST /locations/{id}", s.handleLocationSave)
 	s.mux.HandleFunc("POST /locations/{id}/delete", s.handleLocationDelete)
 
+	// Food & Drink (Worldbuilding)
+	s.mux.HandleFunc("GET /foods", s.handleFoodsList)
+	s.mux.HandleFunc("POST /foods", s.handleFoodCreate)
+	s.mux.HandleFunc("POST /foods/reorder", s.handleFoodReorder)
+	s.mux.HandleFunc("GET /foods/{id}", s.handleFoodEdit)
+	s.mux.HandleFunc("POST /foods/{id}", s.handleFoodSave)
+	s.mux.HandleFunc("POST /foods/{id}/delete", s.handleFoodDelete)
+
 	// Entity Images & Media Streaming
 	s.mux.HandleFunc("GET /projects/{projectId}/images/{filename}", s.handleServeProjectImage)
 	s.mux.HandleFunc("GET /images/{entityType}/{entityId}", s.handleEntityImagesPage)

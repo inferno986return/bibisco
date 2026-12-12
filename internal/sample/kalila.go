@@ -49,26 +49,57 @@ func installKalilaSample(ctx context.Context, mgr *service.Manager) (*model.Proj
 		model.StatusDone)
 
 	locSvc := service.NewLocationService(mgr)
-	locCourt, _ := locSvc.Create(ctx, "بلاط الملك دبشليم", "الهند", "المملكة الوسطى", "العاصمة")
-	_, _ = locSvc.Update(ctx, locCourt.ID, locCourt.Location, locCourt.Nation, locCourt.State, locCourt.City,
-		`<p>مجلس ملكي فسيح تزينه السواري المنقوشة والوسائد الحريرية، يجتمع فيه الملك دبشليم بالفيلسوف بيدبا لسماع الأمثال وتدوين الحكم.</p>`,
-		model.StatusDone)
-	locThicket, _ := locSvc.Create(ctx, "أجمة الأسد والوادي الخصيب", "الهند", "وادي دستبا", "الأجمة")
-	_, _ = locSvc.Update(ctx, locThicket.ID, locThicket.Location, locThicket.Nation, locThicket.State, locThicket.City,
-		`<p>غابة كثيفة الأشجار غزيرة المياه، يتخذها الأسد عرشاً له وتجتمع حولها الوحوش، وفي أطرافها مرج أخضر عثر فيه شتربة على المرعى الوفير.</p>`,
-		model.StatusDone)
-	locTrial, _ := locSvc.Create(ctx, "ديوان القضاء والسجن الملكي", "الهند", "وادي دستبا", "الأجمة")
-	_, _ = locSvc.Update(ctx, locTrial.ID, locTrial.Location, locTrial.Nation, locTrial.State, locTrial.City,
-		`<p>ساحة القضاء التي يحضّر فيها القاضي والشهود والنمر للنظر في تهمة دمنة، وبجوارها المحبس الذي يزوره فيه أخوه كليلة.</p>`,
-		model.StatusDone)
-	locMeadow, _ := locSvc.Create(ctx, "أرض الصيّاد وشجرة الغراب", "الهند", "إقليم سكاوندجين", "المرج")
-	_, _ = locSvc.Update(ctx, locMeadow.ID, locMeadow.Location, locMeadow.Nation, locMeadow.State, locMeadow.City,
-		`<p>مرج فسيح تتوسطه شجرة وارفة يتخذها الغراب مرصداً، وفيها تنصب الشباك للحمام، وبقربها جحر الجرذ الوفي زيرك.</p>`,
-		model.StatusDone)
-	locCoast, _ := locSvc.Create(ctx, "ساحل البحر وشجرة التين", "الهند", "الساحل الجنوبي", "الشاطئ")
-	_, _ = locSvc.Update(ctx, locCoast.ID, locCoast.Location, locCoast.Nation, locCoast.State, locCoast.City,
-		`<p>شاطئ هادئ تطل عليه شجرة تين عالية يلجأ إليها القرد المخلوع فيلقي الثمار في الماء لصديقه الغيلم.</p>`,
-		model.StatusDone)
+	locCourt, _ := locSvc.CreateWithParent(ctx, nil, "بلاط الملك دبشليم", "الهند", "المملكة الوسطى", "العاصمة", "مجلس ملكي وقصر الحكم", "interior")
+	_, _ = locSvc.UpdateDetails(ctx, locCourt.ID, service.LocationUpdateInput{
+		Location: locCourt.Location, Nation: locCourt.Nation, State: locCourt.State, City: locCourt.City,
+		BuildingPurpose: "مجلس ملكي وقصر الحكم", SettingType: "interior",
+		HTML: `<p>مجلس ملكي فسيح تزينه السواري المنقوشة والوسائد الحريرية، يجتمع فيه الملك دبشليم بالفيلسوف بيدبا لسماع الأمثال وتدوين الحكم.</p>`, Status: model.StatusDone,
+	})
+	locThicket, _ := locSvc.CreateWithParent(ctx, nil, "أجمة الأسد والوادي الخصيب", "الهند", "وادي دستبا", "الأجمة", "موطن الأسد وبلاط الوحوش", "exterior")
+	_, _ = locSvc.UpdateDetails(ctx, locThicket.ID, service.LocationUpdateInput{
+		Location: locThicket.Location, Nation: locThicket.Nation, State: locThicket.State, City: locThicket.City,
+		BuildingPurpose: "موطن الأسد وبلاط الوحوش", SettingType: "exterior",
+		HTML: `<p>غابة كثيفة الأشجار غزيرة المياه، يتخذها الأسد عرشاً له وتجتمع حولها الوحوش، وفي أطرافها مرج أخضر عثر فيه شتربة على المرعى الوفير.</p>`, Status: model.StatusDone,
+	})
+	// Nested sub-location inside the Lion's Thicket
+	locTrial, _ := locSvc.CreateWithParent(ctx, &locThicket.ID, "ديوان القضاء والسجن الملكي", "", "", "", "ساحة القضاء ومحبس دمنة", "interior")
+	_, _ = locSvc.UpdateDetails(ctx, locTrial.ID, service.LocationUpdateInput{
+		ParentID: &locThicket.ID, Location: locTrial.Location, Nation: locTrial.Nation, State: locTrial.State, City: locTrial.City,
+		BuildingPurpose: "ساحة القضاء ومحبس دمنة", SettingType: "interior",
+		HTML: `<p>ساحة القضاء التي يحضّر فيها القاضي والشهود والنمر للنظر في تهمة دمنة، وبجوارها المحبس الذي يزوره فيه أخوه كليلة.</p>`, Status: model.StatusDone,
+	})
+	locMeadow, _ := locSvc.CreateWithParent(ctx, nil, "أرض الصيّاد وشجرة الغراب", "الهند", "إقليم سكاوندجين", "المرج", "مرج الصيد وملاذ الحمام", "exterior")
+	_, _ = locSvc.UpdateDetails(ctx, locMeadow.ID, service.LocationUpdateInput{
+		Location: locMeadow.Location, Nation: locMeadow.Nation, State: locMeadow.State, City: locMeadow.City,
+		BuildingPurpose: "مرج الصيد وملاذ الحمام", SettingType: "exterior",
+		HTML: `<p>مرج فسيح تتوسطه شجرة وارفة يتخذها الغراب مرصداً، وفيها تنصب الشباك للحمام، وبقربها جحر الجرذ الوفي زيرك.</p>`, Status: model.StatusDone,
+	})
+	locCoast, _ := locSvc.CreateWithParent(ctx, nil, "ساحل البحر وشجرة التين", "الهند", "الساحل الجنوبي", "الشاطئ", "شاطئ التين والماء", "exterior")
+	_, _ = locSvc.UpdateDetails(ctx, locCoast.ID, service.LocationUpdateInput{
+		Location: locCoast.Location, Nation: locCoast.Nation, State: locCoast.State, City: locCoast.City,
+		BuildingPurpose: "شاطئ التين والماء", SettingType: "exterior",
+		HTML: `<p>شاطئ هادئ تطل عليه شجرة تين عالية يلجأ إليها القرد المخلوع فيلقي الثمار في الماء لصديقه الغيلم.</p>`, Status: model.StatusDone,
+	})
+
+	// Food & Drink in Kalīla wa-Dimna
+	populateSampleFoods(ctx, mgr, []sampleFoodSpec{
+		{
+			Name:              "ثمر شجرة التين الساحلية (Coastal Figs)",
+			Category:          "Comfort Food",
+			Origin:            "الساحل الجنوبي — حكاية القرد والغيلم",
+			SensoryNotes:      "تين ناضج حلو المذاق يسقط في الماء فيُحدث صوتاً ناعماً يوقظ الأنس والصداقة",
+			StorySignificance: "شرارة الصداقة بين القرد المخلوع والغيلم، ثم سبب غيرة زوجة الغيلم وحيلتها لطلب قلب القرد.",
+			HTML:              "<p>تبدأ حكاية القرد والغيلم بمشاركة ثمار التين بحب وكرم، لتبرهن كيف يصنع الطعام جسور المودة بين غرباء من عالمين مختلفين.</p>",
+		},
+		{
+			Name:              "مرعى وادي دستبا وفضلات صيد الأسد",
+			Category:          "Ration & Travel Food",
+			Origin:            "أجمة الأسد",
+			SensoryNotes:      "عشب طري وماء عذب لشتربة، مقابل فضلات المائدة الملكية التي يقتات عليها كليلة ودمنة",
+			StorySignificance: "يبرز التفاوت الطبقي في البلاط: رضا كليلة بالقوت الآمن مقابل جوع دمنة للسلطة والنفوذ.",
+			HTML:              "<p>القوت اليومي على باب الأسد هو الخلفية التي تشعل طموح دمنة وحسده من مكانة شتربة.</p>",
+		},
+	})
 
 	charSvc := service.NewCharacterService(mgr)
 
@@ -94,6 +125,11 @@ func installKalilaSample(ctx context.Context, mgr *service.Manager) (*model.Proj
 		LifeBefore: "<p>نشأ مع أخيه كليلة على باب الأسد يقتاتان من فضلات صيده، وكان دمنة يضيق بهذه المنزلة الوضيعة ويتطلّع إلى فرصة يرتقي بها.</p>",
 		Conflict:   "<p>يصنع بنفسه صعود شتربة لدى الأسد، ثم يلتهمه الحسد حين يستأثر الثور بثقة الملك، فيخوض لعبة خطرة للإيقاع بينهما مع مقاومة تحذيرات كليلة.</p>",
 		Evolution:  "<p>ينتقل من داهية واثق بقدرته على التلاعب بالملك، إلى متهم محاصر يدافع عن نفسه ببلاغة يائسة حتى تثبت عليه الخيانة وينال جزاءه.</p>",
+		Ocean: &model.OceanProfile{
+			Openness: 76, Conscientiousness: 58, Extraversion: 82, Agreeableness: 12, Neuroticism: 78,
+			OpennessNote: "دهاء سياسي وقدرة عالية على ابتكار الحيل والأمثال.",
+			AgreeablenessNote: "شديد الحسد والانتهازية، يضحي بصاحبه طلباً للحظوة.",
+		},
 	})
 
 	mcKalila, _ := populateMainCharacter(ctx, charSvc, mainCharSheet{
@@ -117,6 +153,10 @@ func installKalilaSample(ctx context.Context, mgr *service.Manager) (*model.Proj
 		LifeBefore: "<p>عاش راضياً بقسمته بجوار أخيه دمنة، متأملاً في طباع الملوك وخطر القرب منهم بغير أهليّة أو صدق.</p>",
 		Conflict:   "<p>يتمزّق بين أخوّته لدمنة ورفضه القاطع لمؤامرته الظالمة ضد شتربة، عاجزاً عن ثني أخيه عن طريق الهلاك.</p>",
 		Evolution:  "<p>يتحوّل من ناصح محذّر في بداية الحكاية إلى شاهد حزين على صدق نبوءته حين يزور دمنة مكبّلاً في السجن.</p>",
+		Ocean: &model.OceanProfile{
+			Openness: 68, Conscientiousness: 86, Extraversion: 38, Agreeableness: 82, Neuroticism: 42,
+			ConscientiousnessNote: "متزن وقنوع يقدّم العاقبة الأخلاقية على المغامرة.",
+		},
 	})
 
 	mcLion, _ := populateMainCharacter(ctx, charSvc, mainCharSheet{
@@ -140,6 +180,10 @@ func installKalilaSample(ctx context.Context, mgr *service.Manager) (*model.Proj
 		LifeBefore: "<p>حكم الأجمة طويلاً بقوة ساعده وهيبته، لم يخشَ أحداً حتى سمع يوماً خوار ثور عظيم لم يرَ مثله من قبل.</p>",
 		Conflict:   "<p>يقع فريسةً للصراع بين ثقته الصادقة في شتربة وبين الشكوك المسمومة التي يبثّها دمنة في أذنه.</p>",
 		Evolution:  "<p>ينتقل من ملك متسرّع تندفع يده بالبطش إلى حاكم نادم يستجيب لصوت أمّه، فيفتح تحقيقاً عادلاً لا يكتفي فيه بالظن بل يطلب البينة والشهود.</p>",
+		Ocean: &model.OceanProfile{
+			Openness: 48, Conscientiousness: 54, Extraversion: 74, Agreeableness: 46, Neuroticism: 68,
+			NeuroticismNote: "يستبدّ به الشكّ والقلق السياسي حين يهمس دمنة في أذنه.",
+		},
 	})
 
 	mcShatraba, _ := populateMainCharacter(ctx, charSvc, mainCharSheet{
@@ -163,6 +207,10 @@ func installKalilaSample(ctx context.Context, mgr *service.Manager) (*model.Proj
 		LifeBefore: "<p>كان يجرّ عربة تاجر في سفر بعيد فغرق في الوحل وتُرك وحيداً، فتخلّص بقوته وبلغ مرجاً خصيباً استعاد فيه عافيته.</p>",
 		Conflict:   "<p>يواجه فجأةً اتهاماً خفياً بالخيانة، ويُدفع بوساوس دمنة إلى الاعتقاد بأن الأسد قد أضمر له الفتك والغدر.</p>",
 		Evolution:  "<p>يرتقي من ثور تائه إلى مستشار حكيم مقرّب من الملك، ثم يغدو شهيداً بريئاً للنميمة يوقظ مقتله ضمير الأجمة كلها.</p>",
+		Ocean: &model.OceanProfile{
+			Openness: 62, Conscientiousness: 88, Extraversion: 52, Agreeableness: 86, Neuroticism: 34,
+			AgreeablenessNote: "نقيّ الطوية وصادق المشورة إلى حد يتركه بلا حصانة أمام الدسائس.",
+		},
 	})
 
 	scDabshalim, _ := charSvc.CreateSecondary(ctx, "الملك دبشليم")

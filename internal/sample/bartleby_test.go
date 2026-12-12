@@ -46,7 +46,7 @@ func TestInstallBartlebySample(t *testing.T) {
 		t.Fatalf("GetSummary: %v", err)
 	}
 	if sum.ChaptersCount != 6 || sum.ScenesCount != 13 || sum.MainCharactersCount != 2 ||
-		sum.SecondaryCharsCount != 4 || sum.LocationsCount != 4 || sum.StrandsCount != 3 ||
+		sum.SecondaryCharsCount != 4 || sum.LocationsCount != 5 || sum.FoodsCount != 2 || sum.StrandsCount != 3 ||
 		sum.ArchitectureComplete != 3 {
 		t.Fatalf("unexpected sample summary: %+v", sum)
 	}
@@ -119,8 +119,23 @@ func TestInstallAllEightSamplesAndCompleteCharacterSheets(t *testing.T) {
 		if err != nil {
 			t.Fatalf("GetSummary(%s): %v", info.ID, err)
 		}
-		if sum.ChaptersCount < expectedMinChapters[info.ID] || sum.TotalWords == 0 {
-			t.Fatalf("sample %s (%s) unexpected summary: %+v", info.ID, meta.Name, sum)
+		if sum.ChaptersCount < expectedMinChapters[info.ID] || sum.TotalWords == 0 || sum.FoodsCount == 0 {
+			t.Fatalf("sample %s (%s) unexpected summary (expected foods > 0): %+v", info.ID, meta.Name, sum)
+		}
+		// Verify every sample includes hierarchical sub-locations
+		locs, err := service.NewLocationService(mgr).List(ctx)
+		if err != nil {
+			t.Fatalf("List locations(%s): %v", info.ID, err)
+		}
+		hasSub := false
+		for _, l := range locs {
+			if l.ParentID != nil {
+				hasSub = true
+				break
+			}
+		}
+		if !hasSub {
+			t.Fatalf("sample %s expected at least one nested sub-location", info.ID)
 		}
 		// Verify every Main Character in every sample has a 100% completed character sheet
 		charSvc := service.NewCharacterService(mgr)

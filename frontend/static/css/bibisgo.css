@@ -984,6 +984,58 @@ html[dir="rtl"] .ql-snow .ql-picker:not(.ql-color-picker):not(.ql-icon-picker) s
   line-height: 1.35;
 }
 
+/* Required Field Red Asterisk & Hierarchical Locations */
+.required-star {
+  color: var(--danger);
+  font-weight: 700;
+  margin-inline-start: 0.2rem;
+}
+.form-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 0.75rem;
+}
+.location-tree-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+.location-node {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+.sublocation-children {
+  margin-inline-start: 1.5rem;
+  padding-inline-start: 0.9rem;
+  border-inline-start: 2px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+.loc-meta-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 0.75rem;
+  align-items: center;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin: 0.35rem 0;
+}
+.phone-helper-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  margin-top: 0.45rem;
+}
+.phone-uk-select {
+  width: auto !important;
+  min-width: 220px;
+  padding: 0.32rem 0.55rem;
+  font-size: 0.82rem;
+}
+
 /* Writing Tips Tabs & Cards */
 .hidden,
 .tips-panel.hidden {

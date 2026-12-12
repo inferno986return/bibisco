@@ -411,13 +411,15 @@ func (s *Server) handleLocationsList(w http.ResponseWriter, r *http.Request) {
 	ctx := r.Context()
 	locSvc := service.NewLocationService(s.mgr)
 	locs, _ := locSvc.List(ctx)
+	tree := service.BuildLocationTree(locs)
 	nations, states, cities, _ := locSvc.DistinctGeoValues(ctx)
 
 	vd := s.buildViewData(ctx, "Locations", "locations", map[string]any{
-		"Locations": locs,
-		"Nations":   nations,
-		"States":    states,
-		"Cities":    cities,
+		"Locations":    locs,
+		"LocationTree": tree,
+		"Nations":      nations,
+		"States":       states,
+		"Cities":       cities,
 	})
 	s.renderPage(w, r, "locations", vd)
 }
@@ -427,8 +429,16 @@ func (s *Server) handleLocationCreate(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	_ = r.ParseForm()
-	loc, err := service.NewLocationService(s.mgr).Create(r.Context(),
-		r.FormValue("location"), r.FormValue("nation"), r.FormValue("state"), r.FormValue("city"))
+	var parentID *int64
+	if rawParent := strings.TrimSpace(r.FormValue("parent_id")); rawParent != "" {
+		if pid, err := strconv.ParseInt(rawParent, 10, 64); err == nil && pid > 0 {
+			parentID = &pid
+		}
+	}
+	loc, err := service.NewLocationService(s.mgr).CreateWithParent(r.Context(),
+		parentID,
+		r.FormValue("location"), r.FormValue("nation"), r.FormValue("state"), r.FormValue("city"),
+		r.FormValue("building_purpose"), r.FormValue("setting_type"))
 	if err != nil {
 		http.Error(w, err.Error(), http.StatusBadRequest)
 		return
@@ -462,12 +472,16 @@ func (s *Server) handleLocationEdit(w http.ResponseWriter, r *http.Request) {
 		http.NotFound(w, r)
 		return
 	}
+	ancestors, _ := locSvc.Ancestors(ctx, id)
+	candidates, _ := locSvc.ValidParentCandidates(ctx, id)
 	nations, states, cities, _ := locSvc.DistinctGeoValues(ctx)
 	vd := s.buildViewData(ctx, loc.FullName(), "locations", map[string]any{
-		"Location": loc,
-		"Nations":  nations,
-		"States":   states,
-		"Cities":   cities,
+		"Location":         loc,
+		"Ancestors":        ancestors,
+		"ParentCandidates": candidates,
+		"Nations":          nations,
+		"States":           states,
+		"Cities":           cities,
 	})
 	s.renderPage(w, r, "location_edit", vd)
 }
@@ -479,9 +493,28 @@ func (s *Server) handleLocationSave(w http.ResponseWriter, r *http.Request) {
 	ctx := r.Context()
 	_ = r.ParseForm()
 	id, _ := parseInt64Param(r, "id")
-	loc, err := service.NewLocationService(s.mgr).Update(ctx, id,
-		r.FormValue("location"), r.FormValue("nation"), r.FormValue("state"), r.FormValue("city"),
-		r.FormValue("html"), r.FormValue("status"))
+	var parentID *int64
+	if rawParent := strings.TrimSpace(r.FormValue("parent_id")); rawParent != "" {
+		if pid, err := strconv.ParseInt(rawParent, 10, 64); err == nil && pid > 0 {
+			parentID = &pid
+		}
+	}
+	loc, err := service.NewLocationService(s.mgr).UpdateDetails(ctx, id, service.LocationUpdateInput{
+		ParentID:        parentID,
+		Location:        r.FormValue("location"),
+		Nation:          r.FormValue("nation"),
+		State:           r.FormValue("state"),
+		City:            r.FormValue("city"),
+		Address:         r.FormValue("address"),
+		PostalCode:      r.FormValue("postal_code"),
+		Phone:           r.FormValue("phone"),
+		Coordinates:     r.FormValue("coordinates"),
+		What3Words:      r.FormValue("what3words"),
+		BuildingPurpose: r.FormValue("building_purpose"),
+		SettingType:     r.FormValue("setting_type"),
+		HTML:            r.FormValue("html"),
+		Status:          r.FormValue("status"),
+	})
 	if err != nil {
 		http.Error(w, err.Error(), http.StatusBadRequest)
 		return
@@ -515,6 +548,112 @@ func (s *Server) handleLocationDelete(w http.ResponseWriter, r *http.Request) {
 	id, _ := parseInt64Param(r, "id")
 	_ = service.NewLocationService(s.mgr).Delete(r.Context(), id)
 	http.Redirect(w, r, "/locations", http.StatusSeeOther)
+}
+
+// --- Food & Drink ---
+
+func (s *Server) handleFoodsList(w http.ResponseWriter, r *http.Request) {
+	if !s.requireProject(w, r) {
+		return
+	}
+	ctx := r.Context()
+	foods, _ := service.NewFoodService(s.mgr).List(ctx)
+	vd := s.buildViewData(ctx, "Food & Drink", "foods", map[string]any{
+		"Foods": foods,
+	})
+	s.renderPage(w, r, "foods", vd)
+}
+
+func (s *Server) handleFoodCreate(w http.ResponseWriter, r *http.Request) {
+	if !s.requireProject(w, r) {
+		return
+	}
+	_ = r.ParseForm()
+	f, err := service.NewFoodService(s.mgr).Create(r.Context(),
+		r.FormValue("name"), r.FormValue("category"), r.FormValue("origin"))
+	if err != nil {
+		http.Error(w, err.Error(), http.StatusBadRequest)
+		return
+	}
+	http.Redirect(w, r, fmt.Sprintf("/foods/%d", f.ID), http.StatusSeeOther)
+}
+
+func (s *Server) handleFoodReorder(w http.ResponseWriter, r *http.Request) {
+	if !s.requireProject(w, r) {
+		return
+	}
+	if ids, err := parseIDList(r); err == nil {
+		_ = service.NewFoodService(s.mgr).Reorder(r.Context(), ids)
+	}
+	w.WriteHeader(http.StatusNoContent)
+}
+
+func (s *Server) handleFoodEdit(w http.ResponseWriter, r *http.Request) {
+	if !s.requireProject(w, r) {
+		return
+	}
+	ctx := r.Context()
+	id, err := parseInt64Param(r, "id")
+	if err != nil {
+		http.NotFound(w, r)
+		return
+	}
+	f, err := service.NewFoodService(s.mgr).Get(ctx, id)
+	if err != nil {
+		http.NotFound(w, r)
+		return
+	}
+	vd := s.buildViewData(ctx, f.Name, "foods", map[string]any{
+		"Food": f,
+	})
+	s.renderPage(w, r, "food_edit", vd)
+}
+
+func (s *Server) handleFoodSave(w http.ResponseWriter, r *http.Request) {
+	if !s.requireProject(w, r) {
+		return
+	}
+	ctx := r.Context()
+	_ = r.ParseForm()
+	id, _ := parseInt64Param(r, "id")
+	f, err := service.NewFoodService(s.mgr).Update(ctx, id, service.FoodInput{
+		Name:              r.FormValue("name"),
+		Category:          r.FormValue("category"),
+		Origin:            r.FormValue("origin"),
+		SensoryNotes:      r.FormValue("sensory_notes"),
+		StorySignificance: r.FormValue("story_significance"),
+		RecipeNotes:       r.FormValue("recipe_notes"),
+		HTML:              r.FormValue("html"),
+		Status:            r.FormValue("status"),
+	})
+	if err != nil {
+		http.Error(w, err.Error(), http.StatusBadRequest)
+		return
+	}
+	if r.Header.Get("HX-Request") == "true" {
+		uiLoc := s.currentLocale(r)
+		s.triggerToastAndTitle(w, s.savedToast(uiLoc), f.Name)
+		s.renderPartial(w, "save_status", map[string]any{
+			"Locale":         uiLoc,
+			"Words":          f.Words,
+			"Characters":     f.Characters,
+			"Status":         f.Status,
+			"ProjectDir":     s.currentProjectDir(ctx),
+			"OOBHeadingID":   "food-heading",
+			"OOBHeadingText": f.Name,
+		})
+		return
+	}
+	http.Redirect(w, r, fmt.Sprintf("/foods/%d", id), http.StatusSeeOther)
+}
+
+func (s *Server) handleFoodDelete(w http.ResponseWriter, r *http.Request) {
+	if !s.requireProject(w, r) {
+		return
+	}
+	id, _ := parseInt64Param(r, "id")
+	_ = service.NewFoodService(s.mgr).Delete(r.Context(), id)
+	http.Redirect(w, r, "/foods", http.StatusSeeOther)
 }
 
 // --- Media Streaming & Entity Image Galleries ---
@@ -658,6 +797,7 @@ func (s *Server) handleExplorerMenu(w http.ResponseWriter, r *http.Request) {
 	mainChars, _ := charSvc.ListMain(ctx)
 	secChars, _ := charSvc.ListSecondary(ctx)
 	locs, _ := service.NewLocationService(s.mgr).List(ctx)
+	foods, _ := service.NewFoodService(s.mgr).List(ctx)
 
 	s.renderPartial(w, "explorer_menu", map[string]any{
 		"Locale":         s.currentLocale(r),
@@ -667,6 +807,7 @@ func (s *Server) handleExplorerMenu(w http.ResponseWriter, r *http.Request) {
 		"MainCharacters": mainChars,
 		"SecCharacters":  secChars,
 		"Locations":      locs,
+		"Foods":          foods,
 	})
 }
 
@@ -761,7 +902,68 @@ func (s *Server) handleExplorerItem(w http.ResponseWriter, r *http.Request) {
 	case "location":
 		if loc, err := service.NewLocationService(s.mgr).Get(ctx, id); err == nil {
 			title = loc.FullName()
-			sections = append(sections, explorerSection{HTML: loc.Description})
+			var metaParts []string
+			if loc.ParentName != "" {
+				metaParts = append(metaParts, "<b>Parent:</b> "+html.EscapeString(loc.ParentName))
+			}
+			if loc.SettingType != "" {
+				metaParts = append(metaParts, "<b>Type:</b> "+html.EscapeString(capitalizeFirst(loc.SettingType)))
+			}
+			if loc.BuildingPurpose != "" {
+				metaParts = append(metaParts, "<b>Purpose:</b> "+html.EscapeString(loc.BuildingPurpose))
+			}
+			if loc.Address != "" || loc.PostalCode != "" {
+				addr := strings.TrimSpace(strings.TrimSpace(loc.Address) + " " + strings.TrimSpace(loc.PostalCode))
+				metaParts = append(metaParts, "<b>Address:</b> "+html.EscapeString(addr))
+			}
+			if loc.Phone != "" {
+				metaParts = append(metaParts, "<b>Phone:</b> "+html.EscapeString(loc.Phone))
+			}
+			if u := loc.GoogleMapsURL(); u != "" {
+				metaParts = append(metaParts, fmt.Sprintf(`<b>Coordinates:</b> <a href="%s" target="_blank" rel="noopener">🗺️ %s</a>`, html.EscapeString(u), html.EscapeString(loc.Coordinates)))
+			}
+			if u := loc.What3WordsURL(); u != "" {
+				metaParts = append(metaParts, fmt.Sprintf(`<b>what3words:</b> <a href="%s" target="_blank" rel="noopener">///%s</a>`, html.EscapeString(u), html.EscapeString(loc.CleanWhat3Words())))
+			}
+			if len(metaParts) > 0 {
+				sections = append(sections, explorerSection{Heading: "Details", HTML: "<p>" + strings.Join(metaParts, "<br>") + "</p>"})
+			}
+			if loc.Description != "" {
+				sections = append(sections, explorerSection{Heading: "Description", HTML: loc.Description})
+			}
+			if len(loc.SubLocations) > 0 {
+				var subs []string
+				for _, sl := range loc.SubLocations {
+					subs = append(subs, "<li>"+html.EscapeString(sl.Location)+"</li>")
+				}
+				sections = append(sections, explorerSection{Heading: "Sub-locations", HTML: "<ul>" + strings.Join(subs, "") + "</ul>"})
+			}
+		}
+	case "food":
+		if f, err := service.NewFoodService(s.mgr).Get(ctx, id); err == nil {
+			title = f.Name
+			var metaParts []string
+			if f.Category != "" {
+				metaParts = append(metaParts, "<b>Category:</b> "+html.EscapeString(f.Category))
+			}
+			if f.Origin != "" {
+				metaParts = append(metaParts, "<b>Culture / Origin:</b> "+html.EscapeString(f.Origin))
+			}
+			if f.SensoryNotes != "" {
+				metaParts = append(metaParts, "<b>Sensory:</b> "+html.EscapeString(f.SensoryNotes))
+			}
+			if f.StorySignificance != "" {
+				metaParts = append(metaParts, "<b>Story Significance:</b> "+html.EscapeString(f.StorySignificance))
+			}
+			if len(metaParts) > 0 {
+				sections = append(sections, explorerSection{Heading: "Details", HTML: "<p>" + strings.Join(metaParts, "<br>") + "</p>"})
+			}
+			if f.Description != "" {
+				sections = append(sections, explorerSection{Heading: "Story Notes", HTML: f.Description})
+			}
+			if strings.TrimSpace(f.RecipeNotes) != "" {
+				sections = append(sections, explorerSection{Heading: "Ingredients & Recipe", HTML: "<p>" + strings.ReplaceAll(html.EscapeString(f.RecipeNotes), "\n", "<br>") + "</p>"})
+			}
 		}
 	}
 

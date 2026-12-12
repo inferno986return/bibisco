@@ -297,8 +297,70 @@ func BuildProjectDocument(ctx context.Context, mgr *service.Manager, cfg Config,
 	if len(locs) > 0 {
 		addH(1, t("common_locations", "Locations"), true)
 		for _, l := range locs {
-			addH(2, l.FullName(), false)
+			heading := l.FullName()
+			if l.ParentName != "" {
+				heading = l.ParentName + " › " + heading
+			}
+			addH(2, heading, false)
+			var metaLines []string
+			if l.SettingType != "" {
+				metaLines = append(metaLines, t("ui.locations.setting_type_label", "Interior / Exterior")+": "+l.SettingType)
+			}
+			if l.BuildingPurpose != "" {
+				metaLines = append(metaLines, t("ui.locations.purpose_label", "Building Purpose")+": "+l.BuildingPurpose)
+			}
+			if l.Address != "" || l.PostalCode != "" {
+				addr := strings.TrimSpace(strings.TrimSpace(l.Address) + " " + strings.TrimSpace(l.PostalCode))
+				metaLines = append(metaLines, t("ui.locations.address_label", "Address")+": "+addr)
+			}
+			if l.Phone != "" {
+				metaLines = append(metaLines, t("ui.locations.phone_label", "Telephone")+": "+l.Phone)
+			}
+			if l.Coordinates != "" {
+				metaLines = append(metaLines, t("ui.locations.coords_label", "Coordinates")+": "+l.Coordinates)
+			}
+			if l.What3Words != "" {
+				metaLines = append(metaLines, "what3words: ///"+l.CleanWhat3Words())
+			}
+			for _, ml := range metaLines {
+				doc.Blocks = append(doc.Blocks, Block{Kind: "bullet_item", Runs: []Run{{Text: ml}}})
+			}
 			addHTML(l.Description)
+		}
+	}
+
+	// Food & Drink
+	foods, _ := service.NewFoodService(mgr).List(ctx)
+	if len(foods) > 0 {
+		addH(1, t("ui.nav.foods", "Food & Drink"), true)
+		for _, f := range foods {
+			addH(2, f.Name, false)
+			var metaLines []string
+			if f.Category != "" {
+				metaLines = append(metaLines, t("ui.foods.category_label", "Category")+": "+f.Category)
+			}
+			if f.Origin != "" {
+				metaLines = append(metaLines, t("ui.foods.origin_label", "Culture / Origin")+": "+f.Origin)
+			}
+			if f.SensoryNotes != "" {
+				metaLines = append(metaLines, t("ui.foods.sensory_label", "Taste, Aroma & Texture")+": "+f.SensoryNotes)
+			}
+			if f.StorySignificance != "" {
+				metaLines = append(metaLines, t("ui.foods.significance_label", "Story & Character Significance")+": "+f.StorySignificance)
+			}
+			for _, ml := range metaLines {
+				doc.Blocks = append(doc.Blocks, Block{Kind: "bullet_item", Runs: []Run{{Text: ml}}})
+			}
+			addHTML(f.Description)
+			if strings.TrimSpace(f.RecipeNotes) != "" {
+				addH(3, t("ui.foods.recipe_label", "Ingredients & Recipe Notes"), false)
+				for _, line := range strings.Split(f.RecipeNotes, "\n") {
+					line = strings.TrimSpace(line)
+					if line != "" {
+						doc.Blocks = append(doc.Blocks, Block{Kind: "paragraph", Runs: []Run{{Text: line}}})
+					}
+				}
+			}
 		}
 	}
 

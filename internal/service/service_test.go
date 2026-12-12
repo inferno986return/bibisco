@@ -253,3 +253,70 @@ func TestBackupIfChangedRespectsScheduleAndEdits(t *testing.T) {
 		t.Fatalf("expected no-op backup when unchanged, got path=%q err=%v", path2, err)
 	}
 }
+
+func TestLocationFineGrainedAttributesAndHierarchy(t *testing.T) {
+	ctx := context.Background()
+	mgr := setupTestManager(t)
+	if _, err := NewProjectService(mgr).Create(ctx, "Hierarchy Novel", "Author", "en-gb"); err != nil {
+		t.Fatalf("Create project: %v", err)
+	}
+	locSvc := NewLocationService(mgr)
+
+	castle, err := locSvc.CreateWithParent(ctx, nil, "Blackwood Manor", "UK", "Yorkshire", "York", "Stately Home", "both")
+	if err != nil {
+		t.Fatalf("CreateWithParent root: %v", err)
+	}
+	wing, err := locSvc.CreateWithParent(ctx, &castle.ID, "East Wing", "", "", "", "Residential Wing", "interior")
+	if err != nil {
+		t.Fatalf("CreateWithParent child: %v", err)
+	}
+	if wing.Nation != "UK" || wing.State != "Yorkshire" || wing.City != "York" {
+		t.Fatalf("expected child sub-location to inherit parent geo values, got %+v", wing)
+	}
+	study, err := locSvc.CreateWithParent(ctx, &wing.ID, "Secret Study", "", "", "", "Hidden Office", "interior")
+	if err != nil {
+		t.Fatalf("CreateWithParent grandchild: %v", err)
+	}
+
+	// Cycle guard: castle cannot be moved underneath its own descendant (study)
+	if _, err := locSvc.UpdateDetails(ctx, castle.ID, LocationUpdateInput{
+		ParentID: &study.ID,
+		Location: castle.Location,
+	}); err == nil {
+		t.Fatalf("expected cyclic parent move to fail")
+	}
+
+	// Update fine-grained fields & verify Maps/what3words URLs
+	updated, err := locSvc.UpdateDetails(ctx, castle.ID, LocationUpdateInput{
+		Location:        "Blackwood Manor",
+		Nation:          "UK",
+		State:           "Yorkshire",
+		City:            "York",
+		Address:         "14 Moorland Lane",
+		PostalCode:      "YO1 7EP",
+		Phone:           "0113 496 0421",
+		Coordinates:     "53.9591, -1.0815",
+		What3Words:      "///index.home.raft",
+		BuildingPurpose: "Stately Home",
+		SettingType:     "both",
+		HTML:            "<p>Stone manor on the moors.</p>",
+		Status:          "done",
+	})
+	if err != nil {
+		t.Fatalf("UpdateDetails: %v", err)
+	}
+	if updated.GoogleMapsURL() == "" || updated.What3WordsURL() != "https://what3words.com/index.home.raft" {
+		t.Fatalf("unexpected external map URLs: maps=%q w3w=%q", updated.GoogleMapsURL(), updated.What3WordsURL())
+	}
+
+	// Verify ancestors chain and nested tree
+	anc, err := locSvc.Ancestors(ctx, study.ID)
+	if err != nil || len(anc) != 2 || anc[0].ID != castle.ID || anc[1].ID != wing.ID {
+		t.Fatalf("unexpected ancestors for study: %+v err=%v", anc, err)
+	}
+	all, _ := locSvc.List(ctx)
+	tree := BuildLocationTree(all)
+	if len(tree) != 1 || len(tree[0].SubLocations) != 1 || len(tree[0].SubLocations[0].SubLocations) != 1 {
+		t.Fatalf("unexpected 3-level location tree: %+v", tree)
+	}
+}

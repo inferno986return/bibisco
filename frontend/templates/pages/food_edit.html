@@ -1,0 +1,74 @@
+{{ define "content" }}
+{{ $f := .Data.Food }}
+<div class="page-header">
+  <div>
+    <div class="breadcrumb"><a href="/foods">{{ t .Locale "ui.nav.foods" }}</a> / {{ t .Locale "ui.foods.single" }}</div>
+    <h2 id="food-heading" dir="{{ .ProjectDir }}">{{ $f.Name }}</h2>
+  </div>
+  <div class="actions-row">
+    <a href="/writing-tips#food" class="btn btn-sm">✨ {{ t .Locale "ui.tips.tab_food" }}</a>
+    <form method="POST" action="/foods/{{ $f.ID }}/delete" style="margin:0;" onsubmit="return confirm('{{ t .Locale "ui.foods.confirm_delete" }}');">
+      <button type="submit" class="btn btn-danger btn-sm">{{ t .Locale "ui.common.delete" }}</button>
+    </form>
+    <a href="/foods" class="btn btn-sm">← {{ t .Locale "ui.common.back" }}</a>
+  </div>
+</div>
+
+<div class="workspace-split">
+  <div class="workspace-main">
+    <form hx-post="/foods/{{ $f.ID }}" hx-target="#save-status-indicator" hx-swap="innerHTML">
+      <div class="card" style="margin-bottom:1rem;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;margin-bottom:0.65rem;flex-wrap:wrap;">
+          <h3 style="margin:0;font-size:1rem;">🍽️ {{ t .Locale "ui.foods.details_heading" }}</h3>
+          <span style="font-size:0.78rem;color:var(--text-muted);"><span class="required-star">*</span> {{ t .Locale "ui.common.required_field" }}</span>
+        </div>
+
+        <div class="form-grid-3" style="margin-bottom:0.65rem;">
+          <div class="form-group">
+            <label for="food-name">{{ t .Locale "ui.foods.name_label" }}<span class="required-star" aria-hidden="true">*</span></label>
+            <input id="food-name" type="text" name="name" value="{{ $f.Name }}" dir="{{ .ProjectDir }}" required>
+          </div>
+          <div class="form-group">
+            <label for="food-cat">{{ t .Locale "ui.foods.category_label" }}</label>
+            <input id="food-cat" type="text" name="category" list="food-categories-list" value="{{ $f.Category }}" dir="{{ .ProjectDir }}" placeholder="{{ t .Locale "ui.foods.category_ph" }}">
+          </div>
+          <div class="form-group">
+            <label for="food-origin">{{ t .Locale "ui.foods.origin_label" }}</label>
+            <input id="food-origin" type="text" name="origin" value="{{ $f.Origin }}" dir="{{ .ProjectDir }}" placeholder="{{ t .Locale "ui.foods.origin_ph" }}">
+          </div>
+        </div>
+
+        <div class="form-grid-2" style="margin-bottom:0.65rem;">
+          <div class="form-group">
+            <label for="food-sensory">{{ t .Locale "ui.foods.sensory_label" }}</label>
+            <input id="food-sensory" type="text" name="sensory_notes" value="{{ $f.SensoryNotes }}" dir="{{ .ProjectDir }}" placeholder="{{ t .Locale "ui.foods.sensory_ph" }}">
+          </div>
+          <div class="form-group">
+            <label for="food-significance">{{ t .Locale "ui.foods.significance_label" }}</label>
+            <input id="food-significance" type="text" name="story_significance" value="{{ $f.StorySignificance }}" dir="{{ .ProjectDir }}" placeholder="{{ t .Locale "ui.foods.significance_ph" }}">
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-bottom:0;">
+          <label for="food-recipe">{{ t .Locale "ui.foods.recipe_label" }}</label>
+          <textarea id="food-recipe" name="recipe_notes" rows="4" dir="{{ .ProjectDir }}" placeholder="{{ t .Locale "ui.foods.recipe_ph" }}">{{ $f.RecipeNotes }}</textarea>
+        </div>
+      </div>
+
+      <datalist id="food-categories-list">
+        <option value="Main Dish">
+        <option value="Pastry & Dessert">
+        <option value="Drink & Beverage">
+        <option value="Feast & Banquet">
+        <option value="Street Food">
+        <option value="Holiday & Ritual Food">
+        <option value="Ration & Travel Food">
+        <option value="Comfort Food">
+      </datalist>
+
+      {{ template "editor_shell" (dict "View" . "HTML" $f.Description "Status" $f.Status "Words" $f.Words "Chars" $f.Characters "HasStatus" true) }}
+    </form>
+  </div>
+  <aside id="explorer-drawer" class="explorer-drawer hidden"></aside>
+</div>
+{{ end }}

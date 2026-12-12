@@ -250,6 +250,7 @@ func (s *ProjectService) GetSummary(ctx context.Context) (*model.ProjectSummary,
 	_ = q.QueryRowContext(ctx, `SELECT COUNT(*) FROM main_characters`).Scan(&sum.MainCharactersCount)
 	_ = q.QueryRowContext(ctx, `SELECT COUNT(*) FROM secondary_characters`).Scan(&sum.SecondaryCharsCount)
 	_ = q.QueryRowContext(ctx, `SELECT COUNT(*) FROM locations`).Scan(&sum.LocationsCount)
+	_ = q.QueryRowContext(ctx, `SELECT COUNT(*) FROM foods`).Scan(&sum.FoodsCount)
 	_ = q.QueryRowContext(ctx, `SELECT COUNT(*) FROM strands`).Scan(&sum.StrandsCount)
 	_ = q.QueryRowContext(ctx, `SELECT COUNT(*) FROM architecture WHERE status = 'done'`).Scan(&sum.ArchitectureComplete)
 	return sum, nil
