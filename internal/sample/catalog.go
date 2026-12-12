@@ -40,7 +40,7 @@ type rawSampleScene struct {
 	HTML  string `json:"html"`
 }
 
-// Catalog returns all 7 bundled public-domain sample projects in gallery display order.
+// Catalog returns all 8 bundled public-domain sample projects in gallery display order.
 func Catalog() []SampleInfo {
 	return []SampleInfo{
 		{
@@ -62,6 +62,16 @@ func Catalog() []SampleInfo {
 			Stats:       "6 Chapters · 12 Scenes · العربية (RTL)",
 			Description: "The celebrated classical Arabic collection of political fables and wisdom tales: the Lion and the Ox, Dimna's trial, the Ringdove, the Owls and Crows, the Monkey and Tortoise, and the Ascetic and Weasel.",
 			Highlights:  "Full right-to-left Arabic prose, complete Arabic character sheets & interviews, Arabic locations, strands, and RTL editor/word-count testing.",
+		},
+		{
+			ID:          "esther",
+			Title:       "מגילת אסתר — Book of Esther (Tanakh)",
+			Author:      "התנ״ך — Westminster Leningrad Codex (Public Domain)",
+			Category:    "Hebrew Classic (RTL)",
+			Badge:       "Hebrew RTL · 10 Chapters",
+			Stats:       "10 Chapters (167 Verses) + Purim Recipe · עברית (RTL)",
+			Description: "The complete vocalized Hebrew text of Megillat Esther from the Tanakh: court intrigue in Shushan, Esther's courage, Haman's reversal (v'nahafoch hu), plus an optional Hamantaschen recipe appendix!",
+			Highlights:  "Full right-to-left Hebrew Scripture (WLC), complete Hebrew character sheets with OCEAN Big Five scores, Revision 2 demo, and Hebrew + English Hamantaschen recipe.",
 		},
 		{
 			ID:          "dracula",
@@ -123,6 +133,8 @@ func Install(ctx context.Context, mgr *service.Manager, id string) (*model.Proje
 		return InstallBartlebySample(ctx, mgr)
 	case "kalila":
 		return installKalilaSample(ctx, mgr)
+	case "esther":
+		return installEstherSample(ctx, mgr)
 	case "dracula":
 		return installDraculaSample(ctx, mgr)
 	case "carmilla":

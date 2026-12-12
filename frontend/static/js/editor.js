@@ -10,7 +10,7 @@
   const SPECIAL_CHARS = ['«', '»', '—', '–', '“', '”', '„', '‘', '’', '‚', '′', '″', '…'];
 
   function countText(plain, mode) {
-    const norm = plain.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    const norm = plain.normalize('NFD').replace(/[\u0300-\u036f\u0591-\u05bd\u05bf\u05c1\u05c2\u05c4\u05c5\u05c7\u064b-\u065f\u0670]/g, '');
     const chars = norm.replace(/\n/g, '').trim().length;
     const re = mode === 'hyphenated-contracted-possessive-2-word' ? WORD_RE_2 : WORD_RE_1;
     const matches = norm.match(re);
@@ -64,7 +64,10 @@
       let dirty = false;
       const wordEl = shell.querySelector('[data-live-words]');
       const charEl = shell.querySelector('[data-live-chars]');
-      const dirtyEl = shell.querySelector('[data-dirty-indicator]');
+      function setDirtyIndicator(text) {
+        const ind = shell.querySelector('[data-dirty-indicator]');
+        if (ind) ind.textContent = text;
+      }
 
       function syncToForm() {
         if (hiddenInput) {
@@ -78,12 +81,18 @@
 
       quill.on('text-change', function () {
         dirty = true;
-        if (dirtyEl) dirtyEl.textContent = shell.dataset.labelUnsaved || 'Unsaved changes';
+        setDirtyIndicator(shell.dataset.labelUnsaved || 'Unsaved changes');
         syncToForm();
       });
 
       // Ensure form submits latest Quill HTML (for both HTMX and regular POST)
       if (form) {
+        form.addEventListener('input', function (evt) {
+          if (evt.target && evt.target.matches('input:not([type="hidden"]), select, textarea')) {
+            dirty = true;
+            setDirtyIndicator(shell.dataset.labelUnsaved || 'Unsaved changes');
+          }
+        });
         form.addEventListener('submit', syncToForm);
         form.addEventListener('htmx:configRequest', function (evt) {
           syncToForm();
@@ -94,7 +103,6 @@
         form.addEventListener('htmx:afterRequest', function (evt) {
           if (evt.detail.successful) {
             dirty = false;
-            if (dirtyEl) dirtyEl.textContent = shell.dataset.labelSaved || 'Saved';
           }
         });
       }

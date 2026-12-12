@@ -23,6 +23,41 @@
   </div>
 </div>
 
+<div class="card" style="margin-bottom:1.5rem;">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;flex-wrap:wrap;margin-bottom:0.75rem;">
+    <h3 style="margin:0;">🧠 {{ t .Locale "ui.ocean.summary_heading" }}</h3>
+    <a href="/characters/main/{{ $c.ID }}/interview/psychology" class="btn btn-sm">{{ t .Locale "ui.ocean.edit_in_psych" }} →</a>
+  </div>
+  {{ $oc := $c.Ocean }}
+  <div class="ocean-summary-grid">
+    <div class="ocean-bar-item">
+      <div class="ocean-bar-head"><span><strong>O</strong> · {{ t .Locale "ui.ocean.openness" }}</span><span>{{ $oc.Openness }}%</span></div>
+      <div class="ocean-bar-track"><div class="ocean-bar-fill" style="width:{{ $oc.Openness }}%;"></div></div>
+      {{ if $oc.OpennessNote }}<div class="ocean-bar-note" dir="{{ .ProjectDir }}">{{ $oc.OpennessNote }}</div>{{ end }}
+    </div>
+    <div class="ocean-bar-item">
+      <div class="ocean-bar-head"><span><strong>C</strong> · {{ t .Locale "ui.ocean.conscientiousness" }}</span><span>{{ $oc.Conscientiousness }}%</span></div>
+      <div class="ocean-bar-track"><div class="ocean-bar-fill" style="width:{{ $oc.Conscientiousness }}%;"></div></div>
+      {{ if $oc.ConscientiousnessNote }}<div class="ocean-bar-note" dir="{{ .ProjectDir }}">{{ $oc.ConscientiousnessNote }}</div>{{ end }}
+    </div>
+    <div class="ocean-bar-item">
+      <div class="ocean-bar-head"><span><strong>E</strong> · {{ t .Locale "ui.ocean.extraversion" }}</span><span>{{ $oc.Extraversion }}%</span></div>
+      <div class="ocean-bar-track"><div class="ocean-bar-fill" style="width:{{ $oc.Extraversion }}%;"></div></div>
+      {{ if $oc.ExtraversionNote }}<div class="ocean-bar-note" dir="{{ .ProjectDir }}">{{ $oc.ExtraversionNote }}</div>{{ end }}
+    </div>
+    <div class="ocean-bar-item">
+      <div class="ocean-bar-head"><span><strong>A</strong> · {{ t .Locale "ui.ocean.agreeableness" }}</span><span>{{ $oc.Agreeableness }}%</span></div>
+      <div class="ocean-bar-track"><div class="ocean-bar-fill" style="width:{{ $oc.Agreeableness }}%;"></div></div>
+      {{ if $oc.AgreeablenessNote }}<div class="ocean-bar-note" dir="{{ .ProjectDir }}">{{ $oc.AgreeablenessNote }}</div>{{ end }}
+    </div>
+    <div class="ocean-bar-item">
+      <div class="ocean-bar-head"><span><strong>N</strong> · {{ t .Locale "ui.ocean.neuroticism" }}</span><span>{{ $oc.Neuroticism }}%</span></div>
+      <div class="ocean-bar-track"><div class="ocean-bar-fill" style="width:{{ $oc.Neuroticism }}%;"></div></div>
+      {{ if $oc.NeuroticismNote }}<div class="ocean-bar-note" dir="{{ .ProjectDir }}">{{ $oc.NeuroticismNote }}</div>{{ end }}
+    </div>
+  </div>
+</div>
+
 <h3 style="margin-top:0;">{{ t .Locale "ui.characters.interviews_heading" }}</h3>
 <div class="card-grid" style="margin-bottom:1.75rem;">
   {{ range $c.Sections }}

@@ -2,6 +2,7 @@ package web
 
 import (
 	"fmt"
+	"html"
 	"net/http"
 	"path/filepath"
 	"strconv"
@@ -157,13 +158,14 @@ func (s *Server) handleMainCharInterviewAnswerSave(w http.ResponseWriter, r *htt
 		return
 	}
 	if r.Header.Get("HX-Request") == "true" {
-		s.triggerToast(w, "Saved")
+		loc := s.currentLocale(r)
+		s.triggerToast(w, s.savedToast(loc))
 		mc, _ := service.NewCharacterService(s.mgr).GetMain(ctx, id)
 		words, chars := 0, 0
 		if mc != nil {
 			words, chars = mc.Words, mc.Characters
 		}
-		s.renderPartial(w, "save_status", map[string]any{"Locale": s.currentLocale(r), "Words": words, "Characters": chars, "Status": status})
+		s.renderPartial(w, "save_status", map[string]any{"Locale": loc, "Words": words, "Characters": chars, "Status": status})
 		return
 	}
 	http.Redirect(w, r, fmt.Sprintf("/characters/main/%d/interview/%s?q=%d", id, sectionKey, qIdx), http.StatusSeeOther)
@@ -184,13 +186,14 @@ func (s *Server) handleMainCharInterviewFreeTextSave(w http.ResponseWriter, r *h
 		return
 	}
 	if r.Header.Get("HX-Request") == "true" {
-		s.triggerToast(w, "Saved")
+		loc := s.currentLocale(r)
+		s.triggerToast(w, s.savedToast(loc))
 		mc, _ := service.NewCharacterService(s.mgr).GetMain(ctx, id)
 		words, chars := 0, 0
 		if mc != nil {
 			words, chars = mc.Words, mc.Characters
 		}
-		s.renderPartial(w, "save_status", map[string]any{"Locale": s.currentLocale(r), "Words": words, "Characters": chars, "Status": status})
+		s.renderPartial(w, "save_status", map[string]any{"Locale": loc, "Words": words, "Characters": chars, "Status": status})
 		return
 	}
 	http.Redirect(w, r, fmt.Sprintf("/characters/main/%d/interview/%s", id, sectionKey), http.StatusSeeOther)
@@ -264,11 +267,57 @@ func (s *Server) handleMainCharNarrativeSave(w http.ResponseWriter, r *http.Requ
 		return
 	}
 	if r.Header.Get("HX-Request") == "true" {
-		s.triggerToast(w, "Saved")
-		s.renderPartial(w, "save_status", map[string]any{"Locale": s.currentLocale(r), "Words": mc.Words, "Characters": mc.Characters, "Status": r.FormValue("status")})
+		loc := s.currentLocale(r)
+		s.triggerToast(w, s.savedToast(loc))
+		s.renderPartial(w, "save_status", map[string]any{"Locale": loc, "Words": mc.Words, "Characters": mc.Characters, "Status": r.FormValue("status")})
 		return
 	}
 	http.Redirect(w, r, fmt.Sprintf("/characters/main/%d/section/%s", id, sec), http.StatusSeeOther)
+}
+
+func (s *Server) handleMainCharOceanSave(w http.ResponseWriter, r *http.Request) {
+	if !s.requireProject(w, r) {
+		return
+	}
+	ctx := r.Context()
+	_ = r.ParseForm()
+	id, err := parseInt64Param(r, "id")
+	if err != nil {
+		http.NotFound(w, r)
+		return
+	}
+	parseScore := func(key string) int {
+		v, err := strconv.Atoi(strings.TrimSpace(r.FormValue(key)))
+		if err != nil {
+			return 50
+		}
+		return v
+	}
+	profile := model.OceanProfile{
+		Openness:              parseScore("openness"),
+		Conscientiousness:     parseScore("conscientiousness"),
+		Extraversion:          parseScore("extraversion"),
+		Agreeableness:         parseScore("agreeableness"),
+		Neuroticism:           parseScore("neuroticism"),
+		OpennessNote:          r.FormValue("openness_note"),
+		ConscientiousnessNote: r.FormValue("conscientiousness_note"),
+		ExtraversionNote:      r.FormValue("extraversion_note"),
+		AgreeablenessNote:     r.FormValue("agreeableness_note"),
+		NeuroticismNote:       r.FormValue("neuroticism_note"),
+	}
+	if _, err := service.NewCharacterService(s.mgr).SaveMainOcean(ctx, id, profile); err != nil {
+		http.Error(w, err.Error(), http.StatusBadRequest)
+		return
+	}
+	if r.Header.Get("HX-Request") == "true" {
+		loc := s.currentLocale(r)
+		msg := s.i18n.T(loc, "ui.ocean.saved")
+		s.triggerToast(w, msg)
+		w.Header().Set("Content-Type", "text/html; charset=utf-8")
+		_, _ = fmt.Fprintf(w, `<span class="badge badge-done">✓ %s</span>`, msg)
+		return
+	}
+	http.Redirect(w, r, fmt.Sprintf("/characters/main/%d/interview/psychology", id), http.StatusSeeOther)
 }
 
 func (s *Server) handleSecCharCreate(w http.ResponseWriter, r *http.Request) {
@@ -328,8 +377,17 @@ func (s *Server) handleSecCharSave(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if r.Header.Get("HX-Request") == "true" {
-		s.triggerToast(w, "Saved")
-		s.renderPartial(w, "save_status", map[string]any{"Locale": s.currentLocale(r), "Words": sc.Words, "Characters": sc.Characters, "Status": sc.Status})
+		loc := s.currentLocale(r)
+		s.triggerToastAndTitle(w, s.savedToast(loc), sc.Name)
+		s.renderPartial(w, "save_status", map[string]any{
+			"Locale":         loc,
+			"Words":          sc.Words,
+			"Characters":     sc.Characters,
+			"Status":         sc.Status,
+			"ProjectDir":     s.currentProjectDir(ctx),
+			"OOBHeadingID":   "sec-char-heading",
+			"OOBHeadingText": sc.Name,
+		})
 		return
 	}
 	http.Redirect(w, r, fmt.Sprintf("/characters/secondary/%d", id), http.StatusSeeOther)
@@ -429,8 +487,22 @@ func (s *Server) handleLocationSave(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if r.Header.Get("HX-Request") == "true" {
-		s.triggerToast(w, "Saved")
-		s.renderPartial(w, "save_status", map[string]any{"Locale": s.currentLocale(r), "Words": loc.Words, "Characters": loc.Characters, "Status": loc.Status})
+		uiLoc := s.currentLocale(r)
+		nations, states, cities, _ := service.NewLocationService(s.mgr).DistinctGeoValues(ctx)
+		s.triggerToastAndTitle(w, s.savedToast(uiLoc), loc.FullName())
+		s.renderPartial(w, "save_status", map[string]any{
+			"Locale":         uiLoc,
+			"Words":          loc.Words,
+			"Characters":     loc.Characters,
+			"Status":         loc.Status,
+			"ProjectDir":     s.currentProjectDir(ctx),
+			"OOBHeadingID":   "location-heading",
+			"OOBHeadingText": loc.FullName(),
+			"OOBGeoLists":    true,
+			"Nations":        nations,
+			"States":         states,
+			"Cities":         cities,
+		})
 		return
 	}
 	http.Redirect(w, r, fmt.Sprintf("/locations/%d", id), http.StatusSeeOther)
@@ -645,6 +717,17 @@ func (s *Server) handleExplorerItem(w http.ResponseWriter, r *http.Request) {
 	case "main_character":
 		if mc, err := service.NewCharacterService(s.mgr).GetMain(ctx, id); err == nil {
 			title = mc.Name
+			if mc.Ocean.Configured {
+				oceanHTML := fmt.Sprintf(
+					"<p><b>O</b>penness: %d/100 %s<br><b>C</b>onscientiousness: %d/100 %s<br><b>E</b>xtraversion: %d/100 %s<br><b>A</b>greeableness: %d/100 %s<br><b>N</b>euroticism: %d/100 %s</p>",
+					mc.Ocean.Openness, oceanNoteParen(mc.Ocean.OpennessNote),
+					mc.Ocean.Conscientiousness, oceanNoteParen(mc.Ocean.ConscientiousnessNote),
+					mc.Ocean.Extraversion, oceanNoteParen(mc.Ocean.ExtraversionNote),
+					mc.Ocean.Agreeableness, oceanNoteParen(mc.Ocean.AgreeablenessNote),
+					mc.Ocean.Neuroticism, oceanNoteParen(mc.Ocean.NeuroticismNote),
+				)
+				sections = append(sections, explorerSection{Heading: "OCEAN (Big Five)", HTML: oceanHTML})
+			}
 			if mc.LifeBeforeHTML != "" {
 				sections = append(sections, explorerSection{Heading: "Life before story", HTML: mc.LifeBeforeHTML})
 			}
@@ -694,4 +777,12 @@ func (s *Server) handleExplorerItem(w http.ResponseWriter, r *http.Request) {
 		"Title":      title,
 		"Sections":   sections,
 	})
+}
+
+func oceanNoteParen(note string) string {
+	note = strings.TrimSpace(note)
+	if note == "" {
+		return ""
+	}
+	return "— " + html.EscapeString(note)
 }

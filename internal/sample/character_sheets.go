@@ -21,6 +21,7 @@ type mainCharSheet struct {
 	LifeBefore string
 	Conflict   string
 	Evolution  string
+	Ocean      *model.OceanProfile
 	Keywords   []string
 }
 
@@ -57,6 +58,9 @@ func populateMainCharacter(ctx context.Context, charSvc *service.CharacterServic
 	}
 	if spec.Evolution != "" {
 		_, _ = charSvc.SaveMainNarrativeSection(ctx, c.ID, "evolutionduringthestory", spec.Evolution, model.StatusDone)
+	}
+	if spec.Ocean != nil {
+		_, _ = charSvc.SaveMainOcean(ctx, c.ID, *spec.Ocean)
 	}
 	return charSvc.GetMain(ctx, c.ID)
 }

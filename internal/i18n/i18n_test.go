@@ -65,7 +65,7 @@ func TestEnglishInterviewQuestionsAreProperSentenceCasedQuestions(t *testing.T) 
 		"physionomy":   24,
 		"behaviors":    12,
 		"sociology":    11,
-		"psychology":   62,
+		"psychology":   67,
 		"ideas":        18,
 	}
 	for _, loc := range []string{"en", "en-us"} {
@@ -108,10 +108,10 @@ func TestFullUILocalizationCoverage(t *testing.T) {
 		t.Fatalf("walk templates: %v", err)
 	}
 
-	// Include all 146 character interview keys
+	// Include all 151 character interview keys (145 questions including OCEAN + 6 free-text prompts)
 	for sec, cnt := range map[string]int{
 		"personaldata": 13, "physionomy": 24, "behaviors": 12,
-		"sociology": 11, "psychology": 62, "ideas": 18,
+		"sociology": 11, "psychology": 67, "ideas": 18,
 	} {
 		for i := 0; i < cnt; i++ {
 			keys[fmt.Sprintf("characterInfo_question_%s_%d", sec, i)] = true
@@ -119,7 +119,13 @@ func TestFullUILocalizationCoverage(t *testing.T) {
 		keys[fmt.Sprintf("characterInfo_question_%s_freeText", sec)] = true
 	}
 
-	for _, loc := range []string{"en", "eo", "ar", "he", "fa"} {
+	// Verify EVERY UI locale (except en-us which inherits en) has 100% key coverage
+	enMap := b.locales["en"]
+	for _, info := range UILocales {
+		loc := strings.ToLower(info.Code)
+		if loc == "en-us" {
+			continue
+		}
 		locMap, ok := b.locales[loc]
 		if !ok {
 			t.Fatalf("missing locale table %q", loc)
@@ -132,6 +138,25 @@ func TestFullUILocalizationCoverage(t *testing.T) {
 		}
 		if len(missing) > 0 {
 			t.Fatalf("locale %q missing %d UI/question keys (sample: %v)", loc, len(missing), missing[:min(10, len(missing))])
+		}
+		// Ensure non-English locales actually translated core UI keys instead of falling back to English
+		if loc != "en" {
+			for _, checkKey := range []string{"ui.settings.save", "ui.nav.writing_tips", "ui.ocean.title"} {
+				if locMap[checkKey] == enMap[checkKey] {
+					t.Fatalf("locale %q key %q is identical to English (%q)", loc, checkKey, locMap[checkKey])
+				}
+			}
+		}
+	}
+}
+
+func TestLanguageDropdownsIncludeEnglishNames(t *testing.T) {
+	all := make([]LocaleInfo, 0, len(UILocales)+len(ProjectLanguages))
+	all = append(all, UILocales...)
+	all = append(all, ProjectLanguages...)
+	for _, info := range all {
+		if !strings.Contains(info.Name, "(") || !strings.Contains(info.Name, ")") {
+			t.Fatalf("locale %q (%q) missing parenthesised English name", info.Code, info.Name)
 		}
 	}
 }

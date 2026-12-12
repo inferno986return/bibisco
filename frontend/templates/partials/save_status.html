@@ -1,3 +1,9 @@
 {{ define "save_status" }}
 <span data-dirty-indicator>{{ t .Locale "ui.editor.saved" }} · {{ .Words }} {{ t .Locale "ui.stats.words_short" }} · {{ .Characters }} {{ t .Locale "ui.stats.chars_short" }}</span>
+{{ if .OOBHeadingID }}<h2 id="{{ .OOBHeadingID }}" hx-swap-oob="true" dir="{{ .ProjectDir }}">{{ .OOBHeadingText }}</h2>{{ end }}
+{{ if .OOBGeoLists }}
+<datalist id="nations-list" hx-swap-oob="true">{{ range .Nations }}<option value="{{ . }}">{{ end }}</datalist>
+<datalist id="states-list" hx-swap-oob="true">{{ range .States }}<option value="{{ . }}">{{ end }}</datalist>
+<datalist id="cities-list" hx-swap-oob="true">{{ range .Cities }}<option value="{{ . }}">{{ end }}</datalist>
+{{ end }}
 {{ end }}

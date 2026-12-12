@@ -1,0 +1,882 @@
+{{ define "content" }}
+<div class="page-header">
+  <div>
+    <h2>✨ {{ t .Locale "ui.tips.title" }}</h2>
+    <div class="breadcrumb">{{ t .Locale "ui.tips.subtitle" }}</div>
+  </div>
+  <div class="actions-row">
+    {{ if .Project }}
+      <a href="/characters" class="btn btn-sm">👤 {{ t .Locale "common_characters" }}</a>
+      <a href="/architecture" class="btn btn-sm">🏛️ {{ t .Locale "common_architecture" }}</a>
+    {{ end }}
+    <a href="{{ if .Project }}/project{{ else }}/start{{ end }}" class="btn">← {{ t .Locale "ui.common.home" }}</a>
+  </div>
+</div>
+
+<div class="tips-tabs" role="tablist" data-tips-tabs>
+  <button type="button" class="tips-tab active" role="tab" aria-selected="true" data-tips-tab="psychology">🧠 {{ t .Locale "ui.tips.tab_psychology" }}</button>
+  <button type="button" class="tips-tab" role="tab" aria-selected="false" data-tips-tab="hero">🗡️ {{ t .Locale "ui.tips.tab_hero" }}</button>
+  <button type="button" class="tips-tab" role="tab" aria-selected="false" data-tips-tab="fool">🃏 {{ t .Locale "ui.tips.tab_fool" }}</button>
+  <button type="button" class="tips-tab" role="tab" aria-selected="false" data-tips-tab="aristotle">🏛️ {{ t .Locale "ui.tips.tab_aristotle" }}</button>
+  <button type="button" class="tips-tab" role="tab" aria-selected="false" data-tips-tab="stc">🐱 {{ t .Locale "ui.tips.tab_stc" }}</button>
+  <button type="button" class="tips-tab" role="tab" aria-selected="false" data-tips-tab="storytypes">📚 {{ t .Locale "ui.tips.tab_storytypes" }}</button>
+  <button type="button" class="tips-tab" role="tab" aria-selected="false" data-tips-tab="tarot">🔮 {{ t .Locale "ui.tips.tab_tarot" }}</button>
+  <button type="button" class="tips-tab" role="tab" aria-selected="false" data-tips-tab="resources">🔗 {{ t .Locale "ui.tips.tab_resources" }}</button>
+</div>
+
+<!-- ==================== TAB 1: MBTI (EXTRA CREDITS) & OCEAN ==================== -->
+<section class="tips-panel" data-tips-panel="psychology">
+  <div class="card" style="margin-bottom:1.25rem;">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:0.75rem;flex-wrap:wrap;">
+      <div>
+        <h3 style="margin-top:0;">Myers-Briggs &amp; Character Creation (Extra Credits Method)</h3>
+        <p style="margin-top:0;">
+          Inspired by <em>Extra Credits</em>’ classic episode <strong>“Myers-Briggs and Character Creation”</strong> (<em>Psychology in Game Design</em>):
+          treat MBTI as <strong>a creative tool, not a scientific religion</strong>. Psychologists prefer the Big Five (OCEAN) for clinical accuracy, yet MBTI shines as a fast, intuitive story-craft lens for understanding how characters take in the world, make tough calls, clash with allies, and crack under extreme stress.
+        </p>
+      </div>
+      <a href="https://www.youtube.com/results?search_query=Extra+Credits+Myers+Briggs+and+Character+Creation"
+         onclick="window.BibisgoOpenExternal('https://www.youtube.com/results?search_query=Extra+Credits+Myers+Briggs+and+Character+Creation');return false;"
+         class="btn btn-sm">▶ Watch Extra Credits Episode</a>
+    </div>
+
+    <div class="tips-grid-2">
+      <div class="tips-subcard">
+        <h4>1. Energy — Introversion (I) vs. Extraversion (E)</h4>
+        <p>Where does the character recharge? <strong>Extraverts</strong> process aloud, gain momentum from crowds and action, and feel drained by isolation. <strong>Introverts</strong> process internally, recharge in solitude, and spend energy carefully in social rooms.</p>
+        <div class="tips-prompt"><strong>Scene Friction:</strong> Put an E who thinks by talking in a crisis room with an I who refuses to speak until they’ve thought it through.</div>
+      </div>
+      <div class="tips-subcard">
+        <h4>2. Perception — Sensing (S) vs. Intuition (N)</h4>
+        <p>How do they gather clues? <strong>Sensors</strong> trust concrete facts, lived experience, and sensory details right in front of them. <strong>Intuitives</strong> hunt for hidden patterns, metaphors, theories, and “what-if” possibilities.</p>
+        <div class="tips-prompt"><strong>Scene Friction:</strong> The detective (S) demands physical evidence while the visionary (N) insists three unrelated murders share a symbolic pattern.</div>
+      </div>
+      <div class="tips-subcard">
+        <h4>3. Judgement — Thinking (T) vs. Feeling (F)</h4>
+        <p>How do they weigh decisions? <strong>Thinkers</strong> optimise for logic, systems, and objective fairness—even when it hurts. <strong>Feelers</strong> prioritise personal values, loyalty, empathy, and human impact—even when it breaks the rules.</p>
+        <div class="tips-prompt"><strong>Scene Friction:</strong> The trolley-problem debate—save five strangers by cold calculation (T) or refuse to betray one loved friend (F)?</div>
+      </div>
+      <div class="tips-subcard">
+        <h4>4. Lifestyle — Judging (J) vs. Perceiving (P)</h4>
+        <p>How do they engage the outside world? <strong>Judgers</strong> crave closure, schedules, checklists, and settled plans. <strong>Perceivers</strong> prefer keeping options open, improvising in the moment, and surfing chaos.</p>
+        <div class="tips-prompt"><strong>Scene Friction:</strong> A heist planned down to the second (J) derailed by a partner who improvises a “better idea” halfway through (P).</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:1.25rem;">
+    <h3 style="margin-top:0;">Extra Credits’ Secret Weapon: Inferior Functions &amp; Breaking Points</h3>
+    <p>
+      The best takeaway from <em>Extra Credits</em> is using a character’s <strong>inferior (weakest) function</strong> to write unforgettable moments under extreme stress. When a character’s primary coping strategy fails completely, they don’t just become “more” of themselves—they often <strong>snap into an unhealthy, exaggerated shadow of their opposite traits</strong>:
+    </p>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr><th>Character Baseline</th><th>Normal Strength</th><th>Under Extreme Narrative Stress (“In the Grip”)</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Strategic Visionary (INTJ / INFJ)</strong></td>
+            <td>Long-range planning, calm foresight, composed restraint.</td>
+            <td>Becomes reckless, impulsive, obsessed with sensory excess, or lashes out at trivial physical details.</td>
+          </tr>
+          <tr>
+            <td><strong>Duty-Bound Guardian (ISTJ / ISFJ)</strong></td>
+            <td>Reliable memory, steady tradition, practical preparation.</td>
+            <td>Spirals into catastrophic worst-case “what-if” paranoia, imagining bizarre doomsday scenarios.</td>
+          </tr>
+          <tr>
+            <td><strong>Warm Idealist / Diplomat (ENFJ / ESFJ)</strong></td>
+            <td>Empathy, social harmony, rallying people together.</td>
+            <td>Turns icy, pedantic, hyper-critical, and obsessed with nitpicking logical flaws in everyone around them.</td>
+          </tr>
+          <tr>
+            <td><strong>Free-Spirited Improviser (ENFP / ENTP)</strong></td>
+            <td>Playful creativity, endless options, infectious energy.</td>
+            <td>Shrinks into rigid, gloomy obsession with past mistakes, physical ailments, or petty routine.</td>
+          </tr>
+          <tr>
+            <td><strong>Commanding Executive (ENTJ / ESTJ)</strong></td>
+            <td>Decisive leadership, crisp efficiency, thick skin.</td>
+            <td>Sudden raw emotional vulnerability, feeling deeply unappreciated, or erupting over perceived disloyalty.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;flex-wrap:wrap;margin-bottom:0.5rem;">
+      <h3 style="margin:0;">Pairing MBTI with OCEAN (Big Five) in Bibis-go</h3>
+      {{ if .Project }}<a href="/characters" class="btn btn-primary btn-sm">👤 Open Character Psychology →</a>{{ end }}
+    </div>
+    <p>
+      In Bibis-go, every Main Character’s <strong>Psychology</strong> interview includes an interactive <strong>OCEAN (Big Five)</strong> profile plus five dedicated OCEAN reflection questions (Q63–Q67). Why use both? MBTI gives quick cognitive archetypes, while <strong>OCEAN</strong> (developed by Lewis Goldberg, Paul Costa, and Robert McCrae) is backed by decades of empirical psychology and adds <strong>Neuroticism</strong>—emotional volatility vs. calm resilience—which is pure gold for pacing tension and character arcs.
+    </p>
+    <div class="tips-grid-3">
+      <div class="tips-subcard">
+        <h4>O — Openness to Experience</h4>
+        <p><strong>High:</strong> Curious, imaginative, unconventional, drawn to art and mystery.<br><strong>Low:</strong> Grounded, traditional, pragmatic, wary of the untested.</p>
+      </div>
+      <div class="tips-subcard">
+        <h4>C — Conscientiousness</h4>
+        <p><strong>High:</strong> Disciplined, methodical, dutiful, keeps vows (e.g. Mordecai).<br><strong>Low:</strong> Impulsive, spontaneous, distracted, improvises (e.g. King Ahasuerus).</p>
+      </div>
+      <div class="tips-subcard">
+        <h4>E — Extraversion</h4>
+        <p><strong>High:</strong> Assertive, expressive, energized by audiences and action.<br><strong>Low:</strong> Guarded, introspective, observant from the margins.</p>
+      </div>
+      <div class="tips-subcard">
+        <h4>A — Agreeableness</h4>
+        <p><strong>High:</strong> Empathetic, trusting, diplomatic, forgiving.<br><strong>Low:</strong> Sceptical, blunt, competitive, or ruthless (e.g. Haman, Macbeth).</p>
+      </div>
+      <div class="tips-subcard">
+        <h4>N — Neuroticism</h4>
+        <p><strong>High:</strong> Anxious, quick to anger or guilt, thin-skinned, haunted by dread.<br><strong>Low:</strong> Steady under fire, unflappable, resilient after failure.</p>
+      </div>
+      <div class="tips-subcard">
+        <h4>Ensemble Contrast Rule</h4>
+        <p>Give your protagonist and foil/sidekick at least <strong>two sharply opposing OCEAN sliders</strong> (e.g. High C + Low N vs. Low C + High N) so dialogue generates natural sparks without forced melodrama.</p>
+      </div>
+    </div>
+
+    <div class="tips-credit-box">
+      <div class="tips-credit-row">
+        <div><strong>Credit &amp; Sources:</strong> <em>Myers-Briggs and Character Creation</em> by <strong>Extra Credits</strong> (2013), building on Carl Jung’s <em>Psychological Types</em> and Isabel Briggs Myers &amp; Katharine Cook Briggs.</div>
+        <div class="store-links">
+          <a href="https://www.youtube.com/@extracredits" onclick="window.BibisgoOpenExternal('https://www.youtube.com/@extracredits');return false;" class="store-pill">▶ Extra Credits YouTube</a>
+          <a href="https://www.amazon.com/s?k=Gifts+Differing+Isabel+Briggs+Myers" onclick="window.BibisgoOpenExternal('https://www.amazon.com/s?k=Gifts+Differing+Isabel+Briggs+Myers');return false;" class="store-pill">📦 Amazon</a>
+          <a href="https://www.amazon.com/s?k=Gifts+Differing+Isabel+Briggs+Myers&i=digital-text" onclick="window.BibisgoOpenExternal('https://www.amazon.com/s?k=Gifts+Differing+Isabel+Briggs+Myers&i=digital-text');return false;" class="store-pill">📱 Kindle</a>
+          <a href="https://www.audible.com/search?keywords=Gifts+Differing+Isabel+Briggs+Myers" onclick="window.BibisgoOpenExternal('https://www.audible.com/search?keywords=Gifts+Differing+Isabel+Briggs+Myers');return false;" class="store-pill">🎧 Audible</a>
+        </div>
+      </div>
+      <div class="tips-credit-row">
+        <div><strong>Big Five (OCEAN):</strong> Empirical Five-Factor Model (Goldberg, Costa &amp; McCrae) — further reading: <em>Personality: What Makes You the Way You Are</em> by <strong>Daniel Nettle</strong>.</div>
+        <div class="store-links">
+          <a href="https://www.amazon.com/s?k=Personality+What+Makes+You+the+Way+You+Are+Daniel+Nettle" onclick="window.BibisgoOpenExternal('https://www.amazon.com/s?k=Personality+What+Makes+You+the+Way+You+Are+Daniel+Nettle');return false;" class="store-pill">📦 Amazon</a>
+          <a href="https://www.amazon.com/s?k=Personality+What+Makes+You+the+Way+You+Are+Daniel+Nettle&i=digital-text" onclick="window.BibisgoOpenExternal('https://www.amazon.com/s?k=Personality+What+Makes+You+the+Way+You+Are+Daniel+Nettle&i=digital-text');return false;" class="store-pill">📱 Kindle</a>
+          <a href="https://www.audible.com/search?keywords=Personality+What+Makes+You+the+Way+You+Are+Daniel+Nettle" onclick="window.BibisgoOpenExternal('https://www.audible.com/search?keywords=Personality+What+Makes+You+the+Way+You+Are+Daniel+Nettle');return false;" class="store-pill">🎧 Audible</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== TAB 2: THE HERO'S JOURNEY ==================== -->
+<section class="tips-panel hidden" hidden data-tips-panel="hero">
+  <div class="card" style="margin-bottom:1.25rem;">
+    <h3 style="margin-top:0;">The Hero’s Journey (Monomyth — Joseph Campbell &amp; Christopher Vogler)</h3>
+    <p style="margin-bottom:0;">
+      Synthesised by <strong>Joseph Campbell</strong> in <em>The Hero with a Thousand Faces</em> (1949) and adapted into 12 practical screenwriting and novel stages by <strong>Christopher Vogler</strong> in <em>The Writer’s Journey</em> (1992). Use it as a flexible rhythmic map—invert stages, combine them, or let your hero refuse the return for a darker ending.
+    </p>
+  </div>
+
+  <div class="tips-grid-3" style="margin-bottom:1.25rem;">
+    <div class="card">
+      <h4 style="margin-top:0;color:var(--accent);">Act I — Departure (The Known World)</h4>
+      <ol class="tips-stage-list">
+        <li><strong>1. Ordinary World:</strong> Show the hero’s everyday life, quiet flaw, and what feels “normal” before disruption so the reader feels what is lost.</li>
+        <li><strong>2. Call to Adventure:</strong> A message, threat, theft, or strange discovery breaks equilibrium and presents a problem that cannot be ignored.</li>
+        <li><strong>3. Refusal of the Call:</strong> Fear, duty, or doubt makes the hero hesitate—proving the stakes are genuinely dangerous.</li>
+        <li><strong>4. Meeting the Mentor:</strong> An experienced guide, manual, or memory supplies training, courage, or a talisman—yet cannot walk the whole road for them.</li>
+        <li><strong>5. Crossing the First Threshold:</strong> The point of no return. The hero commits and steps into the Special World with unfamiliar rules.</li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <h4 style="margin-top:0;color:var(--accent);">Act II — Initiation (The Special World)</h4>
+      <ol class="tips-stage-list" start="6">
+        <li><strong>6. Tests, Allies, and Enemies:</strong> Early skirmishes teach the hero who can be trusted, who opposes them, and how the new world works.</li>
+        <li><strong>7. Approach to the Inmost Cave:</strong> Quiet preparation and rising dread outside the stronghold, secret vault, or emotional truth at the heart of the story.</li>
+        <li><strong>8. The Ordeal:</strong> A brush with literal or symbolic death. The hero’s old self must break or surrender to survive the central crisis.</li>
+        <li><strong>9. Reward (Seizing the Sword):</strong> Having survived the Ordeal, the hero claims the prize—an artefact, insight, ally, or reconciliation—while danger still lurks.</li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <h4 style="margin-top:0;color:var(--accent);">Act III — Return (Integration)</h4>
+      <ol class="tips-stage-list" start="10">
+        <li><strong>10. The Road Back:</strong> The chase or backlash begins. Claiming the prize awakens the antagonist’s full fury or forces a race against time.</li>
+        <li><strong>11. The Resurrection:</strong> The final, highest-stakes climax—not just for the hero, but for the whole community. Every skill and inner lesson is tested at once.</li>
+        <li><strong>12. Return with the Elixir:</strong> The hero returns changed, bringing healing, wisdom, justice, or hard-won truth back to transform the Ordinary World.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="tips-credit-box" style="margin-top:0;">
+      <div class="tips-credit-row">
+        <div><strong><em>The Hero with a Thousand Faces</em></strong> — <strong>Joseph Campbell</strong> (Joseph Campbell Foundation).</div>
+        <div class="store-links">
+          <a href="https://www.jcf.org/" onclick="window.BibisgoOpenExternal('https://www.jcf.org/');return false;" class="store-pill">🌐 JCF Official</a>
+          <a href="https://www.amazon.com/s?k=The+Hero+with+a+Thousand+Faces+Joseph+Campbell" onclick="window.BibisgoOpenExternal('https://www.amazon.com/s?k=The+Hero+with+a+Thousand+Faces+Joseph+Campbell');return false;" class="store-pill">📦 Amazon</a>
+          <a href="https://www.amazon.com/s?k=The+Hero+with+a+Thousand+Faces+Joseph+Campbell&i=digital-text" onclick="window.BibisgoOpenExternal('https://www.amazon.com/s?k=The+Hero+with+a+Thousand+Faces+Joseph+Campbell&i=digital-text');return false;" class="store-pill">📱 Kindle</a>
+          <a href="https://www.audible.com/search?keywords=The+Hero+with+a+Thousand+Faces+Joseph+Campbell" onclick="window.BibisgoOpenExternal('https://www.audible.com/search?keywords=The+Hero+with+a+Thousand+Faces+Joseph+Campbell');return false;" class="store-pill">🎧 Audible</a>
+        </div>
+      </div>
+      <div class="tips-credit-row">
+        <div><strong><em>The Writer’s Journey: Mythic Structure for Writers</em></strong> — <strong>Christopher Vogler</strong>.</div>
+        <div class="store-links">
+          <a href="https://www.amazon.com/s?k=The+Writers+Journey+Christopher+Vogler" onclick="window.BibisgoOpenExternal('https://www.amazon.com/s?k=The+Writers+Journey+Christopher+Vogler');return false;" class="store-pill">📦 Amazon</a>
+          <a href="https://www.amazon.com/s?k=The+Writers+Journey+Christopher+Vogler&i=digital-text" onclick="window.BibisgoOpenExternal('https://www.amazon.com/s?k=The+Writers+Journey+Christopher+Vogler&i=digital-text');return false;" class="store-pill">📱 Kindle</a>
+          <a href="https://www.audible.com/search?keywords=The+Writers+Journey+Christopher+Vogler" onclick="window.BibisgoOpenExternal('https://www.audible.com/search?keywords=The+Writers+Journey+Christopher+Vogler');return false;" class="store-pill">🎧 Audible</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== TAB 3: THE FOOL'S JOURNEY ==================== -->
+<section class="tips-panel hidden" hidden data-tips-panel="fool">
+  <div class="card" style="margin-bottom:1.25rem;">
+    <h3 style="margin-top:0;">The Fool’s Journey (The 22 Major Arcana as a Character Arc)</h3>
+    <p>
+      Where the <strong>Hero’s Journey</strong> tracks an <em>external quest</em> of trials and victory, the <strong>Fool’s Journey</strong>—popularised by <strong>Eden Gray</strong> (<em>A Complete Guide to the Tarot</em>, 1970) and deepened psychologically by <strong>Rachel Pollack</strong> (<em>Seventy-Eight Degrees of Wisdom</em>, 1980)—maps an <strong>internal psychological &amp; spiritual evolution</strong> across the 22 Major Arcana, from unformed innocence (<em>0 The Fool</em>) to integrated wholeness (<em>XXI The World</em>). It is especially potent for literary fiction, coming-of-age novels, psychological dramas, and redemption arcs.
+    </p>
+    <p style="margin-bottom:0;font-size:0.9rem;color:var(--text-muted);">
+      <strong>0 — The Fool (Prologue / Inciting Innocence):</strong> Pure potential standing at the cliff’s edge, carrying almost nothing, unaware of the rules yet brave enough to step forward.
+    </p>
+  </div>
+
+  <div class="tips-grid-3" style="margin-bottom:1.25rem;">
+    <div class="card">
+      <h4 style="margin-top:0;color:var(--accent);">Septenary I (I–VII): Outer World &amp; Ego</h4>
+      <p style="font-size:0.84rem;color:var(--text-muted);margin-top:0;">Learning agency, society, parents, rules, and ambition.</p>
+      <ul class="tips-stage-list">
+        <li><strong>I. Magician:</strong> Discovers personal skill, voice, and willpower.</li>
+        <li><strong>II. High Priestess:</strong> Glimpses mystery, silence, and intuition beneath appearances.</li>
+        <li><strong>III. Empress:</strong> Experiences warmth, nature, nurture, and creative abundance.</li>
+        <li><strong>IV. Emperor:</strong> Encounters authority, law, borders, and responsibility.</li>
+        <li><strong>V. Hierophant:</strong> Absorbs tradition, creed, schooling, and tribal belonging.</li>
+        <li><strong>VI. Lovers:</strong> Makes a first defining personal choice of values and loyalty.</li>
+        <li><strong>VII. Chariot:</strong> Achieves first outward triumph by mastering competing drives.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h4 style="margin-top:0;color:var(--accent);">Septenary II (VIII–XIV): Inner Trials &amp; Surrender</h4>
+      <p style="font-size:0.84rem;color:var(--text-muted);margin-top:0;">Outward victory isn’t enough; the character turns inward.</p>
+      <ul class="tips-stage-list">
+        <li><strong>VIII. Strength:</strong> Trades brute control for quiet compassion and inner steadiness.</li>
+        <li><strong>IX. Hermit:</strong> Withdraws from applause to seek honest, solitary truth.</li>
+        <li><strong>X. Wheel of Fortune:</strong> Realises fate is bigger than ego; luck turns unexpectedly.</li>
+        <li><strong>XI. Justice:</strong> Faces the unbiased consequences of past choices.</li>
+        <li><strong>XII. Hanged Man:</strong> Suspends action and surrenders control to see upside-down.</li>
+        <li><strong>XIII. Death:</strong> Lets an outgrown identity, dream, or attachment truly end.</li>
+        <li><strong>XIV. Temperance:</strong> Synthesises opposites into patient, grounded balance.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h4 style="margin-top:0;color:var(--accent);">Septenary III (XV–XXI): Shadow, Ruin &amp; Mastery</h4>
+      <p style="font-size:0.84rem;color:var(--text-muted);margin-top:0;">Confronting illusion, collapse, and true integration.</p>
+      <ul class="tips-stage-list">
+        <li><strong>XV. Devil:</strong> Confronts own shadow, temptation, fear, and self-forged chains.</li>
+        <li><strong>XVI. Tower:</strong> Sudden shock shatters every remaining false shelter or lie.</li>
+        <li><strong>XVII. Star:</strong> Finds stripped-down, authentic hope amid the rubble.</li>
+        <li><strong>XVIII. Moon:</strong> Walks through dread, illusion, and the deep unconscious.</li>
+        <li><strong>XIX. Sun:</strong> Steps into unguarded joy, vitality, and unmistakable clarity.</li>
+        <li><strong>XX. Judgement:</strong> Answers a deeper calling; forgives and redeems the past.</li>
+        <li><strong>XXI. World:</strong> Completes the cycle—whole, wise, and ready to begin anew.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="tips-credit-box" style="margin-top:0;">
+      <div class="tips-credit-row">
+        <div><strong><em>Seventy-Eight Degrees of Wisdom</em></strong> — <strong>Rachel Pollack</strong> (the three-septenary psychological map of the Fool’s Journey).</div>
+        <div class="store-links">
+          <a href="https://www.amazon.com/s?k=Seventy-Eight+Degrees+of+Wisdom+Rachel+Pollack" onclick="window.BibisgoOpenExternal('https://www.amazon.com/s?k=Seventy-Eight+Degrees+of+Wisdom+Rachel+Pollack');return false;" class="store-pill">📦 Amazon</a>
+          <a href="https://www.amazon.com/s?k=Seventy-Eight+Degrees+of+Wisdom+Rachel+Pollack&i=digital-text" onclick="window.BibisgoOpenExternal('https://www.amazon.com/s?k=Seventy-Eight+Degrees+of+Wisdom+Rachel+Pollack&i=digital-text');return false;" class="store-pill">📱 Kindle</a>
+          <a href="https://www.audible.com/search?keywords=Seventy-Eight+Degrees+of+Wisdom+Rachel+Pollack" onclick="window.BibisgoOpenExternal('https://www.audible.com/search?keywords=Seventy-Eight+Degrees+of+Wisdom+Rachel+Pollack');return false;" class="store-pill">🎧 Audible</a>
+        </div>
+      </div>
+      <div class="tips-credit-row">
+        <div><strong><em>A Complete Guide to the Tarot</em></strong> — <strong>Eden Gray</strong> (originator of the “Fool’s Journey” narrative framing).</div>
+        <div class="store-links">
+          <a href="https://www.amazon.com/s?k=A+Complete+Guide+to+the+Tarot+Eden+Gray" onclick="window.BibisgoOpenExternal('https://www.amazon.com/s?k=A+Complete+Guide+to+the+Tarot+Eden+Gray');return false;" class="store-pill">📦 Amazon</a>
+          <a href="https://www.amazon.com/s?k=A+Complete+Guide+to+the+Tarot+Eden+Gray&i=digital-text" onclick="window.BibisgoOpenExternal('https://www.amazon.com/s?k=A+Complete+Guide+to+the+Tarot+Eden+Gray&i=digital-text');return false;" class="store-pill">📱 Kindle</a>
+          <a href="https://www.audible.com/search?keywords=A+Complete+Guide+to+the+Tarot+Eden+Gray" onclick="window.BibisgoOpenExternal('https://www.audible.com/search?keywords=A+Complete+Guide+to+the+Tarot+Eden+Gray');return false;" class="store-pill">🎧 Audible</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== TAB 4: ARISTOTLE'S POETICS & CLASSICAL UNITIES ==================== -->
+<section class="tips-panel hidden" hidden data-tips-panel="aristotle">
+  <div class="card" style="margin-bottom:1.25rem;">
+    <h3 style="margin-top:0;">The Three Classical Unities</h3>
+    <p style="margin-top:0;">
+      Derived from <strong>Aristotle’s <em>Poetics</em></strong> (c. 335 BCE) and formalised by Renaissance dramatists (Lodovico Castelvetro, Pierre Corneille, Jean Racine). Note a famous craft detail: <strong>Aristotle strictly insisted only on Unity of Action</strong> and briefly observed that tragedies usually fit within a single revolution of the sun; Unity of Place was added later by neoclassical critics. Today, tightening all three creates electric pressure-cooker tension (<em>12 Angry Men</em>, <em>Rear Window</em>, Agatha Christie’s country-house mysteries, or single-day novels like <em>Mrs Dalloway</em>).
+    </p>
+    <div class="tips-grid-3">
+      <div class="tips-subcard">
+        <h4>1. Unity of Action</h4>
+        <p>One cohesive central spine where every scene is linked by cause and effect. Aristotle’s razor-sharp test: <em>if removing a scene causes no noticeable wobble in the whole, that scene doesn’t belong.</em></p>
+      </div>
+      <div class="tips-subcard">
+        <h4>2. Unity of Time</h4>
+        <p>Compressing the action into a tight ticking clock—ideally 24 hours (a single circuit of the sun). Tight time strips away filler and forces characters to decide under pressure.</p>
+      </div>
+      <div class="tips-subcard">
+        <h4>3. Unity of Place</h4>
+        <p>Confining the story to one physical setting (a palace, ship, snowed-in inn, or courtroom). Nobody can simply walk away from the conflict—every confrontation must happen in the same room.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0;">Timeless Craft Lessons from Aristotle’s <em>Poetics</em></h3>
+    <div class="tips-grid-2">
+      <div class="tips-subcard">
+        <h4>Causality Beats Chronology (“Therefore / But” vs. “And Then”)</h4>
+        <p>An episodic plot merely lists events that happen one <em>after</em> another (<em>post hoc</em>). A master plot connects events that happen <em>because of</em> one another (<em>propter hoc</em>). Even surprises should feel inevitable in hindsight.</p>
+      </div>
+      <div class="tips-subcard">
+        <h4>Hamartia (Tragic Error, Not Just a “Flaw”)</h4>
+        <p>Aristotle’s <em>hamartia</em> literally means “missing the mark” like an archer—a catastrophic miscalculation, blind spot, or fateful choice made by a relatable person, not a cartoon villain.</p>
+      </div>
+      <div class="tips-subcard">
+        <h4>Peripeteia (Reversal of Fortune)</h4>
+        <p>A sudden pivot where an action produces the <em>exact opposite</em> of what the character intended. Think of Haman in <em>Megillat Esther</em> advising how to honour the king’s favourite—only to honour Mordecai—or Macbeth trusting the witches’ riddles.</p>
+      </div>
+      <div class="tips-subcard">
+        <h4>Anagnorisis (Recognition / Discovery)</h4>
+        <p>The breathtaking shift from ignorance to knowledge (uncovering a true identity, betrayal, or one’s own error). Aristotle notes the finest plots fuse <strong>Peripeteia + Anagnorisis in the same instant</strong>.</p>
+      </div>
+      <div class="tips-subcard">
+        <h4>Probable Impossibility &gt; Improbable Possibility</h4>
+        <p>Readers happily accept dragons, time travel, or ghosts if people behave credibly inside those rules. They <em>reject</em> a realistic modern story saved at the last second by an unearned lucky coincidence.</p>
+      </div>
+      <div class="tips-subcard">
+        <h4>Catharsis &amp; The Six Elements of Drama</h4>
+        <p>Great drama evokes <strong>pity</strong> (unearned suffering) and <strong>fear</strong> (“that could happen to me”), releasing both in emotional clarity (<em>catharsis</em>). Aristotle ranked the six elements: <strong>1. Plot (Mythos) → 2. Character (Ethos) → 3. Thought/Theme → 4. Diction → 5. Rhythm/Melody → 6. Spectacle</strong>. Big explosions never rescue a broken plot.</p>
+      </div>
+    </div>
+
+    <div class="tips-credit-box">
+      <div class="tips-credit-row">
+        <div><strong><em>Poetics</em></strong> — <strong>Aristotle</strong> (c. 335 BCE; public-domain Butcher translation + modern Penguin Classics edition by Malcolm Heath).</div>
+        <div class="store-links">
+          <a href="https://www.gutenberg.org/ebooks/1974" onclick="window.BibisgoOpenExternal('https://www.gutenberg.org/ebooks/1974');return false;" class="store-pill">📖 Free (Gutenberg)</a>
+          <a href="https://www.amazon.com/s?k=Poetics+Aristotle+Penguin+Classics" onclick="window.BibisgoOpenExternal('https://www.amazon.com/s?k=Poetics+Aristotle+Penguin+Classics');return false;" class="store-pill">📦 Amazon</a>
+          <a href="https://www.amazon.com/s?k=Poetics+Aristotle&i=digital-text" onclick="window.BibisgoOpenExternal('https://www.amazon.com/s?k=Poetics+Aristotle&i=digital-text');return false;" class="store-pill">📱 Kindle</a>
+          <a href="https://www.audible.com/search?keywords=Poetics+Aristotle" onclick="window.BibisgoOpenExternal('https://www.audible.com/search?keywords=Poetics+Aristotle');return false;" class="store-pill">🎧 Audible</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== TAB 5: SAVE THE CAT! BEAT SHEET & GENRES ==================== -->
+<section class="tips-panel hidden" hidden data-tips-panel="stc">
+  <div class="card" style="margin-bottom:1.25rem;">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;flex-wrap:wrap;margin-bottom:0.85rem;">
+      <div>
+        <h3 style="margin:0 0 0.2rem;">Save the Cat! 15-Beat Sheet &amp; Novel Word-Count Calculator</h3>
+        <div style="font-size:0.88rem;color:var(--text-muted);">Adapted from <strong>Blake Snyder’s</strong> <em>Save the Cat!</em> &amp; <strong>Jessica Brody’s</strong> <em>Save the Cat! Writes a Novel</em>. Enter your target manuscript word count to map every beat.</div>
+      </div>
+      <div class="actions-row" style="align-items:center;">
+        <label for="stc-target-words" style="font-size:0.85rem;font-weight:600;margin:0;">Target Words:</label>
+        <input id="stc-target-words" type="number" min="1000" max="500000" step="1000" value="{{ .Data.DefaultTargetWords }}" style="width:115px;">
+        <button type="button" class="btn btn-sm" data-stc-preset="30000">30k</button>
+        <button type="button" class="btn btn-sm" data-stc-preset="65000">65k</button>
+        <button type="button" class="btn btn-sm" data-stc-preset="80000">80k</button>
+        <button type="button" class="btn btn-sm" data-stc-preset="120000">120k</button>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr><th>#</th><th>Beat</th><th>Act</th><th>%</th><th>Target Word Mark</th><th>What Must Happen</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td><strong>Opening Image</strong></td><td>Act I</td><td>0–1%</td><td data-beat-pct="1"></td><td>A single vivid “before” snapshot of the hero’s flawed world and emotional state.</td></tr>
+          <tr><td>2</td><td><strong>Theme Stated</strong></td><td>Act I</td><td>~5%</td><td data-beat-pct="5"></td><td>Someone (usually not the hero) casually voices the story’s core life lesson—which the hero isn’t ready to hear yet.</td></tr>
+          <tr><td>3</td><td><strong>Set-Up</strong></td><td>Act I</td><td>1–10%</td><td data-beat-pct="1-10"></td><td>Establish the hero’s daily status quo, supporting cast, “things that need fixing”, and a “Save the Cat” empathy moment.</td></tr>
+          <tr><td>4</td><td><strong>Catalyst</strong></td><td>Act I</td><td>~10%</td><td data-beat-pct="10"></td><td>The inciting explosion—an external event that permanently shatters the old normal.</td></tr>
+          <tr><td>5</td><td><strong>Debate</strong></td><td>Act I</td><td>10–20%</td><td data-beat-pct="10-20"></td><td>The hero wrestles with fear and asks the central Act I question: “Should I go? Can I survive this?”</td></tr>
+          <tr><td>6</td><td><strong>Break into Two</strong></td><td>Act II</td><td>~20%</td><td data-beat-pct="20"></td><td>The hero makes an <em>active</em> choice and crosses into the upside-down Act II world.</td></tr>
+          <tr><td>7</td><td><strong>B Story</strong></td><td>Act II</td><td>~22%</td><td data-beat-pct="22"></td><td>A key relationship (mentor, romance, rival, friend) enters to carry and challenge the story’s theme.</td></tr>
+          <tr><td>8</td><td><strong>Fun and Games</strong></td><td>Act II</td><td>20–50%</td><td data-beat-pct="20-50"></td><td>“The promise of the premise”—the signature scenes readers picked up the book for, with early wins or comic stumbles.</td></tr>
+          <tr><td>9</td><td><strong>Midpoint</strong></td><td>Act II</td><td>~50%</td><td data-beat-pct="50"></td><td>False Victory or False Defeat. Stakes skyrocket, a ticking clock starts, and the hero shifts from reactive to proactive.</td></tr>
+          <tr><td>10</td><td><strong>Bad Guys Close In</strong></td><td>Act II</td><td>50–75%</td><td data-beat-pct="50-75"></td><td>External villains regroup AND internal team cracks, doubts, and flaws tighten the vice.</td></tr>
+          <tr><td>11</td><td><strong>All Is Lost</strong></td><td>Act II</td><td>~75%</td><td data-beat-pct="75"></td><td>Rock bottom—the exact opposite of the Midpoint, often marked by a “whiff of death” (loss of a mentor, plan, or hope).</td></tr>
+          <tr><td>12</td><td><strong>Dark Night of the Soul</strong></td><td>Act II</td><td>75–80%</td><td data-beat-pct="75-80"></td><td>Grief, despair, and honest reckoning. Stripped of illusions, the hero finally understands the Theme.</td></tr>
+          <tr><td>13</td><td><strong>Break into Three</strong></td><td>Act III</td><td>~80%</td><td data-beat-pct="80"></td><td>The “Aha!” synthesis—combining the A Story problem with the B Story’s thematic truth to forge a bold new plan.</td></tr>
+          <tr><td>14</td><td><strong>Finale</strong></td><td>Act III</td><td>80–99%</td><td data-beat-pct="80-99"></td><td>Storm the castle, survive the high-tower surprise, dig deep down, execute the new plan, and build a new world order.</td></tr>
+          <tr><td>15</td><td><strong>Final Image</strong></td><td>Act III</td><td>99–100%</td><td data-beat-pct="99-100"></td><td>The “after” mirror of the Opening Image—proving beyond doubt how deeply the protagonist has transformed.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Hero vs. Villain / Multi-POV Genre Perspective Lenses -->
+  <div class="card" style="margin-bottom:1.25rem;">
+    <h3 style="margin-top:0;">🎭 Using Save the Cat! Genres for Character &amp; Villain Perspectives</h3>
+    <p style="margin-top:0;">
+      One of the sharpest planning tricks for multi-POV novels and three-dimensional antagonists is giving your <strong>Main Characters and your Villain different Save the Cat! genres</strong>. Every compelling villain believes they are the protagonist of <em>their own</em> story—when the hero and antagonist are playing by two totally different genre rulebooks, every confrontation crackles with earned irony and genuine moral collision.
+    </p>
+
+    <div class="tarot-controls" style="margin-bottom:0.85rem;">
+      <div class="form-group" style="margin:0;">
+        <label for="stc-hero-genre">Main Character’s Genre Lens</label>
+        <select id="stc-hero-genre">
+          <option value="dude" selected>Dude with a Problem</option>
+          <option value="monster">Monster in the House</option>
+          <option value="fleece">Golden Fleece</option>
+          <option value="bottle">Out of the Bottle</option>
+          <option value="rites">Rites of Passage</option>
+          <option value="buddy">Buddy Love</option>
+          <option value="whydunit">Whydunit</option>
+          <option value="fool">Fool Triumphant</option>
+          <option value="institutionalized">Institutionalized</option>
+          <option value="superhero">Superhero</option>
+        </select>
+      </div>
+      <div class="form-group" style="margin:0;">
+        <label for="stc-villain-genre">Villain / Rival POV’s Genre Lens</label>
+        <select id="stc-villain-genre">
+          <option value="superhero" selected>Superhero (Misunderstood Visionary)</option>
+          <option value="monster">Monster in the House</option>
+          <option value="fleece">Golden Fleece</option>
+          <option value="bottle">Out of the Bottle</option>
+          <option value="dude">Dude with a Problem</option>
+          <option value="rites">Rites of Passage</option>
+          <option value="buddy">Buddy Love</option>
+          <option value="whydunit">Whydunit</option>
+          <option value="fool">Fool Triumphant</option>
+          <option value="institutionalized">Institutionalized</option>
+        </select>
+      </div>
+      <div class="actions-row" style="align-self:end;">
+        <button id="stc-lens-copy-btn" type="button" class="btn btn-sm">📋 Copy Clash to Notes</button>
+      </div>
+    </div>
+    <div id="stc-lens-output" class="stc-lens-output" aria-live="polite"></div>
+
+    <div class="table-wrap" style="margin-top:0.95rem;">
+      <table class="data-table">
+        <thead>
+          <tr><th>Main Character Believes It’s…</th><th>Villain / Foil Believes It’s…</th><th>Why This Makes Your Novel Electric</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Dude with a Problem</strong><br><span style="font-size:0.8rem;color:var(--text-muted);">Ordinary survivor blindsided by chaos</span></td>
+            <td><strong>Superhero</strong> or <strong>Golden Fleece</strong><br><span style="font-size:0.8rem;color:var(--text-muted);">A brilliant chosen visionary seizing destiny</span></td>
+            <td>The villain views collateral damage as noble sacrifice; the hero’s gritty improvisation exposes the villain’s hollow god-complex (<em>Die Hard</em>, <em>Megillat Esther</em>).</td>
+          </tr>
+          <tr>
+            <td><strong>Monster in the House</strong><br><span style="font-size:0.8rem;color:var(--text-muted);">Trapped with a terrifying predator</span></td>
+            <td><strong>Buddy Love</strong> or <strong>Rites of Passage</strong><br><span style="font-size:0.8rem;color:var(--text-muted);">Winning a soulmate or escaping loneliness</span></td>
+            <td>Terrifyingly intimate antagonism: the “monster” genuinely thinks this is a love story or reunion (<em>Carmilla</em>, <em>The Phantom of the Opera</em>).</td>
+          </tr>
+          <tr>
+            <td><strong>Whydunit</strong><br><span style="font-size:0.8rem;color:var(--text-muted);">Detective chasing buried truth</span></td>
+            <td><strong>Institutionalized</strong><br><span style="font-size:0.8rem;color:var(--text-muted);">Loyal guardian protecting the family/guild</span></td>
+            <td>The antagonist isn’t evil for sport—they genuinely believe exposing the secret will shatter innocent lives and a noble institution.</td>
+          </tr>
+          <tr>
+            <td><strong>Rites of Passage</strong> (Co-Protagonist A)<br><span style="font-size:0.8rem;color:var(--text-muted);">Grieving and learning to let go</span></td>
+            <td><strong>Fool Triumphant</strong> or <strong>Golden Fleece</strong> (Villain / Co-Protagonist B)<br><span style="font-size:0.8rem;color:var(--text-muted);">Proving everyone wrong &amp; winning the prize</span></td>
+            <td>Creates rich friction even among allies: one character wants inner healing while the other refuses to stop until they prove themselves to the establishment.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0;">The 10 Save the Cat! Story Genres</h3>
+    <p style="margin-top:0;font-size:0.9rem;color:var(--text-muted);">
+      Rather than bookstore shelves (sci-fi, historical, romance), Blake Snyder grouped stories by <strong>structural engine</strong>—each with three mandatory ingredients:
+    </p>
+    <div class="tips-grid-2">
+      <div class="tips-subcard">
+        <h4>1. Monster in the House</h4>
+        <p><strong>Ingredients:</strong> A monster (literal or human), a sealed “house”, and a primal sin that invited it in.<br><em>Examples:</em> <em>Dracula</em>, <em>Carmilla</em>, <em>Alien</em>, <em>Jaws</em>.</p>
+      </div>
+      <div class="tips-subcard">
+        <h4>2. Golden Fleece</h4>
+        <p><strong>Ingredients:</strong> A road, a team (or solo traveller), and a prize that turns out to be less important than who they become.<br><em>Examples:</em> <em>The Aeneid</em>, <em>The Hobbit</em>, <em>Ocean’s Eleven</em>.</p>
+      </div>
+      <div class="tips-subcard">
+        <h4>3. Out of the Bottle</h4>
+        <p><strong>Ingredients:</strong> A wish/magic/curse, a clear spell rule, and a lesson that real happiness isn’t magical.<br><em>Examples:</em> <em>A Christmas Carol</em>, <em>Freaky Friday</em>, <em>Groundhog Day</em>.</p>
+      </div>
+      <div class="tips-subcard">
+        <h4>4. Dude with a Problem</h4>
+        <p><strong>Ingredients:</strong> An innocent ordinary hero, a sudden life-or-death event, and a huge battle to survive.<br><em>Examples:</em> <em>Die Hard</em>, <em>The Martian</em>, <em>The Book of Esther</em> (ordinary orphan thrust into imperial peril!).</p>
+      </div>
+      <div class="tips-subcard">
+        <h4>5. Rites of Passage</h4>
+        <p><strong>Ingredients:</strong> A life problem (grief, puberty, midlife), a wrong way of coping, and hard-won acceptance.<br><em>Examples:</em> <em>The Catcher in the Rye</em>, <em>Little Women</em>, <em>Inside Out</em>.</p>
+      </div>
+      <div class="tips-subcard">
+        <h4>6. Buddy Love</h4>
+        <p><strong>Ingredients:</strong> An incomplete hero, a counterpart who has what they lack, and a complication keeping them apart.<br><em>Examples:</em> <em>Pride and Prejudice</em>, <em>Sherlock Holmes &amp; Watson</em>, <em>Toy Story</em>.</p>
+      </div>
+      <div class="tips-subcard">
+        <h4>7. Whydunit</h4>
+        <p><strong>Ingredients:</strong> A detective, a dark secret buried beneath polite society, and a turn where the sleuth gets pulled in.<br><em>Examples:</em> <em>Murder on the Orient Express</em>, <em>Chinatown</em>, <em>Knives Out</em>.</p>
+      </div>
+      <div class="tips-subcard">
+        <h4>8. Fool Triumphant</h4>
+        <p><strong>Ingredients:</strong> An underestimated underdog/fool, a pompous establishment, and a transmutation that exposes the establishment.<br><em>Examples:</em> <em>Don Quixote</em>, <em>Forrest Gump</em>, <em>Legally Blonde</em>.</p>
+      </div>
+      <div class="tips-subcard">
+        <h4>9. Institutionalized</h4>
+        <p><strong>Ingredients:</strong> A group/family/organisation, a choice between self and group, and a sacrifice (join, destroy, or escape).<br><em>Examples:</em> <em>The Godfather</em>, <em>1984</em>, <em>One Flew Over the Cuckoo’s Nest</em>.</p>
+      </div>
+      <div class="tips-subcard">
+        <h4>10. Superhero</h4>
+        <p><strong>Ingredients:</strong> A special power/gift, a nemesis of equal scale, and the curse of being misunderstood.<br><em>Examples:</em> <em>Frankenstein</em>, <em>Dune</em>, <em>Gladiator</em>, <em>Spider-Man</em>.</p>
+      </div>
+    </div>
+
+    <div class="tips-credit-box">
+      <div class="tips-credit-row">
+        <div><strong><em>Save the Cat! The Last Book on Screenwriting You’ll Ever Need</em></strong> — <strong>Blake Snyder</strong> (creator of the 15-Beat Sheet &amp; 10 Genres).</div>
+        <div class="store-links">
+          <a href="https://savethecat.com/" onclick="window.BibisgoOpenExternal('https://savethecat.com/');return false;" class="store-pill">🌐 SaveTheCat.com</a>
+          <a href="https://www.amazon.com/s?k=Save+the+Cat+Blake+Snyder" onclick="window.BibisgoOpenExternal('https://www.amazon.com/s?k=Save+the+Cat+Blake+Snyder');return false;" class="store-pill">📦 Amazon</a>
+          <a href="https://www.amazon.com/s?k=Save+the+Cat+Blake+Snyder&i=digital-text" onclick="window.BibisgoOpenExternal('https://www.amazon.com/s?k=Save+the+Cat+Blake+Snyder&i=digital-text');return false;" class="store-pill">📱 Kindle</a>
+          <a href="https://www.audible.com/search?keywords=Save+the+Cat+Blake+Snyder" onclick="window.BibisgoOpenExternal('https://www.audible.com/search?keywords=Save+the+Cat+Blake+Snyder');return false;" class="store-pill">🎧 Audible</a>
+        </div>
+      </div>
+      <div class="tips-credit-row">
+        <div><strong><em>Save the Cat! Writes a Novel</em></strong> &amp; <strong><em>Save the Cat! Writes a Young Adult Novel</em></strong> — <strong>Jessica Brody</strong> (novel adaptations of Snyder’s beats &amp; genres).</div>
+        <div class="store-links">
+          <a href="https://www.amazon.com/s?k=Save+the+Cat+Writes+a+Novel+Jessica+Brody" onclick="window.BibisgoOpenExternal('https://www.amazon.com/s?k=Save+the+Cat+Writes+a+Novel+Jessica+Brody');return false;" class="store-pill">📦 Amazon</a>
+          <a href="https://www.amazon.com/s?k=Save+the+Cat+Writes+a+Novel+Jessica+Brody&i=digital-text" onclick="window.BibisgoOpenExternal('https://www.amazon.com/s?k=Save+the+Cat+Writes+a+Novel+Jessica+Brody&i=digital-text');return false;" class="store-pill">📱 Kindle</a>
+          <a href="https://www.audible.com/search?keywords=Save+the+Cat+Writes+a+Novel+Jessica+Brody" onclick="window.BibisgoOpenExternal('https://www.audible.com/search?keywords=Save+the+Cat+Writes+a+Novel+Jessica+Brody');return false;" class="store-pill">🎧 Audible</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== TAB 6: THE SEVERAL TYPES OF STORY ==================== -->
+<section class="tips-panel hidden" hidden data-tips-panel="storytypes">
+  <div class="card" style="margin-bottom:1.25rem;">
+    <h3 style="margin-top:0;">Christopher Booker’s Seven Basic Plots</h3>
+    <div class="tips-grid-2">
+      <div class="tips-subcard">
+        <h4>1. Overcoming the Monster</h4>
+        <p>An existential threat looms over the community; the protagonist confronts and defeats it against overwhelming odds (<em>Beowulf</em>, <em>Dracula</em>, <em>Esther vs. Haman</em>).</p>
+      </div>
+      <div class="tips-subcard">
+        <h4>2. Rags to Riches</h4>
+        <p>An overlooked or modest protagonist rises to wealth, status, or power—loses it in a crisis of character—and reclaims it with maturity (<em>Cinderella</em>, <em>Jane Eyre</em>, <em>Great Expectations</em>).</p>
+      </div>
+      <div class="tips-subcard">
+        <h4>3. The Quest</h4>
+        <p>The protagonist and companions cross perilous terrain to reach a vital place or artefact, facing monsters, temptations, and a final ordeal (<em>The Aeneid</em>, <em>The Lord of the Rings</em>).</p>
+      </div>
+      <div class="tips-subcard">
+        <h4>4. Voyage and Return</h4>
+        <p>The protagonist falls into a strange alternate world—first enchanting, then increasingly menacing—before escaping home wiser (<em>Alice in Wonderland</em>, <em>The Wizard of Oz</em>, <em>Spirited Away</em>).</p>
+      </div>
+      <div class="tips-subcard">
+        <h4>5. Comedy</h4>
+        <p>A tangle of misunderstandings, disguises, and rigid pride keeps people apart until confusion peaks, truths spill out, and harmony is restored (<em>Much Ado About Nothing</em>, <em>Emma</em>).</p>
+      </div>
+      <div class="tips-subcard">
+        <h4>6. Tragedy</h4>
+        <p>A flawed or tempted protagonist makes a dark choice that spirals from initial gain into isolation, paranoia, and inevitable ruin (<em>Macbeth</em>, <em>Oedipus Rex</em>, <em>Breaking Bad</em>).</p>
+      </div>
+      <div class="tips-subcard">
+        <h4>7. Rebirth</h4>
+        <p>A protagonist falls under a dark shadow—greed, bitterness, grief, or a literal curse—until a redemptive force or innocent figure breaks the spell (<em>A Christmas Carol</em>, <em>Beauty and the Beast</em>).</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="form-grid-2" style="margin-bottom:1.25rem;">
+    <div class="card">
+      <h3 style="margin-top:0;">Kurt Vonnegut’s Shapes of Stories</h3>
+      <p style="font-size:0.88rem;color:var(--text-muted);margin-top:0;">Plot emotional fortune (Good Fortune ↑ vs. Ill Fortune ↓) from Beginning to End:</p>
+      <ul class="tips-stage-list">
+        <li><strong>Man in Hole:</strong> Starts okay → falls into trouble → climbs out higher than before. (Readers never tire of it!)</li>
+        <li><strong>Boy Meets Girl:</strong> Ordinary day → finds something wonderful → loses it → wins it back for good.</li>
+        <li><strong>From Bad to Worse:</strong> Starts bad and slides relentlessly downward (grim realism, noir, <em>Bartleby</em>).</li>
+        <li><strong>Cinderella:</strong> Starts low → stepwise climb to a dazzling peak → midnight crash → permanent soaring triumph.</li>
+        <li><strong>Kafka (Metamorphosis):</strong> Starts mediocre, wakes up as a giant beetle, and drops off the bottom of the chart.</li>
+        <li><strong>Which Way Is Up? (Hamlet):</strong> Ambiguous flat line—you can’t tell if a ghost or a twist is good news or terrible news until the end.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-top:0;">The Six Classic Narrative Conflicts</h3>
+      <p style="font-size:0.88rem;color:var(--text-muted);margin-top:0;">Combine one <em>external</em> conflict with one <em>internal</em> conflict (Person vs. Self) for layered novels:</p>
+      <ul class="tips-stage-list">
+        <li><strong>Person vs. Self:</strong> Doubt, guilt, addiction, identity, or moral courage (<em>Macbeth</em>, <em>Esther in Ch. 4</em>).</li>
+        <li><strong>Person vs. Person:</strong> Direct clash of wills, rivals, or cat-and-mouse foes (<em>Sherlock vs. Moriarty</em>).</li>
+        <li><strong>Person vs. Society:</strong> Individual standing against unjust laws, orthodoxy, or oppressive institutions (<em>1984</em>, <em>Antigone</em>).</li>
+        <li><strong>Person vs. Nature:</strong> Survival against storms, wilderness, plague, or hunger (<em>The Old Man and the Sea</em>).</li>
+        <li><strong>Person vs. Technology / Creation:</strong> Hubris when inventions outgrow their makers (<em>Frankenstein</em>, <em>2001</em>).</li>
+        <li><strong>Person vs. Fate / Supernatural:</strong> Wrestling prophecy, curses, or cosmic indifference (<em>Oedipus</em>, <em>Carmilla</em>).</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="tips-credit-box" style="margin-top:0;">
+      <div class="tips-credit-row">
+        <div><strong><em>The Seven Basic Plots: Why We Tell Stories</em></strong> — <strong>Christopher Booker</strong> (2004).</div>
+        <div class="store-links">
+          <a href="https://www.amazon.com/s?k=The+Seven+Basic+Plots+Christopher+Booker" onclick="window.BibisgoOpenExternal('https://www.amazon.com/s?k=The+Seven+Basic+Plots+Christopher+Booker');return false;" class="store-pill">📦 Amazon</a>
+          <a href="https://www.amazon.com/s?k=The+Seven+Basic+Plots+Christopher+Booker&i=digital-text" onclick="window.BibisgoOpenExternal('https://www.amazon.com/s?k=The+Seven+Basic+Plots+Christopher+Booker&i=digital-text');return false;" class="store-pill">📱 Kindle</a>
+          <a href="https://www.audible.com/search?keywords=The+Seven+Basic+Plots+Christopher+Booker" onclick="window.BibisgoOpenExternal('https://www.audible.com/search?keywords=The+Seven+Basic+Plots+Christopher+Booker');return false;" class="store-pill">🎧 Audible</a>
+        </div>
+      </div>
+      <div class="tips-credit-row">
+        <div><strong><em>Shapes of Stories</em></strong> &amp; <strong><em>A Man Without a Country</em></strong> — <strong>Kurt Vonnegut</strong> (classic lecture &amp; essay collection).</div>
+        <div class="store-links">
+          <a href="https://www.youtube.com/results?search_query=Kurt+Vonnegut+Shape+of+Stories" onclick="window.BibisgoOpenExternal('https://www.youtube.com/results?search_query=Kurt+Vonnegut+Shape+of+Stories');return false;" class="store-pill">▶ Watch Lecture</a>
+          <a href="https://www.amazon.com/s?k=A+Man+Without+a+Country+Kurt+Vonnegut" onclick="window.BibisgoOpenExternal('https://www.amazon.com/s?k=A+Man+Without+a+Country+Kurt+Vonnegut');return false;" class="store-pill">📦 Amazon</a>
+          <a href="https://www.amazon.com/s?k=A+Man+Without+a+Country+Kurt+Vonnegut&i=digital-text" onclick="window.BibisgoOpenExternal('https://www.amazon.com/s?k=A+Man+Without+a+Country+Kurt+Vonnegut&i=digital-text');return false;" class="store-pill">📱 Kindle</a>
+          <a href="https://www.audible.com/search?keywords=A+Man+Without+a+Country+Kurt+Vonnegut" onclick="window.BibisgoOpenExternal('https://www.audible.com/search?keywords=A+Man+Without+a+Country+Kurt+Vonnegut');return false;" class="store-pill">🎧 Audible</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== TAB 7: TAROT CARDS FOR STORY SITUATIONS ==================== -->
+<section class="tips-panel hidden" hidden data-tips-panel="tarot">
+  <div class="card" style="margin-bottom:1.25rem;">
+    <h3 style="margin-top:0;">🔮 Tarot Story-Situation Oracle (78-Card Writer’s Deck)</h3>
+    <p style="margin-top:0;">
+      Stuck on a flat scene, a predictable chapter, or a character dilemma? Draw Tarot cards as a <strong>structured brainstorming engine</strong> (just as <strong>Italo Calvino</strong> used Tarot in <em>The Castle of Crossed Destinies</em>!). Each card translates classic <strong>Rider-Waite-Smith</strong> symbolism (Arthur Edward Waite &amp; Pamela Colman Smith, 1909) into a concrete narrative situation, reversed shadow twist, and story question.
+    </p>
+
+    <div class="tarot-controls">
+      <div class="form-group" style="margin:0;">
+        <label for="tarot-spread">Spread</label>
+        <select id="tarot-spread">
+          <option value="1">1-Card Story Spark (Quick Twist)</option>
+          <option value="3" selected>3-Card Scene Engine (Setup / Obstacle / Turn)</option>
+          <option value="4">4-Card Character Dilemma (Desire / Fear / Temptation / Cost)</option>
+          <option value="5">5-Card Situation Cross (Core / Crossing / Root / Aid / Outcome)</option>
+        </select>
+      </div>
+      <div class="form-group" style="margin:0;">
+        <label for="tarot-deck-filter">Deck Filter</label>
+        <select id="tarot-deck-filter">
+          <option value="all" selected>Full 78-Card Deck</option>
+          <option value="major">Major Arcana Only (22 Big Themes &amp; Twists)</option>
+          <option value="court">Court Cards Only (16 NPCs, Allies &amp; Rivals)</option>
+          <option value="minor">Minor Arcana Only (56 Concrete Situations)</option>
+        </select>
+      </div>
+      <label class="checkbox-row" style="align-self:end;padding-bottom:0.45rem;">
+        <input id="tarot-reversals" type="checkbox" checked> Include Reversals (Shadow / Complications)
+      </label>
+      <div class="actions-row" style="align-self:end;">
+        <button id="tarot-draw-btn" type="button" class="btn btn-primary">🔮 Draw Cards</button>
+        <button id="tarot-copy-btn" type="button" class="btn" disabled>📋 Copy Reading</button>
+      </div>
+    </div>
+
+    <div id="tarot-spread-output" class="tarot-spread-grid" aria-live="polite"></div>
+  </div>
+
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;flex-wrap:wrap;margin-bottom:0.75rem;">
+      <div>
+        <h3 style="margin:0;">Complete 78-Card Writer’s Situation Reference</h3>
+        <div style="font-size:0.84rem;color:var(--text-muted);">
+          <strong>Suits at a glance:</strong> ✨ Major Arcana (Fate &amp; Turning Points) · 🔥 Wands (Action &amp; Ambition) · 💧 Cups (Emotion &amp; Bonds) · ⚔️ Swords (Truth &amp; Strategy) · 🪙 Pentacles (Resources &amp; World)
+        </div>
+      </div>
+      <div class="actions-row">
+        <input id="tarot-ref-search" type="text" placeholder="Search cards, twists, themes…" style="width:220px;">
+        <select id="tarot-ref-suit" style="width:auto;">
+          <option value="all">All 78 Cards</option>
+          <option value="Major">✨ Major Arcana (22)</option>
+          <option value="Wands">🔥 Wands (14)</option>
+          <option value="Cups">💧 Cups (14)</option>
+          <option value="Swords">⚔️ Swords (14)</option>
+          <option value="Pentacles">🪙 Pentacles (14)</option>
+        </select>
+      </div>
+    </div>
+    <div class="table-wrap" style="max-height:480px;overflow-y:auto;">
+      <table class="data-table">
+        <thead>
+          <tr><th style="min-width:165px;">Card</th><th>Upright Situation</th><th>Reversed Complication</th><th>Story Prompt Question</th></tr>
+        </thead>
+        <tbody id="tarot-ref-body"></tbody>
+      </table>
+    </div>
+
+    <div class="tips-credit-box">
+      <div class="tips-credit-row">
+        <div><strong><em>The Pictorial Key to the Tarot</em></strong> — <strong>Arthur Edward Waite</strong> &amp; artist <strong>Pamela Colman Smith</strong> (1909–1910, public-domain Rider-Waite-Smith tradition).</div>
+        <div class="store-links">
+          <a href="https://www.gutenberg.org/ebooks/57277" onclick="window.BibisgoOpenExternal('https://www.gutenberg.org/ebooks/57277');return false;" class="store-pill">📖 Free (Gutenberg)</a>
+          <a href="https://www.amazon.com/s?k=Rider+Waite+Smith+Tarot+Deck" onclick="window.BibisgoOpenExternal('https://www.amazon.com/s?k=Rider+Waite+Smith+Tarot+Deck');return false;" class="store-pill">📦 Buy Deck (Amazon)</a>
+        </div>
+      </div>
+      <div class="tips-credit-row">
+        <div><strong><em>The Castle of Crossed Destinies</em></strong> — <strong>Italo Calvino</strong> (masterpiece of Tarot-driven storytelling) &amp; <strong><em>Tarot for Writers</em></strong> by <strong>Corrine Kenner</strong>.</div>
+        <div class="store-links">
+          <a href="https://www.amazon.com/s?k=Tarot+for+Writers+Corrine+Kenner" onclick="window.BibisgoOpenExternal('https://www.amazon.com/s?k=Tarot+for+Writers+Corrine+Kenner');return false;" class="store-pill">📦 Amazon</a>
+          <a href="https://www.amazon.com/s?k=Tarot+for+Writers+Corrine+Kenner&i=digital-text" onclick="window.BibisgoOpenExternal('https://www.amazon.com/s?k=Tarot+for+Writers+Corrine+Kenner&i=digital-text');return false;" class="store-pill">📱 Kindle</a>
+          <a href="https://www.audible.com/search?keywords=Castle+of+Crossed+Destinies+Italo+Calvino" onclick="window.BibisgoOpenExternal('https://www.audible.com/search?keywords=Castle+of+Crossed+Destinies+Italo+Calvino');return false;" class="store-pill">🎧 Audible</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== TAB 8: CURATED NOVEL-WRITING RESOURCES & BOOKSHELF ==================== -->
+<section class="tips-panel hidden" hidden data-tips-panel="resources">
+  <div class="card" style="margin-bottom:1.25rem;">
+    <h3 style="margin-top:0;">📚 Attributed Craft Books — Where to Buy (Amazon, Kindle &amp; Audible)</h3>
+    <p style="margin-top:0;color:var(--text-muted);font-size:0.9rem;">
+      Support the authors and educators behind the frameworks in this Writing Tips section (plus favourites from the Bibis-go reading shelf):
+    </p>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr><th>Title &amp; Author</th><th>Why It’s Worth Reading</th><th>Buy / Read / Listen</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong><em>Save the Cat! Writes a Novel</em></strong><br><span style="font-size:0.82rem;color:var(--text-muted);">Jessica Brody (based on Blake Snyder)</span></td>
+            <td>The 15-beat sheet, 10 structural genres, and pacing targets adapted specifically for novelists.</td>
+            <td><div class="store-links">
+              <a href="https://www.amazon.com/s?k=Save+the+Cat+Writes+a+Novel+Jessica+Brody" onclick="window.BibisgoOpenExternal('https://www.amazon.com/s?k=Save+the+Cat+Writes+a+Novel+Jessica+Brody');return false;" class="store-pill">📦 Amazon</a>
+              <a href="https://www.amazon.com/s?k=Save+the+Cat+Writes+a+Novel+Jessica+Brody&i=digital-text" onclick="window.BibisgoOpenExternal('https://www.amazon.com/s?k=Save+the+Cat+Writes+a+Novel+Jessica+Brody&i=digital-text');return false;" class="store-pill">📱 Kindle</a>
+              <a href="https://www.audible.com/search?keywords=Save+the+Cat+Writes+a+Novel+Jessica+Brody" onclick="window.BibisgoOpenExternal('https://www.audible.com/search?keywords=Save+the+Cat+Writes+a+Novel+Jessica+Brody');return false;" class="store-pill">🎧 Audible</a>
+            </div></td>
+          </tr>
+          <tr>
+            <td><strong><em>Save the Cat!</em></strong><br><span style="font-size:0.82rem;color:var(--text-muted);">Blake Snyder</span></td>
+            <td>The original screenwriting craft classic that introduced the 15 beats and 10 genres.</td>
+            <td><div class="store-links">
+              <a href="https://www.amazon.com/s?k=Save+the+Cat+Blake+Snyder" onclick="window.BibisgoOpenExternal('https://www.amazon.com/s?k=Save+the+Cat+Blake+Snyder');return false;" class="store-pill">📦 Amazon</a>
+              <a href="https://www.amazon.com/s?k=Save+the+Cat+Blake+Snyder&i=digital-text" onclick="window.BibisgoOpenExternal('https://www.amazon.com/s?k=Save+the+Cat+Blake+Snyder&i=digital-text');return false;" class="store-pill">📱 Kindle</a>
+              <a href="https://www.audible.com/search?keywords=Save+the+Cat+Blake+Snyder" onclick="window.BibisgoOpenExternal('https://www.audible.com/search?keywords=Save+the+Cat+Blake+Snyder');return false;" class="store-pill">🎧 Audible</a>
+            </div></td>
+          </tr>
+          <tr>
+            <td><strong><em>How to Write a Novel Using the Snowflake Method</em></strong><br><span style="font-size:0.82rem;color:var(--text-muted);">Randy Ingermanson</span></td>
+            <td>Step-by-step fractal novel design from a one-sentence premise up to complete scene lists.</td>
+            <td><div class="store-links">
+              <a href="https://www.amazon.com/s?k=How+to+Write+a+Novel+Using+the+Snowflake+Method+Randy+Ingermanson" onclick="window.BibisgoOpenExternal('https://www.amazon.com/s?k=How+to+Write+a+Novel+Using+the+Snowflake+Method+Randy+Ingermanson');return false;" class="store-pill">📦 Amazon</a>
+              <a href="https://www.amazon.com/s?k=How+to+Write+a+Novel+Using+the+Snowflake+Method+Randy+Ingermanson&i=digital-text" onclick="window.BibisgoOpenExternal('https://www.amazon.com/s?k=How+to+Write+a+Novel+Using+the+Snowflake+Method+Randy+Ingermanson&i=digital-text');return false;" class="store-pill">📱 Kindle</a>
+              <a href="https://www.audible.com/search?keywords=How+to+Write+a+Novel+Using+the+Snowflake+Method+Randy+Ingermanson" onclick="window.BibisgoOpenExternal('https://www.audible.com/search?keywords=How+to+Write+a+Novel+Using+the+Snowflake+Method+Randy+Ingermanson');return false;" class="store-pill">🎧 Audible</a>
+            </div></td>
+          </tr>
+          <tr>
+            <td><strong><em>How to Write a Dynamite Scene Using the Snowflake Method</em></strong><br><span style="font-size:0.82rem;color:var(--text-muted);">Randy Ingermanson</span></td>
+            <td>Companion deep-dive on proactive scenes (Goal–Conflict–Disaster) and reactive sequels.</td>
+            <td><div class="store-links">
+              <a href="https://www.amazon.com/s?k=How+to+Write+a+Dynamite+Scene+Using+the+Snowflake+Method+Randy+Ingermanson" onclick="window.BibisgoOpenExternal('https://www.amazon.com/s?k=How+to+Write+a+Dynamite+Scene+Using+the+Snowflake+Method+Randy+Ingermanson');return false;" class="store-pill">📦 Amazon</a>
+              <a href="https://www.amazon.com/s?k=How+to+Write+a+Dynamite+Scene+Using+the+Snowflake+Method+Randy+Ingermanson&i=digital-text" onclick="window.BibisgoOpenExternal('https://www.amazon.com/s?k=How+to+Write+a+Dynamite+Scene+Using+the+Snowflake+Method+Randy+Ingermanson&i=digital-text');return false;" class="store-pill">📱 Kindle</a>
+              <a href="https://www.audible.com/search?keywords=How+to+Write+a+Dynamite+Scene+Randy+Ingermanson" onclick="window.BibisgoOpenExternal('https://www.audible.com/search?keywords=How+to+Write+a+Dynamite+Scene+Randy+Ingermanson');return false;" class="store-pill">🎧 Audible</a>
+            </div></td>
+          </tr>
+          <tr>
+            <td><strong><em>How to Write an Awesome Novel</em></strong><br><span style="font-size:0.82rem;color:var(--text-muted);">Rick Wood</span></td>
+            <td>Practical, no-nonsense roadmap from rough spark to finished draft—overcoming self-editing paralysis.</td>
+            <td><div class="store-links">
+              <a href="https://www.amazon.com/s?k=How+to+Write+an+Awesome+Novel+Rick+Wood" onclick="window.BibisgoOpenExternal('https://www.amazon.com/s?k=How+to+Write+an+Awesome+Novel+Rick+Wood');return false;" class="store-pill">📦 Amazon</a>
+              <a href="https://www.amazon.com/s?k=How+to+Write+an+Awesome+Novel+Rick+Wood&i=digital-text" onclick="window.BibisgoOpenExternal('https://www.amazon.com/s?k=How+to+Write+an+Awesome+Novel+Rick+Wood&i=digital-text');return false;" class="store-pill">📱 Kindle</a>
+              <a href="https://www.audible.com/search?keywords=How+to+Write+an+Awesome+Novel+Rick+Wood" onclick="window.BibisgoOpenExternal('https://www.audible.com/search?keywords=How+to+Write+an+Awesome+Novel+Rick+Wood');return false;" class="store-pill">🎧 Audible</a>
+            </div></td>
+          </tr>
+          <tr>
+            <td><strong><em>On Writing: A Memoir of the Craft</em></strong><br><span style="font-size:0.82rem;color:var(--text-muted);">Stephen King</span></td>
+            <td>Beloved memoir + writer’s toolbox on daily habits, clean prose, and honest revision.</td>
+            <td><div class="store-links">
+              <a href="https://www.amazon.com/s?k=On+Writing+Stephen+King" onclick="window.BibisgoOpenExternal('https://www.amazon.com/s?k=On+Writing+Stephen+King');return false;" class="store-pill">📦 Amazon</a>
+              <a href="https://www.amazon.com/s?k=On+Writing+Stephen+King&i=digital-text" onclick="window.BibisgoOpenExternal('https://www.amazon.com/s?k=On+Writing+Stephen+King&i=digital-text');return false;" class="store-pill">📱 Kindle</a>
+              <a href="https://www.audible.com/search?keywords=On+Writing+Stephen+King" onclick="window.BibisgoOpenExternal('https://www.audible.com/search?keywords=On+Writing+Stephen+King');return false;" class="store-pill">🎧 Audible</a>
+            </div></td>
+          </tr>
+          <tr>
+            <td><strong><em>What I Talk About When I Talk About Running</em></strong><br><span style="font-size:0.82rem;color:var(--text-muted);">Haruki Murakami</span></td>
+            <td>Reflective memoir on endurance, quiet routine, and treating novel-writing like marathon training.</td>
+            <td><div class="store-links">
+              <a href="https://www.amazon.com/s?k=What+I+Talk+About+When+I+Talk+About+Running+Haruki+Murakami" onclick="window.BibisgoOpenExternal('https://www.amazon.com/s?k=What+I+Talk+About+When+I+Talk+About+Running+Haruki+Murakami');return false;" class="store-pill">📦 Amazon</a>
+              <a href="https://www.amazon.com/s?k=What+I+Talk+About+When+I+Talk+About+Running+Haruki+Murakami&i=digital-text" onclick="window.BibisgoOpenExternal('https://www.amazon.com/s?k=What+I+Talk+About+When+I+Talk+About+Running+Haruki+Murakami&i=digital-text');return false;" class="store-pill">📱 Kindle</a>
+              <a href="https://www.audible.com/search?keywords=What+I+Talk+About+When+I+Talk+About+Running+Haruki+Murakami" onclick="window.BibisgoOpenExternal('https://www.audible.com/search?keywords=What+I+Talk+About+When+I+Talk+About+Running+Haruki+Murakami');return false;" class="store-pill">🎧 Audible</a>
+            </div></td>
+          </tr>
+          <tr>
+            <td><strong><em>The Hero with a Thousand Faces</em></strong> &amp; <strong><em>The Writer’s Journey</em></strong><br><span style="font-size:0.82rem;color:var(--text-muted);">Joseph Campbell / Christopher Vogler</span></td>
+            <td>The mythic Monomyth and its 12-stage adaptation for fiction and screenwriting.</td>
+            <td><div class="store-links">
+              <a href="https://www.amazon.com/s?k=The+Writers+Journey+Christopher+Vogler" onclick="window.BibisgoOpenExternal('https://www.amazon.com/s?k=The+Writers+Journey+Christopher+Vogler');return false;" class="store-pill">📦 Amazon</a>
+              <a href="https://www.amazon.com/s?k=The+Writers+Journey+Christopher+Vogler&i=digital-text" onclick="window.BibisgoOpenExternal('https://www.amazon.com/s?k=The+Writers+Journey+Christopher+Vogler&i=digital-text');return false;" class="store-pill">📱 Kindle</a>
+              <a href="https://www.audible.com/search?keywords=The+Writers+Journey+Christopher+Vogler" onclick="window.BibisgoOpenExternal('https://www.audible.com/search?keywords=The+Writers+Journey+Christopher+Vogler');return false;" class="store-pill">🎧 Audible</a>
+            </div></td>
+          </tr>
+          <tr>
+            <td><strong><em>Seventy-Eight Degrees of Wisdom</em></strong><br><span style="font-size:0.82rem;color:var(--text-muted);">Rachel Pollack</span></td>
+            <td>Landmark psychological guide to Tarot archetypes and the three-septenary Fool’s Journey.</td>
+            <td><div class="store-links">
+              <a href="https://www.amazon.com/s?k=Seventy-Eight+Degrees+of+Wisdom+Rachel+Pollack" onclick="window.BibisgoOpenExternal('https://www.amazon.com/s?k=Seventy-Eight+Degrees+of+Wisdom+Rachel+Pollack');return false;" class="store-pill">📦 Amazon</a>
+              <a href="https://www.amazon.com/s?k=Seventy-Eight+Degrees+of+Wisdom+Rachel+Pollack&i=digital-text" onclick="window.BibisgoOpenExternal('https://www.amazon.com/s?k=Seventy-Eight+Degrees+of+Wisdom+Rachel+Pollack&i=digital-text');return false;" class="store-pill">📱 Kindle</a>
+              <a href="https://www.audible.com/search?keywords=Seventy-Eight+Degrees+of+Wisdom+Rachel+Pollack" onclick="window.BibisgoOpenExternal('https://www.audible.com/search?keywords=Seventy-Eight+Degrees+of+Wisdom+Rachel+Pollack');return false;" class="store-pill">🎧 Audible</a>
+            </div></td>
+          </tr>
+          <tr>
+            <td><strong><em>The Seven Basic Plots</em></strong><br><span style="font-size:0.82rem;color:var(--text-muted);">Christopher Booker</span></td>
+            <td>Deep literary taxonomy of the seven archetypal plots across myth, classics, and modern film.</td>
+            <td><div class="store-links">
+              <a href="https://www.amazon.com/s?k=The+Seven+Basic+Plots+Christopher+Booker" onclick="window.BibisgoOpenExternal('https://www.amazon.com/s?k=The+Seven+Basic+Plots+Christopher+Booker');return false;" class="store-pill">📦 Amazon</a>
+              <a href="https://www.amazon.com/s?k=The+Seven+Basic+Plots+Christopher+Booker&i=digital-text" onclick="window.BibisgoOpenExternal('https://www.amazon.com/s?k=The+Seven+Basic+Plots+Christopher+Booker&i=digital-text');return false;" class="store-pill">📱 Kindle</a>
+              <a href="https://www.audible.com/search?keywords=The+Seven+Basic+Plots+Christopher+Booker" onclick="window.BibisgoOpenExternal('https://www.audible.com/search?keywords=The+Seven+Basic+Plots+Christopher+Booker');return false;" class="store-pill">🎧 Audible</a>
+            </div></td>
+          </tr>
+          <tr>
+            <td><strong><em>Poetics</em></strong><br><span style="font-size:0.82rem;color:var(--text-muted);">Aristotle</span></td>
+            <td>The foundational treatise on plot causality, <em>hamartia</em>, <em>peripeteia</em>, <em>anagnorisis</em>, and catharsis.</td>
+            <td><div class="store-links">
+              <a href="https://www.gutenberg.org/ebooks/1974" onclick="window.BibisgoOpenExternal('https://www.gutenberg.org/ebooks/1974');return false;" class="store-pill">📖 Free</a>
+              <a href="https://www.amazon.com/s?k=Poetics+Aristotle+Penguin+Classics" onclick="window.BibisgoOpenExternal('https://www.amazon.com/s?k=Poetics+Aristotle+Penguin+Classics');return false;" class="store-pill">📦 Amazon</a>
+              <a href="https://www.amazon.com/s?k=Poetics+Aristotle&i=digital-text" onclick="window.BibisgoOpenExternal('https://www.amazon.com/s?k=Poetics+Aristotle&i=digital-text');return false;" class="store-pill">📱 Kindle</a>
+              <a href="https://www.audible.com/search?keywords=Poetics+Aristotle" onclick="window.BibisgoOpenExternal('https://www.audible.com/search?keywords=Poetics+Aristotle');return false;" class="store-pill">🎧 Audible</a>
+            </div></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0;">🌐 Websites, Channels &amp; Companion Writing Tools</h3>
+    <div class="tips-grid-2">
+      <div class="tips-subcard">
+        <h4>Newsletters, Videos &amp; Craft Sites</h4>
+        <ul class="tips-stage-list">
+          <li><a href="https://bibisco.substack.com/" onclick="window.BibisgoOpenExternal('https://bibisco.substack.com/');return false;"><strong>Notes on Writing a Novel (Substack)</strong></a> — Andrea Feccomandi, creator of bibisco.</li>
+          <li><a href="https://www.youtube.com/results?search_query=Extra+Credits+Myers+Briggs+and+Character+Creation" onclick="window.BibisgoOpenExternal('https://www.youtube.com/results?search_query=Extra+Credits+Myers+Briggs+and+Character+Creation');return false;"><strong>Extra Credits: Myers-Briggs &amp; Character Creation</strong></a> — character contrast &amp; inferior functions under stress.</li>
+          <li><a href="https://thejohnfox.com/" onclick="window.BibisgoOpenExternal('https://thejohnfox.com/');return false;"><strong>Bookfox</strong></a> — practical prose craft, openings, and self-editing guides.</li>
+          <li><a href="https://kindlepreneur.com/" onclick="window.BibisgoOpenExternal('https://kindlepreneur.com/');return false;"><strong>Kindlepreneur</strong></a> — indie publishing, book marketing, and formatting guides.</li>
+          <li><a href="https://www.advancedfictionwriting.com/articles/snowflake-method/" onclick="window.BibisgoOpenExternal('https://www.advancedfictionwriting.com/articles/snowflake-method/');return false;"><strong>Snowflake Method Article</strong></a> — Randy Ingermanson’s free 10-step overview.</li>
+        </ul>
+      </div>
+      <div class="tips-subcard">
+        <h4>Companion Writing &amp; Planning Tools</h4>
+        <ul class="tips-stage-list">
+          <li><a href="https://bibisco.com/" onclick="window.BibisgoOpenExternal('https://bibisco.com/');return false;"><strong>bibisco</strong></a> — original novel writing software by Andrea Feccomandi.</li>
+          <li><a href="https://www.literatureandlatte.com/scrivener/overview" onclick="window.BibisgoOpenExternal('https://www.literatureandlatte.com/scrivener/overview');return false;"><strong>Scrivener</strong></a> &amp; <a href="https://www.literatureandlatte.com/scapple/overview" onclick="window.BibisgoOpenExternal('https://www.literatureandlatte.com/scapple/overview');return false;"><strong>Scapple</strong></a> — corkboard drafting and freeform mind-mapping (Bibis-go imports <code>.scriv</code>!).</li>
+          <li><a href="https://www.overleaf.com/" onclick="window.BibisgoOpenExternal('https://www.overleaf.com/');return false;"><strong>Overleaf</strong></a> — collaborative LaTeX typesetting.</li>
+          <li><a href="https://docs.google.com/" onclick="window.BibisgoOpenExternal('https://docs.google.com/');return false;"><strong>Google Docs</strong></a> &amp; <a href="https://keep.google.com/" onclick="window.BibisgoOpenExternal('https://keep.google.com/');return false;"><strong>Google Keep</strong></a> — cloud drafts and quick phone notes.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="/static/js/writing_tips.js"></script>
+{{ end }}

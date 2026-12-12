@@ -31,5 +31,9 @@
   "ui.info.about_p3": "Includes the free Dracula Classic and Alucard Classic color schemes from the Dracula Theme Specification:",
   "ui.settings.export_highlights": "Keep highlighted text colors in DOCX",
   "ui.tour.s5.body": "Keep every real or imaginary place organized by Nation, State/Region, City, and Location Name — with descriptions and reference image galleries.",
-  "ui.tour.s9.title": "Personalize Themes, Languages & RTL"
+  "ui.tour.s9.title": "Personalize Themes, Languages & RTL",
+  "characterInfo_question_psychology_63": "OCEAN — Conscientiousness: How disciplined, organized, dutiful, and goal-focused are they versus impulsive, flexible, or chaotic?",
+  "characterInfo_question_psychology_64": "OCEAN — Extraversion: How energized are they by people, spotlight, and action versus solitude, quiet reflection, and small circles?",
+  "characterInfo_question_psychology_65": "OCEAN — Agreeableness: How compassionate, cooperative, and trusting are they versus competitive, skeptical, blunt, or self-interested?",
+  "ui.ocean.conscientiousness_high": "Organized / Disciplined"
 }

@@ -393,4 +393,98 @@ func TestEndToEndHTTPAndHTMXWorkflow(t *testing.T) {
 			t.Fatalf("RTL UI (%s) leaked raw i18n keys on /getting-started", rtlLoc)
 		}
 	}
+
+	// 21. Verify ALL non-English UI locales apply universally on /settings (not falling back to English)
+	for _, info := range i18n.UILocales {
+		if info.Code == "en" || info.Code == "en-us" {
+			continue
+		}
+		_ = doReq("POST", "/settings", url.Values{"locale": {info.Code}, "theme": {"classic"}}, false)
+		rec := doReq("GET", "/settings", nil, false)
+		body := rec.Body.String()
+		if rec.Code != http.StatusOK || !strings.Contains(body, `lang="`+info.Code+`"`) {
+			t.Fatalf("locale %s /settings failed: %d", info.Code, rec.Code)
+		}
+		if strings.Contains(body, "Save Settings") {
+			t.Fatalf("locale %s leaked English 'Save Settings' on /settings", info.Code)
+		}
+		wantSave := srv.i18n.T(info.Code, "ui.settings.save")
+		if !strings.Contains(body, wantSave) {
+			t.Fatalf("locale %s /settings missing localized save button %q", info.Code, wantSave)
+		}
+	}
+	_ = doReq("POST", "/settings", url.Values{"locale": {"en"}, "theme": {"classic"}}, false)
+
+	// 22. Book of Esther Hebrew RTL sample + OCEAN Big Five + Location Live OOB Save + Writing Tips
+	if rec := doReq("POST", "/samples/esther/install", nil, false); rec.Code != http.StatusSeeOther || rec.Header().Get("Location") != "/project" {
+		t.Fatalf("POST /samples/esther/install failed: %d", rec.Code)
+	}
+	if rec := doReq("GET", "/chapters/1/scenes/1", nil, false); rec.Code != http.StatusOK ||
+		!strings.Contains(rec.Body.String(), `data-project-dir="rtl"`) {
+		t.Fatalf("Esther Hebrew scene editor missing RTL direction: %d", rec.Code)
+	}
+
+	// OCEAN Big Five on Psychology interview page & HTMX save
+	if rec := doReq("GET", "/characters/main/1/interview/psychology?q=62", nil, false); rec.Code != http.StatusOK ||
+		!strings.Contains(rec.Body.String(), "OCEAN") ||
+		!strings.Contains(rec.Body.String(), `name="openness"`) {
+		t.Fatalf("Psychology interview page missing OCEAN controls/question: %d", rec.Code)
+	}
+	rec = doReq("POST", "/characters/main/1/ocean", url.Values{
+		"openness":          {"82"},
+		"conscientiousness": {"91"},
+		"extraversion":      {"55"},
+		"agreeableness":     {"79"},
+		"neuroticism":       {"30"},
+		"openness_note":     {"Strategic diplomat"},
+	}, true)
+	if rec.Code != http.StatusOK || !strings.Contains(rec.Body.String(), "OCEAN") {
+		t.Fatalf("POST /characters/main/1/ocean failed: %d %s", rec.Code, rec.Body.String())
+	}
+	if rec := doReq("GET", "/characters/main/1", nil, false); rec.Code != http.StatusOK ||
+		!strings.Contains(rec.Body.String(), "Strategic diplomat") ||
+		!strings.Contains(rec.Body.String(), "91%") {
+		t.Fatalf("Main character detail missing saved OCEAN snapshot: %d", rec.Code)
+	}
+
+	// Location HTMX save must return live OOB heading + datalists + updateTitle trigger
+	rec = doReq("POST", "/locations/1", url.Values{
+		"location": {"Throne Room"},
+		"city":     {"Susa"},
+		"state":    {"Elam"},
+		"nation":   {"Persia"},
+		"html":     {"<p>Marble pillars and gold.</p>"},
+		"status":   {"done"},
+	}, true)
+	if rec.Code != http.StatusOK ||
+		!strings.Contains(rec.Body.String(), `id="location-heading" hx-swap-oob="true"`) ||
+		!strings.Contains(rec.Body.String(), "Persia, Elam, Susa, Throne Room") ||
+		!strings.Contains(rec.Header().Get("HX-Trigger"), "updateTitle") {
+		t.Fatalf("Location HTMX save did not live-update heading/title: %d %s hdr=%s", rec.Code, rec.Body.String(), rec.Header().Get("HX-Trigger"))
+	}
+
+	// Writing Tips page + static Tarot/calculator JS + CSS hidden fix + attributions + StC Villain Lens
+	if rec := doReq("GET", "/writing-tips", nil, false); rec.Code != http.StatusOK ||
+		!strings.Contains(rec.Body.String(), "Extra Credits") ||
+		!strings.Contains(rec.Body.String(), "Hero’s Journey") ||
+		!strings.Contains(rec.Body.String(), "Fool’s Journey") ||
+		!strings.Contains(rec.Body.String(), "Aristotle") ||
+		!strings.Contains(rec.Body.String(), "Save the Cat!") ||
+		!strings.Contains(rec.Body.String(), "stc-hero-genre") ||
+		!strings.Contains(rec.Body.String(), "stc-villain-genre") ||
+		!strings.Contains(rec.Body.String(), "amazon.com") ||
+		!strings.Contains(rec.Body.String(), "audible.com") ||
+		!strings.Contains(rec.Body.String(), "i=digital-text") ||
+		!strings.Contains(rec.Body.String(), "Tarot Story-Situation Oracle") {
+		t.Fatalf("GET /writing-tips missing expected craft sections/attributions/store links: %d", rec.Code)
+	}
+	if rec := doReq("GET", "/static/css/bibisgo.css", nil, false); rec.Code != http.StatusOK ||
+		!strings.Contains(rec.Body.String(), ".tips-panel.hidden") {
+		t.Fatalf("GET /static/css/bibisgo.css missing .tips-panel.hidden rule: %d", rec.Code)
+	}
+	if rec := doReq("GET", "/static/js/writing_tips.js", nil, false); rec.Code != http.StatusOK ||
+		!strings.Contains(rec.Body.String(), "The Fool") ||
+		!strings.Contains(rec.Body.String(), "initStcPerspectiveBuilder") {
+		t.Fatalf("GET /static/js/writing_tips.js failed: %d", rec.Code)
+	}
 }

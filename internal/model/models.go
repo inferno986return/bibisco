@@ -17,7 +17,7 @@ var MainCharacterInterviewSections = []InterviewSectionSpec{
 	{Key: "physionomy", QuestionCount: 24},
 	{Key: "behaviors", QuestionCount: 12},
 	{Key: "sociology", QuestionCount: 11},
-	{Key: "psychology", QuestionCount: 62},
+	{Key: "psychology", QuestionCount: 67},
 	{Key: "ideas", QuestionCount: 18},
 }
 
@@ -188,8 +188,25 @@ type MainCharacter struct {
 	EvolutionWords   int                `json:"evolutionWords"`
 	EvolutionChars   int                `json:"evolutionChars"`
 	UpdatedAt        string             `json:"updatedAt"`
+	Ocean            OceanProfile       `json:"ocean"`
 	Sections         []InterviewSection `json:"sections,omitempty"`
 	Images           []EntityImage      `json:"images,omitempty"`
+}
+
+// OceanProfile stores the Big Five (OCEAN) personality scores (0-100) and optional trait notes.
+type OceanProfile struct {
+	Configured            bool   `json:"configured"`
+	Openness              int    `json:"openness"`
+	Conscientiousness     int    `json:"conscientiousness"`
+	Extraversion          int    `json:"extraversion"`
+	Agreeableness         int    `json:"agreeableness"`
+	Neuroticism           int    `json:"neuroticism"`
+	OpennessNote          string `json:"opennessNote"`
+	ConscientiousnessNote string `json:"conscientiousnessNote"`
+	ExtraversionNote      string `json:"extraversionNote"`
+	AgreeablenessNote     string `json:"agreeablenessNote"`
+	NeuroticismNote       string `json:"neuroticismNote"`
+	UpdatedAt             string `json:"updatedAt"`
 }
 
 type InterviewSection struct {

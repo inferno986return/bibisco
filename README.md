@@ -15,19 +15,21 @@ The goal is to reach original Community Edition feature parity and expand upon i
 * Favicon in browser - the bibisco icon in the browser
 * Import pre-existing bibisco SQLite (.bibisco2), Microsoft Word (.docx), LibreOffice OpenDocument (.odt), Apple Pages (.pages), and Scrivener (.scriv)
 * Getting started - a Hal-proof guided tutorial mode
-* 7 public-domain samples within a dedicated Sample Gallery (like how Microsoft Office has templates): Bartleby - the Scrivener, Book of Matthew WEB, Carmilla, Dracula, Kalīla wa-Dimna (Arabic sample), Macbeth, The Aeneid
+* 8 public-domain samples within a dedicated Sample Gallery (like how Microsoft Office has templates): Bartleby - the Scrivener, Book of Esther (Tanakh Hebrew RTL sample + optional Hamantaschen recipe), Book of Matthew WEB, Carmilla, Dracula, Kalīla wa-Dimna (Arabic RTL sample), Macbeth, The Aeneid
+* Writing Tips & Storycraft Reference section: Extra Credits Myers-Briggs + OCEAN (Big Five) character psychology, Hero's Journey, Fool's Journey, Classical Unities & Aristotle's *Poetics*, Save the Cat! 15-beat sheet (with interactive word-count calculator) & 10 genres, Booker/Vonnegut story types, an interactive 78-card Tarot story-situation oracle, and curated craft resources
+* OCEAN (Big Five) personality sliders, notes, and 5 dedicated OCEAN questions integrated into the main character Psychology questionnaire
 * Dracula and Alucard colour schemes - the free ones on https://draculatheme.com/spec, but we recommend supporting them too by purchasing Dracula Pro
-* Getting started - a Hal-proof guided tutorial mode
 * Vim keybindings in text editor (disabled by default in Settings - haven't tested it as I am too lazy to learn `vim`)
-* A wide selection of languages, including Right-to-Left languages in the UI and in projects. - Arabic, Czech, Dutch, Esperanto, French, German, Hebrew, Hungarian, Italian, Farsi, Russian, Spanish, Turkish, Ukraianian, and many more...
+* A wide selection of 21 fully translated UI languages (including Right-to-Left languages in the UI and in projects) - Arabic, Czech, Dutch, English (UK & US), Esperanto, Farsi, French, German, Hebrew, Hungarian, Italian, Polish, Portuguese (Brazil & Portugal), Russian, Serbian, Slovenian, Spanish, Turkish, and Ukrainian
 * Support banner - support the original bibisico Commercial Edition and my PayPal.me link: https://paypal.me/HalMotley
 * (Premium) Find and replace with support for regular expressions (i.e. regex). I am not keen on paywalling this since text processing tools like `grep` are over 50 years old
 * (Premium) Analysis mode (since Antigravity included this by default and I like it)
 
 ## Current known bugs
+Needs more testing, please report issues
 
-* Multiple languages including Dutch and Turkish still not applying universally once selected
-* Saving the Location field should update on the page without existing the record and re-opening it
+* ~~Multiple languages including Dutch and Turkish still not applying universally once selected~~ ✅ Fixed (all 21 UI locales now have 100% UI key coverage, plus Hungarian added to UI Languages)
+* ~~Saving the Location field should update on the page without existing the record and re-opening it~~ ✅ Fixed (live HTMX out-of-band swap updates Location, Secondary Character, and Strand headings, page title, and autocomplete datalists immediately on save)
 
 ## Original features
 
@@ -71,7 +73,7 @@ I do want find and replace with regular expressions, so I'll test for that. Mayb
 
 I am uninterested in automatic PDF/EPUB export, as I believe books should be typeset manually using Affinity Publisher (or Adobe InDesign) and my bespoke tool `ebookbuild`, respectively.
 
-I am too impatient for `vim` but I appreciate that power users love them.
+I am too impatient for `vim`, but I appreciate that power users love them.
 
 ### For my next Antigravity run
 
@@ -98,6 +100,7 @@ I am too impatient for `vim` but I appreciate that power users love them.
 * Built-in dictionary definitions for words and a custom per-project (or even global) glossary using a free dictionary source
 * Internal hyperlink system where you can jump around, say a Location is mentioned in the Chapter and you can link to it. It's toggeable and doesn't show when exported.
 * Random name generator with a list of male and female names
+* Other records, including recipes
 
 ## Rejected features (for now)
 

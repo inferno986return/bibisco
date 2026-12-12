@@ -3,7 +3,7 @@
 <div class="page-header">
   <div>
     <div class="breadcrumb"><a href="/architecture">{{ t .Locale "common_architecture" }}</a> / {{ t .Locale "ui.architecture.strand" }}</div>
-    <h2 dir="{{ .ProjectDir }}">{{ $st.Name }}</h2>
+    <h2 id="strand-heading" dir="{{ .ProjectDir }}">{{ $st.Name }}</h2>
   </div>
   <div class="actions-row">
     <form method="POST" action="/strands/{{ $st.ID }}/delete" style="margin:0;" onsubmit="return confirm('{{ t .Locale "ui.architecture.confirm_delete_strand" }}');">

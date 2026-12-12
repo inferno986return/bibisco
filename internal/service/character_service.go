@@ -120,8 +120,43 @@ func (s *CharacterService) GetMain(ctx context.Context, id int64) (*model.MainCh
 		if !ok {
 			sec = model.InterviewSection{CharacterID: id, SectionKey: spec.Key, Status: model.StatusTodo}
 		}
-		sec.Answers = ansMap[spec.Key]
+		existing := make(map[int]model.InterviewAnswer, len(ansMap[spec.Key]))
+		for _, a := range ansMap[spec.Key] {
+			existing[a.QuestionIndex] = a
+		}
+		answers := make([]model.InterviewAnswer, spec.QuestionCount)
+		for qi := 0; qi < spec.QuestionCount; qi++ {
+			if a, found := existing[qi]; found {
+				answers[qi] = a
+			} else {
+				answers[qi] = model.InterviewAnswer{CharacterID: id, SectionKey: spec.Key, QuestionIndex: qi}
+			}
+		}
+		sec.Answers = answers
 		c.Sections = append(c.Sections, sec)
+	}
+
+	c.Ocean = model.OceanProfile{
+		Openness:          50,
+		Conscientiousness: 50,
+		Extraversion:      50,
+		Agreeableness:     50,
+		Neuroticism:       50,
+	}
+	var ocean model.OceanProfile
+	oerr := ps.DB().QueryRowContext(ctx, `
+		SELECT openness, conscientiousness, extraversion, agreeableness, neuroticism,
+		       openness_note, conscientiousness_note, extraversion_note, agreeableness_note, neuroticism_note,
+		       updated_at
+		FROM character_ocean_profiles WHERE character_id = ?
+	`, id).Scan(
+		&ocean.Openness, &ocean.Conscientiousness, &ocean.Extraversion, &ocean.Agreeableness, &ocean.Neuroticism,
+		&ocean.OpennessNote, &ocean.ConscientiousnessNote, &ocean.ExtraversionNote, &ocean.AgreeablenessNote, &ocean.NeuroticismNote,
+		&ocean.UpdatedAt,
+	)
+	if oerr == nil {
+		ocean.Configured = true
+		c.Ocean = ocean
 	}
 
 	c.Images, _ = NewImageService(s.mgr).ListImages(ctx, "main_character", id)
@@ -348,6 +383,83 @@ func (s *CharacterService) SaveMainInterviewFreeText(ctx context.Context, charID
 	_ = db.UpsertSearchIndex(ctx, tx, "main_character", charID, sectionKey+":freetext", charName, clean)
 	_ = ps.TouchUpdated(ctx, tx)
 	return tx.Commit()
+}
+
+func clampOceanScore(v int) int {
+	if v < 0 {
+		return 0
+	}
+	if v > 100 {
+		return 100
+	}
+	return v
+}
+
+// SaveMainOcean persists the Big Five (OCEAN) personality scores and optional trait notes for a main character.
+func (s *CharacterService) SaveMainOcean(ctx context.Context, charID int64, p model.OceanProfile) (*model.MainCharacter, error) {
+	ps, err := s.mgr.ActiveProject()
+	if err != nil {
+		return nil, err
+	}
+	p.Openness = clampOceanScore(p.Openness)
+	p.Conscientiousness = clampOceanScore(p.Conscientiousness)
+	p.Extraversion = clampOceanScore(p.Extraversion)
+	p.Agreeableness = clampOceanScore(p.Agreeableness)
+	p.Neuroticism = clampOceanScore(p.Neuroticism)
+	p.OpennessNote = strings.TrimSpace(p.OpennessNote)
+	p.ConscientiousnessNote = strings.TrimSpace(p.ConscientiousnessNote)
+	p.ExtraversionNote = strings.TrimSpace(p.ExtraversionNote)
+	p.AgreeablenessNote = strings.TrimSpace(p.AgreeablenessNote)
+	p.NeuroticismNote = strings.TrimSpace(p.NeuroticismNote)
+	now := time.Now().UTC().Format(time.RFC3339)
+
+	tx, err := ps.DB().BeginTx(ctx, nil)
+	if err != nil {
+		return nil, err
+	}
+	defer tx.Rollback()
+
+	var charName string
+	if err := tx.QueryRowContext(ctx, `SELECT name FROM main_characters WHERE id = ?`, charID).Scan(&charName); err != nil {
+		return nil, err
+	}
+
+	_, err = tx.ExecContext(ctx, `
+		INSERT INTO character_ocean_profiles (
+			character_id, openness, conscientiousness, extraversion, agreeableness, neuroticism,
+			openness_note, conscientiousness_note, extraversion_note, agreeableness_note, neuroticism_note,
+			updated_at
+		) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+		ON CONFLICT(character_id) DO UPDATE SET
+			openness = excluded.openness,
+			conscientiousness = excluded.conscientiousness,
+			extraversion = excluded.extraversion,
+			agreeableness = excluded.agreeableness,
+			neuroticism = excluded.neuroticism,
+			openness_note = excluded.openness_note,
+			conscientiousness_note = excluded.conscientiousness_note,
+			extraversion_note = excluded.extraversion_note,
+			agreeableness_note = excluded.agreeableness_note,
+			neuroticism_note = excluded.neuroticism_note,
+			updated_at = excluded.updated_at
+	`, charID, p.Openness, p.Conscientiousness, p.Extraversion, p.Agreeableness, p.Neuroticism,
+		p.OpennessNote, p.ConscientiousnessNote, p.ExtraversionNote, p.AgreeablenessNote, p.NeuroticismNote, now)
+	if err != nil {
+		return nil, err
+	}
+
+	_, _ = tx.ExecContext(ctx, `UPDATE main_characters SET updated_at = ? WHERE id = ?`, now, charID)
+	notesCombined := strings.Join([]string{
+		p.OpennessNote, p.ConscientiousnessNote, p.ExtraversionNote, p.AgreeablenessNote, p.NeuroticismNote,
+	}, " ")
+	if strings.TrimSpace(notesCombined) != "" {
+		_ = db.UpsertSearchIndex(ctx, tx, "main_character", charID, "ocean", charName, notesCombined)
+	}
+	_ = ps.TouchUpdated(ctx, tx)
+	if err := tx.Commit(); err != nil {
+		return nil, err
+	}
+	return s.GetMain(ctx, charID)
 }
 
 func (s *CharacterService) ToggleMainInterviewMode(ctx context.Context, charID int64, sectionKey string, freeTextEnabled bool) error {

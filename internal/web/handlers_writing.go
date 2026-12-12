@@ -58,8 +58,9 @@ func (s *Server) handleArchitectureSave(w http.ResponseWriter, r *http.Request) 
 		return
 	}
 	if r.Header.Get("HX-Request") == "true" {
-		s.triggerToast(w, "Saved")
-		s.renderPartial(w, "save_status", map[string]any{"Locale": s.currentLocale(r), "Words": item.Words, "Characters": item.Characters, "Status": item.Status})
+		loc := s.currentLocale(r)
+		s.triggerToast(w, s.savedToast(loc))
+		s.renderPartial(w, "save_status", map[string]any{"Locale": loc, "Words": item.Words, "Characters": item.Characters, "Status": item.Status})
 		return
 	}
 	http.Redirect(w, r, "/architecture/"+archType, http.StatusSeeOther)
@@ -117,8 +118,17 @@ func (s *Server) handleStrandSave(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if r.Header.Get("HX-Request") == "true" {
-		s.triggerToast(w, "Saved")
-		s.renderPartial(w, "save_status", map[string]any{"Locale": s.currentLocale(r), "Words": st.Words, "Characters": st.Characters, "Status": st.Status})
+		loc := s.currentLocale(r)
+		s.triggerToastAndTitle(w, s.savedToast(loc), st.Name)
+		s.renderPartial(w, "save_status", map[string]any{
+			"Locale":         loc,
+			"Words":          st.Words,
+			"Characters":     st.Characters,
+			"Status":         st.Status,
+			"ProjectDir":     s.currentProjectDir(ctx),
+			"OOBHeadingID":   "strand-heading",
+			"OOBHeadingText": st.Name,
+		})
 		return
 	}
 	http.Redirect(w, r, fmt.Sprintf("/strands/%d", id), http.StatusSeeOther)
@@ -287,8 +297,9 @@ func (s *Server) handleChapterReasonSave(w http.ResponseWriter, r *http.Request)
 		return
 	}
 	if r.Header.Get("HX-Request") == "true" {
-		s.triggerToast(w, "Saved")
-		s.renderPartial(w, "save_status", map[string]any{"Locale": s.currentLocale(r), "Words": ch.ReasonWords, "Characters": ch.ReasonCharacters, "Status": ch.ReasonStatus})
+		loc := s.currentLocale(r)
+		s.triggerToast(w, s.savedToast(loc))
+		s.renderPartial(w, "save_status", map[string]any{"Locale": loc, "Words": ch.ReasonWords, "Characters": ch.ReasonCharacters, "Status": ch.ReasonStatus})
 		return
 	}
 	http.Redirect(w, r, fmt.Sprintf("/chapters/%d/reason", id), http.StatusSeeOther)
@@ -340,8 +351,9 @@ func (s *Server) handleChapterNotesSave(w http.ResponseWriter, r *http.Request) 
 		return
 	}
 	if r.Header.Get("HX-Request") == "true" {
-		s.triggerToast(w, "Saved")
-		s.renderPartial(w, "save_status", map[string]any{"Locale": s.currentLocale(r), "Words": ch.NotesWords, "Characters": ch.NotesCharacters, "Status": ""})
+		loc := s.currentLocale(r)
+		s.triggerToast(w, s.savedToast(loc))
+		s.renderPartial(w, "save_status", map[string]any{"Locale": loc, "Words": ch.NotesWords, "Characters": ch.NotesCharacters, "Status": ""})
 		return
 	}
 	http.Redirect(w, r, fmt.Sprintf("/chapters/%d/notes", id), http.StatusSeeOther)
@@ -430,8 +442,9 @@ func (s *Server) handleSceneSave(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if r.Header.Get("HX-Request") == "true" {
-		s.triggerToast(w, "Saved")
-		s.renderPartial(w, "save_status", map[string]any{"Locale": s.currentLocale(r), "Words": sc.Words, "Characters": sc.Characters, "Status": sc.Status})
+		loc := s.currentLocale(r)
+		s.triggerToast(w, s.savedToast(loc))
+		s.renderPartial(w, "save_status", map[string]any{"Locale": loc, "Words": sc.Words, "Characters": sc.Characters, "Status": sc.Status})
 		return
 	}
 	http.Redirect(w, r, fmt.Sprintf("/chapters/%d/scenes/%d", chapterID, sceneID), http.StatusSeeOther)

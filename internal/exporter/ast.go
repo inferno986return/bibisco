@@ -256,6 +256,29 @@ func BuildProjectDocument(ctx context.Context, mgr *service.Manager, cfg Config,
 				addH(3, t("common_characters_evolutionduringthestory", "Evolution"), false)
 				addHTML(full.EvolutionHTML)
 			}
+			if full.Ocean.Configured {
+				addH(3, t("ui.ocean.title", "OCEAN (Big Five) Personality Profile"), false)
+				for _, row := range []struct {
+					label string
+					score int
+					note  string
+				}{
+					{t("ui.ocean.openness", "Openness to Experience"), full.Ocean.Openness, full.Ocean.OpennessNote},
+					{t("ui.ocean.conscientiousness", "Conscientiousness"), full.Ocean.Conscientiousness, full.Ocean.ConscientiousnessNote},
+					{t("ui.ocean.extraversion", "Extraversion"), full.Ocean.Extraversion, full.Ocean.ExtraversionNote},
+					{t("ui.ocean.agreeableness", "Agreeableness"), full.Ocean.Agreeableness, full.Ocean.AgreeablenessNote},
+					{t("ui.ocean.neuroticism", "Neuroticism"), full.Ocean.Neuroticism, full.Ocean.NeuroticismNote},
+				} {
+					line := fmt.Sprintf("%s: %d/100", row.label, row.score)
+					if strings.TrimSpace(row.note) != "" {
+						line += " — " + strings.TrimSpace(row.note)
+					}
+					doc.Blocks = append(doc.Blocks, Block{
+						Kind: "bullet_item",
+						Runs: []Run{{Text: line}},
+					})
+				}
+			}
 		}
 	}
 

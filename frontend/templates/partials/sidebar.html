@@ -33,6 +33,7 @@
     {{ end }}
     <li class="sidebar-divider"></li>
     <li><a href="/getting-started" class="{{ if eq .ActiveNav "getting-started" }}active{{ end }}">🧭 {{ t .Locale "ui.nav.getting_started" }}</a></li>
+    <li><a href="/writing-tips" class="{{ if eq .ActiveNav "writing-tips" }}active{{ end }}">✨ {{ t .Locale "ui.nav.writing_tips" }}</a></li>
     <li><a href="/regex-guide" class="{{ if eq .ActiveNav "regex-guide" }}active{{ end }}">📖 {{ t .Locale "ui.nav.regex_guide" }}</a></li>
     <li><a href="/settings" class="{{ if eq .ActiveNav "settings" }}active{{ end }}">⚙️ {{ title (t .Locale "jsp.start.button.settings") }}</a></li>
     <li><a href="/info" class="{{ if eq .ActiveNav "info" }}active{{ end }}">ℹ️ {{ title (t .Locale "jsp.menu.info") }}</a></li>

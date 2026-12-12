@@ -77,7 +77,7 @@ func TestInstallBartlebySample(t *testing.T) {
 	}
 }
 
-func TestInstallAllSevenSamplesAndCompleteCharacterSheets(t *testing.T) {
+func TestInstallAllEightSamplesAndCompleteCharacterSheets(t *testing.T) {
 	ctx := context.Background()
 	tmp := t.TempDir()
 	t.Setenv("BIBISGO_DATA_DIR", filepath.Join(tmp, "appdata"))
@@ -90,13 +90,14 @@ func TestInstallAllSevenSamplesAndCompleteCharacterSheets(t *testing.T) {
 	_ = mgr.ConfigureDirectories(ctx, filepath.Join(tmp, "projects"), filepath.Join(tmp, "backups"))
 
 	cat := sample.Catalog()
-	if len(cat) != 7 {
-		t.Fatalf("expected 7 samples in catalog, got %d", len(cat))
+	if len(cat) != 8 {
+		t.Fatalf("expected 8 samples in catalog, got %d", len(cat))
 	}
 
 	expectedMinChapters := map[string]int{
 		"bartleby": 6,
 		"kalila":   6,
+		"esther":   11, // 10 biblical chapters + optional Hamantaschen recipe appendix
 		"dracula":  6,
 		"carmilla": 17,
 		"macbeth":  5,
@@ -111,6 +112,9 @@ func TestInstallAllSevenSamplesAndCompleteCharacterSheets(t *testing.T) {
 		if info.ID == "kalila" && meta.Language != "ar" {
 			t.Fatalf("expected kalila sample language 'ar', got %q", meta.Language)
 		}
+		if info.ID == "esther" && meta.Language != "he" {
+			t.Fatalf("expected esther sample language 'he', got %q", meta.Language)
+		}
 		sum, err := service.NewProjectService(mgr).GetSummary(ctx)
 		if err != nil {
 			t.Fatalf("GetSummary(%s): %v", info.ID, err)
@@ -119,7 +123,8 @@ func TestInstallAllSevenSamplesAndCompleteCharacterSheets(t *testing.T) {
 			t.Fatalf("sample %s (%s) unexpected summary: %+v", info.ID, meta.Name, sum)
 		}
 		// Verify every Main Character in every sample has a 100% completed character sheet
-		mainChars, err := service.NewCharacterService(mgr).ListMain(ctx)
+		charSvc := service.NewCharacterService(mgr)
+		mainChars, err := charSvc.ListMain(ctx)
 		if err != nil {
 			t.Fatalf("ListMain(%s): %v", info.ID, err)
 		}
@@ -132,6 +137,19 @@ func TestInstallAllSevenSamplesAndCompleteCharacterSheets(t *testing.T) {
 			}
 			if mc.Words < 50 {
 				t.Fatalf("sample %s main character %q expected detailed character sheet (>=50 words), got %d", info.ID, mc.Name, mc.Words)
+			}
+			if info.ID == "esther" {
+				full, err := charSvc.GetMain(ctx, mc.ID)
+				if err != nil || !full.Ocean.Configured {
+					t.Fatalf("esther main character %q expected configured OCEAN profile", mc.Name)
+				}
+			}
+		}
+		if info.ID == "esther" {
+			// Verify Hamantaschen recipe is included in the Esther sample
+			rep, err := service.NewSearchService(mgr).Search(ctx, textutil.SearchOptions{Query: "Hamantaschen"}, true)
+			if err != nil || rep.TotalOccurrences == 0 {
+				t.Fatalf("expected Hamantaschen recipe in Esther sample, err=%v occ=%v", err, rep)
 			}
 		}
 	}

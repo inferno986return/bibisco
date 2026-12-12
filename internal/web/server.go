@@ -284,6 +284,7 @@ func (s *Server) registerRoutes() {
 	s.mux.HandleFunc("GET /settings", s.handleSettingsPage)
 	s.mux.HandleFunc("POST /settings", s.handleSettingsSave)
 	s.mux.HandleFunc("GET /getting-started", s.handleGettingStartedPage)
+	s.mux.HandleFunc("GET /writing-tips", s.handleWritingTipsPage)
 	s.mux.HandleFunc("GET /info", s.handleInfoPage)
 
 	// Architecture & Strands
@@ -333,6 +334,7 @@ func (s *Server) registerRoutes() {
 	s.mux.HandleFunc("POST /characters/main/{id}/interview/{section}/toggle", s.handleMainCharInterviewToggle)
 	s.mux.HandleFunc("GET /characters/main/{id}/section/{section}", s.handleMainCharNarrativePage)
 	s.mux.HandleFunc("POST /characters/main/{id}/section/{section}", s.handleMainCharNarrativeSave)
+	s.mux.HandleFunc("POST /characters/main/{id}/ocean", s.handleMainCharOceanSave)
 
 	s.mux.HandleFunc("POST /characters/secondary", s.handleSecCharCreate)
 	s.mux.HandleFunc("POST /characters/secondary/reorder", s.handleSecCharReorder)
@@ -446,6 +448,31 @@ func (s *Server) renderPartial(w http.ResponseWriter, name string, data any) {
 func (s *Server) triggerToast(w http.ResponseWriter, msg string) {
 	payload, _ := json.Marshal(map[string]string{"showToast": msg})
 	w.Header().Set("HX-Trigger", string(payload))
+}
+
+func (s *Server) triggerToastAndTitle(w http.ResponseWriter, msg, title string) {
+	m := map[string]string{"showToast": msg}
+	if title != "" {
+		m["updateTitle"] = title
+	}
+	payload, _ := json.Marshal(m)
+	w.Header().Set("HX-Trigger", string(payload))
+}
+
+func (s *Server) currentProjectDir(ctx context.Context) string {
+	if ps, err := s.mgr.ActiveProject(); err == nil {
+		if meta, merr := ps.GetMeta(ctx); merr == nil {
+			return i18n.Direction(meta.Language)
+		}
+	}
+	return "ltr"
+}
+
+func (s *Server) savedToast(locale string) string {
+	if s.i18n != nil {
+		return s.i18n.T(locale, "ui.editor.saved")
+	}
+	return "Saved"
 }
 
 func (s *Server) requireProject(w http.ResponseWriter, r *http.Request) bool {

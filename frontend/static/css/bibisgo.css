@@ -874,7 +874,7 @@ table.data-table th { background: var(--surface-alt); font-weight: 650; }
 [dir="rtl"] .project-prose {
   direction: rtl;
   text-align: right;
-  font-family: "Noto Naskh Arabic", "Amiri", "Vazirmatn", "Geeza Pro", "Segoe UI", Tahoma, Arial, sans-serif;
+  font-family: "Noto Naskh Arabic", "Frank Ruhl Libre", "SBL Hebrew", "Noto Serif Hebrew", "David Libre", "Amiri", "Vazirmatn", "Geeza Pro", "Segoe UI", Tahoma, Arial, sans-serif;
 }
 .editor-shell[dir="rtl"] .ql-editor p {
   direction: rtl;
@@ -910,6 +910,275 @@ html[dir="rtl"] .ql-snow .ql-picker-label::before {
 html[dir="rtl"] .ql-snow .ql-picker:not(.ql-color-picker):not(.ql-icon-picker) svg {
   right: auto;
   left: 0;
+}
+
+/* OCEAN (Big Five) Personality Profile */
+.ocean-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 0.9rem;
+}
+.ocean-row {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.7rem 0.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+.ocean-row-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+}
+.ocean-poles {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+.ocean-row input[type="range"] {
+  width: 100%;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+.ocean-note-input {
+  font-size: 0.82rem;
+  padding: 0.32rem 0.55rem;
+}
+.ocean-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 0.75rem;
+}
+.ocean-bar-item {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 0.55rem 0.7rem;
+}
+.ocean-bar-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.84rem;
+  margin-bottom: 0.3rem;
+}
+.ocean-bar-track {
+  height: 8px;
+  background: var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.ocean-bar-fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 999px;
+}
+.ocean-bar-note {
+  margin-top: 0.35rem;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  line-height: 1.35;
+}
+
+/* Writing Tips Tabs & Cards */
+.hidden,
+.tips-panel.hidden {
+  display: none !important;
+}
+.tips-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 1.1rem;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.65rem;
+}
+.tips-credit-box {
+  margin-top: 1.15rem;
+  padding: 0.75rem 0.95rem;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-inline-start: 4px solid var(--accent);
+  border-radius: 7px;
+  font-size: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+.tips-credit-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+.store-links {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  align-items: center;
+}
+.store-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.18rem 0.52rem;
+  border-radius: 5px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.76rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.store-pill:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  text-decoration: none;
+}
+.stc-lens-output {
+  margin-top: 0.85rem;
+  padding: 0.9rem 1rem;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-inline-start: 4px solid var(--accent);
+  border-radius: 8px;
+  font-size: 0.9rem;
+}
+.tips-tab {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 0.45rem 0.85rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+.tips-tab:hover {
+  border-color: var(--accent);
+}
+.tips-tab.active {
+  background: var(--accent);
+  color: var(--btn-primary-text);
+  border-color: var(--accent);
+}
+.tips-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 0.85rem;
+}
+.tips-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 0.85rem;
+}
+.tips-subcard {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.8rem 0.95rem;
+}
+.tips-subcard h4 {
+  margin: 0 0 0.4rem;
+  font-size: 0.96rem;
+}
+.tips-subcard p {
+  margin: 0 0 0.45rem;
+  font-size: 0.88rem;
+}
+.tips-subcard p:last-child {
+  margin-bottom: 0;
+}
+.tips-prompt {
+  font-size: 0.83rem;
+  color: var(--text-muted);
+  border-inline-start: 3px solid var(--accent);
+  padding-inline-start: 0.6rem;
+  margin-top: 0.4rem;
+}
+.tips-stage-list {
+  margin: 0;
+  padding-inline-start: 1.2rem;
+  font-size: 0.88rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.48rem;
+}
+
+/* Tarot Story Oracle */
+.tarot-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  align-items: flex-end;
+  padding: 0.85rem;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin-bottom: 1rem;
+}
+.tarot-spread-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 0.9rem;
+}
+.tarot-card {
+  background: var(--surface-alt);
+  border: 2px solid var(--accent);
+  border-radius: 10px;
+  padding: 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  box-shadow: var(--shadow);
+}
+.tarot-card.tarot-reversed {
+  border-color: var(--tocomplete);
+}
+.tarot-slot {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+}
+.tarot-card.tarot-reversed .tarot-slot {
+  color: var(--tocomplete);
+}
+.tarot-head {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.tarot-icon {
+  font-size: 1.65rem;
+  line-height: 1;
+}
+.tarot-name {
+  font-size: 1.02rem;
+  font-weight: 700;
+}
+.tarot-meta {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+.tarot-meaning {
+  margin: 0;
+  font-size: 0.88rem;
+}
+.tarot-prompt {
+  margin-top: auto;
+  padding-top: 0.45rem;
+  border-top: 1px dashed var(--border);
+  font-size: 0.83rem;
+  color: var(--text-muted);
 }
 
 /* Print Support */

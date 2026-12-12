@@ -7,7 +7,7 @@
     {{ end }}
     <div>
       <div class="breadcrumb"><a href="/characters">{{ t .Locale "common_characters" }}</a> / {{ t .Locale "ui.characters.sec_single" }}</div>
-      <h2 dir="{{ .ProjectDir }}">{{ $c.Name }}</h2>
+      <h2 id="sec-char-heading" dir="{{ .ProjectDir }}">{{ $c.Name }}</h2>
     </div>
   </div>
   <div class="actions-row">

@@ -23,6 +23,114 @@
 
 <div class="workspace-split">
   <div class="workspace-main">
+    {{ if eq $sec.SectionKey "psychology" }}
+      {{ $oc := $c.Ocean }}
+      <div class="card ocean-card" style="margin-bottom:1.15rem;" data-ocean-panel
+           data-label-low="{{ t .Locale "ui.ocean.level_low" }}"
+           data-label-mid="{{ t .Locale "ui.ocean.level_mid" }}"
+           data-label-high="{{ t .Locale "ui.ocean.level_high" }}">
+        <form hx-post="/characters/main/{{ $c.ID }}/ocean" hx-target="#ocean-save-status" hx-swap="innerHTML">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:0.75rem;flex-wrap:wrap;margin-bottom:0.75rem;">
+            <div>
+              <h3 style="margin:0 0 0.2rem;">🧠 {{ t .Locale "ui.ocean.title" }}</h3>
+              <div style="font-size:0.84rem;color:var(--text-muted);">{{ t .Locale "ui.ocean.subtitle" }}</div>
+            </div>
+            <div class="actions-row">
+              <span id="ocean-save-status"></span>
+              <a href="/writing-tips#psychology" class="btn btn-sm">✨ {{ t .Locale "ui.nav.writing_tips" }}</a>
+              <button type="submit" class="btn btn-primary btn-sm">💾 {{ t .Locale "ui.ocean.save" }}</button>
+            </div>
+          </div>
+
+          <div class="ocean-grid">
+            <div class="ocean-row">
+              <div class="ocean-row-head">
+                <label for="ocean-openness"><strong>O</strong> — {{ t .Locale "ui.ocean.openness" }}</label>
+                <span class="badge badge-muted" data-ocean-val="openness">{{ $oc.Openness }} / 100</span>
+              </div>
+              <div class="ocean-poles">
+                <span>{{ t .Locale "ui.ocean.openness_low" }}</span>
+                <span>{{ t .Locale "ui.ocean.openness_high" }}</span>
+              </div>
+              <input id="ocean-openness" type="range" name="openness" min="0" max="100" value="{{ $oc.Openness }}" data-ocean-slider="openness">
+              <input type="text" name="openness_note" value="{{ $oc.OpennessNote }}" dir="{{ .ProjectDir }}" placeholder="{{ t .Locale "ui.ocean.note_ph" }}" class="ocean-note-input">
+            </div>
+
+            <div class="ocean-row">
+              <div class="ocean-row-head">
+                <label for="ocean-conscientiousness"><strong>C</strong> — {{ t .Locale "ui.ocean.conscientiousness" }}</label>
+                <span class="badge badge-muted" data-ocean-val="conscientiousness">{{ $oc.Conscientiousness }} / 100</span>
+              </div>
+              <div class="ocean-poles">
+                <span>{{ t .Locale "ui.ocean.conscientiousness_low" }}</span>
+                <span>{{ t .Locale "ui.ocean.conscientiousness_high" }}</span>
+              </div>
+              <input id="ocean-conscientiousness" type="range" name="conscientiousness" min="0" max="100" value="{{ $oc.Conscientiousness }}" data-ocean-slider="conscientiousness">
+              <input type="text" name="conscientiousness_note" value="{{ $oc.ConscientiousnessNote }}" dir="{{ .ProjectDir }}" placeholder="{{ t .Locale "ui.ocean.note_ph" }}" class="ocean-note-input">
+            </div>
+
+            <div class="ocean-row">
+              <div class="ocean-row-head">
+                <label for="ocean-extraversion"><strong>E</strong> — {{ t .Locale "ui.ocean.extraversion" }}</label>
+                <span class="badge badge-muted" data-ocean-val="extraversion">{{ $oc.Extraversion }} / 100</span>
+              </div>
+              <div class="ocean-poles">
+                <span>{{ t .Locale "ui.ocean.extraversion_low" }}</span>
+                <span>{{ t .Locale "ui.ocean.extraversion_high" }}</span>
+              </div>
+              <input id="ocean-extraversion" type="range" name="extraversion" min="0" max="100" value="{{ $oc.Extraversion }}" data-ocean-slider="extraversion">
+              <input type="text" name="extraversion_note" value="{{ $oc.ExtraversionNote }}" dir="{{ .ProjectDir }}" placeholder="{{ t .Locale "ui.ocean.note_ph" }}" class="ocean-note-input">
+            </div>
+
+            <div class="ocean-row">
+              <div class="ocean-row-head">
+                <label for="ocean-agreeableness"><strong>A</strong> — {{ t .Locale "ui.ocean.agreeableness" }}</label>
+                <span class="badge badge-muted" data-ocean-val="agreeableness">{{ $oc.Agreeableness }} / 100</span>
+              </div>
+              <div class="ocean-poles">
+                <span>{{ t .Locale "ui.ocean.agreeableness_low" }}</span>
+                <span>{{ t .Locale "ui.ocean.agreeableness_high" }}</span>
+              </div>
+              <input id="ocean-agreeableness" type="range" name="agreeableness" min="0" max="100" value="{{ $oc.Agreeableness }}" data-ocean-slider="agreeableness">
+              <input type="text" name="agreeableness_note" value="{{ $oc.AgreeablenessNote }}" dir="{{ .ProjectDir }}" placeholder="{{ t .Locale "ui.ocean.note_ph" }}" class="ocean-note-input">
+            </div>
+
+            <div class="ocean-row">
+              <div class="ocean-row-head">
+                <label for="ocean-neuroticism"><strong>N</strong> — {{ t .Locale "ui.ocean.neuroticism" }}</label>
+                <span class="badge badge-muted" data-ocean-val="neuroticism">{{ $oc.Neuroticism }} / 100</span>
+              </div>
+              <div class="ocean-poles">
+                <span>{{ t .Locale "ui.ocean.neuroticism_low" }}</span>
+                <span>{{ t .Locale "ui.ocean.neuroticism_high" }}</span>
+              </div>
+              <input id="ocean-neuroticism" type="range" name="neuroticism" min="0" max="100" value="{{ $oc.Neuroticism }}" data-ocean-slider="neuroticism">
+              <input type="text" name="neuroticism_note" value="{{ $oc.NeuroticismNote }}" dir="{{ .ProjectDir }}" placeholder="{{ t .Locale "ui.ocean.note_ph" }}" class="ocean-note-input">
+            </div>
+          </div>
+        </form>
+      </div>
+      <script>
+        (function () {
+          var panel = document.querySelector('[data-ocean-panel]');
+          if (!panel) return;
+          var lblLow = panel.dataset.labelLow || 'Low';
+          var lblMid = panel.dataset.labelMid || 'Moderate';
+          var lblHigh = panel.dataset.labelHigh || 'High';
+          function update(slider) {
+            var v = parseInt(slider.value, 10) || 0;
+            var tag = v <= 33 ? lblLow : (v >= 67 ? lblHigh : lblMid);
+            var out = panel.querySelector('[data-ocean-val="' + slider.dataset.oceanSlider + '"]');
+            if (out) out.textContent = v + ' / 100 · ' + tag;
+          }
+          panel.querySelectorAll('[data-ocean-slider]').forEach(function (s) {
+            update(s);
+            s.addEventListener('input', function () { update(s); });
+          });
+        })();
+      </script>
+    {{ end }}
+
     {{ if $sec.FreeTextEnabled }}
       <form hx-post="/characters/main/{{ $c.ID }}/interview/{{ $sec.SectionKey }}/freetext" hx-target="#save-status-indicator" hx-swap="innerHTML">
         {{ template "editor_shell" (dict "View" . "HTML" $sec.FreeTextHTML "Status" $sec.Status "Words" $sec.FreeTextWords "Chars" $sec.FreeTextChars "HasStatus" true) }}

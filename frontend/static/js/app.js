@@ -19,6 +19,11 @@
     showToast(msg);
   });
 
+  document.body.addEventListener('updateTitle', function (evt) {
+    const title = typeof evt.detail === 'string' ? evt.detail : (evt.detail && evt.detail.value) || '';
+    if (title) document.title = title + ' — Bibis-go';
+  });
+
   // Wails v2 native dialog helpers (graceful fallback when running headless in browser)
   window.BibisgoPickDirectory = async function (inputId) {
     const input = document.getElementById(inputId);
@@ -128,7 +133,7 @@
             method: 'POST',
             headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
             body: body.toString()
-          }).then(() => showToast('Order updated'));
+          }).then(() => showToast(document.body.dataset.orderUpdatedLabel || 'Order updated'));
         });
       });
     });
