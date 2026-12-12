@@ -1754,5 +1754,12 @@
   "ui.nav.foods": "Eten & drinken",
   "ui.tips.tab_food": "Eten in verhalen",
   "ui.tips.tab_romance": "Romantiek & liefde",
-  "ui.tips.tab_dystopia": "Dystopie & rebellie"
+  "ui.tips.tab_dystopia": "Dystopie & rebellie",
+  "ui.tips.tab_verisimilitude": "Geloofwaardigheid",
+  "ui.tips.tab_scoundrels": "Schurken & hacking",
+  "ui.tips.tab_survival": "Survival & handboeken",
+  "ui.tips.tab_epistolary": "Briefverhalen",
+  "ui.tips.tab_scripts": "Scripts & games",
+  "ui.tips.tab_languages": "Conlangs & woorden",
+  "ui.tips.tab_writersblock": "Writer’s block"
 }

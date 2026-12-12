@@ -1740,5 +1740,12 @@
   "ui.nav.foods": "Plats & Boissons",
   "ui.tips.tab_food": "La nourriture dans les récits",
   "ui.tips.tab_romance": "Romance et amour",
-  "ui.tips.tab_dystopia": "Dystopie et rébellion"
+  "ui.tips.tab_dystopia": "Dystopie et rébellion",
+  "ui.tips.tab_verisimilitude": "Vraisemblance",
+  "ui.tips.tab_scoundrels": "Filous et piratage",
+  "ui.tips.tab_survival": "Survie et manuels",
+  "ui.tips.tab_epistolary": "Récits épistolaires",
+  "ui.tips.tab_scripts": "Scénarios et jeux",
+  "ui.tips.tab_languages": "Langues construites",
+  "ui.tips.tab_writersblock": "Page blanche"
 }

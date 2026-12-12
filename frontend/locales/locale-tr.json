@@ -1717,5 +1717,12 @@
   "ui.nav.foods": "Yiyecek ve İçecek",
   "ui.tips.tab_food": "Hikâyelerde Yemek",
   "ui.tips.tab_romance": "Romantizm ve Aşk",
-  "ui.tips.tab_dystopia": "Distopya ve İsyan"
+  "ui.tips.tab_dystopia": "Distopya ve İsyan",
+  "ui.tips.tab_verisimilitude": "Gerçekçilik",
+  "ui.tips.tab_scoundrels": "Üçkâğıtçılar ve Hacking",
+  "ui.tips.tab_survival": "Hayatta Kalma ve Kılavuzlar",
+  "ui.tips.tab_epistolary": "Mektup Hikâyeleri",
+  "ui.tips.tab_scripts": "Senaryo ve Oyunlar",
+  "ui.tips.tab_languages": "Yapay Diller ve Kelimeler",
+  "ui.tips.tab_writersblock": "Yazar Tıkanıklığı"
 }

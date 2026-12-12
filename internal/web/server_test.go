@@ -572,12 +572,38 @@ func TestEndToEndHTTPAndHTMXWorkflow(t *testing.T) {
 		!strings.Contains(rec.Body.String(), "open.spotify.com") ||
 		!strings.Contains(rec.Body.String(), "play.google.com") ||
 		!strings.Contains(rec.Body.String(), "i=digital-text") ||
+		!strings.Contains(rec.Body.String(), "Verisimilitude") ||
+		!strings.Contains(rec.Body.String(), "Infatuation") ||
+		!strings.Contains(rec.Body.String(), "Hallmark Formula") ||
+		!strings.Contains(rec.Body.String(), "Sneaky Pete") ||
+		!strings.Contains(rec.Body.String(), "Elicitation") ||
+		!strings.Contains(rec.Body.String(), "Cyber Kill Chain") ||
+		!strings.Contains(rec.Body.String(), "MITRE ATT&amp;CK") ||
+		!strings.Contains(rec.Body.String(), "nmap") ||
+		!strings.Contains(rec.Body.String(), "Low-Tech Hacking") ||
+		!strings.Contains(rec.Body.String(), "FM 21-76") ||
+		!strings.Contains(rec.Body.String(), "New Testament") ||
+		!strings.Contains(rec.Body.String(), "Simple Arithmetic") ||
+		!strings.Contains(rec.Body.String(), "Screenplays") ||
+		!strings.Contains(rec.Body.String(), "Teleplays") ||
+		!strings.Contains(rec.Body.String(), "Visual Novels") ||
+		!strings.Contains(rec.Body.String(), "Video Games") ||
+		!strings.Contains(rec.Body.String(), "Esperanto") ||
+		!strings.Contains(rec.Body.String(), "Nadsat") ||
+		!strings.Contains(rec.Body.String(), "Klingon") ||
+		!strings.Contains(rec.Body.String(), "Saudade") ||
+		!strings.Contains(rec.Body.String(), "Writer’s Block") ||
 		!strings.Contains(rec.Body.String(), "Tarot Story-Situation Oracle") {
 		t.Fatalf("GET /writing-tips missing expected craft sections/attributions/store links: %d", rec.Code)
 	}
+	if rec := doReq("GET", "/settings", nil, false); rec.Code != http.StatusOK ||
+		!strings.Contains(rec.Body.String(), `value="courier-prime"`) {
+		t.Fatalf("GET /settings missing Courier Prime font option: %d", rec.Code)
+	}
 	if rec := doReq("GET", "/static/css/bibisgo.css", nil, false); rec.Code != http.StatusOK ||
-		!strings.Contains(rec.Body.String(), ".tips-panel.hidden") {
-		t.Fatalf("GET /static/css/bibisgo.css missing .tips-panel.hidden rule: %d", rec.Code)
+		!strings.Contains(rec.Body.String(), ".tips-panel.hidden") ||
+		!strings.Contains(rec.Body.String(), ".editor-font-courier-prime") {
+		t.Fatalf("GET /static/css/bibisgo.css missing .tips-panel.hidden or Courier Prime rule: %d", rec.Code)
 	}
 	if rec := doReq("GET", "/static/js/writing_tips.js", nil, false); rec.Code != http.StatusOK ||
 		!strings.Contains(rec.Body.String(), "The Fool") ||

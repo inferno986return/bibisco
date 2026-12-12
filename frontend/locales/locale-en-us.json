@@ -42,5 +42,12 @@
   "ui.locations.postal_label": "ZIP / Postal Code",
   "ui.foods.empty": "No food or drink entries yet. Define signature dishes, feasts, street snacks, or recipes to ground your world and humanize your characters.",
   "ui.tips.tab_romance": "Romance & Love",
-  "ui.tips.tab_dystopia": "Dystopia & Rebellion"
+  "ui.tips.tab_dystopia": "Dystopia & Rebellion",
+  "ui.tips.tab_verisimilitude": "Verisimilitude",
+  "ui.tips.tab_scoundrels": "Scoundrels & Hacking",
+  "ui.tips.tab_survival": "Survival & Fieldcraft",
+  "ui.tips.tab_epistolary": "Epistolary Stories",
+  "ui.tips.tab_scripts": "Scripts & Games",
+  "ui.tips.tab_languages": "Conlangs & Words",
+  "ui.tips.tab_writersblock": "Writer’s Block"
 }

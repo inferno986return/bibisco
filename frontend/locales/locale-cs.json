@@ -1733,5 +1733,12 @@
   "ui.nav.foods": "Jídlo a pití",
   "ui.tips.tab_food": "Jídlo v příbězích",
   "ui.tips.tab_romance": "Romance a láska",
-  "ui.tips.tab_dystopia": "Dystopie a vzpoura"
+  "ui.tips.tab_dystopia": "Dystopie a vzpoura",
+  "ui.tips.tab_verisimilitude": "Věrohodnost",
+  "ui.tips.tab_scoundrels": "Taškáři a hacking",
+  "ui.tips.tab_survival": "Přežití a příručky",
+  "ui.tips.tab_epistolary": "Epistolární příběhy",
+  "ui.tips.tab_scripts": "Scénáře a hry",
+  "ui.tips.tab_languages": "Umělé jazyky a slova",
+  "ui.tips.tab_writersblock": "Tvůrčí blok"
 }

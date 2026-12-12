@@ -1733,5 +1733,12 @@
   "ui.nav.foods": "Hrana in pijača",
   "ui.tips.tab_food": "Hrana v zgodbah",
   "ui.tips.tab_romance": "Romantika in ljubezen",
-  "ui.tips.tab_dystopia": "Distopija in upor"
+  "ui.tips.tab_dystopia": "Distopija in upor",
+  "ui.tips.tab_verisimilitude": "Verjetnost",
+  "ui.tips.tab_scoundrels": "Lopovi in hekanje",
+  "ui.tips.tab_survival": "Preživetje in priročniki",
+  "ui.tips.tab_epistolary": "Epistolarne zgodbe",
+  "ui.tips.tab_scripts": "Scenariji in igre",
+  "ui.tips.tab_languages": "Umetni jeziki in besede",
+  "ui.tips.tab_writersblock": "Ustvarjalna blokada"
 }

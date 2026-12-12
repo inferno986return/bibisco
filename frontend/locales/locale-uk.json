@@ -1771,5 +1771,12 @@
   "ui.nav.foods": "Їжа та напої",
   "ui.tips.tab_food": "Їжа в історіях",
   "ui.tips.tab_romance": "Романтика та кохання",
-  "ui.tips.tab_dystopia": "Антиутопія та бунт"
+  "ui.tips.tab_dystopia": "Антиутопія та бунт",
+  "ui.tips.tab_verisimilitude": "Правдоподібність",
+  "ui.tips.tab_scoundrels": "Пройдисвіти й хакінг",
+  "ui.tips.tab_survival": "Виживання та посібники",
+  "ui.tips.tab_epistolary": "Епістолярні історії",
+  "ui.tips.tab_scripts": "Сценарії та ігри",
+  "ui.tips.tab_languages": "Конланги та слова",
+  "ui.tips.tab_writersblock": "Творчий блок"
 }

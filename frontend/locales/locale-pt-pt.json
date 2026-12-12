@@ -1744,5 +1744,12 @@
   "ui.nav.foods": "Comida e bebida",
   "ui.tips.tab_food": "A comida nas histórias",
   "ui.tips.tab_romance": "Romance e amor",
-  "ui.tips.tab_dystopia": "Distopia e rebelião"
+  "ui.tips.tab_dystopia": "Distopia e rebelião",
+  "ui.tips.tab_verisimilitude": "Verosimilhança",
+  "ui.tips.tab_scoundrels": "Pícaros e hacking",
+  "ui.tips.tab_survival": "Sobrevivência e manuais",
+  "ui.tips.tab_epistolary": "Histórias epistolares",
+  "ui.tips.tab_scripts": "Argumentos e jogos",
+  "ui.tips.tab_languages": "Conlangs e palavras",
+  "ui.tips.tab_writersblock": "Bloqueio criativo"
 }

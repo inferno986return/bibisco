@@ -643,5 +643,12 @@
   "ui.nav.foods": "غذا و نوشیدنی",
   "ui.tips.tab_food": "غذا در داستان‌ها",
   "ui.tips.tab_romance": "عاشقانه و عشق",
-  "ui.tips.tab_dystopia": "پادآرمان‌شهر و شورش"
+  "ui.tips.tab_dystopia": "پادآرمان‌شهر و شورش",
+  "ui.tips.tab_verisimilitude": "باورپذیری",
+  "ui.tips.tab_scoundrels": "شیادان و هک",
+  "ui.tips.tab_survival": "بقا و مهارت‌های میدانی",
+  "ui.tips.tab_epistolary": "داستان‌های نامه‌ای",
+  "ui.tips.tab_scripts": "فیلمنامه و بازی‌ها",
+  "ui.tips.tab_languages": "زبان‌های ساختگی و واژه‌ها",
+  "ui.tips.tab_writersblock": "انسداد نویسندگی"
 }

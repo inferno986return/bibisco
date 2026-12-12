@@ -1730,5 +1730,12 @@
   "ui.nav.foods": "Jedzenie i napoje",
   "ui.tips.tab_food": "Jedzenie w opowieściach",
   "ui.tips.tab_romance": "Romans i miłość",
-  "ui.tips.tab_dystopia": "Dystopia i bunt"
+  "ui.tips.tab_dystopia": "Dystopia i bunt",
+  "ui.tips.tab_verisimilitude": "Prawdopodobieństwo",
+  "ui.tips.tab_scoundrels": "Łotry i hacking",
+  "ui.tips.tab_survival": "Przetrwanie i podręczniki",
+  "ui.tips.tab_epistolary": "Historie epistolarne",
+  "ui.tips.tab_scripts": "Scenariusze i gry",
+  "ui.tips.tab_languages": "Języki sztuczne i słowa",
+  "ui.tips.tab_writersblock": "Blokada pisarska"
 }

@@ -1501,5 +1501,12 @@
   "ui.nav.foods": "Ételek és italok",
   "ui.tips.tab_food": "Ételek a történetekben",
   "ui.tips.tab_romance": "Romantika és szerelem",
-  "ui.tips.tab_dystopia": "Disztópia és lázadás"
+  "ui.tips.tab_dystopia": "Disztópia és lázadás",
+  "ui.tips.tab_verisimilitude": "Hitelesség",
+  "ui.tips.tab_scoundrels": "Csirkefogók és hacking",
+  "ui.tips.tab_survival": "Túlélés és kézikönyvek",
+  "ui.tips.tab_epistolary": "Levélregények",
+  "ui.tips.tab_scripts": "Forgatókönyvek és játékok",
+  "ui.tips.tab_languages": "Mesterséges nyelvek",
+  "ui.tips.tab_writersblock": "Írói válság"
 }

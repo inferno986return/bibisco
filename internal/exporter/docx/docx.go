@@ -68,6 +68,8 @@ func fontName(key string) string {
 		return "Baskerville"
 	case "courier":
 		return "Courier New"
+	case "courier-prime":
+		return "Courier Prime"
 	case "georgia":
 		return "Georgia"
 	case "palatino":

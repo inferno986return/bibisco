@@ -556,6 +556,7 @@ html[data-theme="dracula"] .ql-snow .ql-picker-options {
 .editor-font-georgia .ql-editor { font-family: Georgia, serif; }
 .editor-font-times .ql-editor { font-family: "Times New Roman", Times, serif; }
 .editor-font-courier .ql-editor { font-family: "Courier New", Courier, monospace; }
+.editor-font-courier-prime .ql-editor { font-family: "Courier Prime", "Courier New", Courier, monospace; }
 .editor-font-arial .ql-editor { font-family: Arial, Helvetica, sans-serif; }
 
 .editor-size-small .ql-editor { font-size: 0.95rem; }

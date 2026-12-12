@@ -1742,5 +1742,12 @@
   "ui.nav.foods": "Еда и напитки",
   "ui.tips.tab_food": "Еда в историях",
   "ui.tips.tab_romance": "Романтика и любовь",
-  "ui.tips.tab_dystopia": "Антиутопия и бунт"
+  "ui.tips.tab_dystopia": "Антиутопия и бунт",
+  "ui.tips.tab_verisimilitude": "Правдоподобие",
+  "ui.tips.tab_scoundrels": "Плуты и хакинг",
+  "ui.tips.tab_survival": "Выживание и руководства",
+  "ui.tips.tab_epistolary": "Эпистолярные истории",
+  "ui.tips.tab_scripts": "Сценарии и игры",
+  "ui.tips.tab_languages": "Конланги и слова",
+  "ui.tips.tab_writersblock": "Писательский блок"
 }

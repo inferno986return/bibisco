@@ -654,5 +654,12 @@
   "ui.nav.foods": "Manĝaĵoj kaj trinkaĵoj",
   "ui.tips.tab_food": "Manĝaĵoj en rakontoj",
   "ui.tips.tab_romance": "Romanco kaj amo",
-  "ui.tips.tab_dystopia": "Distopio kaj ribelo"
+  "ui.tips.tab_dystopia": "Distopio kaj ribelo",
+  "ui.tips.tab_verisimilitude": "Kredebileco",
+  "ui.tips.tab_scoundrels": "Friponoj kaj kodumado",
+  "ui.tips.tab_survival": "Postvivado kaj kampgvidiloj",
+  "ui.tips.tab_epistolary": "Leteraj rakontoj",
+  "ui.tips.tab_scripts": "Scenaroj kaj ludoj",
+  "ui.tips.tab_languages": "Planlingvoj kaj vortoj",
+  "ui.tips.tab_writersblock": "Verkista bloko"
 }

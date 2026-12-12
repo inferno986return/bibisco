@@ -6,28 +6,105 @@ The goal is a fast, low-memory application that uses substantially fewer system 
 
 ---
 
-## Quick Start
+## Building & Running
 
-Bibis-go ships with both a standalone local web server (easy to test via WSL, GNU/Linux, macOS, or Windows) and a native Wails v2 desktop shell—with **zero Node/npm runtime required** (HTMX, Quill v2, locales, templates, and fonts are embedded directly into the Go binary).
+Bibis-go ships with **two ways to run**—a pure-Go standalone local web server (works anywhere with zero GUI dependencies, ideal for WSL2 or quick testing) and a native **Wails v2** desktop application.
 
-### Run in your browser
+**Zero Node.js / npm required:** HTMX, Quill v2, locales, HTML templates, and bundled fonts are embedded straight into the Go binary, and SQLite runs via pure-Go `modernc.org/sqlite` (no C SQLite library required).
+
+### Prerequisites
+
+* **Go 1.26+** (check with `go version`; see [go.dev/dl](https://go.dev/dl/))
+* **Git** to clone the repository
+
+```bash
+git clone https://github.com/inferno986return/bibisco.git
+cd bibisco
+```
+
+### Option 1: Run in Your Browser (Standalone Web Server)
+
+The fastest way to try Bibis-go on **Linux, WSL2, macOS, or Windows** without installing Wails or desktop WebView libraries:
 
 ```bash
 go run ./cmd/bibisgo-web
 ```
 
-Open the printed `http://127.0.0.1:...` address in your browser of choice.
+Open **`http://127.0.0.1:8787`** in your browser. Need a different port? Pass `-addr`:
 
-### Run tests
+```bash
+go run ./cmd/bibisgo-web -addr 127.0.0.1:9000
+```
+
+To compile a standalone web-server binary you can copy anywhere:
+
+```bash
+go build -o bibisgo-web ./cmd/bibisgo-web
+```
+
+### Option 2: Build the Native Desktop App (Wails v2)
+
+Install the Wails v2 CLI (make sure your `$(go env GOPATH)/bin` is on your `PATH`) and run `wails doctor` to verify your platform toolchain:
+
+```bash
+go install github.com/wailsapp/wails/v2/cmd/wails@latest
+wails doctor
+```
+
+#### Platform-Specific Requirements
+
+* **Windows 10 / 11:** Microsoft Edge WebView2 Runtime (already pre-installed on modern Windows). Build from PowerShell / Command Prompt:
+  ```powershell
+  wails build
+  ```
+  Output binary: `build\bin\bibisgo.exe`.
+* **macOS:** Install Xcode Command Line Tools (`xcode-select --install`), then build:
+  ```bash
+  wails build
+  # Or build a Universal binary (Apple Silicon + Intel):
+  wails build -platform darwin/universal
+  ```
+  Output app bundle: `build/bin/bibisgo.app`.
+* **GNU/Linux:** Requires a C compiler, `pkg-config`, GTK 3, and WebKit2GTK development headers:
+  * **Ubuntu 24.04+ / Debian 13+ (WebKit2GTK 4.1):**
+    ```bash
+    sudo apt install build-essential pkg-config libgtk-3-dev libwebkit2gtk-4.1-dev
+    wails build -tags webkit2_41
+    ```
+  * **Ubuntu 22.04 / Debian 12 (WebKit2GTK 4.0):**
+    ```bash
+    sudo apt install build-essential pkg-config libgtk-3-dev libwebkit2gtk-4.0-dev
+    wails build
+    ```
+  * **Fedora:**
+    ```bash
+    sudo dnf install gcc pkg-config gtk3-devel webkit2gtk4.1-devel
+    wails build -tags webkit2_41
+    ```
+  * **Arch Linux:**
+    ```bash
+    sudo pacman -S base-devel gtk3 webkit2gtk-4.1
+    wails build -tags webkit2_41
+    ```
+  Output binary: `build/bin/bibisgo`.
+* **WSL2 tip:** For everyday testing inside WSL2, run `go run ./cmd/bibisgo-web` and open `http://127.0.0.1:8787` directly in your Windows browser. To build a native Windows `.exe`, run `wails build` from native Windows PowerShell.
+
+#### Live Development & Useful Environment Variables
+
+* `wails dev` — Launch the desktop shell with live reload while hacking on Go or frontend files.
+* `BIBISGO_DATA_DIR=/custom/path` — Override where Bibis-go stores its global SQLite database, logs, temp files, and dictionaries (defaults to your OS config dir under `bibisgo/`).
+* `BIBISGO_DEBUG=1` — Enable verbose debug logging for the desktop app.
+
+### Running Tests
 
 ```bash
 go test ./...
 ```
 
-### Build the desktop app (Wails v2)
+To run only the pure-Go internal packages (useful on headless systems without GTK/WebKit headers):
 
 ```bash
-wails build
+go test ./internal/...
 ```
 
 ---
@@ -46,16 +123,23 @@ We are at **v0.1** and pushing toward public release! Needs real-world testing�
 * **Red Asterisks (`*`) for Mandatory Fields** across creation and editing forms.
 
 #### Writing Tips & Bundled Sample Gallery
-* **Writing Tips & Storycraft Reference (`/writing-tips`)** — Tabbed craft hub covering:
-  * **MBTI (Extra Credits Method) & OCEAN** — Treating Myers-Briggs as a creative tool, ensemble contrast engine, and Inferior Functions under stress.
+* **Writing Tips & Storycraft Reference (`/writing-tips`)** — Humanised, tabbed craft hub covering:
+  * **MBTI (Extra Credits Method) & OCEAN** — Treating Myers-Briggs as a creative shortcut, cast contrast, and Inferior Functions under severe stress.
   * **The Hero's Journey** (Joseph Campbell & Christopher Vogler) & **The Fool's Journey** (Eden Gray & Rachel Pollack).
   * **Aristotle's *Poetics* & the Classical Unities** — Action, Time, Place, *hamartia*, *peripeteia*, *anagnorisis*, and *catharsis*.
   * **Save the Cat!** — All 15 beats with an interactive **Novel Word-Count Calculator**, all 10 genres, and a **Hero vs. Villain Genre Perspective Clash Builder**.
   * **The Snowflake Method & Pantsing vs. Plotting** — Randy Ingermanson's 10 fractal steps (with direct links to his blog & starter guide) contrasted with Stephen King's "seat-of-the-pants" situational writing style.
   * **Types of Story** — Christopher Booker's Seven Basic Plots, Kurt Vonnegut's Shapes of Stories, Moral Lesson Stories (Aesop's Fables & Parables), the Faustian Bargain archetype, and the 6 classic conflicts.
-  * **Romance & Love** — The 7 Ancient Greek words for love (*éros*, *philía*, *storgḗ*, *agápē*, *lúdus*, *prágma*, *philautía*, plus *manía*), Gwen Hayes' *Romancing the Beat* 4-phase romance structure, classic tropes, and public-domain masterpieces (*Pride and Prejudice*, *Persuasion*, *Jane Eyre*, *Wuthering Heights*, *Much Ado About Nothing*).
-  * **Dystopia, Rebellion & *Fight Club*** — Anthony Burgess's 21-chapter maturity rule (*"A Clockwork Orange Resucked"* — why a story without character change becomes a fable or allegory), six dystopian blueprints (*1984*, *Brave New World*, *A Clockwork Orange*, *The Hunger Games*, *The Maze Runner*, *Divergent*), and Chuck Palahniuk's *Fight Club* / *Consider This* craft lessons (unreliable narrator, Jungian shadow self, and hypnotic "choruses").
+  * **Verisimilitude** — Making fiction feel true even with dragons: telling details, consistent internal rules, the iceberg rule for research, mundane friction, and the "Tiffany Problem".
+  * **Romance, Love & Infatuation** — The 7 Ancient Greek words for love (*éros*, *philía*, *storgḗ*, *agápē*, *lúdus*, *prágma*, *philautía*, plus *manía*), **Infatuation & Limerence** (Dorothy Tennov), Gwen Hayes' *Romancing the Beat* 4-phase structure, classic tropes, **The Hallmark Formula** (cosy small-town / holiday romance), and public-domain masterpieces (*Pride and Prejudice*, *Persuasion*, *Jane Eyre*, *Wuthering Heights*, *Much Ado About Nothing*).
+  * **Dystopia, Rebellion & *Fight Club*** — Anthony Burgess's 21-chapter maturity rule (*"A Clockwork Orange Resucked"* — why a story without character change becomes a fable or allegory), six dystopian blueprints (*1984*, *Brave New World*, *A Clockwork Orange*, *The Hunger Games*, *The Maze Runner*, *Divergent*), and Chuck Palahniuk's *Fight Club* / *Consider This* craft lessons.
+  * **Scoundrels, Social Engineering & Hacking** — Scoundrel archetypes including ***Sneaky Pete*** (improvising con artists, gentleman thieves, fixers, tricksters), social engineering & **elicitation** techniques, realistic hacking **TTPs** (**Lockheed Martin Cyber Kill Chain**, **MITRE ATT&CK®**, and real tools like `nmap`), plus **Low-Tech Hacking** (clipboards, tailgating, dumpster diving, physical bypasses, USB drops).
+  * **Survival & Fieldcraft** — The Rule of Threes, S.T.O.P. priorities, real survival trade-offs, and authentic survival books including **US Military Field Manuals** (*FM 21-76 / FM 3-05.70 Survival*, *FM 21-76-1 SERE*, *FM 4-25.11 First Aid*, *FM 3-25.26 Land Navigation*), *SAS Survival Handbook*, and *Deep Survival*.
+  * **Epistolary Stories** — Letters, diaries, logs, and modern digital formats, highlighting **most of the New Testament** (21 of 27 books as one-sided correspondence), Virginia Moriconi's ***Simple Arithmetic***, *Dracula*, *The Screwtape Letters*, *Les Liaisons Dangereuses*, and *Frankenstein*.
+  * **Scripts & Games** — How story craft shifts across **Screenplays** (with **Courier Prime** support), **Teleplays**, **Visual Novels** (Ren'Py / Twine), and **Video Games** (player agency, environmental storytelling, ludonarrative harmony, Ink).
+  * **Constructed Languages & Untranslatable Words** — Conlang craft via **Esperanto**, **Nadsat**, and **Klingon** (*tlhIngan Hol*), naming-language shortcuts, and 16 cool foreign words with no exact English equivalent (*saudade*, *komorebi*, *tsundoku*, *sobremesa*, *fernweh*, *sisu*, *hiraeth*, *toska*, *hygge*, and more).
   * **Food in Storytelling** — Academic & creator commentary (Thomas C. Foster, Roland Barthes, Claude Lévi-Strauss, Mikhail Bakhtin, Marcel Proust, Tim Hickson / *Hello Future Me*, Nakari Speardane, Studio Ghibli, George R. R. Martin, *Tasting History*, *Binging with Babish*, and *The Godfather* cookbook) on how meals humanise characters.
+  * **Dealing with Writer's Block** — Practical, compassionate ways to unstick a stalled draft (zero drafts, rewinding 500 words, tiny targets, Hemingway's runway, switching mediums, and knowing when you just need rest).
   * **Interactive 78-Card Tarot Story Oracle** — 1-, 3-, 4-, and 5-card story-situation spreads with reversals, clipboard copy, and a searchable 78-card reference.
   * **Attributed Craft Books & Resources** — Crediting every author with links to **Amazon, Kindle, Audible, Spotify, Google Play Books**, and free public-domain editions.
 * **10 Bundled Public-Domain Sample Projects** — One-click SQLite showcase templates (like Microsoft Office templates) updated with Food & Drink entries, fine-grained Locations & Sub-locations, and OCEAN character sheets:
@@ -111,7 +195,7 @@ I don't want to encroach on the original's paid feature set as the original deve
 * **PDF Export** — Needed for original Community Edition feature parity (`pdf`, `docx`, `txt`, archive) despite my personal preference for manual typesetting.
 * Separate **Spanish (Castilian)** and **Spanish (Latin American)** UI localisations.
 * Additional UI languages: **Greek** and Balkan languages (**Albanian**, **Croatian**).
-* **Typography & Fonts** — Replace EB Garamond with Garamontio (migrating imported projects) and add Andika, Bookerly (if on system), Cascadia Mono, Helvetica / Helvetica Neue (if on system), Iowan Old Style (if on system), Literata, Roboto, Segoe UI Variable (if on system), Sitka (if on system), and Source Serif 4.
+* **Typography & Fonts** — **Courier Prime** is now selectable in Settings & DOCX export (using system Courier Prime with Courier New fallback); still planned: bundle open-source WOFF2s (including Courier Prime), replace EB Garamond with Garamontio (migrating imported projects), and add Andika, Bookerly (if on system), Cascadia Mono, Helvetica / Helvetica Neue (if on system), Iowan Old Style (if on system), Literata, Roboto, Segoe UI Variable (if on system), Sitka (if on system), and Source Serif 4.
 * **Per-editor font selector** in addition to the universal default font.
 * Importers for **Microsoft Word 1997–2003 (`.doc`)**, **Rich Text Format (`.rtf`)**, and **LyX / LaTeX** files.
 * **Built-in dictionary definitions** and a custom per-project (or global) glossary using a free dictionary source.

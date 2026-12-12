@@ -85,63 +85,63 @@
   const STC_LENSES = {
     monster: {
       name: 'Monster in the House',
-      heroView: 'Sees themselves as trapped in a closed space with an unnatural or ruthless predator—survival requires exposing the primal sin that invited the threat inside.',
-      villainView: 'Sees themselves as defending their territory, enforcing natural order, or collecting a debt that someone’s hubris rightfully invited.',
-      blindSpot: 'Assumes the threat is purely monstrous, missing the human vulnerability or systemic sin keeping the doors locked.'
+      heroView: 'Feels trapped indoors with a dangerous predator, knowing they can only survive by facing whatever mistake let the threat inside.',
+      villainView: 'Sees themselves as defending their turf, keeping order, or collecting a debt that someone’s carelessness invited.',
+      blindSpot: 'Treats the threat as purely monstrous, missing the human crack or shared mistake keeping the doors shut.'
     },
     fleece: {
       name: 'Golden Fleece',
-      heroView: 'Sees themselves on an epic road with a loyal crew pursuing a decisive prize or objective that will finally validate them.',
-      villainView: 'Sees themselves on a righteous crusade to claim or guard the exact same prize—and views the protagonist as a thief or reckless saboteur.',
-      blindSpot: 'Obsesses over the external trophy while ignoring how the journey is quietly reshaping their own soul and alliances.'
+      heroView: 'Sees themselves on a long road with a scrappy crew chasing a prize that will finally prove their worth.',
+      villainView: 'Believes they are on a rightful mission to claim or guard the exact same prize, and views the hero as a meddling thief.',
+      blindSpot: 'Fixates on the trophy while missing how the road itself is changing them and their friends.'
     },
     bottle: {
       name: 'Out of the Bottle',
-      heroView: 'Feels handed a miraculous windfall, curse, or strange rule—trying to master or survive its unintended fallout before time runs out.',
-      villainView: 'Believes they alone deserve to wield the miracle/power—or treats the protagonist’s gift as an illegitimate shortcut that must be seized or punished.',
-      blindSpot: 'Hopes magic, luck, or a clever loophole will fix an internal problem that actually demands honest growth.'
+      heroView: 'Got handed a weird windfall, curse, or magical shortcut and is scrambling to handle the fallout before time runs out.',
+      villainView: 'Thinks they alone deserve to hold that power, or treats the hero’s luck as cheating that needs punishing.',
+      blindSpot: 'Hopes luck, magic, or a clever loophole will fix a personal mess that actually takes honest growth.'
     },
     dude: {
       name: 'Dude with a Problem',
-      heroView: 'Sees themselves as an ordinary person blindsided by an unfair catastrophe, forced to improvise just to protect loved ones and stay alive.',
-      villainView: 'Sees themselves as executing a meticulously engineered master plan—and views the protagonist as an infuriatingly lucky amateur who refuses to stay down.',
-      blindSpot: 'Underestimates how much agency and cunning they will need to claim once pure survival is no longer enough.'
+      heroView: 'An ordinary person blindsided by a bad day, improvising desperately just to keep loved ones safe.',
+      villainView: 'Executing a carefully built plan—and getting furious at a lucky amateur who refuses to stay down.',
+      blindSpot: 'Underestimates how much nerve and cunning they will need once simply surviving isn’t enough.'
     },
     rites: {
       name: 'Rites of Passage',
-      heroView: 'Feels caught in an unavoidable life transition (grief, coming of age, exile, identity) and tries the wrong coping mechanism before finding acceptance.',
-      villainView: 'Refuses to accept change or loss—weaponising nostalgia, bitterness, or control to freeze the world in place.',
-      blindSpot: 'Treats an external rival as the whole source of their pain when half the battle is their own refusal to grieve or grow.'
+      heroView: 'Stuck in a painful life change (grief, growing up, exile) and trying all the wrong ways to cope before finding peace.',
+      villainView: 'Refuses to accept loss or change, using bitterness, nostalgia, or control to freeze the world in place.',
+      blindSpot: 'Blames an outside rival for all their pain when half the fight is their own refusal to grieve or move on.'
     },
     buddy: {
       name: 'Buddy Love',
-      heroView: 'Feels incomplete alone and is drawn toward (or forced beside) a counterpart who carries the exact missing truth they need.',
-      villainView: 'Views their obsession, rivalry, or possessive attachment as a grand romance, loyalty pact, or “only I truly understand you” bond.',
-      blindSpot: 'Clings to pride or old wounds that keep pushing away the one ally—or blinds them to a toxic mirror relationship.'
+      heroView: 'Feels incomplete alone and keeps getting pulled toward a counterpart who holds the exact thing they lack.',
+      villainView: 'Treats their obsession, rivalry, or clingy loyalty as a grand bond (“nobody else really understands you”).',
+      blindSpot: 'Hangs onto pride or old bruises that push away a real ally—or blind them to a toxic mirror.'
     },
     whydunit: {
       name: 'Whydunit',
-      heroView: 'Sees themselves as an investigator peeling back polite lies to uncover a dark secret buried beneath society’s facade.',
-      villainView: 'Sees themselves as a brilliant chessmaster protecting a necessary secret or fragile order—convinced the truth would do more harm than the cover-up.',
-      blindSpot: 'Assumes uncovering the facts will stay clean and clinical, until the dark truth implicates someone they love—or themselves.'
+      heroView: 'An investigator peeling back polite lies to dig up a nasty secret buried under respectable society.',
+      villainView: 'A careful strategist protecting a fragile order, convinced the raw truth would hurt more people than the cover-up.',
+      blindSpot: 'Assumes digging up the facts will stay tidy, right up until the trail points at someone they care about.'
     },
     fool: {
       name: 'Fool Triumphant',
-      heroView: 'Sees themselves as the underestimated outsider whose unconventional honesty or wit quietly exposes a pompous establishment.',
-      villainView: 'Sees themselves as a once-mocked underdog who finally clawed their way to power and will crush anyone who dares look down on them again (think Haman or Iago).',
-      blindSpot: 'Dismisses the opponent’s competence too early—or risks becoming the very snob they set out to topple.'
+      heroView: 'An underestimated outsider whose blunt honesty or wit quietly shows up a pompous establishment.',
+      villainView: 'A once-mocked underdog who finally grabbed power and swears nobody will ever laugh at them again (think Haman or Iago).',
+      blindSpot: 'Writes off the rival’s skill too soon—or starts acting just like the snobs they wanted to beat.'
     },
     institutionalized: {
       name: 'Institutionalized',
-      heroView: 'Caught inside a powerful family, guild, empire, or creed—forced to choose whether to join, reform, burn it down, or break free.',
-      villainView: 'Sees themselves as the devoted guardian of the institution’s sacred survival (“the guild/empire must endure, whatever the personal cost”).',
-      blindSpot: 'Struggles to separate personal identity from the group’s approval or inherited dogma.'
+      heroView: 'Caught inside a powerful family, firm, or creed, deciding whether to fit in, fix it, burn it down, or walk away.',
+      villainView: 'Loyal guardian keeping the institution alive at all costs (“the family comes first, no matter what”).',
+      blindSpot: 'Finds it hard to tell where the group’s rules end and their own conscience begins.'
     },
     superhero: {
       name: 'Superhero',
-      heroView: 'Carries an extraordinary gift or burden, misunderstood by ordinary peers while facing a nemesis built to match their exact strengths.',
-      villainView: 'Genuinely believes they are the misunderstood visionary or chosen saviour willing to make “hard choices” that weaker people cannot stomach.',
-      blindSpot: 'Believes only they can carry the burden alone—breeding isolation, hubris, and tragic overreach.'
+      heroView: 'Carrying a rare gift or heavy duty, misunderstood by ordinary folk while facing a rival built to match them.',
+      villainView: 'Genuinely thinks they are the misunderstood visionary brave enough to make “hard choices” nobody else can stomach.',
+      blindSpot: 'Assumes only they can carry the weight alone, which breeds loneliness and hubris.'
     }
   };
 
@@ -159,8 +159,8 @@
       const v = STC_LENSES[villainSel.value] || STC_LENSES.superhero;
       const sameGenre = heroSel.value === villainSel.value;
       const clash = sameGenre
-        ? 'Mirror-Genre Clash: Both characters believe they are the rightful protagonist of the exact same "' + h.name + '" story—making the antagonist a dark mirror showing what the hero could become.'
-        : 'Cross-Genre Collision: Your protagonist acts as if survival/success obeys "' + h.name + '" rules, while your antagonist operates by "' + v.name + '" logic—so every scene creates organic misunderstanding and moral friction without either side acting stupid.';
+        ? 'Mirror Clash: Both characters think they are the lead of the exact same "' + h.name + '" story, turning the antagonist into a dark glimpse of who the hero could become.'
+        : 'Cross-Genre Clash: Your protagonist plays by "' + h.name + '" rules while your antagonist runs on "' + v.name + '" logic. They collide naturally in every scene without either side having to act daft.';
 
       outEl.innerHTML =
         '<div style="margin-bottom:0.5rem;"><strong>Hero’s Lens (' + escapeHTML(h.name) + '):</strong> ' + escapeHTML(h.heroView) + '</div>' +
