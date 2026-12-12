@@ -77,7 +77,7 @@ func TestInstallBartlebySample(t *testing.T) {
 	}
 }
 
-func TestInstallAllEightSamplesAndCompleteCharacterSheets(t *testing.T) {
+func TestInstallAllTenSamplesAndCompleteCharacterSheets(t *testing.T) {
 	ctx := context.Background()
 	tmp := t.TempDir()
 	t.Setenv("BIBISGO_DATA_DIR", filepath.Join(tmp, "appdata"))
@@ -90,19 +90,21 @@ func TestInstallAllEightSamplesAndCompleteCharacterSheets(t *testing.T) {
 	_ = mgr.ConfigureDirectories(ctx, filepath.Join(tmp, "projects"), filepath.Join(tmp, "backups"))
 
 	cat := sample.Catalog()
-	if len(cat) != 8 {
-		t.Fatalf("expected 8 samples in catalog, got %d", len(cat))
+	if len(cat) != 10 {
+		t.Fatalf("expected 10 samples in catalog, got %d", len(cat))
 	}
 
 	expectedMinChapters := map[string]int{
-		"bartleby": 6,
-		"kalila":   6,
-		"esther":   11, // 10 biblical chapters + optional Hamantaschen recipe appendix
-		"dracula":  6,
-		"carmilla": 17,
-		"macbeth":  5,
-		"matthew":  28,
-		"aeneid":   12,
+		"bartleby":   6,
+		"kalila":     6,
+		"esther":     11, // 10 biblical chapters + optional Hamantaschen recipe appendix
+		"dracula":    6,
+		"carmilla":   17,
+		"macbeth":    5,
+		"matthew":    28,
+		"aeneid":     12,
+		"magi":       3,
+		"monkeyspaw": 3,
 	}
 	for _, info := range cat {
 		meta, err := sample.Install(ctx, mgr, info.ID)

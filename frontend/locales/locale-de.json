@@ -1617,7 +1617,7 @@
   "ui.start.browse_samples": "Beispielromane durchstöbern",
   "ui.start.confirm_delete": "Dieses Projekt endgültig von der Festplatte löschen?",
   "ui.start.create_novel": "Neuen Roman erstellen",
-  "ui.start.empty_body": "Erstelle ein neues SQLite-Projekt, importiere ein Manuskript (.docx, .odt, .pages, .scriv oder .bibisco2) oder erkunde einen der 8 mitgelieferten gemeinfreien Klassiker.",
+  "ui.start.empty_body": "Erstelle ein neues SQLite-Projekt, importiere ein Manuskript (.docx, .odt, .pages, .scriv oder .bibisco2) oder erkunde einen der 10 mitgelieferten gemeinfreien Klassiker.",
   "ui.start.empty_title": "Bereit, deinen Roman zu schreiben?",
   "ui.stats.chars_short": "Zeichen",
   "ui.stats.scenes": "Szenen",
@@ -1732,5 +1732,7 @@
   "ui.foods.single": "Speise / Getränk",
   "ui.foods.subtitle": "Lege Gerichte, Getränke, Bankette und Rezepte in deinem Roman fest, um deine Welt greifbar und deine Charaktere menschlich zu machen.",
   "ui.nav.foods": "Speisen & Getränke",
-  "ui.tips.tab_food": "Essen in Geschichten"
+  "ui.tips.tab_food": "Essen in Geschichten",
+  "ui.tips.tab_romance": "Romantik & Liebe",
+  "ui.tips.tab_dystopia": "Dystopie & Rebellion"
 }

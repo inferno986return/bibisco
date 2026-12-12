@@ -1613,7 +1613,7 @@
   "ui.start.browse_samples": "Przeglądaj przykładowe powieści",
   "ui.start.confirm_delete": "Trwale usunąć ten projekt z dysku?",
   "ui.start.create_novel": "Utwórz nową powieść",
-  "ui.start.empty_body": "Utwórz nowy projekt SQLite, zaimportuj maszynopis (.docx, .odt, .pages, .scriv lub .bibisco2) albo poznaj jeden z 8 wbudowanych klasyków z domeny publicznej.",
+  "ui.start.empty_body": "Utwórz nowy projekt SQLite, zaimportuj maszynopis (.docx, .odt, .pages, .scriv lub .bibisco2) albo poznaj jeden z 10 wbudowanych klasyków z domeny publicznej.",
   "ui.start.empty_title": "Gotowy, by napisać swoją powieść?",
   "ui.stats.chars_short": "zn.",
   "ui.stats.scenes": "Sceny",
@@ -1728,5 +1728,7 @@
   "ui.foods.single": "Potrawa / napój",
   "ui.foods.subtitle": "Definiuj potrawy, napoje, uczty i przepisy w swojej powieści, aby uczynić świat namacalnym, a bohaterów bardziej ludzkimi.",
   "ui.nav.foods": "Jedzenie i napoje",
-  "ui.tips.tab_food": "Jedzenie w opowieściach"
+  "ui.tips.tab_food": "Jedzenie w opowieściach",
+  "ui.tips.tab_romance": "Romans i miłość",
+  "ui.tips.tab_dystopia": "Dystopia i bunt"
 }

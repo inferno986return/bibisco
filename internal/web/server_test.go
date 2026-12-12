@@ -328,7 +328,9 @@ func TestEndToEndHTTPAndHTMXWorkflow(t *testing.T) {
 		!strings.Contains(rec.Body.String(), "Carmilla") ||
 		!strings.Contains(rec.Body.String(), "Macbeth") ||
 		!strings.Contains(rec.Body.String(), "The Aeneid") ||
-		!strings.Contains(rec.Body.String(), "The Gospel of Matthew") {
+		!strings.Contains(rec.Body.String(), "The Gospel of Matthew") ||
+		!strings.Contains(rec.Body.String(), "The Gift of the Magi") ||
+		!strings.Contains(rec.Body.String(), "The Monkey’s Paw") {
 		t.Fatalf("GET /samples missing expected catalog entries: %d", rec.Code)
 	}
 	if rec := doReq("POST", "/samples/dracula/install", nil, false); rec.Code != http.StatusSeeOther || rec.Header().Get("Location") != "/project" {
@@ -551,6 +553,18 @@ func TestEndToEndHTTPAndHTMXWorkflow(t *testing.T) {
 		!strings.Contains(rec.Body.String(), "Claude Lévi-Strauss") ||
 		!strings.Contains(rec.Body.String(), "Mikhail Bakhtin") ||
 		!strings.Contains(rec.Body.String(), "Hello Future Me") ||
+		!strings.Contains(rec.Body.String(), "Aesop’s Fables") ||
+		!strings.Contains(rec.Body.String(), "Faustian Bargain") ||
+		!strings.Contains(rec.Body.String(), "Pride and Prejudice") ||
+		!strings.Contains(rec.Body.String(), "Romancing the Beat") ||
+		!strings.Contains(rec.Body.String(), "Philía") ||
+		!strings.Contains(rec.Body.String(), "A Clockwork Orange Resucked") ||
+		!strings.Contains(rec.Body.String(), "Brave New World") ||
+		!strings.Contains(rec.Body.String(), "The Maze Runner") ||
+		!strings.Contains(rec.Body.String(), "Divergent") ||
+		!strings.Contains(rec.Body.String(), "The Hunger Games") ||
+		!strings.Contains(rec.Body.String(), "Fight Club") ||
+		!strings.Contains(rec.Body.String(), "Chuck Palahniuk") ||
 		!strings.Contains(rec.Body.String(), "stc-hero-genre") ||
 		!strings.Contains(rec.Body.String(), "stc-villain-genre") ||
 		!strings.Contains(rec.Body.String(), "amazon.com") ||

@@ -1594,7 +1594,7 @@
   "ui.start.browse_samples": "Pregledaj primere romana",
   "ui.start.confirm_delete": "Trajno obrisati ovaj projekat sa diska?",
   "ui.start.create_novel": "Napravi novi roman",
-  "ui.start.empty_body": "Napravite novi SQLite projekat, uvezite rukopis (.docx, .odt, .pages, .scriv ili .bibisco2) ili istražite jedan od 8 ugrađenih književnih klasika u javnom domenu.",
+  "ui.start.empty_body": "Napravite novi SQLite projekat, uvezite rukopis (.docx, .odt, .pages, .scriv ili .bibisco2) ili istražite jedan od 10 ugrađenih književnih klasika u javnom domenu.",
   "ui.start.empty_title": "Spremni da napišete svoj roman?",
   "ui.stats.chars_short": "znak.",
   "ui.stats.scenes": "Scene",
@@ -1709,5 +1709,7 @@
   "ui.foods.single": "Hrana / piće",
   "ui.foods.subtitle": "Definišite jela, pića, gozbe i recepte u svom romanu kako biste učinili svoj svet opipljivim, a likove ljudskim.",
   "ui.nav.foods": "Hrana i piće",
-  "ui.tips.tab_food": "Hrana u pričama"
+  "ui.tips.tab_food": "Hrana u pričama",
+  "ui.tips.tab_romance": "Romansa i ljubav",
+  "ui.tips.tab_dystopia": "Дистопија и побуна"
 }

@@ -347,7 +347,7 @@
   "ui.start.browse_samples": "עיון ברומנים לדוגמה",
   "ui.start.confirm_delete": "למחוק את הפרויקט הזה לצמיתות מהדיסק?",
   "ui.start.create_novel": "יצירת רומן חדש",
-  "ui.start.empty_body": "צרו פרויקט SQLite חדש, ייבאו כתב יד (.docx, .odt, .pages, .scriv או .bibisco2), או חקרו אחת מ-7 הדוגמאות הקלאסיות.",
+  "ui.start.empty_body": "צרו פרויקט SQLite חדש, ייבאו כתב יד (.docx, .odt, .pages, .scriv או .bibisco2), או חקרו אחת מ-10 הדוגמאות הקלאסיות.",
   "ui.start.empty_title": "מוכנים לכתוב את הרומן שלכם?",
   "ui.stats.chars_short": "תווים",
   "ui.stats.scenes": "סצנות",
@@ -641,5 +641,7 @@
   "ui.foods.single": "מאכל / משקה",
   "ui.foods.subtitle": "הגדירו מנות, משקאות, סעודות ומתכונים ברומן שלכם כדי להפוך את העולם למוחשי ואת הדמויות לאנושיות.",
   "ui.nav.foods": "אוכל ושתייה",
-  "ui.tips.tab_food": "אוכל בסיפורים"
+  "ui.tips.tab_food": "אוכל בסיפורים",
+  "ui.tips.tab_romance": "רומנטיקה ואהבה",
+  "ui.tips.tab_dystopia": "דיסטופיה ומרד"
 }

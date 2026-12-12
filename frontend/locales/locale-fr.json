@@ -1623,7 +1623,7 @@
   "ui.start.browse_samples": "Parcourir les romans d'exemple",
   "ui.start.confirm_delete": "Supprimer définitivement ce projet du disque ?",
   "ui.start.create_novel": "Créer un nouveau roman",
-  "ui.start.empty_body": "Créez un nouveau projet SQLite, importez un manuscrit (.docx, .odt, .pages, .scriv ou .bibisco2), ou explorez l'un des 8 classiques du domaine public intégrés.",
+  "ui.start.empty_body": "Créez un nouveau projet SQLite, importez un manuscrit (.docx, .odt, .pages, .scriv ou .bibisco2), ou explorez l'un des 10 classiques du domaine public intégrés.",
   "ui.start.empty_title": "Prêt à écrire votre roman ?",
   "ui.stats.chars_short": "car.",
   "ui.stats.scenes": "Scènes",
@@ -1738,5 +1738,7 @@
   "ui.foods.single": "Plat / Boisson",
   "ui.foods.subtitle": "Définissez des plats, boissons, banquets et recettes dans votre roman pour rendre votre univers tangible et vos personnages humains.",
   "ui.nav.foods": "Plats & Boissons",
-  "ui.tips.tab_food": "La nourriture dans les récits"
+  "ui.tips.tab_food": "La nourriture dans les récits",
+  "ui.tips.tab_romance": "Romance et amour",
+  "ui.tips.tab_dystopia": "Dystopie et rébellion"
 }

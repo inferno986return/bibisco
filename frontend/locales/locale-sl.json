@@ -1616,7 +1616,7 @@
   "ui.start.browse_samples": "Prebrskaj vzorčne romane",
   "ui.start.confirm_delete": "Želite trajno izbrisati ta projekt z diska?",
   "ui.start.create_novel": "Ustvari nov roman",
-  "ui.start.empty_body": "Ustvarite nov projekt SQLite, uvozite rokopis (.docx, .odt, .pages, .scriv ali .bibisco2) ali raziščite enega od 8 vgrajenih klasikov v javni domeni.",
+  "ui.start.empty_body": "Ustvarite nov projekt SQLite, uvozite rokopis (.docx, .odt, .pages, .scriv ali .bibisco2) ali raziščite enega od 10 vgrajenih klasikov v javni domeni.",
   "ui.start.empty_title": "Ste pripravljeni napisati svoj roman?",
   "ui.stats.chars_short": "zn.",
   "ui.stats.scenes": "Prizori",
@@ -1731,5 +1731,7 @@
   "ui.foods.single": "Hrana / pijača",
   "ui.foods.subtitle": "Določite jedi, pijače, pojedine in recepte v svojem romanu, da bo vaš svet otipljiv, vaši liki pa človeški.",
   "ui.nav.foods": "Hrana in pijača",
-  "ui.tips.tab_food": "Hrana v zgodbah"
+  "ui.tips.tab_food": "Hrana v zgodbah",
+  "ui.tips.tab_romance": "Romantika in ljubezen",
+  "ui.tips.tab_dystopia": "Distopija in upor"
 }

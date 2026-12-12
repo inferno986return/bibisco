@@ -1614,7 +1614,7 @@
   "ui.start.browse_samples": "Explorar romances de exemplo",
   "ui.start.confirm_delete": "Excluir permanentemente este projeto do disco?",
   "ui.start.create_novel": "Criar novo romance",
-  "ui.start.empty_body": "Crie um novo projeto SQLite, importe um manuscrito (.docx, .odt, .pages, .scriv ou .bibisco2) ou explore um dos 8 clássicos em domínio público inclusos.",
+  "ui.start.empty_body": "Crie um novo projeto SQLite, importe um manuscrito (.docx, .odt, .pages, .scriv ou .bibisco2) ou explore um dos 10 clássicos em domínio público inclusos.",
   "ui.start.empty_title": "Pronto para escrever seu romance?",
   "ui.stats.chars_short": "caract.",
   "ui.stats.scenes": "Cenas",
@@ -1729,5 +1729,7 @@
   "ui.foods.single": "Comida / Bebida",
   "ui.foods.subtitle": "Defina pratos, bebidas, banquetes e receitas no seu romance para tornar seu mundo tangível e seus personagens humanos.",
   "ui.nav.foods": "Comidas e bebidas",
-  "ui.tips.tab_food": "Comida nas histórias"
+  "ui.tips.tab_food": "Comida nas histórias",
+  "ui.tips.tab_romance": "Romance e amor",
+  "ui.tips.tab_dystopia": "Distopia e rebelião"
 }

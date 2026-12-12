@@ -1637,7 +1637,7 @@
   "ui.start.browse_samples": "Voorbeeldromans bekijken",
   "ui.start.confirm_delete": "Dit project definitief van de schijf verwijderen?",
   "ui.start.create_novel": "Nieuwe roman aanmaken",
-  "ui.start.empty_body": "Maak een nieuw SQLite-project aan, importeer een manuscript (.docx, .odt, .pages, .scriv of .bibisco2), of verken een van de 8 meegeleverde klassiekers uit het publieke domein.",
+  "ui.start.empty_body": "Maak een nieuw SQLite-project aan, importeer een manuscript (.docx, .odt, .pages, .scriv of .bibisco2), of verken een van de 10 meegeleverde klassiekers uit het publieke domein.",
   "ui.start.empty_title": "Klaar om je roman te schrijven?",
   "ui.stats.chars_short": "tekens",
   "ui.stats.scenes": "Scènes",
@@ -1752,5 +1752,7 @@
   "ui.foods.single": "Eten / drinken",
   "ui.foods.subtitle": "Beschrijf gerechten, dranken, banketten en recepten in je roman om je wereld tastbaar en je personages menselijk te maken.",
   "ui.nav.foods": "Eten & drinken",
-  "ui.tips.tab_food": "Eten in verhalen"
+  "ui.tips.tab_food": "Eten in verhalen",
+  "ui.tips.tab_romance": "Romantiek & liefde",
+  "ui.tips.tab_dystopia": "Dystopie & rebellie"
 }

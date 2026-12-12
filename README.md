@@ -52,11 +52,13 @@ We are at **v0.1** and pushing toward public release! Needs real-world testing�
   * **Aristotle's *Poetics* & the Classical Unities** — Action, Time, Place, *hamartia*, *peripeteia*, *anagnorisis*, and *catharsis*.
   * **Save the Cat!** — All 15 beats with an interactive **Novel Word-Count Calculator**, all 10 genres, and a **Hero vs. Villain Genre Perspective Clash Builder**.
   * **The Snowflake Method & Pantsing vs. Plotting** — Randy Ingermanson's 10 fractal steps (with direct links to his blog & starter guide) contrasted with Stephen King's "seat-of-the-pants" situational writing style.
-  * **Types of Story** — Christopher Booker's Seven Basic Plots, Kurt Vonnegut's Shapes of Stories, and the 6 classic conflicts.
+  * **Types of Story** — Christopher Booker's Seven Basic Plots, Kurt Vonnegut's Shapes of Stories, Moral Lesson Stories (Aesop's Fables & Parables), the Faustian Bargain archetype, and the 6 classic conflicts.
+  * **Romance & Love** — The 7 Ancient Greek words for love (*éros*, *philía*, *storgḗ*, *agápē*, *lúdus*, *prágma*, *philautía*, plus *manía*), Gwen Hayes' *Romancing the Beat* 4-phase romance structure, classic tropes, and public-domain masterpieces (*Pride and Prejudice*, *Persuasion*, *Jane Eyre*, *Wuthering Heights*, *Much Ado About Nothing*).
+  * **Dystopia, Rebellion & *Fight Club*** — Anthony Burgess's 21-chapter maturity rule (*"A Clockwork Orange Resucked"* — why a story without character change becomes a fable or allegory), six dystopian blueprints (*1984*, *Brave New World*, *A Clockwork Orange*, *The Hunger Games*, *The Maze Runner*, *Divergent*), and Chuck Palahniuk's *Fight Club* / *Consider This* craft lessons (unreliable narrator, Jungian shadow self, and hypnotic "choruses").
   * **Food in Storytelling** — Academic & creator commentary (Thomas C. Foster, Roland Barthes, Claude Lévi-Strauss, Mikhail Bakhtin, Marcel Proust, Tim Hickson / *Hello Future Me*, Nakari Speardane, Studio Ghibli, George R. R. Martin, *Tasting History*, *Binging with Babish*, and *The Godfather* cookbook) on how meals humanise characters.
   * **Interactive 78-Card Tarot Story Oracle** — 1-, 3-, 4-, and 5-card story-situation spreads with reversals, clipboard copy, and a searchable 78-card reference.
   * **Attributed Craft Books & Resources** — Crediting every author with links to **Amazon, Kindle, Audible, Spotify, Google Play Books**, and free public-domain editions.
-* **8 Bundled Public-Domain Sample Projects** — One-click SQLite showcase templates (like Microsoft Office templates) updated with Food & Drink entries, fine-grained Locations & Sub-locations, and OCEAN character sheets:
+* **10 Bundled Public-Domain Sample Projects** — One-click SQLite showcase templates (like Microsoft Office templates) updated with Food & Drink entries, fine-grained Locations & Sub-locations, and OCEAN character sheets:
   1. *Bartleby, the Scrivener* (Herman Melville)
   2. *Book of Esther / מגילת אסתר* (Tanakh — Westminster Leningrad Codex, Hebrew RTL + optional Purim Hamantaschen recipe)
   3. *Kalīla wa-Dimna / كليلة ودمنة* (Ibn al-Muqaffaʿ, Arabic RTL)
@@ -65,6 +67,8 @@ We are at **v0.1** and pushing toward public release! Needs real-world testing�
   6. *Macbeth* (William Shakespeare)
   7. *The Gospel of Matthew (WEB)* (World English Bible)
   8. *The Aeneid* (Virgil, trans. John Dryden)
+  9. *The Gift of the Magi* (O. Henry — compact moral-fable & situational-irony classic)
+  10. *The Monkey's Paw* (W. W. Jacobs — Faustian Bargain gothic horror classic)
 
 #### Languages, Themes, Importers & Tools
 * **21 Fully Translated UI Languages (including Full RTL Support)** — Arabic, Czech, Dutch, English (UK & US), Esperanto, Farsi, French, German, Hebrew, Hungarian, Italian, Polish, Portuguese (Brazil & Portugal), Russian, Serbian, Slovenian, Spanish, Turkish, and Ukrainian—all with `Native Endonym (English Name)` dropdown labels and full LTR/RTL UI & per-project editor direction.

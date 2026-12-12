@@ -1616,7 +1616,7 @@
   "ui.start.browse_samples": "Procházet ukázkové romány",
   "ui.start.confirm_delete": "Trvale smazat tento projekt z disku?",
   "ui.start.create_novel": "Vytvořit nový román",
-  "ui.start.empty_body": "Vytvořte nový projekt SQLite, importujte rukopis (.docx, .odt, .pages, .scriv nebo .bibisco2), nebo prozkoumejte jednu z 8 vestavěných literárních klasik z veřejné domény.",
+  "ui.start.empty_body": "Vytvořte nový projekt SQLite, importujte rukopis (.docx, .odt, .pages, .scriv nebo .bibisco2), nebo prozkoumejte jednu z 10 vestavěných literárních klasik z veřejné domény.",
   "ui.start.empty_title": "Připraveni napsat svůj román?",
   "ui.stats.chars_short": "zn.",
   "ui.stats.scenes": "Scény",
@@ -1731,5 +1731,7 @@
   "ui.foods.single": "Jídlo / nápoj",
   "ui.foods.subtitle": "Definujte pokrmy, nápoje, hostiny a recepty ve svém románu, aby byl váš svět hmatatelný a vaše postavy lidské.",
   "ui.nav.foods": "Jídlo a pití",
-  "ui.tips.tab_food": "Jídlo v příbězích"
+  "ui.tips.tab_food": "Jídlo v příbězích",
+  "ui.tips.tab_romance": "Romance a láska",
+  "ui.tips.tab_dystopia": "Dystopie a vzpoura"
 }

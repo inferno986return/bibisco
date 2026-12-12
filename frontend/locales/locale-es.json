@@ -1622,7 +1622,7 @@
   "ui.start.browse_samples": "Explorar novelas de ejemplo",
   "ui.start.confirm_delete": "¿Eliminar permanentemente este proyecto del disco?",
   "ui.start.create_novel": "Crear nueva novela",
-  "ui.start.empty_body": "Crea un nuevo proyecto SQLite, importa un manuscrito (.docx, .odt, .pages, .scriv o .bibisco2) o explora uno de los 8 clásicos de dominio público incluidos.",
+  "ui.start.empty_body": "Crea un nuevo proyecto SQLite, importa un manuscrito (.docx, .odt, .pages, .scriv o .bibisco2) o explora uno de los 10 clásicos de dominio público incluidos.",
   "ui.start.empty_title": "¿Listo para escribir tu novela?",
   "ui.stats.chars_short": "car.",
   "ui.stats.scenes": "Escenas",
@@ -1737,5 +1737,7 @@
   "ui.foods.single": "Comida / Bebida",
   "ui.foods.subtitle": "Define platos, bebidas, banquetes y recetas dentro de tu novela para hacer tu mundo tangible y a tus personajes humanos.",
   "ui.nav.foods": "Comida y bebida",
-  "ui.tips.tab_food": "La comida en las historias"
+  "ui.tips.tab_food": "La comida en las historias",
+  "ui.tips.tab_romance": "Romance y amor",
+  "ui.tips.tab_dystopia": "Distopía y rebelión"
 }

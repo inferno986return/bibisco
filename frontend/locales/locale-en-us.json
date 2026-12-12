@@ -40,5 +40,7 @@
   "ui.locations.hierarchy_hint": "Organize top-level places and nested sub-locations, or drag cards to reorder.",
   "ui.locations.open_maps": "Open coordinates in Google Maps",
   "ui.locations.postal_label": "ZIP / Postal Code",
-  "ui.foods.empty": "No food or drink entries yet. Define signature dishes, feasts, street snacks, or recipes to ground your world and humanize your characters."
+  "ui.foods.empty": "No food or drink entries yet. Define signature dishes, feasts, street snacks, or recipes to ground your world and humanize your characters.",
+  "ui.tips.tab_romance": "Romance & Love",
+  "ui.tips.tab_dystopia": "Dystopia & Rebellion"
 }

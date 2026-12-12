@@ -40,7 +40,7 @@ type rawSampleScene struct {
 	HTML  string `json:"html"`
 }
 
-// Catalog returns all 8 bundled public-domain sample projects in gallery display order.
+// Catalog returns all 10 bundled public-domain sample projects in gallery display order.
 func Catalog() []SampleInfo {
 	return []SampleInfo{
 		{
@@ -123,6 +123,26 @@ func Catalog() []SampleInfo {
 			Description: "Virgil's monumental Roman epic following Aeneas from the ashes of Troy through Carthage and the Underworld to Latium.",
 			Highlights:  "Novel-length stress test (~110,000 words) with complete character sheets, fast SQLite search, and DOCX/Markdown export.",
 		},
+		{
+			ID:          "magi",
+			Title:       "The Gift of the Magi",
+			Author:      "O. Henry (1905)",
+			Category:    "Short Story / Moral Fable",
+			Badge:       "Full Unabridged · Short Classic",
+			Stats:       "3 Movements · ~2.1k words",
+			Description: "O. Henry's luminous Christmas Eve tale of Della and Jim—two cash-strapped newlyweds who each secretly sacrifice their single greatest treasure for the other.",
+			Highlights:  "Compact 3-part short-story showcase, classic situational irony, OCEAN profiles, NYC sub-locations, and Christmas Eve pork chops & coffee in Food & Drink.",
+		},
+		{
+			ID:          "monkeyspaw",
+			Title:       "The Monkey’s Paw",
+			Author:      "W. W. Jacobs (1902)",
+			Category:    "Gothic Horror / Faustian Bargain",
+			Badge:       "Full Unabridged · 3 Parts",
+			Stats:       "3 Parts · ~3.9k words",
+			Description: "The chilling classic of a mummified talisman granting three wishes—and the devastating price of meddling with fate at isolated Laburnam Villa.",
+			Highlights:  "Masterclass in the Faustian Bargain archetype and escalating dread, complete OCEAN sheets, UK Ofcom phone & sub-locations, and fireside Food & Drink.",
+		},
 	}
 }
 
@@ -145,6 +165,10 @@ func Install(ctx context.Context, mgr *service.Manager, id string) (*model.Proje
 		return installMatthewSample(ctx, mgr)
 	case "aeneid":
 		return installAeneidSample(ctx, mgr)
+	case "magi":
+		return installMagiSample(ctx, mgr)
+	case "monkeyspaw":
+		return installMonkeysPawSample(ctx, mgr)
 	default:
 		return nil, fmt.Errorf("unknown sample project %q", id)
 	}

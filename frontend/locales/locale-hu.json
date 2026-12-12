@@ -1384,7 +1384,7 @@
   "ui.start.browse_samples": "Mintaregények böngészése",
   "ui.start.confirm_delete": "Véglegesen törlöd ezt a projektet a lemezről?",
   "ui.start.create_novel": "Új regény létrehozása",
-  "ui.start.empty_body": "Hozz létre egy új SQLite projektet, importálj kéziratot (.docx, .odt, .pages, .scriv vagy .bibisco2), vagy fedezz fel egyet a 8 beépített közkincs klasszikus mintaregény közül.",
+  "ui.start.empty_body": "Hozz létre egy új SQLite projektet, importálj kéziratot (.docx, .odt, .pages, .scriv vagy .bibisco2), vagy fedezz fel egyet a 10 beépített közkincs klasszikus mintaregény közül.",
   "ui.start.empty_title": "Készen állsz a regényed megírására?",
   "ui.stats.chars_short": "kar.",
   "ui.stats.scenes": "Jelenetek",
@@ -1499,5 +1499,7 @@
   "ui.foods.single": "Étel / ital",
   "ui.foods.subtitle": "Határozd meg regényed ételeit, italait, lakomáit és receptjeit, hogy a világod kézzelfogható, a szereplőid pedig emberiek legyenek.",
   "ui.nav.foods": "Ételek és italok",
-  "ui.tips.tab_food": "Ételek a történetekben"
+  "ui.tips.tab_food": "Ételek a történetekben",
+  "ui.tips.tab_romance": "Romantika és szerelem",
+  "ui.tips.tab_dystopia": "Disztópia és lázadás"
 }

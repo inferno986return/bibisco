@@ -498,7 +498,7 @@
   "ui.start.browse_samples": "Foliumi ekzemplajn romanojn",
   "ui.start.confirm_delete": "Ĉu konstante forigi ĉi tiun projekton de la disko?",
   "ui.start.create_novel": "Krei novan romanon",
-  "ui.start.empty_body": "Kreu novan SQLite-projekton, importu manuskripton (.docx, .odt, .pages, .scriv, aŭ .bibisco2), aŭ esploru unu el la 7 inkluzivitaj klasikaj ekzemploj.",
+  "ui.start.empty_body": "Kreu novan SQLite-projekton, importu manuskripton (.docx, .odt, .pages, .scriv, aŭ .bibisco2), aŭ esploru unu el la 10 inkluzivitaj klasikaj ekzemploj.",
   "ui.start.empty_title": "Ĉu preta verki vian romanon?",
   "ui.stats.chars_short": "signoj",
   "ui.stats.scenes": "Scenoj",
@@ -652,5 +652,7 @@
   "ui.foods.single": "Manĝaĵo / Trinkaĵo",
   "ui.foods.subtitle": "Difinu pladojn, trinkaĵojn, festenojn kaj receptojn en via romano por fari vian mondon palpebla kaj viajn rolulojn homaj.",
   "ui.nav.foods": "Manĝaĵoj kaj trinkaĵoj",
-  "ui.tips.tab_food": "Manĝaĵoj en rakontoj"
+  "ui.tips.tab_food": "Manĝaĵoj en rakontoj",
+  "ui.tips.tab_romance": "Romanco kaj amo",
+  "ui.tips.tab_dystopia": "Distopio kaj ribelo"
 }

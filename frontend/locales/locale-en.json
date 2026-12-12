@@ -1623,7 +1623,7 @@
   "ui.start.browse_samples": "Browse Sample Novels",
   "ui.start.confirm_delete": "Delete this project permanently from disk?",
   "ui.start.create_novel": "Create New Novel",
-  "ui.start.empty_body": "Create a new SQLite project, import a manuscript (.docx, .odt, .pages, .scriv, or .bibisco2), or explore one of the 8 bundled public-domain classic samples.",
+  "ui.start.empty_body": "Create a new SQLite project, import a manuscript (.docx, .odt, .pages, .scriv, or .bibisco2), or explore one of the 10 bundled public-domain classic samples.",
   "ui.start.empty_title": "Ready to write your novel?",
   "ui.stats.chars_short": "chars",
   "ui.stats.scenes": "Scenes",
@@ -1771,5 +1771,7 @@
   "ui.foods.single": "Food / Drink",
   "ui.foods.subtitle": "Define dishes, drinks, banquets, and recipes inside your novel to make your world tangible and your characters human.",
   "ui.nav.foods": "Food & Drink",
-  "ui.tips.tab_food": "Food in Stories"
+  "ui.tips.tab_food": "Food in Stories",
+  "ui.tips.tab_romance": "Romance & Love",
+  "ui.tips.tab_dystopia": "Dystopia & Rebellion"
 }

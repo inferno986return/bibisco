@@ -1600,7 +1600,7 @@
   "ui.start.browse_samples": "Örnek Romanlara Göz At",
   "ui.start.confirm_delete": "Bu proje diskten kalıcı olarak silinsin mi?",
   "ui.start.create_novel": "Yeni Roman Oluştur",
-  "ui.start.empty_body": "Yeni bir SQLite projesi oluşturun, bir taslak içe aktarın (.docx, .odt, .pages, .scriv veya .bibisco2) ya da yerleşik 8 kamu malı klasik örnekten birini keşfedin.",
+  "ui.start.empty_body": "Yeni bir SQLite projesi oluşturun, bir taslak içe aktarın (.docx, .odt, .pages, .scriv veya .bibisco2) ya da yerleşik 10 kamu malı klasik örnekten birini keşfedin.",
   "ui.start.empty_title": "Romanınızı yazmaya hazır mısınız?",
   "ui.stats.chars_short": "karakter",
   "ui.stats.scenes": "Sahneler",
@@ -1715,5 +1715,7 @@
   "ui.foods.single": "Yiyecek / İçecek",
   "ui.foods.subtitle": "Dünyanızı somut, karakterlerinizi insani kılmak için romanınızdaki yemekleri, içecekleri, ziyafetleri ve tarifleri tanımlayın.",
   "ui.nav.foods": "Yiyecek ve İçecek",
-  "ui.tips.tab_food": "Hikâyelerde Yemek"
+  "ui.tips.tab_food": "Hikâyelerde Yemek",
+  "ui.tips.tab_romance": "Romantizm ve Aşk",
+  "ui.tips.tab_dystopia": "Distopya ve İsyan"
 }

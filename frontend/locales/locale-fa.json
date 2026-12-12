@@ -347,7 +347,7 @@
   "ui.start.browse_samples": "مرور رمان‌های نمونه",
   "ui.start.confirm_delete": "آیا این پروژه برای همیشه از دیسک حذف شود؟",
   "ui.start.create_novel": "ایجاد رمان جدید",
-  "ui.start.empty_body": "یک پروژهٔ SQLite جدید بسازید، دست‌نوشته‌ای (.docx، .odt، .pages، .scriv یا .bibisco2) وارد کنید، یا یکی از ۷ اثر کلاسیک نمونه را کاوش کنید.",
+  "ui.start.empty_body": "یک پروژهٔ SQLite جدید بسازید، دست‌نوشته‌ای (.docx، .odt، .pages، .scriv یا .bibisco2) وارد کنید، یا یکی از ۱۰ اثر کلاسیک نمونه را کاوش کنید.",
   "ui.start.empty_title": "آمادهٔ نوشتن رمانتان هستید؟",
   "ui.stats.chars_short": "نویسه",
   "ui.stats.scenes": "صحنه‌ها",
@@ -641,5 +641,7 @@
   "ui.foods.single": "غذا / نوشیدنی",
   "ui.foods.subtitle": "غذاها، نوشیدنی‌ها، ضیافت‌ها و دستورپخت‌های رمانتان را تعریف کنید تا دنیای داستانتان ملموس و شخصیت‌هایتان انسانی شوند.",
   "ui.nav.foods": "غذا و نوشیدنی",
-  "ui.tips.tab_food": "غذا در داستان‌ها"
+  "ui.tips.tab_food": "غذا در داستان‌ها",
+  "ui.tips.tab_romance": "عاشقانه و عشق",
+  "ui.tips.tab_dystopia": "پادآرمان‌شهر و شورش"
 }
