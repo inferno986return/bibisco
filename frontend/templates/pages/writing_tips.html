@@ -82,6 +82,7 @@
       <div class="enc-cat-list">
         <button type="button" class="enc-nav-item" role="tab" aria-selected="false" data-tips-tab="writersblock">🧱 {{ t .Locale "ui.tips.tab_writersblock" }}</button>
         <button type="button" class="enc-nav-item" role="tab" aria-selected="false" data-tips-tab="agile_music">🎵 {{ t .Locale "ui.tips.tab_agile_music" }}</button>
+        <button type="button" class="enc-nav-item" role="tab" aria-selected="false" data-tips-tab="publishing">📖 {{ t .Locale "ui.tips.tab_publishing" }}</button>
         <button type="button" class="enc-nav-item" role="tab" aria-selected="false" data-tips-tab="tarot">🔮 {{ t .Locale "ui.tips.tab_tarot" }}</button>
         <button type="button" class="enc-nav-item" role="tab" aria-selected="false" data-tips-tab="resources">🔗 {{ t .Locale "ui.tips.tab_resources" }}</button>
       </div>
@@ -1788,6 +1789,62 @@
     </div>
   </div>
 
+  <div class="card" style="margin-bottom:1.25rem;">
+    <h3 style="margin-top:0;">🔴🔵 Blue &amp; Red Teams, Pentesting, CIA vs. DAD Triads &amp; Crown Jewels</h3>
+    <div class="tips-grid-2" style="margin-bottom:0.9rem;">
+      <div class="tips-subcard">
+        <h4>Red Team, Blue Team, Purple Team &amp; Pentesting</h4>
+        <ul class="tips-stage-list">
+          <li><strong>Red Team:</strong> Authorised offence—simulates a real, patient adversary trying to hit an actual goal (like grabbing payroll data) without waking up defenders.</li>
+          <li><strong>Blue Team:</strong> The defenders—monitoring alerts in the Security Operations Centre (SOC), hardening systems, hunting intruders, and containing breaches.</li>
+          <li><strong>Purple Team:</strong> Red and Blue sitting side-by-side running attacks openly so defenders can tune detection rules in real time.</li>
+          <li><strong>Pentesting (Penetration Testing):</strong> Time-boxed, legal security assessments governed by strict <strong>Rules of Engagement (RoE)</strong>—either <em>black-box</em> (zero inside info), <em>grey-box</em> (partial credentials), or <em>white-box</em> (full source code and diagrams).</li>
+        </ul>
+      </div>
+
+      <div class="tips-subcard">
+        <h4>CIA Triad vs. DAD Triad (What’s Actually at Stake)</h4>
+        <p>Security pros use the <strong>CIA Triad</strong> for what defenders protect, and its dark mirror—the <strong>DAD Triad</strong>—for what attackers try to break:</p>
+        <ul class="tips-stage-list">
+          <li><strong>Confidentiality ↔ Disclosure:</strong> Keeping secrets private vs. stealing and leaking them (espionage, blackmail).</li>
+          <li><strong>Integrity ↔ Alteration:</strong> Keeping data trustworthy vs. quietly changing numbers, ledgers, medical records, or centrifuge speeds!</li>
+          <li><strong>Availability ↔ Destruction:</strong> Keeping systems running vs. knocking them offline with ransomware, wipers, or DDoS floods.</li>
+        </ul>
+      </div>
+
+      <div class="tips-subcard">
+        <h4>The Blue-Team Stack: Firewalls, SIEM, EDR &amp; XDR</h4>
+        <ul class="tips-stage-list">
+          <li><strong>Firewalls:</strong> Network gatekeepers filtering traffic by ports, IPs, and application rules between zones (internet, DMZ, internal offices)—not glowing blue laser walls!</li>
+          <li><strong>SIEM</strong> (<em>Security Information &amp; Event Management</em> — e.g. Splunk, Elastic, Microsoft Sentinel): Pulls logs from firewalls, servers, and logins into one place so analysts spot patterns (like one accountant logging in from Leeds and Singapore five minutes apart).</li>
+          <li><strong>EDR &amp; XDR</strong> (<em>Endpoint / Extended Detection &amp; Response</em>): Agents watching laptops and servers for dodgy behaviour (weird PowerShell, credential dumping); <strong>XDR</strong> stitches endpoint, email, cloud, and identity alerts together automatically.</li>
+        </ul>
+      </div>
+
+      <div class="tips-subcard">
+        <h4>👑 The “Crown Jewels” (What Everyone Is Hunting)</h4>
+        <p>Attackers don’t break into a receptionist’s PC for fun—they pivot toward the organisation’s <strong>crown jewels</strong>:</p>
+        <ul class="tips-stage-list">
+          <li><strong>File Servers &amp; Document Shares:</strong> Blueprints, M&amp;A deals, legal briefs, HR folders, unreleased scripts.</li>
+          <li><strong>Database Servers:</strong> Customer records, bank ledgers, medical charts, loyalty points, source data.</li>
+          <li><strong>Identity &amp; Backups:</strong> Active Directory / SSO servers (keys to the kingdom!) and backup servers—which ransomware crews hunt and wipe <em>first</em> so victims cannot recover cleanly.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tips-subcard">
+      <h4>💥 Real Hacking &amp; Catastrophic Software Failures (Especially Race Conditions)</h4>
+      <p style="margin-bottom:0.4rem;">Truth is regularly wilder than sci-fi—especially <strong>race conditions</strong> (<em>TOCTOU — Time-of-Check to Time-of-Use</em>), where two events collide in a split-second gap before software finishes updating its own state:</p>
+      <ul class="tips-stage-list">
+        <li><strong>Race-Condition Double Spends:</strong> Firing two simultaneous withdrawal or gift-card transfer requests at the exact same millisecond—both pass the “do they have enough balance?” check before either subtracts the money! (Happened in real life to crypto exchanges like Flexcoin and major retail gift-card systems.)</li>
+        <li><strong>Therac-25 (1985–87):</strong> One of computing’s grimmest tragedies—a software race condition in a medical radiation-therapy machine delivered lethal overdoses whenever fast-typing operators switched settings too quickly, with hardware interlocks removed to save cost.</li>
+        <li><strong>2003 Northeast Blackout:</strong> A software race condition in GE Energy’s XA/21 alarm system froze control-room alerts for over an hour while overloaded power lines cascaded across the US and Canada, plunging 50 million people into darkness.</li>
+        <li><strong>Knight Capital (2012):</strong> One un-updated server out of eight accidentally reactivated eight-year-old dormant test code during a morning deployment—burning <strong>$440 million in 45 minutes</strong> and nearly sinking the trading firm before lunch.</li>
+        <li><strong>Target Breach (2013):</strong> Attackers didn’t crack Target’s checkout terminals straight away—they phished a small third-party HVAC refrigeration contractor, pivoted into the internal network, and planted memory-scraping malware on point-of-sale tills.</li>
+      </ul>
+    </div>
+  </div>
+
   <div class="card">
     <div class="tips-credit-box" style="margin-top:0;">
       <div class="tips-credit-row">
@@ -2858,6 +2915,51 @@
       </div>
     </div>
   </div>
+
+  <div class="card" style="margin-bottom:1.25rem;">
+    <h3 style="margin-top:0;">🎧 Cockpit Discipline: Sterile Cockpit, CRM, Checklists, V1 &amp; Rotate</h3>
+    <div class="tips-grid-2">
+      <div class="tips-subcard">
+        <h4>Sterile Cockpit &amp; Crew Resource Management (CRM)</h4>
+        <ul class="tips-stage-list">
+          <li><strong>Sterile Cockpit Rule:</strong> Below <strong>10,000 feet</strong> (taxi, takeoff, climb, approach, landing), pilots are strictly barred from casual chatter or distractions—every word must relate to flying the aircraft.</li>
+          <li><strong>Crew Resource Management (CRM):</strong> Born after catastrophic 1970s crashes where junior crew were too intimidated to challenge a senior captain’s fatal mistake. Modern CRM flattens cockpit hierarchy so a First Officer can say plainly, <em>“Captain, we are too low—go around!”</em> (A phenomenal template for starship bridges, surgical rooms, and heist teams in fiction!)</li>
+        </ul>
+      </div>
+      <div class="tips-subcard">
+        <h4>Takeoff Checklists, V1 &amp; Rotate (Point of No Return)</h4>
+        <ul class="tips-stage-list">
+          <li><strong>Takeoff Checklist:</strong> Pilots never rely on memory—they physically verify and read aloud flaps, elevator trim, flight controls (“free and correct”), spoilers armed, transponder, and cabin secure.</li>
+          <li><strong><code>V1</code> (Decision Speed):</strong> The ultimate ticking-clock beat on a runway! Before <code>V1</code>, you can chop power and slam the brakes to abort safely. <strong>Past <code>V1</code>, you CANNOT abort takeoff</strong>—there isn’t enough tarmac left to stop, so even if an engine catches fire one second after <code>V1</code>, you <em>must</em> take off, climb safely on the remaining engine, and loop back to land!</li>
+          <li><strong><code>VR</code> (“Rotate”):</strong> Seconds after <code>V1</code>, the pilot calls <em>“Rotate”</em> and eases back on the yoke to lift the nose into the sky (climbing at <code>V2</code>, takeoff safety speed).</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:1.25rem;">
+    <h3 style="margin-top:0;">🔍 Real Aviation Incidents, Crash Investigators &amp; Geopolitics</h3>
+    <div class="table-wrap" style="margin-bottom:0.9rem;">
+      <table class="data-table">
+        <thead>
+          <tr><th>Incident</th><th>What Happened (Swiss Cheese in Action)</th><th>Craft Lesson</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Tenerife Disaster (1977)</strong></td><td>Two Boeing 747s collided in thick fog on a crowded runway after a senior captain’s impatience, blocked radio transmission, and junior crew hesitation (583 fatalities).</td><td>Directly birthed modern <strong>Crew Resource Management (CRM)</strong> and strict standard radio phrasing.</td></tr>
+          <tr><td><strong>United Airlines Flight 173 (1978)</strong></td><td>Ran out of fuel circling Portland while the captain fixated on a faulty landing-gear bulb and brushed off the flight engineer’s fuel warnings.</td><td>Textbook tunnel vision under minor stress—and why polite hinting fails in a crisis.</td></tr>
+          <tr><td><strong>Air Canada 143 “Gimli Glider” (1983)</strong></td><td>Metric-to-imperial fuel calculation error left a brand-new 767 completely dry at 41,000 ft; the crew glided it cleanly onto a disused racetrack with zero fatalities.</td><td>Proof that unpowered jets glide—and that dull unit-conversion typos make nail-biting thrillers.</td></tr>
+          <tr><td><strong>US Airways 1549 (2009)</strong></td><td>Lost both engines to Canada geese minutes after takeoff from LaGuardia; calm CRM and rapid checklist triage landed everyone safely on the Hudson River.</td><td>Competence under pressure is often far more gripping than screaming panic.</td></tr>
+          <tr><td><strong>Air France 447 (2009)</strong></td><td>Iced-over Pitot airspeed sensors kicked off autopilot over the Atlantic at night; startle, confusion, and holding the stick back held the aircraft in a deep aerodynamic stall.</td><td>Shows how confusing cockpit instruments and human startle can trap even trained crews.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="tips-subcard">
+      <h4>🌍 NTSB, AAIB &amp; The Geopolitics of Crash Sites (ICAO Annex 13 &amp; MH17)</h4>
+      <p>Whenever a serious aviation incident occurs, independent national safety boards—like the <strong>NTSB</strong> (United States), <strong>AAIB</strong> (United Kingdom), <strong>BEA</strong> (France), <strong>TSB</strong> (Canada), or <strong>DSB</strong> (Netherlands)—are summoned immediately to hunt root causes and prevent the next crash, <em>not</em> to hand out criminal blame.</p>
+      <p style="margin-bottom:0;">Under international law (<strong>ICAO Annex 13</strong>), the <strong>State of Occurrence</strong> (where the wreckage fell) formally leads the investigation, while the <strong>State of Manufacture / Design</strong> (e.g. Boeing → US NTSB; Airbus → French BEA), <strong>State of Operator</strong>, and <strong>State of Registry</strong> have the right to send accredited experts. In peaceful skies this works smoothly—yet in politically tense or war-torn zones, diplomatic friction explodes fast. After <strong>Malaysia Airlines Flight MH17</strong> was shot down over eastern Ukraine in July 2014, armed conflict on the ground delayed international investigators (led by the Dutch Safety Board) from safely accessing the crash site, complicated black-box handover negotiations, and sparked fierce geopolitical disputes over sovereignty and evidence. For thriller writers, that clash between <em>where it crashed</em>, <em>who built it</em>, and <em>who controls the ground</em> is pure dramatic gold.</p>
+    </div>
+  </div>
 </section>
 
 <!-- ==================== NEW ARTICLE: AGILE, MUSIC PLAYLISTS & BOOK MARKETING ==================== -->
@@ -2943,6 +3045,98 @@
           <a href="https://www.amazon.com/s?k=The+1-Page+Marketing+Plan+Allan+Dib&i=digital-text" onclick="window.BibisgoOpenExternal('https://www.amazon.com/s?k=The+1-Page+Marketing+Plan+Allan+Dib&i=digital-text');return false;" class="store-pill">📱 Kindle</a>
           <a href="https://www.audible.com/search?keywords=The+1-Page+Marketing+Plan+Allan+Dib" onclick="window.BibisgoOpenExternal('https://www.audible.com/search?keywords=The+1-Page+Marketing+Plan+Allan+Dib');return false;" class="store-pill">🎧 Audible</a>
           <a href="https://www.spotifycodes.com/" onclick="window.BibisgoOpenExternal('https://www.spotifycodes.com/');return false;" class="store-pill">🎵 Spotify Codes</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== NEW ARTICLE: PUBLISHING, TYPESETTING, E-BOOKS & AUDIOBOOKS ==================== -->
+<section class="tips-panel hidden" hidden data-tips-panel="publishing">
+  <div class="card" style="margin-bottom:1.25rem;">
+    <h3 style="margin-top:0;">📐 Professional Print Typesetting (The Classic 5″ × 8″ Trade Paperback)</h3>
+    <p style="margin-top:0;">
+      Dumping a raw Word file straight into a print-on-demand upload screams “amateur” the second a reader opens the cover. Setting a novel properly—especially in classic fiction trim sizes like <strong>5″ × 8″</strong> (or 5.5″ × 8.5″ / 6″ × 9″)—makes an indie book feel indistinguishable from a bookshop paperback:
+    </p>
+    <div class="tips-grid-2">
+      <div class="tips-subcard">
+        <h4>What Pro Typesetting Actually Does</h4>
+        <ul class="tips-stage-list">
+          <li><strong>Mirror margins &amp; inner gutter:</strong> Give the inside spine edge extra room so lines don’t vanish into the crease (typically 0.75″–0.85″ inside vs. 0.55″–0.65″ outside on a 5″ × 8″ book).</li>
+          <li><strong>Clean book typography:</strong> Proper serif body font (10.5–11.5pt with ~13.5–15pt leading), first-line paragraph indents (<em>no</em> indent on the very first paragraph of a chapter or after a scene break!), widow/orphan control, optical margin alignment, and understated running headers (author left, title right, suppressed on chapter-opening pages).</li>
+          <li><strong>Print-ready PDF/X:</strong> Export embedded fonts, crisp black text (100% K, not fuzzy 4-colour rich black!), and proper bleed on covers.</li>
+        </ul>
+      </div>
+      <div class="tips-subcard">
+        <h4>Typesetting Software Worth Knowing</h4>
+        <ul class="tips-stage-list">
+          <li><strong>Adobe InDesign:</strong> The long-standing publishing industry standard—unrivalled paragraph composer, GREP styles, and print-house compatibility (though locked to a monthly subscription).</li>
+          <li><strong>Affinity (Affinity Publisher):</strong> Hugely popular pro alternative with master pages, facing spreads, full OpenType typography, StudioLink photo/vector integration, and no Adobe subscription lock-in.</li>
+          <li><strong>ArtCraft (DesignCraft):</strong> A promising new free, open-source Rust desktop publishing suite (MIT/Apache-2.0, offline, Knuth-Plass paragraph composer, spreads &amp; IDML support)—still maturing in early releases, yet well worth watching if you want a truly open InDesign alternative!</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:1.25rem;">
+    <h3 style="margin-top:0;">📱 Building E-Books From Scratch: EPUB 2.0.1 vs. EPUB 3+</h3>
+    <p style="margin-top:0;">
+      Strip away the mystery: an <code>.epub</code> file is literally just a tidy <strong>ZIP archive</strong> containing clean HTML chapters, a stylesheet (CSS), cover/images, a manifest (<code>content.opf</code>), and a navigation file! Hand-crafting or running a clean build script produces lightweight, rock-solid e-books without messy Word-export HTML bloat.
+    </p>
+    <div class="tips-grid-2">
+      <div class="tips-subcard">
+        <h4>Legacy EPUB 2.0.1</h4>
+        <p>Built on older <strong>XHTML 1.1</strong>, basic CSS 2, and an XML table of contents (<code>toc.ncx</code>). Still supported everywhere—including 15-year-old e-ink readers—making it fine for plain reflowable novels, though clunky for modern accessibility, audio, or complex scripts.</p>
+      </div>
+      <div class="tips-subcard">
+        <h4>Modern EPUB 3+ (3.2 / 3.3)</h4>
+        <p>Built on <strong>HTML5 &amp; CSS3</strong> with an HTML navigation document (<code>nav.xhtml</code>), proper <strong>ARIA / screen-reader accessibility</strong>, pop-up footnotes, full <strong>RTL and vertical-text support</strong> (Hebrew, Arabic, Japanese!), fixed-layout options, MathML, and media overlays. Tip: include a backward-compatible <code>toc.ncx</code> fallback and always validate with <strong>EPUBCheck</strong> before uploading!</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:1.25rem;">
+    <h3 style="margin-top:0;">🔒 DRM Standards, Anti-DRM Concerns &amp; The 2009 <em>1984</em> Kindle Deletion</h3>
+    <p style="margin-top:0;">
+      <strong>DRM (Digital Rights Management)</strong> wraps e-books in platform encryption—such as <strong>Adobe ADEPT</strong> (used by many EPUB stores and libraries), <strong>Amazon Kindle DRM</strong> (AZW/KFX), and <strong>Apple FairPlay</strong>. In theory it deters casual piracy; in practice, dedicated pirates strip DRM in seconds while honest paying readers lose the ability to back up books, switch e-reader brands, or truly own what they paid for.
+    </p>
+    <div class="tips-prompt" style="margin-bottom:0.85rem;font-size:0.9rem;color:var(--text);">
+      <strong>The 2009 Amazon <em>1984</em> Incident:</strong> In July 2009, in an irony George Orwell himself couldn’t have written better, Amazon remotely reached into customers’ Kindle devices overnight and <strong>deleted copies of <em>Nineteen Eighty-Four</em> and <em>Animal Farm</em></strong> (even erasing readers’ personal highlights and notes!) after a third-party rights dispute. Amazon apologised and refunded buyers, yet the moment became the defining warning for digital ownership and <strong>anti-DRM initiatives</strong> (like the Free Software Foundation’s <em>Defective by Design</em>, Cory Doctorow’s advocacy, and DRM-free publishers like <strong>Tor Books</strong>, <strong>Baen</strong>, and <strong>Smashwords</strong>). Note: on Amazon KDP, indie authors can simply tick <strong>“No DRM”</strong> at upload!
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0;">🎧 The Rise of Audiobooks, Audible &amp; ACX</h3>
+    <p style="margin-top:0;">
+      Audiobooks have quietly exploded from a niche cassette shelf into one of publishing’s fastest-growing formats—commuters, dog walkers, gym-goers, and busy readers devour millions of hours of fiction by ear every year.
+    </p>
+    <div class="tips-grid-2" style="margin-bottom:0.9rem;">
+      <div class="tips-subcard">
+        <h4>Audible &amp; ACX (Audiobook Creation Exchange)</h4>
+        <ul class="tips-stage-list">
+          <li><strong>How ACX works:</strong> Amazon’s platform connects authors directly with professional voice narrators—either paying upfront <strong>Per Finished Hour (PFH)</strong> or splitting earnings via <strong>Royalty Share</strong>.</li>
+          <li><strong>Exclusive vs. Wide:</strong> Choosing <strong>ACX Exclusivity</strong> (Audible, Amazon, Apple Books only) pays a higher royalty rate (40%), while going <strong>Non-Exclusive / Wide</strong> (25% on Audible) lets you also reach <strong>Spotify Audiobooks</strong>, <strong>Google Play Books</strong>, <strong>Chirp</strong>, <strong>Kobo</strong>, and public libraries via <strong>Libby / OverDrive</strong> (through distributors like Authors Republic or Findaway Voices).</li>
+        </ul>
+      </div>
+      <div class="tips-subcard">
+        <h4>Writing Prose That Shines on Audio</h4>
+        <ul class="tips-stage-list">
+          <li><strong>Read dialogue aloud:</strong> Clunky tongues, tongue-twister fantasy names, and repetitive dialogue tags jump straight out when spoken.</li>
+          <li><strong>Keep speech tags invisible:</strong> Narrators perform emotion with their voice—you don’t need <em>“she hissed furiously”</em> every third line.</li>
+          <li><strong>Watch visual-only gags:</strong> Weird ASCII art, cryptic text-message layouts, or unpronounceable symbols can trip up audio listeners unless framed smoothly.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tips-credit-box" style="margin-top:0;">
+      <div class="tips-credit-row">
+        <div><strong>Publishing, Typesetting &amp; E-Book Tools:</strong> <strong>Affinity</strong>, <strong>Adobe InDesign</strong>, <strong>ArtCraft (DesignCraft)</strong>, <strong>W3C EPUB 3</strong>, <strong>EPUBCheck</strong>, <strong>ACX</strong>, &amp; <strong>Defective by Design</strong>.</div>
+        <div class="store-links">
+          <a href="https://affinity.serif.com/" onclick="window.BibisgoOpenExternal('https://affinity.serif.com/');return false;" class="store-pill">🎨 Affinity</a>
+          <a href="https://getartcraft.com/" onclick="window.BibisgoOpenExternal('https://getartcraft.com/');return false;" class="store-pill">🦀 ArtCraft</a>
+          <a href="https://www.w3.org/TR/epub-33/" onclick="window.BibisgoOpenExternal('https://www.w3.org/TR/epub-33/');return false;" class="store-pill">📘 EPUB 3.3 Spec</a>
+          <a href="https://www.acx.com/" onclick="window.BibisgoOpenExternal('https://www.acx.com/');return false;" class="store-pill">🎧 ACX</a>
+          <a href="https://www.defectivebydesign.org/" onclick="window.BibisgoOpenExternal('https://www.defectivebydesign.org/');return false;" class="store-pill">🔓 Defective by Design</a>
         </div>
       </div>
     </div>

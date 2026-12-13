@@ -647,6 +647,22 @@ func TestEndToEndHTTPAndHTMXWorkflow(t *testing.T) {
 		!strings.Contains(rec.Body.String(), "Uncanny Valley") ||
 		!strings.Contains(rec.Body.String(), "Toponyms") ||
 		!strings.Contains(rec.Body.String(), "Four Forces") ||
+		!strings.Contains(rec.Body.String(), "Blue Team") ||
+		!strings.Contains(rec.Body.String(), "DAD Triad") ||
+		!strings.Contains(rec.Body.String(), "SIEM") ||
+		!strings.Contains(rec.Body.String(), "XDR") ||
+		!strings.Contains(rec.Body.String(), "Therac-25") ||
+		!strings.Contains(rec.Body.String(), "Crown Jewels") ||
+		!strings.Contains(rec.Body.String(), "Adobe InDesign") ||
+		!strings.Contains(rec.Body.String(), "ArtCraft") ||
+		!strings.Contains(rec.Body.String(), "EPUB 2.0.1") ||
+		!strings.Contains(rec.Body.String(), "ACX") ||
+		!strings.Contains(rec.Body.String(), "Sterile Cockpit") ||
+		!strings.Contains(rec.Body.String(), "Crew Resource Management") ||
+		!strings.Contains(rec.Body.String(), "V1") ||
+		!strings.Contains(rec.Body.String(), "NTSB") ||
+		!strings.Contains(rec.Body.String(), "AAIB") ||
+		!strings.Contains(rec.Body.String(), "MH17") ||
 		!strings.Contains(rec.Body.String(), "Tarot Story-Situation Oracle") {
 		t.Fatalf("GET /writing-tips missing expected craft sections/attributions/store links: %d", rec.Code)
 	}
