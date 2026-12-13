@@ -1195,10 +1195,156 @@ html[dir="rtl"] .ql-snow .ql-picker:not(.ql-color-picker):not(.ql-icon-picker) s
   font-size: 0.82rem;
 }
 
-/* Writing Tips Tabs & Cards */
+/* Writer's Encyclopaedia (Grouped Navigation, Search & Reader Layout) */
 .hidden,
 .tips-panel.hidden {
   display: none !important;
+}
+.encyclopaedia-shell {
+  display: grid;
+  grid-template-columns: 270px minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+.encyclopaedia-nav {
+  position: sticky;
+  top: 1rem;
+  max-height: calc(100vh - 2rem);
+  overflow-y: auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.75rem;
+  box-shadow: var(--shadow);
+}
+.enc-search-wrap {
+  position: relative;
+  margin-bottom: 0.45rem;
+}
+.enc-search-wrap input {
+  width: 100%;
+  padding: 0.45rem 1.85rem 0.45rem 0.65rem;
+  font-size: 0.84rem;
+}
+.enc-search-clear {
+  position: absolute;
+  inset-inline-end: 0.35rem;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 0.85rem;
+  padding: 0.15rem 0.35rem;
+}
+.enc-search-clear:hover { color: var(--text); }
+.enc-search-status {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  margin-bottom: 0.6rem;
+  padding-inline: 0.15rem;
+}
+.enc-cat {
+  margin-bottom: 0.45rem;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.4rem;
+}
+.enc-cat:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+.enc-cat summary {
+  cursor: pointer;
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  padding: 0.25rem 0.2rem;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.enc-cat summary::-webkit-details-marker { display: none; }
+.enc-cat summary::after {
+  content: "▾";
+  font-size: 0.75rem;
+  opacity: 0.7;
+  transition: transform 0.15s;
+}
+.enc-cat:not([open]) summary::after {
+  transform: rotate(-90deg);
+}
+.enc-cat-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  margin-top: 0.25rem;
+}
+.enc-nav-item {
+  width: 100%;
+  text-align: start;
+  background: transparent;
+  color: var(--text);
+  border: 1px solid transparent;
+  border-radius: 6px;
+  padding: 0.38rem 0.55rem;
+  font-size: 0.84rem;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  transition: background 0.12s, border-color 0.12s, color 0.12s;
+}
+.enc-nav-item:hover {
+  background: var(--surface-alt);
+  border-color: var(--border);
+}
+.enc-nav-item.active {
+  background: var(--accent);
+  color: var(--btn-primary-text);
+  border-color: var(--accent);
+  font-weight: 600;
+}
+.enc-match-badge {
+  font-size: 0.7rem;
+  padding: 0.05rem 0.35rem;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.enc-nav-item.active .enc-match-badge {
+  background: rgba(255, 255, 255, 0.22);
+  color: var(--btn-primary-text);
+}
+.encyclopaedia-content {
+  min-width: 0;
+}
+.enc-pager {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+@media (max-width: 960px) {
+  .encyclopaedia-shell {
+    grid-template-columns: 1fr;
+  }
+  .encyclopaedia-nav {
+    position: static;
+    max-height: 360px;
+  }
 }
 .tips-tabs {
   display: flex;

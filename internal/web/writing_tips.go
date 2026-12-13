@@ -17,7 +17,7 @@ func (s *Server) handleWritingTipsPage(w http.ResponseWriter, r *http.Request) {
 		}
 	}
 
-	title := "Writing Tips"
+	title := "Writer’s Encyclopaedia"
 	if s.i18n != nil {
 		title = s.i18n.T(loc, "ui.tips.title")
 	}

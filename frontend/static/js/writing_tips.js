@@ -2,49 +2,206 @@
 (function () {
   'use strict';
 
-  // --- 1. Tab Switching (with URL hash persistence) ---
+  // --- 1. Writer's Encyclopaedia Navigation, Full-Text Search & Hash Persistence ---
   function initTipsTabs() {
-    const tabBar = document.querySelector('[data-tips-tabs]');
-    if (!tabBar) return;
-    const buttons = Array.from(tabBar.querySelectorAll('[data-tips-tab]'));
+    const navRoot = document.querySelector('[data-tips-tabs]');
+    if (!navRoot) return;
+    const buttons = Array.from(navRoot.querySelectorAll('[data-tips-tab]'));
     const panels = Array.from(document.querySelectorAll('[data-tips-panel]'));
+    const panelMap = {};
+    const panelText = {};
+    panels.forEach(function (p) {
+      const id = p.dataset.tipsPanel;
+      panelMap[id] = p;
+      panelText[id] = (p.textContent || '').toLowerCase();
+    });
 
-    function activate(tabId, updateHash) {
-      let matched = false;
+    const prevBtn = document.getElementById('enc-prev-btn');
+    const nextBtn = document.getElementById('enc-next-btn');
+    const posLabel = document.getElementById('enc-pager-pos');
+    let currentTab = buttons.length ? buttons[0].dataset.tipsTab : 'psychology';
+
+    function updatePager(tabId) {
+      const idx = buttons.findIndex(function (b) { return b.dataset.tipsTab === tabId; });
+      if (posLabel && idx >= 0) {
+        posLabel.textContent = (idx + 1) + ' / ' + buttons.length;
+      }
+      if (prevBtn) {
+        if (idx > 0) {
+          prevBtn.disabled = false;
+          prevBtn.dataset.jumpTarget = buttons[idx - 1].dataset.tipsTab;
+          prevBtn.textContent = '← ' + (buttons[idx - 1].dataset.encLabel || buttons[idx - 1].textContent.trim());
+        } else {
+          prevBtn.disabled = true;
+          prevBtn.textContent = '←';
+        }
+      }
+      if (nextBtn) {
+        if (idx >= 0 && idx < buttons.length - 1) {
+          nextBtn.disabled = false;
+          nextBtn.dataset.jumpTarget = buttons[idx + 1].dataset.tipsTab;
+          nextBtn.textContent = (buttons[idx + 1].dataset.encLabel || buttons[idx + 1].textContent.trim()) + ' →';
+        } else {
+          nextBtn.disabled = true;
+          nextBtn.textContent = '→';
+        }
+      }
+    }
+
+    function activate(tabId, updateHash, scrollTop) {
+      let matchedBtn = null;
       buttons.forEach(function (btn) {
         const on = btn.dataset.tipsTab === tabId;
         btn.classList.toggle('active', on);
         btn.setAttribute('aria-selected', on ? 'true' : 'false');
-        if (on) matched = true;
+        if (on) matchedBtn = btn;
       });
-      if (!matched && buttons.length) {
+      if (!matchedBtn && buttons.length) {
         tabId = buttons[0].dataset.tipsTab;
-        buttons[0].classList.add('active');
-        buttons[0].setAttribute('aria-selected', 'true');
+        matchedBtn = buttons[0];
+        matchedBtn.classList.add('active');
+        matchedBtn.setAttribute('aria-selected', 'true');
       }
+      if (matchedBtn) {
+        const cat = matchedBtn.closest('details.enc-cat');
+        if (cat) cat.open = true;
+      }
+      currentTab = tabId;
       panels.forEach(function (p) {
         const show = p.dataset.tipsPanel === tabId;
         p.classList.toggle('hidden', !show);
         p.hidden = !show;
       });
+      updatePager(tabId);
       if (updateHash && window.history && window.history.replaceState) {
         window.history.replaceState(null, '', '#' + tabId);
+      }
+      if (scrollTop) {
+        const content = document.querySelector('.encyclopaedia-content');
+        if (content && content.scrollIntoView) {
+          content.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
       }
     }
 
     buttons.forEach(function (btn) {
+      btn.dataset.encLabel = btn.textContent.trim();
       btn.addEventListener('click', function () {
-        activate(btn.dataset.tipsTab, true);
+        activate(btn.dataset.tipsTab, true, true);
       });
     });
 
+    if (prevBtn) {
+      prevBtn.addEventListener('click', function () {
+        if (prevBtn.dataset.jumpTarget) activate(prevBtn.dataset.jumpTarget, true, true);
+      });
+    }
+    if (nextBtn) {
+      nextBtn.addEventListener('click', function () {
+        if (nextBtn.dataset.jumpTarget) activate(nextBtn.dataset.jumpTarget, true, true);
+      });
+    }
+
+    document.addEventListener('click', function (e) {
+      const link = e.target.closest('[data-tips-jump]');
+      if (!link) return;
+      e.preventDefault();
+      activate(link.dataset.tipsJump, true, true);
+    });
+
+    // Live full-text search across every article in the Encyclopaedia
+    const searchInput = document.getElementById('enc-search');
+    const clearBtn = document.getElementById('enc-search-clear');
+    const statusEl = document.getElementById('enc-search-status');
+    const categories = Array.from(navRoot.querySelectorAll('details.enc-cat'));
+
+    function runSearch() {
+      const q = (searchInput ? searchInput.value : '').trim().toLowerCase();
+      if (clearBtn) clearBtn.classList.toggle('hidden', !q);
+      let matchedCount = 0;
+      let firstMatchId = null;
+
+      buttons.forEach(function (btn) {
+        const id = btn.dataset.tipsTab;
+        const label = (btn.dataset.encLabel || '').toLowerCase();
+        const body = panelText[id] || '';
+        const oldBadge = btn.querySelector('.enc-match-badge');
+        if (oldBadge) oldBadge.remove();
+
+        if (!q) {
+          btn.classList.remove('hidden');
+          matchedCount++;
+          return;
+        }
+        const inTitle = label.indexOf(q) >= 0;
+        let hits = 0;
+        let pos = 0;
+        while ((pos = body.indexOf(q, pos)) >= 0) {
+          hits++;
+          pos += q.length;
+        }
+        const matched = inTitle || hits > 0;
+        btn.classList.toggle('hidden', !matched);
+        if (matched) {
+          matchedCount++;
+          if (!firstMatchId) firstMatchId = id;
+          if (hits > 0) {
+            const b = document.createElement('span');
+            b.className = 'enc-match-badge';
+            b.textContent = String(hits);
+            btn.appendChild(b);
+          }
+        }
+      });
+
+      categories.forEach(function (cat) {
+        const anyVisible = Array.from(cat.querySelectorAll('[data-tips-tab]')).some(function (b) {
+          return !b.classList.contains('hidden');
+        });
+        cat.classList.toggle('hidden', !anyVisible);
+        if (q && anyVisible) cat.open = true;
+      });
+
+      if (statusEl) {
+        statusEl.textContent = q
+          ? (matchedCount === 1 ? '1 matching article' : matchedCount + ' matching articles')
+          : buttons.length + ' articles across ' + categories.length + ' categories';
+      }
+      if (q && firstMatchId && panelMap[currentTab] && buttons.find(function (b) { return b.dataset.tipsTab === currentTab && b.classList.contains('hidden'); })) {
+        activate(firstMatchId, false, false);
+      }
+    }
+
+    if (searchInput) {
+      searchInput.addEventListener('input', runSearch);
+      searchInput.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') {
+          const firstVisible = buttons.find(function (b) { return !b.classList.contains('hidden'); });
+          if (firstVisible) activate(firstVisible.dataset.tipsTab, true, true);
+        } else if (e.key === 'Escape') {
+          searchInput.value = '';
+          runSearch();
+        }
+      });
+    }
+    if (clearBtn) {
+      clearBtn.addEventListener('click', function () {
+        if (searchInput) {
+          searchInput.value = '';
+          searchInput.focus();
+        }
+        runSearch();
+      });
+    }
+
     window.addEventListener('hashchange', function () {
       const h = (window.location.hash || '').replace(/^#/, '');
-      if (h) activate(h, false);
+      if (h) activate(h, false, false);
     });
 
     const initialHash = (window.location.hash || '').replace(/^#/, '');
-    activate(initialHash || 'psychology', false);
+    activate(initialHash || 'psychology', false, false);
+    runSearch();
   }
 
   // --- 2. Save the Cat! Interactive Word-Count Calculator ---

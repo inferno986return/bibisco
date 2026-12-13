@@ -285,6 +285,8 @@ func (s *Server) registerRoutes() {
 	s.mux.HandleFunc("POST /settings", s.handleSettingsSave)
 	s.mux.HandleFunc("GET /getting-started", s.handleGettingStartedPage)
 	s.mux.HandleFunc("GET /writing-tips", s.handleWritingTipsPage)
+	s.mux.HandleFunc("GET /encyclopaedia", s.handleWritingTipsPage)
+	s.mux.HandleFunc("GET /encyclopedia", s.handleWritingTipsPage)
 	s.mux.HandleFunc("GET /info", s.handleInfoPage)
 
 	// Architecture & Strands

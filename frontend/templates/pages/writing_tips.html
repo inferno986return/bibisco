@@ -13,28 +13,82 @@
   </div>
 </div>
 
-<div class="tips-tabs" role="tablist" data-tips-tabs>
-  <button type="button" class="tips-tab active" role="tab" aria-selected="true" data-tips-tab="psychology">🧠 {{ t .Locale "ui.tips.tab_psychology" }}</button>
-  <button type="button" class="tips-tab" role="tab" aria-selected="false" data-tips-tab="hero">🗡️ {{ t .Locale "ui.tips.tab_hero" }}</button>
-  <button type="button" class="tips-tab" role="tab" aria-selected="false" data-tips-tab="fool">🃏 {{ t .Locale "ui.tips.tab_fool" }}</button>
-  <button type="button" class="tips-tab" role="tab" aria-selected="false" data-tips-tab="aristotle">🏛️ {{ t .Locale "ui.tips.tab_aristotle" }}</button>
-  <button type="button" class="tips-tab" role="tab" aria-selected="false" data-tips-tab="stc">🐱 {{ t .Locale "ui.tips.tab_stc" }}</button>
-  <button type="button" class="tips-tab" role="tab" aria-selected="false" data-tips-tab="snowflake">❄️ {{ t .Locale "ui.tips.tab_snowflake" }}</button>
-  <button type="button" class="tips-tab" role="tab" aria-selected="false" data-tips-tab="storytypes">📚 {{ t .Locale "ui.tips.tab_storytypes" }}</button>
-  <button type="button" class="tips-tab" role="tab" aria-selected="false" data-tips-tab="verisimilitude">🔎 {{ t .Locale "ui.tips.tab_verisimilitude" }}</button>
-  <button type="button" class="tips-tab" role="tab" aria-selected="false" data-tips-tab="romance">💘 {{ t .Locale "ui.tips.tab_romance" }}</button>
-  <button type="button" class="tips-tab" role="tab" aria-selected="false" data-tips-tab="dystopia">🏙️ {{ t .Locale "ui.tips.tab_dystopia" }}</button>
-  <button type="button" class="tips-tab" role="tab" aria-selected="false" data-tips-tab="scoundrels">🎭 {{ t .Locale "ui.tips.tab_scoundrels" }}</button>
-  <button type="button" class="tips-tab" role="tab" aria-selected="false" data-tips-tab="hacking">💻 {{ t .Locale "ui.tips.tab_hacking" }}</button>
-  <button type="button" class="tips-tab" role="tab" aria-selected="false" data-tips-tab="survival">🏕️ {{ t .Locale "ui.tips.tab_survival" }}</button>
-  <button type="button" class="tips-tab" role="tab" aria-selected="false" data-tips-tab="epistolary">✉️ {{ t .Locale "ui.tips.tab_epistolary" }}</button>
-  <button type="button" class="tips-tab" role="tab" aria-selected="false" data-tips-tab="scripts">🎬 {{ t .Locale "ui.tips.tab_scripts" }}</button>
-  <button type="button" class="tips-tab" role="tab" aria-selected="false" data-tips-tab="languages">🗣️ {{ t .Locale "ui.tips.tab_languages" }}</button>
-  <button type="button" class="tips-tab" role="tab" aria-selected="false" data-tips-tab="food">🍽️ {{ t .Locale "ui.tips.tab_food" }}</button>
-  <button type="button" class="tips-tab" role="tab" aria-selected="false" data-tips-tab="writersblock">🧱 {{ t .Locale "ui.tips.tab_writersblock" }}</button>
-  <button type="button" class="tips-tab" role="tab" aria-selected="false" data-tips-tab="tarot">🔮 {{ t .Locale "ui.tips.tab_tarot" }}</button>
-  <button type="button" class="tips-tab" role="tab" aria-selected="false" data-tips-tab="resources">🔗 {{ t .Locale "ui.tips.tab_resources" }}</button>
-</div>
+<div class="encyclopaedia-shell">
+  <aside class="encyclopaedia-nav" role="tablist" aria-label="{{ t .Locale "ui.tips.title" }}" data-tips-tabs>
+    <div class="enc-search-wrap">
+      <input id="enc-search" type="search" placeholder="{{ t .Locale "ui.tips.search_ph" }}" autocomplete="off">
+      <button id="enc-search-clear" type="button" class="enc-search-clear hidden" aria-label="Clear search">✕</button>
+    </div>
+    <div id="enc-search-status" class="enc-search-status"></div>
+
+    <details open class="enc-cat">
+      <summary>🧭 {{ t .Locale "ui.tips.cat_structure" }}</summary>
+      <div class="enc-cat-list">
+        <button type="button" class="enc-nav-item" role="tab" aria-selected="false" data-tips-tab="hero">🗡️ {{ t .Locale "ui.tips.tab_hero" }}</button>
+        <button type="button" class="enc-nav-item" role="tab" aria-selected="false" data-tips-tab="fool">🃏 {{ t .Locale "ui.tips.tab_fool" }}</button>
+        <button type="button" class="enc-nav-item" role="tab" aria-selected="false" data-tips-tab="aristotle">🏛️ {{ t .Locale "ui.tips.tab_aristotle" }}</button>
+        <button type="button" class="enc-nav-item" role="tab" aria-selected="false" data-tips-tab="stc">🐱 {{ t .Locale "ui.tips.tab_stc" }}</button>
+        <button type="button" class="enc-nav-item" role="tab" aria-selected="false" data-tips-tab="snowflake">❄️ {{ t .Locale "ui.tips.tab_snowflake" }}</button>
+        <button type="button" class="enc-nav-item" role="tab" aria-selected="false" data-tips-tab="storytypes">📚 {{ t .Locale "ui.tips.tab_storytypes" }}</button>
+        <button type="button" class="enc-nav-item" role="tab" aria-selected="false" data-tips-tab="epistolary">✉️ {{ t .Locale "ui.tips.tab_epistolary" }}</button>
+        <button type="button" class="enc-nav-item" role="tab" aria-selected="false" data-tips-tab="scripts">🎬 {{ t .Locale "ui.tips.tab_scripts" }}</button>
+      </div>
+    </details>
+
+    <details open class="enc-cat">
+      <summary>🧠 {{ t .Locale "ui.tips.cat_mind" }}</summary>
+      <div class="enc-cat-list">
+        <button type="button" class="enc-nav-item active" role="tab" aria-selected="true" data-tips-tab="psychology">🧠 {{ t .Locale "ui.tips.tab_psychology" }}</button>
+        <button type="button" class="enc-nav-item" role="tab" aria-selected="false" data-tips-tab="grief_learning">🕊️ {{ t .Locale "ui.tips.tab_grief_learning" }}</button>
+        <button type="button" class="enc-nav-item" role="tab" aria-selected="false" data-tips-tab="romance">💘 {{ t .Locale "ui.tips.tab_romance" }}</button>
+        <button type="button" class="enc-nav-item" role="tab" aria-selected="false" data-tips-tab="philosophy">⚖️ {{ t .Locale "ui.tips.tab_philosophy" }}</button>
+      </div>
+    </details>
+
+    <details open class="enc-cat">
+      <summary>🌍 {{ t .Locale "ui.tips.cat_world" }}</summary>
+      <div class="enc-cat-list">
+        <button type="button" class="enc-nav-item" role="tab" aria-selected="false" data-tips-tab="verisimilitude">🔎 {{ t .Locale "ui.tips.tab_verisimilitude" }}</button>
+        <button type="button" class="enc-nav-item" role="tab" aria-selected="false" data-tips-tab="worldbuilding">🚀 {{ t .Locale "ui.tips.tab_worldbuilding" }}</button>
+        <button type="button" class="enc-nav-item" role="tab" aria-selected="false" data-tips-tab="languages">🗣️ {{ t .Locale "ui.tips.tab_languages" }}</button>
+        <button type="button" class="enc-nav-item" role="tab" aria-selected="false" data-tips-tab="naming_scripts">🗺️ {{ t .Locale "ui.tips.tab_naming_scripts" }}</button>
+        <button type="button" class="enc-nav-item" role="tab" aria-selected="false" data-tips-tab="food">🍽️ {{ t .Locale "ui.tips.tab_food" }}</button>
+        <button type="button" class="enc-nav-item" role="tab" aria-selected="false" data-tips-tab="bible_myth">📜 {{ t .Locale "ui.tips.tab_bible_myth" }}</button>
+      </div>
+    </details>
+
+    <details open class="enc-cat">
+      <summary>⚔️ {{ t .Locale "ui.tips.cat_genre" }}</summary>
+      <div class="enc-cat-list">
+        <button type="button" class="enc-nav-item" role="tab" aria-selected="false" data-tips-tab="dystopia">🏙️ {{ t .Locale "ui.tips.tab_dystopia" }}</button>
+        <button type="button" class="enc-nav-item" role="tab" aria-selected="false" data-tips-tab="scoundrels">🎭 {{ t .Locale "ui.tips.tab_scoundrels" }}</button>
+        <button type="button" class="enc-nav-item" role="tab" aria-selected="false" data-tips-tab="hacking">💻 {{ t .Locale "ui.tips.tab_hacking" }}</button>
+        <button type="button" class="enc-nav-item" role="tab" aria-selected="false" data-tips-tab="survival">🏕️ {{ t .Locale "ui.tips.tab_survival" }}</button>
+        <button type="button" class="enc-nav-item" role="tab" aria-selected="false" data-tips-tab="weapons">🔫 {{ t .Locale "ui.tips.tab_weapons" }}</button>
+        <button type="button" class="enc-nav-item" role="tab" aria-selected="false" data-tips-tab="gambling">♠️ {{ t .Locale "ui.tips.tab_gambling" }}</button>
+      </div>
+    </details>
+
+    <details open class="enc-cat">
+      <summary>⚙️ {{ t .Locale "ui.tips.cat_systems" }}</summary>
+      <div class="enc-cat-list">
+        <button type="button" class="enc-nav-item" role="tab" aria-selected="false" data-tips-tab="systems">🧀 {{ t .Locale "ui.tips.tab_systems" }}</button>
+        <button type="button" class="enc-nav-item" role="tab" aria-selected="false" data-tips-tab="aviation">✈️ {{ t .Locale "ui.tips.tab_aviation" }}</button>
+      </div>
+    </details>
+
+    <details open class="enc-cat">
+      <summary>🛠️ {{ t .Locale "ui.tips.cat_process" }}</summary>
+      <div class="enc-cat-list">
+        <button type="button" class="enc-nav-item" role="tab" aria-selected="false" data-tips-tab="writersblock">🧱 {{ t .Locale "ui.tips.tab_writersblock" }}</button>
+        <button type="button" class="enc-nav-item" role="tab" aria-selected="false" data-tips-tab="agile_music">🎵 {{ t .Locale "ui.tips.tab_agile_music" }}</button>
+        <button type="button" class="enc-nav-item" role="tab" aria-selected="false" data-tips-tab="tarot">🔮 {{ t .Locale "ui.tips.tab_tarot" }}</button>
+        <button type="button" class="enc-nav-item" role="tab" aria-selected="false" data-tips-tab="resources">🔗 {{ t .Locale "ui.tips.tab_resources" }}</button>
+      </div>
+    </details>
+  </aside>
+
+  <div class="encyclopaedia-content">
 
 <!-- ==================== TAB 1: MBTI (EXTRA CREDITS) & OCEAN ==================== -->
 <section class="tips-panel" data-tips-panel="psychology">
@@ -277,6 +331,26 @@
     </div>
   </div>
 
+  <div class="card" style="margin-bottom:1.25rem;">
+    <h3 style="margin-top:0;">⚖️ Hero’s Journey vs. Fool’s Journey (Building a Different Kind of Protagonist)</h3>
+    <p style="margin-top:0;">
+      The <strong>Hero’s Journey</strong> and the <a href="#fool" data-tips-jump="fool"><strong>Fool’s Journey</strong></a> aren’t rivals—they are twin lenses that produce two totally different kinds of lead character. A classic Hero sets out to <em>master</em> the world, defeat an enemy, and bring back a prize. A Fool wanders into the world with open pockets, gets knocked sideways by fate, sheds false ego, and grows through humility, curiosity, and letting go.
+    </p>
+    <div class="tips-grid-2">
+      <div class="tips-subcard">
+        <h4>The Hero Protagonist (Outer Mastery)</h4>
+        <p>Driven by agency, duty, conquest, or rescuing others. Triumph looks like slaying the dragon, winning the trial, or seizing the sword (Luke Skywalker, Odysseus, Katniss).</p>
+      </div>
+      <div class="tips-subcard">
+        <h4>The Fool Protagonist (Inner Awakening)</h4>
+        <p>Driven by wonder, innocence, confusion, or quiet persistence. Triumph looks like seeing through illusion, forgiving the past, or stepping cleanly out of a trap (Frodo’s mercy over Gollum, Pip in <em>Great Expectations</em>, Arthur Dent, or the protagonist of <em>Persona</em>).</p>
+      </div>
+    </div>
+    <div class="tips-prompt">
+      <strong>Fun hybrid trick:</strong> Run both tracks at once—let your protagonist <em>lose</em> the Hero’s outer contest (losing the crown, the fortune, or the duel) precisely so they can complete the Fool’s inner journey into wisdom!
+    </div>
+  </div>
+
   <div class="card">
     <div class="tips-credit-box" style="margin-top:0;">
       <div class="tips-credit-row">
@@ -311,9 +385,12 @@
     <p>
       If the <strong>Hero’s Journey</strong> tracks an outer quest, the <strong>Fool’s Journey</strong> tracks what happens inside someone’s head. Popularised by <strong>Eden Gray</strong> (<em>A Complete Guide to the Tarot</em>, 1970) and unpacked psychologically by <strong>Rachel Pollack</strong> (<em>Seventy-Eight Degrees of Wisdom</em>, 1980), it reads the 22 Major Arcana as a life arc from wide-eyed beginner (<em>0 The Fool</em>) to hard-won maturity (<em>XXI The World</em>). It works wonderfully for coming-of-age stories, quieter literary fiction, and redemption arcs.
     </p>
-    <p style="margin-bottom:0;font-size:0.9rem;color:var(--text-muted);">
+    <p style="margin-bottom:0.75rem;font-size:0.9rem;color:var(--text-muted);">
       <strong>0 — The Fool (Prologue):</strong> Standing right at the edge with a tiny bundle, no clue what the rules are, and just enough nerve (or naivety) to step off anyway.
     </p>
+    <div class="tips-prompt" style="font-size:0.88rem;color:var(--text);">
+      <strong>Modern masterwork — <em>Persona</em> (<em>Persona 3, 4 &amp; 5</em>):</strong> The <em>Persona</em> RPG series turns the Fool’s Journey into literal game structure. The protagonist begins as <strong>0 — The Fool</strong> (the “Wild Card” of pure potential) and grows by forming bonds (Social Links / Confidants) with friends and mentors representing each Major Arcana—Magician, High Priestess, Emperor, Hierophant, Hermit, Death, Tower, Star—until confronting shadow illusions and unlocking <strong>XXI — The World</strong>. It is a brilliant model for ensemble fiction where side characters embody the exact inner lessons your lead needs!
+    </div>
   </div>
 
   <div class="tips-grid-3" style="margin-bottom:1.25rem;">
@@ -589,7 +666,7 @@
       </div>
       <div class="tips-subcard">
         <h4>3. Out of the Bottle</h4>
-        <p><strong>Needs:</strong> A wish, curse, or magical gimmick, clear rules for how it works, and a lesson that shortcuts don’t fix real life.<br><em>Examples:</em> <em>A Christmas Carol</em>, <em>Freaky Friday</em>, <em>Groundhog Day</em>.</p>
+        <p><strong>Needs:</strong> A wish, curse, or magical gimmick, clear rules for how it works, and a lesson that shortcuts don’t fix real life.<br><em>Examples:</em> <strong><em>Aladdin</em></strong> (the literal original <em>Out of the Bottle</em>—genie, three wish rules, and learning who you are without the magic!), <em>A Christmas Carol</em>, <em>Freaky Friday</em>, <em>Groundhog Day</em>, <em>Bruce Almighty</em>.</p>
       </div>
       <div class="tips-subcard">
         <h4>4. Dude with a Problem</h4>
@@ -619,6 +696,20 @@
         <h4>10. Superhero</h4>
         <p><strong>Needs:</strong> An unusual gift or power, a rival built to match it, and the lonely curse of being misunderstood.<br><em>Examples:</em> <em>Frankenstein</em>, <em>Dune</em>, <em>Gladiator</em>, <em>Spider-Man</em>.</p>
       </div>
+    </div>
+
+    <div class="tips-subcard" style="margin-top:0.95rem;">
+      <h4>⚡ Series Craft Trick: How <em>Harry Potter</em> Rotates Save the Cat! Genres</h4>
+      <p style="margin-bottom:0.35rem;">Ever wondered how a seven-book series stays fresh instead of feeling like the exact same plot seven times? <strong><em>Harry Potter</em></strong> quietly rotates through different Save the Cat! genre engines across the series:</p>
+      <ul class="tips-stage-list">
+        <li><strong>Book 1 (<em>Philosopher’s Stone</em>):</strong> <em>Out of the Bottle</em> + <em>Whydunit</em> (ordinary kid discovers a magical world with rules, plus a mystery hidden in the school).</li>
+        <li><strong>Book 2 (<em>Chamber of Secrets</em>):</strong> <em>Monster in the House</em> + <em>Whydunit</em> (sealed castle, unseen basilisk, old school sin).</li>
+        <li><strong>Book 3 (<em>Prisoner of Azkaban</em>):</strong> <em>Whydunit</em> + <em>Dude with a Problem</em> (escaped prisoner closing in, twisting every assumption).</li>
+        <li><strong>Book 4 (<em>Goblet of Fire</em>):</strong> <em>Golden Fleece</em> (a tournament road of trials leading straight into a trap).</li>
+        <li><strong>Book 5 (<em>Order of the Phoenix</em>):</strong> <em>Institutionalized</em> (Ministry propaganda, Umbridge, students rebelling inside a corrupt system).</li>
+        <li><strong>Book 6 (<em>Half-Blood Prince</em>):</strong> <em>Rites of Passage</em> + <em>Whydunit</em> (growing up, first love, digging into Voldemort’s past).</li>
+        <li><strong>Book 7 (<em>Deathly Hallows</em>):</strong> <em>Golden Fleece</em> + <em>Superhero</em> (on the road hunting Horcruxes before the prophesied final showdown).</li>
+      </ul>
     </div>
 
     <div class="tips-credit-box">
@@ -946,6 +1037,30 @@
     </div>
   </div>
 
+  <div class="card" style="margin-bottom:1.25rem;">
+    <h3 style="margin-top:0;">🖋️ Typography &amp; Anachronisms (Tiny Details That Give Away the Era)</h3>
+    <p style="margin-top:0;">
+      Nothing pops the bubble of a historical novel or period drama faster than an out-of-place object, phrase, or typeface. You don’t need to be a museum curator, just keep an eye on two classic traps:
+    </p>
+    <div class="tips-grid-2">
+      <div class="tips-subcard">
+        <h4>Typography &amp; Visual Era Clues</h4>
+        <ul class="tips-stage-list">
+          <li><strong>Fonts carry dates:</strong> Clean geometric sans-serif lettering on a 1700s inn sign or Helvetica on a 1920s newspaper instantly looks wrong to readers and cover designers. (Blackletter / woodcut serif fits medieval &amp; Tudor print; transitional serifs like Baskerville fit Georgian/Regency; slab serifs &amp; crowded playbills fit Victorian posters; Courier/typewriter fits mid-20th-century memos.)</li>
+          <li><strong>Manuscript polish:</strong> Watch for mismatched straight quotes (<code>"</code>) mixed with smart curly quotes (<code>“ ”</code>), double spaces after full stops, or stray hyphens where an em-dash (<code>—</code>) or en-dash (<code>–</code>) belongs—small typographic glitches quietly undercut professional polish.</li>
+        </ul>
+      </div>
+      <div class="tips-subcard">
+        <h4>Everyday Historical Anachronisms</h4>
+        <ul class="tips-stage-list">
+          <li><strong>Food &amp; plants:</strong> No potatoes, tomatoes, chillies, chocolate, or tobacco in Europe before 1492 (the Columbian Exchange!).</li>
+          <li><strong>Clothing &amp; gadgets:</strong> Zippers weren’t common until the 1920s–30s; men’s wristwatches became popular during WWI (before that, pocket watches); ballpoint pens came in the 1940s.</li>
+          <li><strong>Language &amp; slang:</strong> Terms like <em>okay</em> (1839), <em>teenager</em> (1940s), <em>adrenaline</em> (1901), or modern therapy-speak sound jarringly modern in a Victorian parlour.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
   <div class="card">
     <div class="tips-credit-box" style="margin-top:0;">
       <div class="tips-credit-row">
@@ -1040,6 +1155,24 @@
       <div class="tips-subcard">
         <h4>When a Crush Turns Sour</h4>
         <p>If infatuation never bumps into reality—or if the character feels <em>entitled</em> to the person on the pedestal—it easily curdles into resentment, jealousy, or <em>manía</em>. That shift makes for chilling psychological thrillers and believable dark foils.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modern Dating Strategy & Guarded Character Lenses (Rollo Tomassi) -->
+  <div class="card" style="margin-bottom:1.25rem;">
+    <h3 style="margin-top:0;">♟️ Modern Dating Dynamics &amp; Guarded Characters (Rollo Tomassi)</h3>
+    <p style="margin-top:0;">
+      Contemporary fiction doesn’t live solely in Jane Austen drawing rooms. Modern dating apps, hookup culture, and online relationship commentary—including controversial “manosphere” / evolutionary-psychology authors like <strong>Rollo Tomassi</strong> (<em>The Rational Male</em>, 2013; <em>Preventive Medicine</em>, 2015)—offer sharp material if you are writing modern rakes, emotionally guarded leads, cynical mentors, or ideological clashes between characters with opposing views on love:
+    </p>
+    <div class="tips-grid-2">
+      <div class="tips-subcard">
+        <h4>“Plate Spinning” (Guarded Non-Exclusivity)</h4>
+        <p>In Tomassi’s terminology, <strong>plate spinning</strong> means casually dating several people non-exclusively rather than pinning all your hopes on one person (“oneitis”—the flip side of <em>limerence</em>!). As a story lens, it is super useful for writing a charming player, a character keeping everyone at arm’s length after getting badly burned, or the classic comic-to-dramatic snag where juggling three dates collapses when genuine feelings unexpectedly show up.</p>
+      </div>
+      <div class="tips-subcard">
+        <h4>“Preventative Medicine” &amp; Life-Stage Incentives</h4>
+        <p>Tomassi’s follow-up <em>Preventive Medicine</em> argues for reading relationship incentives, life-stage pressures, and mismatched timelines <em>before</em> committing, instead of scrambling after a crisis hits. In fiction, pairing a hyper-calculating, risk-averse character with a spontaneous romantic (or letting a character realise their “armour” is stopping them from trusting anyone) creates rich, realistic modern conflict.</p>
       </div>
     </div>
   </div>
@@ -1285,6 +1418,29 @@
       <div class="tips-subcard">
         <h4>4. Gritty Physicality &amp; Runaway Escalation</h4>
         <p>Ground big ideas in bodily details (insomnia, lye burns, soap fat, cheap coffee), then let a quirky little rebellion grow into Project Mayhem—the exact authoritarian machine it set out to smash.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:1.25rem;">
+    <h3 style="margin-top:0;">✊ Tactical Rebellion &amp; Political Friction: Saul Alinsky’s <em>Rules for Radicals</em> (1971)</h3>
+    <p style="margin-top:0;">
+      Fictional rebellions often feel hollow because the rebels just shout slogans and charge a fortress. Community organiser <strong>Saul Alinsky’s <em>Rules for Radicals</em></strong> (1971) is a blunt, real-world playbook on how small underdog movements rattle giant institutions—and just as useful for writing cunning political antagonists, union fights, or dystopian resistance cells:
+    </p>
+    <div class="tips-grid-2">
+      <div class="tips-subcard">
+        <ul class="tips-stage-list">
+          <li><strong>Rule 1 — Perceived Power:</strong> “Power is not only what you have, but what the enemy thinks you have.” Bluffing big numbers or hidden leverage works wonders in Act II.</li>
+          <li><strong>Rule 4 — Make Them Live Up to Their Own Rules:</strong> Nothing traps a pompous bureaucracy faster than holding it strictly to its own published bylaws and lofty promises.</li>
+          <li><strong>Rule 5 — Ridicule Is a Potent Weapon:</strong> Authoritarians know how to fight anger; they rarely know how to handle being laughed at.</li>
+        </ul>
+      </div>
+      <div class="tips-subcard">
+        <ul class="tips-stage-list">
+          <li><strong>Rule 8 — Keep the Pressure On:</strong> Never let a powerful target catch its breath—when they patch one leak, hit somewhere unexpected.</li>
+          <li><strong>Rule 13 — Pick the Target, Freeze It, Personalise It, Polarise It:</strong> People struggle to fight an abstract committee; focus outrage on one named spokesperson or symbol.</li>
+          <li><strong>Rule 2 &amp; 3 — Know Your Audience:</strong> Never go outside the lived experience of your own people—and whenever possible, push the opponent outside theirs.</li>
+        </ul>
       </div>
     </div>
   </div>
@@ -1992,6 +2148,23 @@
   </div>
 
   <div class="card" style="margin-bottom:1.25rem;">
+    <h3 style="margin-top:0;">🔊 Phonology &amp; George Bernard Shaw (Why Sounds Carry Mood and Class)</h3>
+    <p style="margin-top:0;">
+      <strong>Phonology</strong> is how speech sounds work together—and readers feel it in their bones even when reading silently. Hard stops (<code>k, t, p, g, d</code>) sound spiky, harsh, or industrial (<em>Mordor, Krag, Kestrel</em>), while soft liquids, nasals, and vowels (<code>l, m, n, r, s, v</code>) sound flowing or lyrical (<em>Lothlórien, Rivendell, Avalon</em>). Psychologists call this the <strong>bouba/kiki effect</strong>: people across cultures match rounded shapes with “bouba” and jagged shapes with “kiki.”
+    </p>
+    <div class="tips-grid-2">
+      <div class="tips-subcard">
+        <h4>George Bernard Shaw on English Spelling &amp; Speech</h4>
+        <p>Playwright <strong>George Bernard Shaw</strong> was obsessed with phonology and furious at how chaotic English spelling is. His campaign is famously linked to the tongue-in-cheek spelling <strong>“ghoti” = “fish”</strong> (<em>gh</em> as in <em>tough</em>, <em>o</em> as in <em>women</em>, <em>ti</em> as in <em>nation</em>)—and in his will he funded the prize that created the <strong>Shavian alphabet</strong> above! Shaw argued that matching letters cleanly to spoken sounds saves lifetimes of wasted effort.</p>
+      </div>
+      <div class="tips-subcard">
+        <h4><em>Pygmalion</em>: Accents as Social Armour</h4>
+        <p>In Shaw’s <em>Pygmalion</em> (the basis for <em>My Fair Lady</em>), phonetician Henry Higgins bets he can pass Cockney flower-seller Eliza Doolittle off as a duchess purely by retraining her vowels and consonants. As Shaw noted in his preface, it is almost impossible for one English speaker to open their mouth without another instantly judging their class and region—a huge character tool if you hint at speech rhythm and word choice lightly (without drowning dialogue in unreadable phonetic eye-dialect!).</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:1.25rem;">
     <h3 style="margin-top:0;">✨ Cool Foreign Words With No Exact English Equivalent</h3>
     <p style="margin-top:0;font-size:0.9rem;color:var(--text-muted);">
       Even if you never drop the foreign word onto the page, knowing another language bothered to name a specific mood helps you write scenes around it with much sharper aim:
@@ -2252,6 +2425,524 @@
           <a href="https://www.amazon.com/s?k=The+War+of+Art+Steven+Pressfield" onclick="window.BibisgoOpenExternal('https://www.amazon.com/s?k=The+War+of+Art+Steven+Pressfield');return false;" class="store-pill">📦 War of Art</a>
           <a href="https://www.amazon.com/s?k=Big+Magic+Elizabeth+Gilbert" onclick="window.BibisgoOpenExternal('https://www.amazon.com/s?k=Big+Magic+Elizabeth+Gilbert');return false;" class="store-pill">📦 Big Magic</a>
           <a href="https://www.audible.com/search?keywords=The+War+of+Art+Steven+Pressfield" onclick="window.BibisgoOpenExternal('https://www.audible.com/search?keywords=The+War+of+Art+Steven+Pressfield');return false;" class="store-pill">🎧 Audible</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== NEW ARTICLE: GRIEF (6 STAGES) & LEARNING 101 ==================== -->
+<section class="tips-panel hidden" hidden data-tips-panel="grief_learning">
+  <div class="card" style="margin-bottom:1.25rem;">
+    <h3 style="margin-top:0;">🕊️ The 6 Stages of Grief (Kübler-Ross &amp; Kessler)</h3>
+    <p style="margin-top:0;">
+      Psychiatrist <strong>Elisabeth Kübler-Ross</strong> outlined the famous five stages of grief in <em>On Death and Dying</em> (1969), and her long-time collaborator <strong>David Kessler</strong> later added a widely recognised sixth stage—<strong>Finding Meaning</strong> (2019)—with the Kübler-Ross family’s blessing. One vital craft note: real people do <em>not</em> ride these stages like neat floors in a lift. Characters bounce back and forth, skip stages, or get ambushed by anger two years after they thought they had accepted a loss.
+    </p>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr><th>Stage</th><th>What It Feels Like</th><th>How It Shows Up on the Page</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>1. Denial</strong></td><td>Numb shock; acting as if the bad news hasn’t really landed yet.</td><td>Making two mugs of tea by habit, refusing to clear a coat off the hook, cracking awkward jokes.</td></tr>
+          <tr><td><strong>2. Anger</strong></td><td>Looking for somebody to blame (doctors, God, friends, the dead person themselves).</td><td>Snapping at allies who are trying to help, picking reckless fights, burning bridges.</td></tr>
+          <tr><td><strong>3. Bargaining</strong></td><td>“If only…” guilt loops and desperate deals with fate.</td><td>Obsessing over what could have been done differently, chasing impossible fixes or Faustian shortcuts.</td></tr>
+          <tr><td><strong>4. Depression</strong></td><td>The quiet, heavy fog once the adrenaline fades and the empty chair feels permanent.</td><td>Missed routines, unwashed dishes, pulling away from friends, losing interest in the main quest.</td></tr>
+          <tr><td><strong>5. Acceptance</strong></td><td>Not “being okay with it,” just acknowledging the new reality without fighting the calendar.</td><td>Finally packing up a box, answering an overdue letter, taking a steady breath.</td></tr>
+          <tr><td><strong>6. Finding Meaning</strong></td><td>Kessler’s 6th stage: honouring what was lost by carrying part of it forward into a new purpose.</td><td>Turning personal grief into protection for someone else, finishing what a mentor started, returning with the Elixir.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:1.25rem;">
+    <h3 style="margin-top:0;">🎓 Learning 101: The Debunked VAK Myth &amp; “Learning by Doing”</h3>
+    <p style="margin-top:0;">
+      Whether you are writing a magic school, an apprentice blacksmith, or a rookie detective, getting how humans <em>actually</em> learn makes training arcs feel honest instead of stiff:
+    </p>
+    <div class="tips-grid-2">
+      <div class="tips-subcard">
+        <h4>The Debunked VAK Myth (Visual / Auditory / Kinaesthetic)</h4>
+        <p>Almost everyone has taken a school quiz claiming you are a “visual learner” or an “auditory learner.” Large cognitive-science reviews (Pashler et al., 2008; Riener &amp; Willingham) found <strong>no solid proof</strong> that matching lessons to a preferred style improves learning. People certainly have <em>preferences</em>, yet it is <strong>the skill itself</strong> that dictates the medium: you learn maps visually, French accents by ear, and swimming by getting wet!</p>
+      </div>
+      <div class="tips-subcard">
+        <h4>What Actually Works (Learning 101)</h4>
+        <ul class="tips-stage-list">
+          <li><strong>Retrieval practice:</strong> Trying to pull an answer from memory beats passively re-reading notes ten times over.</li>
+          <li><strong>Spaced repetition &amp; interleaving:</strong> Practising little and often—and mixing up drills—cements real skill.</li>
+          <li><strong>Immediate feedback &amp; desirable difficulty:</strong> Struggling slightly and getting sharp feedback beats easy repetition.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="tips-subcard" style="margin-top:0.85rem;">
+      <h4>🔧 “Men Learn by Doing” 🤔 (Experiential Mastery in Character Craft)</h4>
+      <p style="margin-bottom:0;">
+        People often joke that “men learn by doing” (refusing to read the flat-pack furniture manual until a shelf is bolted on backwards!). Behind the cliché sits a genuine truth for <em>any</em> human character—and especially characters raised to prize practical competence over classroom lectures: <strong>active trial-and-error beats passive preaching</strong>. For writers, this is pure gold in mentor-apprentice scenes. Don’t make your wise mentor deliver a four-page speech about swordsmanship, coding, or sailing—hand the rookie a wooden blade, a broken engine, or a tangled rope, let them bungle it twice, and let the lesson click through their own hands.
+      </p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="tips-credit-box" style="margin-top:0;">
+      <div class="tips-credit-row">
+        <div><strong><em>On Death and Dying</em></strong> (<strong>Elisabeth Kübler-Ross</strong>), <strong><em>Finding Meaning</em></strong> (<strong>David Kessler</strong>), &amp; <strong><em>Make It Stick</em></strong> (Brown, Roediger &amp; McDaniel — evidence-based Learning 101).</div>
+        <div class="store-links">
+          <a href="https://www.amazon.com/s?k=Finding+Meaning+David+Kessler" onclick="window.BibisgoOpenExternal('https://www.amazon.com/s?k=Finding+Meaning+David+Kessler');return false;" class="store-pill">📦 Finding Meaning</a>
+          <a href="https://www.amazon.com/s?k=Make+It+Stick+Peter+C+Brown" onclick="window.BibisgoOpenExternal('https://www.amazon.com/s?k=Make+It+Stick+Peter+C+Brown');return false;" class="store-pill">📦 Make It Stick</a>
+          <a href="https://www.audible.com/search?keywords=Make+It+Stick+Peter+C+Brown" onclick="window.BibisgoOpenExternal('https://www.audible.com/search?keywords=Make+It+Stick+Peter+C+Brown');return false;" class="store-pill">🎧 Audible</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== NEW ARTICLE: PHILOSOPHY, LOGIC, TALMUD & DEBATE ==================== -->
+<section class="tips-panel hidden" hidden data-tips-panel="philosophy">
+  <div class="card" style="margin-bottom:1.25rem;">
+    <h3 style="margin-top:0;">⚖️ Philosophy, Logical Fallacies &amp; Cognitive Biases</h3>
+    <p style="margin-top:0;">
+      Smart dialogue gets exciting when characters argue like real, flawed thinkers instead of mouthpieces reading slogans. Knowing classic fallacies and mental blind spots lets you write slick politicians, courtroom ambushes, stubborn detectives, and relatable self-deception:
+    </p>
+    <div class="tips-grid-2">
+      <div class="tips-subcard">
+        <h4>Everyday Logical Fallacies (Great for Dialogue)</h4>
+        <ul class="tips-stage-list">
+          <li><strong>Straw Man:</strong> Twisting an opponent’s point into an absurd cartoon so it is easy to knock down.</li>
+          <li><strong>Ad Hominem:</strong> Attacking the speaker’s character or motives instead of answering their evidence.</li>
+          <li><strong>False Dilemma:</strong> Claiming only two extreme choices exist (“You’re either with the guild or a traitor”).</li>
+          <li><strong>Post Hoc / Slippery Slope:</strong> Assuming B happened <em>because</em> of A, or claiming one tiny step guarantees catastrophe.</li>
+          <li><strong>No True Scotsman &amp; Moving the Goalposts:</strong> Redefining the rules mid-argument whenever facts get awkward.</li>
+        </ul>
+      </div>
+      <div class="tips-subcard">
+        <h4>Cognitive Biases (Why Clever People Make Bad Calls)</h4>
+        <ul class="tips-stage-list">
+          <li><strong>Confirmation Bias:</strong> Hunting only for clues that confirm your pet suspect while explaining away everything else.</li>
+          <li><strong>Sunk-Cost Fallacy:</strong> Refusing to abandon a doomed heist, war, or marriage because you already invested so much.</li>
+          <li><strong>Survivorship Bias:</strong> Studying only the heroes who made it back—missing the fatal mistakes of everyone who didn’t.</li>
+          <li><strong>Dunning-Kruger Effect:</strong> Beginners overestimating their skill while genuine experts stay acutely aware of what can go wrong.</li>
+          <li><strong>Fundamental Attribution Error:</strong> Blaming a rival’s mistake on their awful personality while excusing your own as bad luck.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:1.25rem;">
+    <h3 style="margin-top:0;">🏛️ The Socratic Method, The Talmud &amp; Burden of Proof</h3>
+    <div class="tips-grid-3">
+      <div class="tips-subcard">
+        <h4>The Socratic Method</h4>
+        <p>Instead of lecturing an opponent (which makes them dig their heels in), <strong>Socrates</strong> calmly asked simple, honest follow-up questions until the other person tripped over their own contradiction. Brilliant for courtroom cross-examinations, Columbo-style detectives, and mentors who make students think for themselves.</p>
+      </div>
+      <div class="tips-subcard">
+        <h4>The Talmud: A Giant Book of Debate</h4>
+        <p>Far from being a dry rulebook, the <strong>Talmud</strong> (Mishnah, Gemara, and centuries of margin commentaries like Rashi and Tosafot) is essentially a giant, multi-generational courtroom debate printed on one page. Famously, it preserves <strong>minority opinions</strong> right beside majority rulings (<em>Beit Hillel</em> vs. <em>Beit Shammai</em>)—because today’s dissent might save tomorrow’s argument. A superb model for ensemble fiction where bright people disagree in good faith.</p>
+      </div>
+      <div class="tips-subcard">
+        <h4>Burden of Proof (“You Can’t Prove a Negative”)</h4>
+        <p>In logic and law, the person making a positive claim carries the <strong>burden of proof</strong>—demanding someone prove something <em>doesn’t</em> exist (like Bertrand Russell’s orbiting china teapot) is a classic trap. Manipulative inquisitors, gossiping townsfolk, and gaslighting villains love flipping the burden of proof onto the protagonist (“Prove you weren’t planning to betray us!”).</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="tips-credit-box" style="margin-top:0;">
+      <div class="tips-credit-row">
+        <div><strong><em>Thinking, Fast and Slow</em></strong> (<strong>Daniel Kahneman</strong>), <strong><em>The Demon-Haunted World</em></strong> (<strong>Carl Sagan</strong>), &amp; <strong><em>Plato’s Dialogues</em></strong> (Public Domain).</div>
+        <div class="store-links">
+          <a href="https://www.gutenberg.org/ebooks/author/93" onclick="window.BibisgoOpenExternal('https://www.gutenberg.org/ebooks/author/93');return false;" class="store-pill">📖 Plato (Free)</a>
+          <a href="https://www.amazon.com/s?k=Thinking+Fast+and+Slow+Daniel+Kahneman" onclick="window.BibisgoOpenExternal('https://www.amazon.com/s?k=Thinking+Fast+and+Slow+Daniel+Kahneman');return false;" class="store-pill">📦 Kahneman</a>
+          <a href="https://www.amazon.com/s?k=The+Demon-Haunted+World+Carl+Sagan" onclick="window.BibisgoOpenExternal('https://www.amazon.com/s?k=The+Demon-Haunted+World+Carl+Sagan');return false;" class="store-pill">📦 Carl Sagan</a>
+          <a href="https://www.sefaria.org/texts/Talmud" onclick="window.BibisgoOpenExternal('https://www.sefaria.org/texts/Talmud');return false;" class="store-pill">📜 Sefaria (Talmud)</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== NEW ARTICLE: SCI-FI, WORLDBUILDING & UNCANNY VALLEY ==================== -->
+<section class="tips-panel hidden" hidden data-tips-panel="worldbuilding">
+  <div class="card" style="margin-bottom:1.25rem;">
+    <h3 style="margin-top:0;">🚀 Sci-Fi Is a “What If?” Question</h3>
+    <p style="margin-top:0;">
+      At its heart, great science fiction isn’t about shiny chrome corridors or laser pistols—it is a disciplined <strong>“What If?” thought experiment</strong>. Pick one clear change to technology, biology, physics, or society (<em>What if memories could be bought and sold? What if nobody aged past thirty? What if aliens landed and simply ignored us?</em>) and then follow the messy second- and third-order consequences honestly: how do laws, black markets, insurance policies, slang, family dinners, and petty crime adapt to that single twist?
+    </p>
+    <div class="tips-grid-2">
+      <div class="tips-subcard">
+        <h4>Hard vs. Soft Worldbuilding</h4>
+        <p><strong>Hard worldbuilding</strong> (<em>The Martian</em>, Brandon Sanderson’s magic systems) spells out crisp, predictable rules so readers can guess clever solutions alongside the hero. <strong>Soft worldbuilding</strong> (<em>Spirited Away</em>, <em>Dune</em>’s mythic corners) leaves deliberate mystery around the edges to preserve wonder and dread. Both work—just don’t break a rule you promised was hard!</p>
+      </div>
+      <div class="tips-subcard">
+        <h4>The Worldbuilding Chain (Geography → Culture)</h4>
+        <p>When a setting feels thin, trace the chain from the ground up: <strong>Geography &amp; Climate → Water, Crops &amp; Fuel → Trade &amp; Wealth → Laws, Religion &amp; Class → Daily Slang &amp; Food</strong>. One solid link in that chain gives you ten organic plot complications for free (and dodge “Worldbuilder’s Disease”: leave plenty of blank corners to invent while drafting!).</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:1.25rem;">
+    <h3 style="margin-top:0;">👁️ The Uncanny Valley (Masahiro Mori, 1970)</h3>
+    <p style="margin-top:0;">
+      In 1970, Japanese roboticist <strong>Masahiro Mori</strong> noticed something eerie: as a robot, doll, or synthetic face looks more human, we warm to it—right up until it hits roughly <strong>95% human</strong>, where our comfort suddenly plunges into a deep trough of primal revulsion before climbing back up at 100% genuine human. That drop is the <strong>Uncanny Valley</strong>.
+    </p>
+    <div class="tips-grid-2">
+      <div class="tips-subcard">
+        <h4>Why It Creeps Us Out</h4>
+        <p>Our brains evolved to spot tiny signs of illness, death, or imposture: a blink half a second too slow, a smile that never reaches the eyes, skin slightly too smooth, or speech whose rhythm is <em>almost</em> right. A boxy cartoon robot like WALL-E feels adorable; a waxwork duplicate that breathes slightly out of sync makes every hair on your neck stand up.</p>
+      </div>
+      <div class="tips-subcard">
+        <h4>Using It in Horror, Sci-Fi &amp; Thrillers</h4>
+        <p>Don’t pile on tentacles when one subtle wrong detail hurts ten times more: an android who remembers your birthday but laughs half a beat late, a fae changeling who never blinks while pouring tea, or a deepfake video call where the lighting on the glasses doesn’t match the room.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== NEW ARTICLE: RUSSIFYING, ESPERANTISING, PATRONYMS, EAST ASIAN SCRIPTS & TOPONYMS ==================== -->
+<section class="tips-panel hidden" hidden data-tips-panel="naming_scripts">
+  <div class="card" style="margin-bottom:1.25rem;">
+    <h3 style="margin-top:0;">🇷🇺 Russifying &amp; 🌍 Esperantising Words and Place Names</h3>
+    <p style="margin-top:0;">
+      Blending familiar roots with real Russian or Esperanto endings is a quick, atmospheric way to build alternate-history states, retro-futurist colonies, or distinctive cultural districts without inventing an entire grammar from scratch:
+    </p>
+    <div class="tips-grid-2">
+      <div class="tips-subcard">
+        <h4>Russifying Place Names &amp; Vocabulary</h4>
+        <p>Take an ordinary English or fictional root (like <em>Salop</em> / Shropshire!) and dress it in Slavic administrative suffixes (<code>-grad</code> city, <code>-sk</code> town, <code>Oblast</code> province, <code>-tsiya</code> noun, <code>-ski</code> adjective): <strong>Salopgrad</strong>, <strong>Salopgrad Oblast</strong>, <strong>monograd</strong> (single-industry Soviet monotown). Mixing in grounded everyday Russian texture brings a setting to life fast:</p>
+        <ul class="tips-stage-list" style="margin-top:0.35rem;">
+          <li><strong>People &amp; street life:</strong> <em>chelovek</em> (person), <em>devushka</em> (young woman), <em>podruga</em> (female friend), <em>zhenshina</em> (woman), <em>zhina</em> (Slavic/dialectal wife/woman), <em>malchik</em> (boy), <em>malenki</em> (little—also famous from <em>Nadsat</em>!).</li>
+          <li><strong>State, tech &amp; facade:</strong> <em>politsiya</em> (police), <em>Pravda</em> (truth / iconic newspaper), <em>korporatsiya</em> (corporation), <em>biometricheski</em> (biometric), <em>potemkin</em> (Potemkin village—a painted front hiding decay), <em>Khrushchevkas</em> (cheap 1950s–60s prefab Soviet concrete apartment blocks), and <em>matryoshka</em> nesting dolls (or a wicked dystopian pun like <em>martyroshka</em>!).</li>
+          <li><strong>Food &amp; warmth:</strong> <em>medovik</em> (layered honey cake), <em>borsch</em> (beetroot soup), <em>vodka</em>—instant lived-in hospitality!</li>
+        </ul>
+      </div>
+      <div class="tips-subcard">
+        <h4>Esperantising Words &amp; Place Names</h4>
+        <p>Esperanto’s Lego-brick endings give sci-fi federations, utopian cities, or trade guilds a crisp, international ring:</p>
+        <ul class="tips-stage-list" style="margin-top:0.35rem;">
+          <li><strong>Core endings:</strong> <code>-o</code> nouns (<em>polico</em>, <em>korporacio</em>), <code>-a</code> adjectives (<em>biometria</em>, <em>granda</em>), <code>-ejo</code> places (<em>lernejo</em> school, <em>manĝejo</em> dining hall), <code>-ujo</code> / <code>-io</code> lands (<em>Salopujo</em>), <code>mal-</code> exact opposites (<em>malgranda</em> small, <em>malnova</em> old), and compound towns like <em>Novurbo</em> (“New City”).</li>
+        </ul>
+        <h4 style="margin-top:0.85rem;">Russian Patronyms (<em>Otchestvo</em>)</h4>
+        <p style="margin-bottom:0;">Russian full names carry three parts: <strong>Given Name + Patronymic (from the father’s name) + Surname</strong>. Men take <code>-ovich / -evich</code> (<em>Ivan Petrovich</em>); women take <code>-ovna / -evna</code> (<em>Anna Sergeevna</em>). Addressing someone by first name + patronymic shows polite respect, whereas dropping to a nickname diminutive (<em>Vanya, Sasha, Katya</em>) signals instant intimacy—so shifting from <em>Sasha</em> back to <em>Aleksandr Ivanovich</em> mid-scene tells readers a friendship just froze solid!</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:1.25rem;">
+    <h3 style="margin-top:0;">🈷️ Chinese Hanzi, Japanese Kanji, Korean Hanja &amp; Japanese Wordplay</h3>
+    <div class="tips-grid-2">
+      <div class="tips-subcard">
+        <h4>Hanzi / Kanji / Hanja (Shared Meaning-Carrying Characters)</h4>
+        <p>Chinese <strong>Hanzi</strong> (漢字), Japanese <strong>Kanji</strong> (漢字), and Korean <strong>Hanja</strong> (漢字) share the same historic family of logographic characters, where each glyph carries a concrete meaning (mountain, fire, blade, dawn, trust) even when pronounced completely differently across languages. In Japanese, most Kanji have both Chinese-derived readings (<em>on’yomi</em>) and native Japanese readings (<em>kun’yomi</em>)—allowing authors to hide poetic meanings or quiet foreshadowing inside a character’s name.</p>
+      </div>
+      <div class="tips-subcard">
+        <h4>Hiragana, Katakana &amp; Japanese Wordplay</h4>
+        <ul class="tips-stage-list">
+          <li><strong>Hiragana</strong> (curved syllabary): native grammar, soft tone, warmth, or childish speech.</li>
+          <li><strong>Katakana</strong> (sharp, angular syllabary): foreign loanwords, sound effects, technical terms—and in manga/visual novels, writing normal speech in Katakana instantly signals a robotic, alien, deadpan, or chillingly detached voice!</li>
+          <li><strong>Wordplay tricks:</strong> <em>Goroawase</em> (number puns, like <code>39</code> read <em>san-kyū</em> = “thank you”), <em>Dajare</em> (homophone puns), and <strong>Furigana subtext</strong>—printing one Kanji for the literal meaning (e.g. “enemy”) while placing phonetic guide text above it that reads “friend”!</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0;">🗺️ Toponyms (How Real Place Names Actually Grow)</h3>
+    <p style="margin-top:0;">
+      Real maps rarely sound like a random fantasy name generator. Most real <strong>toponyms</strong> (place names) started out gloriously plain and got worn smooth by centuries of accents:
+    </p>
+    <div class="tips-grid-3">
+      <div class="tips-subcard">
+        <h4>1. Plain Terrain &amp; Landmarks</h4>
+        <p><em>Oxford</em> (ford for oxen), <em>Blackpool</em> (dark peat pool), <em>Reykjavík</em> (“Smoky Bay” from geothermal steam). Name places after what hungry travellers noticed first!</p>
+      </div>
+      <div class="tips-subcard">
+        <h4>2. Reusable Regional Suffixes</h4>
+        <p>Pick 4–5 endings per culture: Old English <code>-ton</code> (farm), <code>-ham</code> (home), <code>-ford</code> (crossing); Norse <code>-by</code>, <code>-thorpe</code>; German <code>-burg / -berg</code>; Slavic <code>-grad / -sk</code>; Persian/Central Asian <code>-stan</code>.</p>
+      </div>
+      <div class="tips-subcard">
+        <h4>3. Layered Tautologies (History in One Name)</h4>
+        <p>When newcomers conquer a valley and forget what the local word meant, you get real-world gems like <strong>River Avon</strong> (“River River” in Brittonic) or <strong>Torpenhow Hill</strong> (“Hill-Hill-Hill Hill”). Dropping one layered name onto your map instantly whispers centuries of migration!</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== NEW ARTICLE: USING THE BIBLE, QABBALAH & QLIPHOTH ==================== -->
+<section class="tips-panel hidden" hidden data-tips-panel="bible_myth">
+  <div class="card" style="margin-bottom:1.25rem;">
+    <h3 style="margin-top:0;">📖 Using the Bible in Fiction: Copyright &amp; Translation Equivalence</h3>
+    <p style="margin-top:0;">
+      Quoting scripture can anchor historical fiction, sermons, epigraphs, or character voices—just watch out for two practical pitfalls: <strong>modern translations are copyrighted</strong>, and different translations sound completely different on the tongue!
+    </p>
+    <div class="tips-grid-2">
+      <div class="tips-subcard">
+        <h4>Copyrighted vs. Public-Domain Translations</h4>
+        <ul class="tips-stage-list">
+          <li><strong>Under Copyright:</strong> Popular modern editions like the <strong>NIV, ESV, NLT, NRSV, CSB, and NKJV</strong> are copyrighted works. Publishers generally allow limited short quotes (often up to a few hundred verses, never a whole book, with a required credit line on your copyright page)—always check the publisher’s permissions page before publishing!</li>
+          <li><strong>Public Domain (Free to Quote):</strong> The <strong>World English Bible (WEB)</strong> (bundled right here in Bibis-go’s <em>Gospel of Matthew</em> sample!), <strong>American Standard Version (ASV 1901)</strong>, <strong>Douay-Rheims</strong>, and the <strong>King James Version (KJV)</strong> (public domain worldwide; in the UK the Crown holds a historic Letters Patent over commercial printing of full KJV Bibles, though ordinary literary quotations are routine).</li>
+        </ul>
+      </div>
+      <div class="tips-subcard">
+        <h4>Translation Equivalence (Picking the Right Voice)</h4>
+        <ul class="tips-stage-list">
+          <li><strong>Formal Equivalence (Word-for-Word):</strong> <em>KJV, NASB, ESV, ASV</em>. Keeps closer to ancient Hebrew and Greek sentence structures and idioms—stately, poetic, or formal for older/traditional characters.</li>
+          <li><strong>Dynamic / Functional Equivalence (Thought-for-Thought):</strong> <em>NIV, NLT, GNT</em>. Aims for clear, natural modern English flow—great for contemporary dialogue.</li>
+          <li><strong>Paraphrase:</strong> <em>The Message</em>. Bold, conversational rewording rather than direct translation.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0;">🌳 Qabbalah (Tree of Life) &amp; Qliphoth (The Shadow Husks)</h3>
+    <p style="margin-top:0;">
+      Originating in Jewish mysticism (<strong>Kabbalah</strong>) and later adapted widely in Renaissance Hermeticism, Western occultism (<strong>Qabbalah</strong>), fantasy, and anime (<em>Neon Genesis Evangelion</em>, <em>Persona</em>, <em>Lobotomy Corporation</em>), the <strong>Tree of Life</strong> and its dark mirror the <strong>Qliphoth</strong> offer one of the richest symbolic architectures a worldbuilder can study:
+    </p>
+    <div class="tips-grid-2">
+      <div class="tips-subcard">
+        <h4>The 10 Sephiroth (Tree of Life)</h4>
+        <p>Ten linked emanations flowing from transcendent unity down into physical reality—connected by <strong>22 paths</strong> (traditionally paired with the 22 Hebrew letters and, in Hermetic Tarot, the 22 Major Arcana!):</p>
+        <p style="font-size:0.84rem;color:var(--text-muted);margin-bottom:0;">
+          <strong>1. Keter</strong> (Crown) · <strong>2. Chokhmah</strong> (Wisdom) · <strong>3. Binah</strong> (Understanding) · <strong>4. Chesed</strong> (Mercy) · <strong>5. Gevurah</strong> (Severity/Strength) · <strong>6. Tiferet</strong> (Beauty/Harmony) · <strong>7. Netzach</strong> (Victory/Endurance) · <strong>8. Hod</strong> (Splendour/Intellect) · <strong>9. Yesod</strong> (Foundation) · <strong>10. Malkuth</strong> (Kingdom/Earth) — plus hidden <em>Da’at</em> (Knowledge).
+        </p>
+      </div>
+      <div class="tips-subcard">
+        <h4>The Qliphoth (“Husks” or “Shells”)</h4>
+        <p>Literally “peels” or “shells”: when any virtue loses balance and disconnects from the whole, it hardens into a hollow <strong>Qliphothic</strong> shadow—Mercy (<em>Chesed</em>) curdling into blind indulgence, Strength (<em>Gevurah</em>) turning into cruelty and tyranny, Beauty (<em>Tiferet</em>) rotting into vanity. For writers, pairing a hero’s virtues against their exact Qliphothic distortions makes magic orders, dark pantheons, and fallen-hero villains feel deeply cohesive rather than randomly edgy.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== NEW ARTICLE: WEAPONS & COMBAT ERAS ==================== -->
+<section class="tips-panel hidden" hidden data-tips-panel="weapons">
+  <div class="card" style="margin-bottom:1.25rem;">
+    <h3 style="margin-top:0;">🔫 Weapons &amp; Combat Eras (Guns, Swords, Knives &amp; Ninja Gear)</h3>
+    <p style="margin-top:0;">
+      You don’t need to turn your novel into a gun-magazine catalogue to get weapons right—just avoid the handful of Hollywood habits that instantly yank knowledgeable readers out of a scene:
+    </p>
+
+    <div class="tips-grid-2" style="margin-bottom:0.9rem;">
+      <div class="tips-subcard">
+        <h4>Firearms, Eras &amp; Projectile Types</h4>
+        <ul class="tips-stage-list">
+          <li><strong>Eras matter:</strong> Matchlocks &amp; flintlocks (1500s–1820s: clouds of white black-powder smoke, slow muzzle-loading, ruined by rain) → Percussion caps &amp; early revolvers (1830s–60s) → Metallic brass cartridges &amp; <strong>smokeless powder</strong> (1880s onward: far less smoke, flatter trajectory, repeating/semi-auto reliability).</li>
+          <li><strong>Projectile types:</strong> <em>Round lead balls</em> (smoothbore muskets, low range) → <em>Minié balls</em> (rifled Civil War era, devastating velocity) → <strong>FMJ (Full Metal Jacket)</strong> (copper-clad, punches cleanly through barriers, military standard) vs. <strong>JHP (Jacketed Hollow Point)</strong> (expands on impact to dump energy and cut over-penetration) → shotgun <strong>birdshot</strong> (tiny pellets), <strong>buckshot</strong> (heavy pellets), and solid <strong>slugs</strong>.</li>
+          <li><strong>Hollywood myths to skip:</strong> Suppressors muffle muzzle blast, they do <em>not</em> make a pistol sound like a quiet whisper; firing indoors without ear protection leaves everyone ringing-deaf; guns don’t click endlessly when empty unless someone keeps pulling a double-action trigger (most semi-autos lock the slide back!).</li>
+        </ul>
+      </div>
+
+      <div class="tips-subcard">
+        <h4>Swords, Knives &amp; Armour</h4>
+        <ul class="tips-stage-list">
+          <li><strong>Weight myth:</strong> A real medieval longsword weighs only about <strong>1.1–1.5 kg (2.5–3.5 lb)</strong> and balances near the hilt—quick and nimble, never a heavy crowbar!</li>
+          <li><strong>Cut vs. thrust &amp; armour:</strong> Curved sabres and katanas shine at slicing unarmoured targets; stiff rapiers and estocs shine at thrusting. Nobody casually slices clean through steel plate armour—against knights, you grab polearms, maces, or half-sword to find gaps at the visor or armpit.</li>
+          <li><strong>Knives:</strong> Close, ugly, fast, and chaotic. Throwing knives look cool in films, yet in reality you are mostly handing a perfectly good weapon to the person trying to kill you.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tips-subcard">
+      <h4>🥷 Ninja / Shinobi Gear (History vs. Cinema)</h4>
+      <p style="margin-bottom:0.35rem;">Real feudal Japanese <strong>shinobi</strong> were spies, scouts, saboteurs, and masters of social engineering rather than backflipping superheroes in black pyjamas (the all-black outfit came from <em>kuroko</em> stagehands in Kabuki theatre!):</p>
+      <ul class="tips-stage-list">
+        <li><strong>Best “ninja” outfit:</strong> Ordinary monk robes, travelling merchant clothes, or farmer’s gear—blending into daylight crowds beats skulking in black!</li>
+        <li><strong>Shuriken (throwing spikes/stars):</strong> Distraction and harassment tools to make a pursuer flinch—not instant-kill sniper weapons.</li>
+        <li><strong>Kunai:</strong> Sturdy iron gardening/masonry trowels turned brilliant multi-tools for prying shutters, digging, climbing, or improvised close defence.</li>
+        <li><strong>Real shinobi staples:</strong> <em>Metsubushi</em> (hollowed eggshells filled with pepper/ash for blinding escapes), collapsible ladders, listening tubes, coded notes, and disguises.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== NEW ARTICLE: GAMBLING & TEXAS HOLD'EM ==================== -->
+<section class="tips-panel hidden" hidden data-tips-panel="gambling">
+  <div class="card" style="margin-bottom:1.25rem;">
+    <h3 style="margin-top:0;">♠️ Gambling &amp; Texas Hold’em (Writing Card-Table Tension)</h3>
+    <p style="margin-top:0;">
+      A great poker scene isn’t really about cards—it is about pride, nerve, hidden information, and what someone is willing to lose. Getting the basic flow of <strong>No-Limit Texas Hold’em</strong> right keeps card-playing readers hooked instead of rolling their eyes:
+    </p>
+    <div class="tips-grid-2">
+      <div class="tips-subcard">
+        <h4>How a Hand of Texas Hold’em Flows</h4>
+        <ol class="tips-stage-list">
+          <li><strong>Blinds &amp; Deal:</strong> The two players left of the Dealer button post forced bets (<strong>Small Blind</strong> and <strong>Big Blind</strong>) to seed the pot. Everyone gets <strong>2 private hole cards</strong> face down.</li>
+          <li><strong>Pre-Flop Betting:</strong> Action starts left of the Big Blind—players <em>fold</em>, <em>call</em>, or <em>raise</em>.</li>
+          <li><strong>The Flop:</strong> 3 shared community cards hit the middle, followed by a betting round (now players can <em>check</em> if nobody has bet).</li>
+          <li><strong>The Turn:</strong> 4th community card + betting round.</li>
+          <li><strong>The River:</strong> 5th and final community card + final betting round.</li>
+          <li><strong>Showdown:</strong> Remaining players make their best 5-card hand from any mix of their 2 hole cards + the 5 board cards.</li>
+        </ol>
+      </div>
+      <div class="tips-subcard">
+        <h4>Hand Rankings (Weakest → Strongest)</h4>
+        <ol class="tips-stage-list">
+          <li><strong>High Card</strong> → <strong>2. One Pair</strong> → <strong>3. Two Pair</strong> → <strong>4. Three of a Kind</strong></li>
+          <li><strong>5. Straight</strong> (five in sequence) → <strong>6. Flush</strong> (five same suit)</li>
+          <li><strong>7. Full House</strong> (three of a kind + a pair) → <strong>8. Four of a Kind</strong></li>
+          <li><strong>9. Straight Flush</strong> → <strong>10. Royal Flush</strong> (10-J-Q-K-A same suit)</li>
+        </ol>
+        <div class="tips-prompt"><strong>Two classic Hollywood sins to dodge:</strong> (1) Saying <em>“I see your $500 and raise you $1,000”</em> is an illegal <strong>string bet</strong> at real tables—you announce your full raise in one motion! (2) Skip absurd <em>Casino Royale</em> hands where four players all hit Full Houses and Straight Flushes at once—real drama is a gutsy bluff with Ace-high or watching a rival go on <strong>tilt</strong> (reckless anger after a bad beat).</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== NEW ARTICLE: SWISS CHEESE MODEL & UNEQUAL WORLDS ==================== -->
+<section class="tips-panel hidden" hidden data-tips-panel="systems">
+  <div class="card" style="margin-bottom:1.25rem;">
+    <h3 style="margin-top:0;">🧀 The Swiss Cheese Model (How Real Disasters Happen)</h3>
+    <p style="margin-top:0;">
+      Proposed by psychologist <strong>James Reason</strong> (1990) for aviation, medicine, and engineering safety, the <strong>Swiss Cheese Model</strong> explains why big catastrophes almost never have a single villain or one stupid mistake. Picture a stack of Swiss cheese slices representing every safeguard—training, checklists, warning alarms, tired staff, budget cuts, bad weather. Every slice has moving holes (weaknesses). Most days, a mistake slips through one slice and gets caught cleanly by the next. <strong>Disaster only strikes when multiple holes line up simultaneously</strong>, letting a chain of small failures shoot straight through the stack!
+    </p>
+    <div class="tips-prompt">
+      <strong>Storytelling superpower:</strong> Instead of relying on one character holding the “idiot ball” so your reactor melts down, ship sinks, or heist implodes, line up 3–4 believable small failures (a skipped check, a late train, a boss cutting corners, a storm knocking out backup power). Readers feel sickening dread because every single link feels completely plausible.
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:1.25rem;">
+    <h3 style="margin-top:0;">📈 The World Is Not Equal: Power Laws &amp; Curves for Realistic Worldbuilding</h3>
+    <p style="margin-top:0;">
+      Fictional kingdoms, guilds, economies, and epidemics often feel weirdly flat because writers accidentally distribute wealth, talent, and growth evenly. Real systems almost never behave that way:
+    </p>
+    <div class="tips-grid-2">
+      <div class="tips-subcard">
+        <h4>Pareto Principle (80/20 Rule)</h4>
+        <p>Roughly <strong>80% of outcomes come from 20% of causes</strong>: 20% of noble houses own 80% of the farmland, 20% of streets generate 80% of crime, 20% of an author’s backlist drives 80% of royalties. Instant realism for world economies and politics.</p>
+      </div>
+      <div class="tips-subcard">
+        <h4>Price’s Law (Square-Root Bottlenecks)</h4>
+        <p>Historian of science Derek J. de Solla Price observed that roughly <strong>the square root of the people in an organisation produce half the work</strong>. In a 9-person crew, 3 carry half; in a 10,000-person imperial ministry, just 100 people carry half while bureaucracy balloons around them! Great for explaining why giant empires grow brittle and slow.</p>
+      </div>
+      <div class="tips-subcard">
+        <h4>The Laffer Curve</h4>
+        <p>Named after economist Arthur Laffer: at 0% tax the crown collects nothing, and at 100% tax nobody bothers working honestly either. Push taxes, tariffs, or dystopian quotas past a tipping point and <strong>total revenue actually drops</strong> as citizens smuggle, bribe, flee, or revolt.</p>
+      </div>
+      <div class="tips-subcard">
+        <h4>J-Curves &amp; K-Curves</h4>
+        <p><strong>J-Curve:</strong> After a big reform, revolution, or recovery effort, things visibly get <em>worse</em> before they climb steeply upward (pure Act II gold!). <strong>K-Curve:</strong> A single crisis splits society into two diverging arms—an elite booming upward while ordinary folk sink downward (classic cyberpunk &amp; dystopia).</p>
+      </div>
+      <div class="tips-subcard" style="grid-column:1 / -1;">
+        <h4>Exponential vs. Logarithmic Growth</h4>
+        <p style="margin-bottom:0;"><strong>Exponential growth</strong> (plagues, compound debt, grey-goo nanobots, viral rumours) looks harmlessly tiny at first—1, 2, 4, 8—and then explodes past human intuition overnight (the classic lily-pond riddle: if lilies double daily and fill the pond on Day 30, it was only half-full on Day 29!). <strong>Logarithmic growth</strong> is the exact opposite—diminishing returns: learning the basics of a sword, language, or chess happens fast, while climbing from 95% mastery to 99% eats half a lifetime.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== NEW ARTICLE: AIRPLANES & FLIGHT ==================== -->
+<section class="tips-panel hidden" hidden data-tips-panel="aviation">
+  <div class="card" style="margin-bottom:1.25rem;">
+    <h3 style="margin-top:0;">✈️ Airplanes: How They Actually Work</h3>
+    <p style="margin-top:0;">
+      Aviation scenes show up constantly in thrillers, romances, and survival stories—and nothing makes pilots laugh faster than an author who thinks losing an engine makes a plane drop straight down like a piano. Here are the plain-English essentials:
+    </p>
+    <div class="tips-grid-2" style="margin-bottom:0.9rem;">
+      <div class="tips-subcard">
+        <h4>The Four Forces &amp; How Wings Lift</h4>
+        <ul class="tips-stage-list">
+          <li><strong>Lift</strong> (up) opposes <strong>Weight / Gravity</strong> (down); <strong>Thrust</strong> (forward) opposes <strong>Drag</strong> (back).</li>
+          <li><strong>Wings &amp; Angle of Attack:</strong> Air flowing over the curved aerofoil tilted slightly into the wind (its <em>angle of attack</em>) creates lower pressure above and deflects air downward, pushing the wing up.</li>
+          <li><strong>What a “Stall” Really Is:</strong> An aircraft stall has <em>nothing</em> to do with the engine quitting! It happens when the nose pitches up too steeply (excessive angle of attack), smooth airflow breaks away from the wing, and lift suddenly drops. Recovery = push the nose <em>down</em> to regain airspeed!</li>
+          <li><strong>Engines out ≠ instant brick:</strong> Without power, an airliner or Cessna becomes a glider (a modern jet can glide over 100 miles from cruising altitude—think the <em>Gimli Glider</em>!).</li>
+        </ul>
+      </div>
+
+      <div class="tips-subcard">
+        <h4>Control Surfaces, Engines &amp; Cabin Myths</h4>
+        <ul class="tips-stage-list">
+          <li><strong>Three Axes of Flight:</strong> <strong>Elevator</strong> (tail) controls <em>Pitch</em> (nose up/down); <strong>Ailerons</strong> (wingtips) control <em>Roll</em> (banking left/right); <strong>Rudder</strong> (vertical fin) controls <em>Yaw</em> (swinging nose left/right). <strong>Flaps</strong> extend for slow, steep landings.</li>
+          <li><strong>Engines:</strong> Small bush planes use <strong>piston props</strong>; regional commuter aircraft use <strong>turboprops</strong> (efficient at medium altitudes/short runways); airliners use quiet, fuel-efficient <strong>high-bypass turbofans</strong>.</li>
+          <li><strong>Cabin Pressurisation:</strong> Commercial cabins are pressurised to roughly 6,000–8,000 ft equivalent. Because passenger doors are <strong>plug doors</strong> pressed tightly into their frames by tons of internal air pressure, <strong>nobody can pull an airliner door open at cruising altitude</strong>!</li>
+          <li><strong>ATC Squawk Codes (Instant Thriller Detail):</strong> Pilots dial four-digit transponder codes: <strong>7500</strong> = Hijack, <strong>7600</strong> = Lost radio comms, <strong>7700</strong> = General emergency.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== NEW ARTICLE: AGILE, MUSIC PLAYLISTS & BOOK MARKETING ==================== -->
+<section class="tips-panel hidden" hidden data-tips-panel="agile_music">
+  <div class="card" style="margin-bottom:1.25rem;">
+    <h3 style="margin-top:0;">📋 Agile for Novelists (Theme → Epic → Story → Task → Subtask)</h3>
+    <p style="margin-top:0;">
+      Software teams invented <strong>Agile</strong> to ship huge, messy creative projects without drowning in a rigid 200-page blueprint—and its hierarchy maps surprisingly cleanly onto writing a novel or series:
+    </p>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr><th>Agile Level</th><th>Novel-Writing Equivalent</th><th>Example</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Theme</strong></td><td>Series Vision / Overarching Premise</td><td>“Three-book espionage trilogy set in Salopgrad Oblast.”</td></tr>
+          <tr><td><strong>Epic</strong></td><td>Single Book, Act, or Major Story Strand</td><td>“Book 1: Act II — The Casino Heist &amp; Fallout.”</td></tr>
+          <tr><td><strong>Story (User Story)</strong></td><td>Chapter or Key Scene Goal</td><td>“Ch. 7: Marius bluffs his way past the night guard to copy the ledger.”</td></tr>
+          <tr><td><strong>Task</strong></td><td>Concrete Writing or Research Step</td><td>“Draft Scene 7.2 (1,200 words)” / “Check UK drama phone numbers.”</td></tr>
+          <tr><td><strong>Subtask</strong></td><td>Tiny Polish or Continuity Action</td><td>“Trim adverbs in dialogue” / “Verify weather matches Ch. 6.”</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="tips-prompt" style="margin-top:0.75rem;">
+      <strong>Try writing sprints:</strong> Pick a manageable 1- or 2-week sprint goal (say 3 scenes + 1 character sheet), check off tasks as you finish them, and do a 5-minute honest “retrospective” at the end: <em>What helped me write this week? What tripped me up?</em>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:1.25rem;">
+    <h3 style="margin-top:0;">🎵 Music Playlists &amp; Spotify Codes</h3>
+    <div class="tips-grid-2">
+      <div class="tips-subcard">
+        <h4>Soundtracking Your Draft</h4>
+        <p>Many authors keep separate playlists for specific characters, villains, or acts (film scores, instrumental jazz, synthwave, folk—often lyrics-free during drafting so words don’t collide with your prose!). Hitting play on the same track each day trains your brain to slip back into the book’s exact emotional key in thirty seconds.</p>
+      </div>
+      <div class="tips-subcard">
+        <h4>Spotify Codes for Readers (Plus a Quick Copyright Note)</h4>
+        <p>Want to share your novel’s official soundtrack inside your print or ebook front/back matter? Every Spotify playlist generates a scannable <strong>Spotify Code</strong> (the little soundwave bar) that readers can scan right from their phone camera. <strong>Important legal note:</strong> naming a song title or linking a companion playlist is completely fine, whereas printing copyrighted song lyrics inside your novel usually requires paid publisher permission!</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0;">📣 Marketing Your Book: Niching &amp; <em>The 1-Page Marketing Plan</em></h3>
+    <p style="margin-top:0;">
+      Writing the book is half the climb; helping the right readers actually find it is the other half. The biggest indie-author mistake is trying to pitch a book “for everyone”—if you market to everyone, you speak clearly to nobody. <strong>Niche down</strong> first: pin down your exact sub-genre (<em>cosy Victorian mystery</em>, <em>hard-sci-fi survival</em>, <em>grumpy-sunshine small-town romance</em>), two comparable titles (“<em>The Martian</em> meets <em>Sneaky Pete</em>”), and the exact emotional promise on your cover and blurb.
+    </p>
+    <p style="font-size:0.88rem;color:var(--text-muted);">
+      Entrepreneur <strong>Allan Dib’s <em>The 1-Page Marketing Plan</em></strong> breaks marketing into a simple 3-phase, 9-square grid that adapts cleanly to selling books:
+    </p>
+    <div class="tips-grid-3" style="margin-bottom:0.9rem;">
+      <div class="tips-subcard">
+        <h4>Phase 1: Before (Strangers → Curious)</h4>
+        <ol class="tips-stage-list">
+          <li><strong>Target Niche:</strong> Who already buys books like yours?</li>
+          <li><strong>Message:</strong> One punchy hook + cover that screams your genre at thumbnail size.</li>
+          <li><strong>Media:</strong> Where those readers hang out (Amazon categories, BookBub, Reddit/TikTok/YouTube, newsletter swaps).</li>
+        </ol>
+      </div>
+      <div class="tips-subcard">
+        <h4>Phase 2: During (Curious → Readers)</h4>
+        <ol class="tips-stage-list" start="4">
+          <li><strong>Lead Capture:</strong> Offer a free prequel novella or bonus epilogue (“reader magnet”) for signing up to your list.</li>
+          <li><strong>Nurture:</strong> Send warm, human emails—never pure “BUY MY BOOK” spam.</li>
+          <li><strong>Conversion:</strong> Clean book page, strong opening sample, clear buy link.</li>
+        </ol>
+      </div>
+      <div class="tips-subcard">
+        <h4>Phase 3: After (Readers → Superfans)</h4>
+        <ol class="tips-stage-list" start="7">
+          <li><strong>World-Class Experience:</strong> Deliver an honest, satisfying ending and clean typesetting.</li>
+          <li><strong>Lifetime Value:</strong> Point straight to Book 2, a companion series, box sets, or audiobooks on the very next page!</li>
+          <li><strong>Reviews &amp; Referrals:</strong> Include a polite one-sentence review ask at the back (plus an early ARC team before launch).</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="tips-credit-box" style="margin-top:0;">
+      <div class="tips-credit-row">
+        <div><strong><em>The 1-Page Marketing Plan</em></strong> — <strong>Allan Dib</strong> (adapted cleanly for indie authors alongside Dave Chesson’s <em>Kindlepreneur</em>).</div>
+        <div class="store-links">
+          <a href="https://www.amazon.com/s?k=The+1-Page+Marketing+Plan+Allan+Dib" onclick="window.BibisgoOpenExternal('https://www.amazon.com/s?k=The+1-Page+Marketing+Plan+Allan+Dib');return false;" class="store-pill">📦 Amazon</a>
+          <a href="https://www.amazon.com/s?k=The+1-Page+Marketing+Plan+Allan+Dib&i=digital-text" onclick="window.BibisgoOpenExternal('https://www.amazon.com/s?k=The+1-Page+Marketing+Plan+Allan+Dib&i=digital-text');return false;" class="store-pill">📱 Kindle</a>
+          <a href="https://www.audible.com/search?keywords=The+1-Page+Marketing+Plan+Allan+Dib" onclick="window.BibisgoOpenExternal('https://www.audible.com/search?keywords=The+1-Page+Marketing+Plan+Allan+Dib');return false;" class="store-pill">🎧 Audible</a>
+          <a href="https://www.spotifycodes.com/" onclick="window.BibisgoOpenExternal('https://www.spotifycodes.com/');return false;" class="store-pill">🎵 Spotify Codes</a>
         </div>
       </div>
     </div>
@@ -2573,6 +3264,14 @@
     </div>
   </div>
 </section>
+
+    <div class="enc-pager">
+      <button id="enc-prev-btn" type="button" class="btn btn-sm">←</button>
+      <span id="enc-pager-pos" style="font-size:0.84rem;color:var(--text-muted);font-weight:600;"></span>
+      <button id="enc-next-btn" type="button" class="btn btn-sm">→</button>
+    </div>
+  </div>
+</div>
 
 <script src="/static/js/writing_tips.js"></script>
 {{ end }}

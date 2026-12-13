@@ -614,8 +614,45 @@ func TestEndToEndHTTPAndHTMXWorkflow(t *testing.T) {
 		!strings.Contains(rec.Body.String(), "Schadenfreude") ||
 		!strings.Contains(rec.Body.String(), "Saudade") ||
 		!strings.Contains(rec.Body.String(), "Writer’s Block") ||
+		!strings.Contains(rec.Body.String(), "Writer’s Encyclopaedia") ||
+		!strings.Contains(rec.Body.String(), `id="enc-search"`) ||
+		!strings.Contains(rec.Body.String(), "Aladdin") ||
+		!strings.Contains(rec.Body.String(), "Persona") ||
+		!strings.Contains(rec.Body.String(), "Harry Potter") ||
+		!strings.Contains(rec.Body.String(), "6 Stages of Grief") ||
+		!strings.Contains(rec.Body.String(), "Rollo Tomassi") ||
+		!strings.Contains(rec.Body.String(), "Salopgrad Oblast") ||
+		!strings.Contains(rec.Body.String(), "Khrushchevkas") ||
+		!strings.Contains(rec.Body.String(), "Russian Patronyms") ||
+		!strings.Contains(rec.Body.String(), "Hanzi") ||
+		!strings.Contains(rec.Body.String(), "Katakana") ||
+		!strings.Contains(rec.Body.String(), "Typography &amp; Anachronisms") ||
+		!strings.Contains(rec.Body.String(), "Rules for Radicals") ||
+		!strings.Contains(rec.Body.String(), "Socratic Method") ||
+		!strings.Contains(rec.Body.String(), "Talmud") ||
+		!strings.Contains(rec.Body.String(), "Burden of Proof") ||
+		!strings.Contains(rec.Body.String(), "George Bernard Shaw") ||
+		!strings.Contains(rec.Body.String(), "Shinobi") ||
+		!strings.Contains(rec.Body.String(), "Swiss Cheese Model") ||
+		!strings.Contains(rec.Body.String(), "Qliphoth") ||
+		!strings.Contains(rec.Body.String(), "1-Page Marketing Plan") ||
+		!strings.Contains(rec.Body.String(), "Debunked VAK Myth") ||
+		!strings.Contains(rec.Body.String(), "Texas Hold’em") ||
+		!strings.Contains(rec.Body.String(), "Translation Equivalence") ||
+		!strings.Contains(rec.Body.String(), "Spotify Codes") ||
+		!strings.Contains(rec.Body.String(), "Pareto Principle") ||
+		!strings.Contains(rec.Body.String(), "Price’s Law") ||
+		!strings.Contains(rec.Body.String(), "Laffer Curve") ||
+		!strings.Contains(rec.Body.String(), "Agile for Novelists") ||
+		!strings.Contains(rec.Body.String(), "Uncanny Valley") ||
+		!strings.Contains(rec.Body.String(), "Toponyms") ||
+		!strings.Contains(rec.Body.String(), "Four Forces") ||
 		!strings.Contains(rec.Body.String(), "Tarot Story-Situation Oracle") {
 		t.Fatalf("GET /writing-tips missing expected craft sections/attributions/store links: %d", rec.Code)
+	}
+	if rec := doReq("GET", "/encyclopaedia", nil, false); rec.Code != http.StatusOK ||
+		!strings.Contains(rec.Body.String(), "Writer’s Encyclopaedia") {
+		t.Fatalf("GET /encyclopaedia alias failed: %d", rec.Code)
 	}
 	if rec := doReq("GET", "/start", nil, false); rec.Code != http.StatusOK ||
 		!strings.Contains(rec.Body.String(), "Create a New Project") {
