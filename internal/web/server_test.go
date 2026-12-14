@@ -684,6 +684,23 @@ func TestEndToEndHTTPAndHTMXWorkflow(t *testing.T) {
 		!strings.Contains(rec.Body.String(), "BioShock Infinite") ||
 		!strings.Contains(rec.Body.String(), "BioShock: Rapture") ||
 		!strings.Contains(rec.Body.String(), "John Shirley") ||
+		!strings.Contains(rec.Body.String(), `data-tips-panel="firearms"`) ||
+		!strings.Contains(rec.Body.String(), "Nagant M1895") ||
+		!strings.Contains(rec.Body.String(), "Muzzle Flash") ||
+		!strings.Contains(rec.Body.String(), `data-tips-panel="chemistry"`) ||
+		!strings.Contains(rec.Body.String(), "NFPA 704") ||
+		!strings.Contains(rec.Body.String(), "Breaking Bad") ||
+		!strings.Contains(rec.Body.String(), "Misuse of Drugs Act 1971") ||
+		!strings.Contains(rec.Body.String(), "Controlled Substances Act") ||
+		!strings.Contains(rec.Body.String(), "Sigmund Freud") ||
+		!strings.Contains(rec.Body.String(), "Carl Gustav Jung") ||
+		!strings.Contains(rec.Body.String(), "yourlogicalfallacyis.com") ||
+		!strings.Contains(rec.Body.String(), "yourbias.is") ||
+		!strings.Contains(rec.Body.String(), "Nudge Theory") ||
+		!strings.Contains(rec.Body.String(), "The Paradox of Choice") ||
+		!strings.Contains(rec.Body.String(), "Ship of Theseus") ||
+		!strings.Contains(rec.Body.String(), "Abilene Paradox") ||
+		!strings.Contains(rec.Body.String(), "крови") ||
 		!strings.Contains(rec.Body.String(), "Tarot Story-Situation Oracle") {
 		t.Fatalf("GET /writing-tips missing expected craft sections/attributions/store links: %d", rec.Code)
 	}

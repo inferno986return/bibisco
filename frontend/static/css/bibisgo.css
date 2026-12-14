@@ -1565,6 +1565,81 @@ html[dir="rtl"] .ql-snow .ql-picker:not(.ql-color-picker):not(.ql-icon-picker) s
   dominant-baseline: central;
 }
 
+/* Chemistry Diagrams (Skeletal Formula & NFPA 704 Fire Diamond) */
+.chem-diagram-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 0.9rem;
+  margin: 0.9rem 0 1rem;
+}
+.chem-diagram-box {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.85rem;
+  text-align: center;
+}
+.chem-svg {
+  width: 100%;
+  max-width: 340px;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+  font-family: inherit;
+}
+.chem-svg .chem-bond {
+  stroke: var(--text);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+.chem-svg .chem-atom {
+  fill: var(--text);
+  font-size: 13px;
+  font-weight: 700;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+.chem-svg .chem-atom-bg {
+  fill: var(--surface-alt);
+}
+.chem-svg .chem-note {
+  fill: var(--text-muted);
+  font-size: 10px;
+  font-weight: 600;
+  text-anchor: middle;
+}
+.chem-svg .chem-accent {
+  fill: var(--accent);
+  font-size: 10.5px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+.nfpa-svg {
+  width: 100%;
+  max-width: 260px;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+  font-family: inherit;
+}
+.nfpa-svg .nfpa-outline {
+  stroke: #1b1f23;
+  stroke-width: 2.4;
+}
+.nfpa-svg .nfpa-val {
+  font-size: 28px;
+  font-weight: 800;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+.nfpa-svg .nfpa-lbl {
+  font-size: 8.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  text-anchor: middle;
+}
+
 /* Tarot Story Oracle */
 .tarot-controls {
   display: flex;
