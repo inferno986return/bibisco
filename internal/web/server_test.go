@@ -663,6 +663,27 @@ func TestEndToEndHTTPAndHTMXWorkflow(t *testing.T) {
 		!strings.Contains(rec.Body.String(), "NTSB") ||
 		!strings.Contains(rec.Body.String(), "AAIB") ||
 		!strings.Contains(rec.Body.String(), "MH17") ||
+		!strings.Contains(rec.Body.String(), `data-tips-panel="best_audible"`) ||
+		!strings.Contains(rec.Body.String(), "Unreasonable Hospitality") ||
+		!strings.Contains(rec.Body.String(), "Free Agent Lifestyle") ||
+		!strings.Contains(rec.Body.String(), "Aaron Clarey") ||
+		!strings.Contains(rec.Body.String(), "The One Hour Bible") ||
+		!strings.Contains(rec.Body.String(), "David Kadavy") ||
+		!strings.Contains(rec.Body.String(), "Groove Salad") ||
+		!strings.Contains(rec.Body.String(), "GTA IV") ||
+		!strings.Contains(rec.Body.String(), "Odysseus") ||
+		!strings.Contains(rec.Body.String(), "Daniel H. Pink") ||
+		!strings.Contains(rec.Body.String(), "The Puzzle of Motivation") ||
+		!strings.Contains(rec.Body.String(), "Салопградская область") ||
+		!strings.Contains(rec.Body.String(), "Shrewsbury") ||
+		!strings.Contains(rec.Body.String(), "нет") ||
+		!strings.Contains(rec.Body.String(), "AIN SOF AUR") ||
+		!strings.Contains(rec.Body.String(), "Thaumiel") ||
+		!strings.Contains(rec.Body.String(), "qabbalah-svg") ||
+		!strings.Contains(rec.Body.String(), "Qliphoth World") ||
+		!strings.Contains(rec.Body.String(), "BioShock Infinite") ||
+		!strings.Contains(rec.Body.String(), "BioShock: Rapture") ||
+		!strings.Contains(rec.Body.String(), "John Shirley") ||
 		!strings.Contains(rec.Body.String(), "Tarot Story-Situation Oracle") {
 		t.Fatalf("GET /writing-tips missing expected craft sections/attributions/store links: %d", rec.Code)
 	}
