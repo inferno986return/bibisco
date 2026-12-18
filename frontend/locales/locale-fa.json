@@ -670,9 +670,10 @@
   "ui.tips.tab_gambling": "قمار و تگزاس هولدم",
   "ui.tips.tab_systems": "فجایع و نابرابری",
   "ui.tips.tab_aviation": "هواپیما و پرواز",
-  "ui.tips.tab_agile_music": "اجایل، موسیقی و بازاریابی",
+  "ui.tips.tab_agile_music": "اجایل، ITIL، موسیقی و بازاریابی",
   "ui.tips.tab_publishing": "انتشار، کتاب الکترونیک و صوتی",
   "ui.tips.tab_best_audible": "بهترین‌های Audible",
   "ui.tips.tab_firearms": "سلاح‌های گرم (راهنمای دقیق)",
-  "ui.tips.tab_chemistry": "شیمی، NFPA و قوانین مواد مخدر"
+  "ui.tips.tab_chemistry": "شیمی، NFPA و قوانین مواد مخدر",
+  "ui.tips.tab_crime": "جنایی، معمایی و چرایی جرم"
 }

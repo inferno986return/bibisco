@@ -699,8 +699,48 @@ func TestEndToEndHTTPAndHTMXWorkflow(t *testing.T) {
 		!strings.Contains(rec.Body.String(), "Nudge Theory") ||
 		!strings.Contains(rec.Body.String(), "The Paradox of Choice") ||
 		!strings.Contains(rec.Body.String(), "Ship of Theseus") ||
+		!strings.Contains(rec.Body.String(), "Locke’s Socks") ||
 		!strings.Contains(rec.Body.String(), "Abilene Paradox") ||
 		!strings.Contains(rec.Body.String(), "крови") ||
+		!strings.Contains(rec.Body.String(), "ушанка") ||
+		!strings.Contains(rec.Body.String(), "Tchotchke") ||
+		!strings.Contains(rec.Body.String(), "Chekhov’s Gun") ||
+		!strings.Contains(rec.Body.String(), "La noche oscura del alma") ||
+		!strings.Contains(rec.Body.String(), "Bottle Fleece") ||
+		!strings.Contains(rec.Body.String(), "The Cat in the Hat") ||
+		!strings.Contains(rec.Body.String(), "Non Sequitur") ||
+		!strings.Contains(rec.Body.String(), "Motte-and-Bailey") ||
+		!strings.Contains(rec.Body.String(), "Normalcy Bias") ||
+		!strings.Contains(rec.Body.String(), "Familiarity Bias") ||
+		!strings.Contains(rec.Body.String(), "Mere-Exposure Effect") ||
+		!strings.Contains(rec.Body.String(), "Devil’s Advocate") ||
+		!strings.Contains(rec.Body.String(), "The Art of the Argument") ||
+		!strings.Contains(rec.Body.String(), "Stefan Molyneux") ||
+		!strings.Contains(rec.Body.String(), `data-tips-panel="crime"`) ||
+		!strings.Contains(rec.Body.String(), "Agatha Christie") ||
+		!strings.Contains(rec.Body.String(), "The Curious Incident of the Dog in the Night-Time") ||
+		!strings.Contains(rec.Body.String(), "We Need to Talk About Kevin") ||
+		!strings.Contains(rec.Body.String(), "Dan Brown") ||
+		!strings.Contains(rec.Body.String(), "Four Corner Post") ||
+		!strings.Contains(rec.Body.String(), "Finding the Four Corners First") ||
+		!strings.Contains(rec.Body.String(), "Underwater Locator Beacon") ||
+		!strings.Contains(rec.Body.String(), "90-Second") ||
+		!strings.Contains(rec.Body.String(), "Hydroplaning") ||
+		!strings.Contains(rec.Body.String(), "British Airtours 28M") ||
+		!strings.Contains(rec.Body.String(), "USAir Flight 427") ||
+		!strings.Contains(rec.Body.String(), "Greg Feith") ||
+		!strings.Contains(rec.Body.String(), "John Cox") ||
+		!strings.Contains(rec.Body.String(), "Air Crash Investigation") ||
+		!strings.Contains(rec.Body.String(), "Seconds from Disaster") ||
+		!strings.Contains(rec.Body.String(), "Air Crash Confidential") ||
+		!strings.Contains(rec.Body.String(), "CFIT") ||
+		!strings.Contains(rec.Body.String(), "Spatial Disorientation") ||
+		!strings.Contains(rec.Body.String(), "Eastern Air Lines 401") ||
+		!strings.Contains(rec.Body.String(), "ITIL 4 / ITIL v5 Seven Guiding Principles") ||
+		!strings.Contains(rec.Body.String(), "Margaret Atwood") ||
+		!strings.Contains(rec.Body.String(), "Writing Fiction For Dummies") ||
+		!strings.Contains(rec.Body.String(), "Philip Pullman") ||
+		!strings.Contains(rec.Body.String(), "Erich Auerbach") ||
 		!strings.Contains(rec.Body.String(), "Tarot Story-Situation Oracle") {
 		t.Fatalf("GET /writing-tips missing expected craft sections/attributions/store links: %d", rec.Code)
 	}
