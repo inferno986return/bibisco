@@ -1771,5 +1771,11 @@
   "ui.tips.tab_best_audible": "Lo mejor de Audible",
   "ui.tips.tab_firearms": "Armas de fuego",
   "ui.tips.tab_chemistry": "Química, NFPA y leyes de drogas",
-  "ui.tips.tab_crime": "Crimen, misterio y Whydunit"
+  "ui.tips.tab_crime": "Crimen, misterio y Whydunit",
+  "ui.tips.tab_nightlife": "Vida nocturna, bares, clubes y diners",
+  "ui.tips.tab_alcohol": "Alcohol, destilados, Ley Seca y licencias",
+  "ui.tips.tab_politics": "Política, ideologías y sistemas",
+  "ui.tips.tab_cults_religion": "Sectas, cultos y religión",
+  "ui.tips.tab_osint": "OSINT e investigación abierta",
+  "ui.tips.tab_ip_copyright": "Propiedad intelectual y derechos de autor"
 }

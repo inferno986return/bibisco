@@ -565,6 +565,81 @@ body.editor-fullscreen .editor-shell {
 
 .form-group { margin-bottom: 0.95rem; }
 .form-group label { display: block; font-size: 0.86rem; font-weight: 600; margin-bottom: 0.3rem; }
+
+/* Inline (?) Field Help Tooltips */
+.field-help {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  margin-inline-start: 0.32rem;
+}
+.field-help-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 17px;
+  height: 17px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text-muted);
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: help;
+  font-family: inherit;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.field-help-btn:hover,
+.field-help-btn:focus-visible,
+.field-help.is-open .field-help-btn {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--btn-primary-text);
+  outline: none;
+}
+.field-help-tip {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 7px);
+  transform: translateX(-50%);
+  width: 260px;
+  max-width: min(275px, 82vw);
+  padding: 0.55rem 0.7rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.78rem;
+  font-weight: 400;
+  line-height: 1.45;
+  white-space: normal;
+  text-align: start;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+  z-index: 60;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.14s ease, visibility 0.14s ease;
+}
+.field-help-tip.align-left {
+  left: 0;
+  transform: none;
+}
+.field-help-tip.align-right {
+  left: auto;
+  right: 0;
+  transform: none;
+}
+.field-help:hover .field-help-tip,
+.field-help:focus-within .field-help-tip,
+.field-help.is-open .field-help-tip {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
 .form-control, select, textarea, input[type="text"], input[type="number"], input[type="datetime-local"] {
   width: 100%;
   padding: 0.5rem 0.7rem;

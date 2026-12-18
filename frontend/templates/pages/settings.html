@@ -15,7 +15,7 @@
     <div class="card">
       <h3 style="margin-top:0;">{{ t .Locale "ui.settings.appearance_language" }}</h3>
       <div class="form-group">
-        <label>{{ t .Locale "ui.settings.interface_language" }}</label>
+        <label>{{ t .Locale "ui.settings.interface_language" }}<span class="field-help"><button type="button" class="field-help-btn" aria-label="Help">?</button><span class="field-help-tip" role="tooltip">Changes menus, labels, and UI direction across Bibis-go (21 languages, including full right-to-left RTL support).</span></span></label>
         <select name="locale">
           {{ range .Data.UILocales }}
             <option value="{{ .Code }}" {{ if eq (index $p "locale") .Code }}selected{{ end }}>{{ .Name }}</option>
@@ -41,7 +41,7 @@
         </div>
       </div>
       <div class="form-group">
-        <label>{{ t .Locale "ui.settings.zoom_level" }}</label>
+        <label>{{ t .Locale "ui.settings.zoom_level" }}<span class="field-help"><button type="button" class="field-help-btn" aria-label="Help">?</button><span class="field-help-tip" role="tooltip">Scales the overall interface size (100%, 115%, or 130%) for comfortable reading on high-resolution screens.</span></span></label>
         <select name="zoomLevel">
           <option value="100" {{ if eq (index $p "zoomLevel") "100" }}selected{{ end }}>100%</option>
           <option value="115" {{ if eq (index $p "zoomLevel") "115" }}selected{{ end }}>115%</option>
@@ -53,7 +53,7 @@
     <div class="card">
       <h3 style="margin-top:0;">{{ t .Locale "ui.settings.rich_text_editor" }}</h3>
       <div class="form-group">
-        <label for="settings-font-select">{{ t .Locale "ui.settings.font_family" }}</label>
+        <label for="settings-font-select">{{ t .Locale "ui.settings.font_family" }}<span class="field-help"><button type="button" class="field-help-btn" aria-label="Help">?</button><span class="field-help-tip" role="tooltip">Sets the default writing font across all scene and note editors—includes 11 bundled offline WOFF2 fonts plus OS system fonts with matching .docx export names.</span></span></label>
         <select id="settings-font-select" name="font">
           <option value="andika" {{ if eq (index $p "font") "andika" }}selected{{ end }}>Andika</option>
           <option value="arial" {{ if eq (index $p "font") "arial" }}selected{{ end }}>Arial (system font)</option>

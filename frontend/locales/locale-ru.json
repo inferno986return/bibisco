@@ -1774,5 +1774,11 @@
   "ui.tips.tab_best_audible": "Лучшее на Audible",
   "ui.tips.tab_firearms": "Огнестрельное оружие",
   "ui.tips.tab_chemistry": "Химия, NFPA и законы о наркотиках",
-  "ui.tips.tab_crime": "Детектив, тайны и Whydunit"
+  "ui.tips.tab_crime": "Детектив, тайны и Whydunit",
+  "ui.tips.tab_nightlife": "Ночная жизнь, бары, клубы и дайнеры",
+  "ui.tips.tab_alcohol": "Алкоголь, напитки, сухой закон и лицензии",
+  "ui.tips.tab_politics": "Политика, идеологии и системы",
+  "ui.tips.tab_cults_religion": "Культы, секты и религия",
+  "ui.tips.tab_osint": "OSINT и разведка по открытым источникам",
+  "ui.tips.tab_ip_copyright": "Интеллектуальная собственность и копирайт"
 }

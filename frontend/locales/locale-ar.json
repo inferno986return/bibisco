@@ -675,5 +675,11 @@
   "ui.tips.tab_best_audible": "أفضل كتب Audible",
   "ui.tips.tab_firearms": "الأسلحة النارية (دليل مفصّل)",
   "ui.tips.tab_chemistry": "الكيمياء وNFPA وقوانين المخدرات",
-  "ui.tips.tab_crime": "الجريمة والغموض و«لماذا فعلها»"
+  "ui.tips.tab_crime": "الجريمة والغموض و«لماذا فعلها»",
+  "ui.tips.tab_nightlife": "الحياة الليلية والحانات والمطاعم",
+  "ui.tips.tab_alcohol": "الكحول والتخمير والترخيص",
+  "ui.tips.tab_politics": "السياسة والأيديولوجيات وأنظمة الحكم",
+  "ui.tips.tab_cults_religion": "الطوائف والأديان وبناء العقائد",
+  "ui.tips.tab_osint": "الاستخبارات مفتوحة المصدر (OSINT)",
+  "ui.tips.tab_ip_copyright": "الملكية الفكرية وحقوق النشر"
 }

@@ -1765,5 +1765,11 @@
   "ui.tips.tab_best_audible": "Najboljše na Audible",
   "ui.tips.tab_firearms": "Strelno orožje",
   "ui.tips.tab_chemistry": "Kemija, NFPA in zakonodaja o drogah",
-  "ui.tips.tab_crime": "Kriminalka, skrivnosti in Whydunit"
+  "ui.tips.tab_crime": "Kriminalka, skrivnosti in Whydunit",
+  "ui.tips.tab_nightlife": "Nočno življenje, bari, klubi in okrepčevalnice",
+  "ui.tips.tab_alcohol": "Alkohol, žganja, prohibicija in zakoni",
+  "ui.tips.tab_politics": "Politika, ideologije in sistemi",
+  "ui.tips.tab_cults_religion": "Kulti, sekte in religija",
+  "ui.tips.tab_osint": "OSINT in odprti viri",
+  "ui.tips.tab_ip_copyright": "Intelektualna lastnina in avtorske pravice"
 }

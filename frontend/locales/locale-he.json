@@ -675,5 +675,11 @@
   "ui.tips.tab_best_audible": "המיטב של Audible",
   "ui.tips.tab_firearms": "כלי ירייה (מדריך מעמיק)",
   "ui.tips.tab_chemistry": "כימיה, NFPA וחוקי סמים",
-  "ui.tips.tab_crime": "פשע, תעלומות ו-Whydunit"
+  "ui.tips.tab_crime": "פשע, תעלומות ו-Whydunit",
+  "ui.tips.tab_nightlife": "חיי לילה, ברים, מועדונים ודיינרים",
+  "ui.tips.tab_alcohol": "אלכוהול, זיקוק, תקופת היובש וחוקים",
+  "ui.tips.tab_politics": "פוליטיקה, אידאולוגיות ומשטרים",
+  "ui.tips.tab_cults_religion": "כתות, פלגים ודת",
+  "ui.tips.tab_osint": "OSINT ומודיעין גלוי",
+  "ui.tips.tab_ip_copyright": "קניין רוחני וזכויות יוצרים"
 }

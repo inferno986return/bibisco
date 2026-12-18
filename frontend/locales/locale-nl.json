@@ -1786,5 +1786,11 @@
   "ui.tips.tab_best_audible": "Best of Audible",
   "ui.tips.tab_firearms": "Vuurwapens in detail",
   "ui.tips.tab_chemistry": "Chemie, NFPA & drugswetgeving",
-  "ui.tips.tab_crime": "Misdaad, mysterie & Whydunit"
+  "ui.tips.tab_crime": "Misdaad, mysterie & Whydunit",
+  "ui.tips.tab_nightlife": "Nachtleven, bars, clubs & diners",
+  "ui.tips.tab_alcohol": "Alcohol, dranken, Drooglegging & wetten",
+  "ui.tips.tab_politics": "Politiek, ideologieën & systemen",
+  "ui.tips.tab_cults_religion": "Sekten, culten & religie",
+  "ui.tips.tab_osint": "OSINT & openbronnenonderzoek",
+  "ui.tips.tab_ip_copyright": "Intellectueel eigendom & auteursrecht"
 }

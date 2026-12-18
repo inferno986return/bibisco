@@ -1533,5 +1533,11 @@
   "ui.tips.tab_best_audible": "Audible-kedvencek",
   "ui.tips.tab_firearms": "Lőfegyverek részletesen",
   "ui.tips.tab_chemistry": "Kémia, NFPA és drogtörvények",
-  "ui.tips.tab_crime": "Krimi, rejtélyek és Whydunit"
+  "ui.tips.tab_crime": "Krimi, rejtélyek és Whydunit",
+  "ui.tips.tab_nightlife": "Éjszakai élet, bárok, klubok és dinerek",
+  "ui.tips.tab_alcohol": "Alkohol, párlatok, szesztilalom és jog",
+  "ui.tips.tab_politics": "Politika, ideológiák és rendszerek",
+  "ui.tips.tab_cults_religion": "Szekták, kultuszok és vallás",
+  "ui.tips.tab_osint": "OSINT és nyílt forrású kutatás",
+  "ui.tips.tab_ip_copyright": "Szellemi tulajdon és szerzői jog"
 }

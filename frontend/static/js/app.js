@@ -416,9 +416,68 @@
     showToast('Tutorial progress reset');
   };
 
+  function adjustFieldHelpPosition(wrap) {
+    const tip = wrap ? wrap.querySelector('.field-help-tip') : null;
+    if (!tip) return;
+    tip.classList.remove('align-left', 'align-right');
+    const rect = tip.getBoundingClientRect();
+    if (rect.left < 10) {
+      tip.classList.add('align-left');
+    } else if (rect.right > window.innerWidth - 10) {
+      tip.classList.add('align-right');
+    }
+  }
+
+  function initFieldHelpTooltips() {
+    if (document.body.dataset.fieldHelpWired === '1') return;
+    document.body.dataset.fieldHelpWired = '1';
+
+    document.addEventListener('click', function (e) {
+      const btn = e.target.closest('.field-help-btn');
+      if (btn) {
+        e.preventDefault();
+        e.stopPropagation();
+        const wrap = btn.closest('.field-help');
+        const wasOpen = wrap.classList.contains('is-open');
+        document.querySelectorAll('.field-help.is-open').forEach(function (el) {
+          el.classList.remove('is-open');
+        });
+        if (!wasOpen) {
+          wrap.classList.add('is-open');
+          adjustFieldHelpPosition(wrap);
+        }
+        return;
+      }
+      if (!e.target.closest('.field-help')) {
+        document.querySelectorAll('.field-help.is-open').forEach(function (el) {
+          el.classList.remove('is-open');
+        });
+      }
+    });
+
+    document.addEventListener('mouseover', function (e) {
+      const wrap = e.target.closest('.field-help');
+      if (wrap) adjustFieldHelpPosition(wrap);
+    });
+
+    document.addEventListener('focusin', function (e) {
+      const wrap = e.target.closest('.field-help');
+      if (wrap) adjustFieldHelpPosition(wrap);
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        document.querySelectorAll('.field-help.is-open').forEach(function (el) {
+          el.classList.remove('is-open');
+        });
+      }
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     initSortableGrids(document);
     initSupportBanner();
+    initFieldHelpTooltips();
     renderTourBanner();
     syncGuideChecklist();
   });

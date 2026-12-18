@@ -14,7 +14,7 @@
         <input id="new-loc-name" type="text" name="location" placeholder="{{ t .Locale "ui.locations.name_ph" }}" required>
       </div>
       <div class="form-group" style="margin:0;">
-        <label for="new-loc-parent">{{ t .Locale "ui.locations.parent_label" }}</label>
+        <label for="new-loc-parent">{{ t .Locale "ui.locations.parent_label" }}<span class="field-help"><button type="button" class="field-help-btn" aria-label="Help">?</button><span class="field-help-tip" role="tooltip">Optional parent place to nest this sub-location inside (e.g., a room inside a building or a district inside a city).</span></span></label>
         <select id="new-loc-parent" name="parent_id">
           <option value="">— {{ t .Locale "ui.locations.top_level" }} —</option>
           {{ range .Data.Locations }}
@@ -23,7 +23,7 @@
         </select>
       </div>
       <div class="form-group" style="margin:0;">
-        <label for="new-loc-setting">{{ t .Locale "ui.locations.setting_type_label" }}</label>
+        <label for="new-loc-setting">{{ t .Locale "ui.locations.setting_type_label" }}<span class="field-help"><button type="button" class="field-help-btn" aria-label="Help">?</button><span class="field-help-tip" role="tooltip">Whether this setting is indoors (<strong>Interior</strong>), outdoors (<strong>Exterior</strong>), or <strong>Both</strong>.</span></span></label>
         <select id="new-loc-setting" name="setting_type">
           <option value="">— {{ t .Locale "ui.locations.setting_unspecified" }} —</option>
           <option value="interior">{{ t .Locale "ui.locations.setting_interior" }}</option>

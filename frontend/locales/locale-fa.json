@@ -675,5 +675,11 @@
   "ui.tips.tab_best_audible": "بهترین‌های Audible",
   "ui.tips.tab_firearms": "سلاح‌های گرم (راهنمای دقیق)",
   "ui.tips.tab_chemistry": "شیمی، NFPA و قوانین مواد مخدر",
-  "ui.tips.tab_crime": "جنایی، معمایی و چرایی جرم"
+  "ui.tips.tab_crime": "جنایی، معمایی و چرایی جرم",
+  "ui.tips.tab_nightlife": "زندگی شبانه، بارها، کلاب‌ها و داینرها",
+  "ui.tips.tab_alcohol": "الکل، تقطیر، ممنوعیت و قوانین",
+  "ui.tips.tab_politics": "سیاست، ایدئولوژی‌ها و نظام‌های حکومتی",
+  "ui.tips.tab_cults_religion": "فرقه‌ها، کیش‌ها و ادیان",
+  "ui.tips.tab_osint": "اوسینت (OSINT) و اطلاعات منبع‌باز",
+  "ui.tips.tab_ip_copyright": "مالکیت فکری و حق نشر"
 }

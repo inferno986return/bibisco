@@ -688,6 +688,16 @@ func TestEndToEndHTTPAndHTMXWorkflow(t *testing.T) {
 		!strings.Contains(rec.Body.String(), "Nagant M1895") ||
 		!strings.Contains(rec.Body.String(), "Muzzle Flash") ||
 		!strings.Contains(rec.Body.String(), `data-tips-panel="chemistry"`) ||
+		!strings.Contains(rec.Body.String(), "Periodic Table 101") ||
+		!strings.Contains(rec.Body.String(), "Dmitri Mendeleev") ||
+		!strings.Contains(rec.Body.String(), "Valence Shell") ||
+		!strings.Contains(rec.Body.String(), "Electronegativity") ||
+		!strings.Contains(rec.Body.String(), "Atomic Radius") ||
+		!strings.Contains(rec.Body.String(), "Alkali Metals") ||
+		!strings.Contains(rec.Body.String(), "Transition Metals") ||
+		!strings.Contains(rec.Body.String(), "Noble Gases") ||
+		!strings.Contains(rec.Body.String(), "Island of Stability") ||
+		!strings.Contains(rec.Body.String(), "Cherenkov radiation") ||
 		!strings.Contains(rec.Body.String(), "NFPA 704") ||
 		!strings.Contains(rec.Body.String(), "Breaking Bad") ||
 		!strings.Contains(rec.Body.String(), "Misuse of Drugs Act 1971") ||
@@ -717,6 +727,68 @@ func TestEndToEndHTTPAndHTMXWorkflow(t *testing.T) {
 		!strings.Contains(rec.Body.String(), "The Art of the Argument") ||
 		!strings.Contains(rec.Body.String(), "Stefan Molyneux") ||
 		!strings.Contains(rec.Body.String(), `data-tips-panel="crime"`) ||
+		!strings.Contains(rec.Body.String(), `data-tips-panel="nightlife"`) ||
+		!strings.Contains(rec.Body.String(), "Dive Bars") ||
+		!strings.Contains(rec.Body.String(), "Speakeasies") ||
+		!strings.Contains(rec.Body.String(), "24-Hour Diners") ||
+		!strings.Contains(rec.Body.String(), "Old Fashioned") ||
+		!strings.Contains(rec.Body.String(), "Nighthawks") ||
+		!strings.Contains(rec.Body.String(), "Snooker") ||
+		!strings.Contains(rec.Body.String(), "Table Shuffleboard") ||
+		!strings.Contains(rec.Body.String(), `data-tips-panel="alcohol"`) ||
+		!strings.Contains(rec.Body.String(), "Mead") ||
+		!strings.Contains(rec.Body.String(), "Off-Licence") ||
+		!strings.Contains(rec.Body.String(), "Prohibition") ||
+		!strings.Contains(rec.Body.String(), "Silver Service") ||
+		!strings.Contains(rec.Body.String(), "Cereal Killer") ||
+		!strings.Contains(rec.Body.String(), "Marco Pierre White") ||
+		!strings.Contains(rec.Body.String(), "US Regional Cuisine") ||
+		!strings.Contains(rec.Body.String(), "коммуналка") ||
+		!strings.Contains(rec.Body.String(), "Twin Otter") ||
+		!strings.Contains(rec.Body.String(), "Royal Flying Doctor Service") ||
+		!strings.Contains(rec.Body.String(), "Beigel Bake") ||
+		!strings.Contains(rec.Body.String(), "Lynchburg, Tennessee") ||
+		!strings.Contains(rec.Body.String(), "Jack Daniel’s") ||
+		!strings.Contains(rec.Body.String(), `data-tips-panel="politics"`) ||
+		!strings.Contains(rec.Body.String(), "Oikophobia") ||
+		!strings.Contains(rec.Body.String(), "Anarcho-Tyranny") ||
+		!strings.Contains(rec.Body.String(), "The Decline of the West") ||
+		!strings.Contains(rec.Body.String(), "The End of History") ||
+		!strings.Contains(rec.Body.String(), "The Fourth Turning") ||
+		!strings.Contains(rec.Body.String(), "The Conquest of Bread") ||
+		!strings.Contains(rec.Body.String(), "Foundations of Geopolitics") ||
+		!strings.Contains(rec.Body.String(), "Overton Window") ||
+		!strings.Contains(rec.Body.String(), "First Past the Post") ||
+		!strings.Contains(rec.Body.String(), "Sharia") ||
+		!strings.Contains(rec.Body.String(), `data-tips-panel="cults_religion"`) ||
+		!strings.Contains(rec.Body.String(), "BITE Model") ||
+		!strings.Contains(rec.Body.String(), "Spear Phishing") ||
+		!strings.Contains(rec.Body.String(), "Vishing") ||
+		!strings.Contains(rec.Body.String(), "Smishing") ||
+		!strings.Contains(rec.Body.String(), "The STALL Inspection Technique") ||
+		!strings.Contains(rec.Body.String(), "News of the World") ||
+		!strings.Contains(rec.Body.String(), "Notes on Nationalism") ||
+		!strings.Contains(rec.Body.String(), "Lotus Eaters") ||
+		!strings.Contains(rec.Body.String(), "The Thinkery") ||
+		!strings.Contains(rec.Body.String(), "Critical Theory") ||
+		!strings.Contains(rec.Body.String(), "Kyriarchy") ||
+		!strings.Contains(rec.Body.String(), `data-tips-panel="osint"`) ||
+		!strings.Contains(rec.Body.String(), "OSINT Framework") ||
+		!strings.Contains(rec.Body.String(), "Bellingcat") ||
+		!strings.Contains(rec.Body.String(), "Maltego") ||
+		!strings.Contains(rec.Body.String(), "Shodan") ||
+		!strings.Contains(rec.Body.String(), "Strava Heatmap") ||
+		!strings.Contains(rec.Body.String(), "bell hooks") ||
+		!strings.Contains(rec.Body.String(), "Anita Sarkeesian") ||
+		!strings.Contains(rec.Body.String(), "James Burnham") ||
+		!strings.Contains(rec.Body.String(), "The Managerial Revolution") ||
+		!strings.Contains(rec.Body.String(), "Leviathan and Its Enemies") ||
+		!strings.Contains(rec.Body.String(), `data-tips-panel="ip_copyright"`) ||
+		!strings.Contains(rec.Body.String(), "Berne Convention") ||
+		!strings.Contains(rec.Body.String(), "Freedom of Panorama") ||
+		!strings.Contains(rec.Body.String(), "Creative Commons") ||
+		!strings.Contains(rec.Body.String(), "Book of Common Prayer") ||
+		!strings.Contains(rec.Body.String(), "Peter Pan") ||
 		!strings.Contains(rec.Body.String(), "Agatha Christie") ||
 		!strings.Contains(rec.Body.String(), "The Curious Incident of the Dog in the Night-Time") ||
 		!strings.Contains(rec.Body.String(), "We Need to Talk About Kevin") ||
@@ -754,8 +826,15 @@ func TestEndToEndHTTPAndHTMXWorkflow(t *testing.T) {
 	}
 	if rec := doReq("GET", "/foods/1", nil, true); rec.Code != http.StatusOK ||
 		!strings.Contains(rec.Body.String(), `form="food-edit-form"`) ||
+		!strings.Contains(rec.Body.String(), `class="field-help"`) ||
 		!strings.Contains(rec.Body.String(), "🗑️") {
-		t.Fatalf("GET /foods/1 missing top Save button or Delete icon: %d", rec.Code)
+		t.Fatalf("GET /foods/1 missing top Save button, help tooltips, or Delete icon: %d", rec.Code)
+	}
+	if rec := doReq("GET", "/locations/1", nil, true); rec.Code != http.StatusOK ||
+		!strings.Contains(rec.Body.String(), `class="field-help"`) ||
+		!strings.Contains(rec.Body.String(), "ZIP Code") ||
+		!strings.Contains(rec.Body.String(), "3 m × 3 m squares") {
+		t.Fatalf("GET /locations/1 missing inline (?) field help tooltips: %d", rec.Code)
 	}
 	if rec := doReq("GET", "/settings", nil, false); rec.Code != http.StatusOK ||
 		!strings.Contains(rec.Body.String(), `value="solarized-light"`) ||

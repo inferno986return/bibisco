@@ -1749,5 +1749,11 @@
   "ui.tips.tab_best_audible": "Audible Seçkisi",
   "ui.tips.tab_firearms": "Ateşli Silahlar",
   "ui.tips.tab_chemistry": "Kimya, NFPA ve Uyuşturucu Yasaları",
-  "ui.tips.tab_crime": "Suç, Gizem ve Whydunit"
+  "ui.tips.tab_crime": "Suç, Gizem ve Whydunit",
+  "ui.tips.tab_nightlife": "Gece Hayatı, Barlar, Kulüpler ve Diner’lar",
+  "ui.tips.tab_alcohol": "Alkol, İçkiler, İçki Yasağı ve Ruhsatlar",
+  "ui.tips.tab_politics": "Siyaset, İdeolojiler ve Sistemler",
+  "ui.tips.tab_cults_religion": "Tarikatlar, Kültler ve Din",
+  "ui.tips.tab_osint": "OSINT ve Açık Kaynak İstihbaratı",
+  "ui.tips.tab_ip_copyright": "Fikri Mülkiyet ve Telif Hakkı"
 }

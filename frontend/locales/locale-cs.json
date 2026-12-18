@@ -1765,5 +1765,11 @@
   "ui.tips.tab_best_audible": "Nejlepší na Audible",
   "ui.tips.tab_firearms": "Střelné zbraně",
   "ui.tips.tab_chemistry": "Chemie, NFPA a drogové zákony",
-  "ui.tips.tab_crime": "Krimi, záhady a Whydunit"
+  "ui.tips.tab_crime": "Krimi, záhady a Whydunit",
+  "ui.tips.tab_nightlife": "Noční život, bary a bistra",
+  "ui.tips.tab_alcohol": "Alkohol, lihoviny a licence",
+  "ui.tips.tab_politics": "Politika, ideologie a systémy vlády",
+  "ui.tips.tab_cults_religion": "Kulty, sekty a náboženství",
+  "ui.tips.tab_osint": "OSINT a otevřené zdroje",
+  "ui.tips.tab_ip_copyright": "Duševní vlastnictví a autorské právo"
 }

@@ -1805,5 +1805,11 @@
   "ui.tips.tab_best_audible": "Best of Audible",
   "ui.tips.tab_firearms": "Firearms Deep Dive",
   "ui.tips.tab_chemistry": "Chemistry, NFPA & Drug Laws",
-  "ui.tips.tab_crime": "Crime, Mysteries & Whydunits"
+  "ui.tips.tab_crime": "Crime, Mysteries & Whydunits",
+  "ui.tips.tab_nightlife": "Nightlife, Bars, Clubs & Diners",
+  "ui.tips.tab_alcohol": "Alcohol, Spirits, Prohibition & Laws",
+  "ui.tips.tab_politics": "Politics, Ideologies & Systems",
+  "ui.tips.tab_cults_religion": "Cults, Sects & Religion",
+  "ui.tips.tab_osint": "OSINT & Open-Source Research",
+  "ui.tips.tab_ip_copyright": "Intellectual Property & Copyright"
 }

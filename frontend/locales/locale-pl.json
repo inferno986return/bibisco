@@ -1762,5 +1762,11 @@
   "ui.tips.tab_best_audible": "Najlepsze na Audible",
   "ui.tips.tab_firearms": "Broń palna",
   "ui.tips.tab_chemistry": "Chemia, NFPA i prawo narkotykowe",
-  "ui.tips.tab_crime": "Kryminał, zagadki i Whydunit"
+  "ui.tips.tab_crime": "Kryminał, zagadki i Whydunit",
+  "ui.tips.tab_nightlife": "Życie nocne, bary, kluby i dinery",
+  "ui.tips.tab_alcohol": "Alkohol, trunki, prohibicja i koncesje",
+  "ui.tips.tab_politics": "Polityka, ideologie i ustroje",
+  "ui.tips.tab_cults_religion": "Kulty, sekty i religia",
+  "ui.tips.tab_osint": "OSINT i biały wywiad",
+  "ui.tips.tab_ip_copyright": "Własność intelektualna i prawa autorskie"
 }

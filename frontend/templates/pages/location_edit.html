@@ -41,7 +41,7 @@
             <input id="loc-name" type="text" name="location" value="{{ $l.Location }}" dir="{{ .ProjectDir }}" required>
           </div>
           <div class="form-group">
-            <label for="loc-parent">{{ t .Locale "ui.locations.parent_label" }}</label>
+            <label for="loc-parent">{{ t .Locale "ui.locations.parent_label" }}<span class="field-help"><button type="button" class="field-help-btn" aria-label="Help">?</button><span class="field-help-tip" role="tooltip">Nest this place inside a larger parent location (e.g., <em>Kitchen</em> inside <em>221B Baker Street</em> inside <em>London</em>) to organise hierarchical sub-locations.</span></span></label>
             <select id="loc-parent" name="parent_id">
               <option value="">— {{ t .Locale "ui.locations.top_level" }} —</option>
               {{ $curParent := derefInt64 $l.ParentID }}
@@ -51,11 +51,11 @@
             </select>
           </div>
           <div class="form-group">
-            <label for="loc-purpose">{{ t .Locale "ui.locations.purpose_label" }}</label>
+            <label for="loc-purpose">{{ t .Locale "ui.locations.purpose_label" }}<span class="field-help"><button type="button" class="field-help-btn" aria-label="Help">?</button><span class="field-help-tip" role="tooltip">What this place is used for—such as a pub, railway station, bakery, hospital, manor house, or safe house—to keep setting details consistent.</span></span></label>
             <input id="loc-purpose" type="text" name="building_purpose" value="{{ $l.BuildingPurpose }}" dir="{{ .ProjectDir }}" placeholder="{{ t .Locale "ui.locations.purpose_ph" }}">
           </div>
           <div class="form-group">
-            <label for="loc-setting">{{ t .Locale "ui.locations.setting_type_label" }}</label>
+            <label for="loc-setting">{{ t .Locale "ui.locations.setting_type_label" }}<span class="field-help"><button type="button" class="field-help-btn" aria-label="Help">?</button><span class="field-help-tip" role="tooltip">Indicates whether scenes here take place indoors (<strong>Interior / INT.</strong>), outdoors (<strong>Exterior / EXT.</strong>), or <strong>Both</strong>.</span></span></label>
             <select id="loc-setting" name="setting_type">
               <option value="" {{ if eq $l.SettingType "" }}selected{{ end }}>— {{ t .Locale "ui.locations.setting_unspecified" }} —</option>
               <option value="interior" {{ if eq $l.SettingType "interior" }}selected{{ end }}>{{ t .Locale "ui.locations.setting_interior" }}</option>
@@ -67,11 +67,11 @@
 
         <div class="form-grid-3" style="margin-bottom:0.65rem;">
           <div class="form-group">
-            <label for="loc-address">{{ t .Locale "ui.locations.address_label" }}</label>
+            <label for="loc-address">{{ t .Locale "ui.locations.address_label" }}<span class="field-help"><button type="button" class="field-help-btn" aria-label="Help">?</button><span class="field-help-tip" role="tooltip">Street number, road name, or landmark address (real or fictional) so street details never drift across chapters.</span></span></label>
             <input id="loc-address" type="text" name="address" value="{{ $l.Address }}" dir="{{ .ProjectDir }}" placeholder="{{ t .Locale "ui.locations.address_ph" }}">
           </div>
           <div class="form-group">
-            <label for="loc-postal">{{ t .Locale "ui.locations.postal_label" }}</label>
+            <label for="loc-postal">{{ t .Locale "ui.locations.postal_label" }}<span class="field-help"><button type="button" class="field-help-btn" aria-label="Help">?</button><span class="field-help-tip" role="tooltip">The postal routing code for a street or district—called a <strong>Postcode</strong> in the UK/Commonwealth (e.g. <code>SW1A 1AA</code>), a <strong>ZIP Code</strong> in the US (e.g. <code>10001</code>), or a postal code elsewhere (e.g. Canada <code>K1A 0B1</code>).</span></span></label>
             <input id="loc-postal" type="text" name="postal_code" value="{{ $l.PostalCode }}" dir="{{ .ProjectDir }}" placeholder="{{ t .Locale "ui.locations.postal_ph" }}">
           </div>
           <div class="form-group">
@@ -89,7 +89,7 @@
         </div>
 
         <div class="form-group" style="margin-bottom:0.85rem;">
-          <label for="loc-phone">{{ t .Locale "ui.locations.phone_label" }}</label>
+          <label for="loc-phone">{{ t .Locale "ui.locations.phone_label" }}<span class="field-help"><button type="button" class="field-help-btn" aria-label="Help">?</button><span class="field-help-tip" role="tooltip">Contact telephone number for this location. Use the buttons below to insert official fictional <strong>US <code>555-01xx</code></strong> or <strong>UK Ofcom drama numbers</strong> so you never accidentally print a real person’s number!</span></span></label>
           <input id="loc-phone" type="text" name="phone" value="{{ $l.Phone }}" placeholder="555-0142 / 020 7946 0123" style="max-width:440px;">
           <div class="phone-helper-row">
             <button type="button" class="btn btn-sm" id="btn-gen-us-555" title="{{ t .Locale "ui.locations.phone_us_tip" }}">🇺🇸 Generate US 555</button>
@@ -117,7 +117,7 @@
 
         <div class="form-grid-2">
           <div class="form-group">
-            <label for="loc-coords">{{ t .Locale "ui.locations.coords_label" }}</label>
+            <label for="loc-coords">{{ t .Locale "ui.locations.coords_label" }}<span class="field-help"><button type="button" class="field-help-btn" aria-label="Help">?</button><span class="field-help-tip" role="tooltip">Latitude and longitude in decimal degrees (e.g. <code>51.5074, -0.1278</code> for London). Click the <strong>Maps</strong> button to view the exact pin on Google Maps.</span></span></label>
             <div class="input-row">
               <input id="loc-coords" type="text" name="coordinates" value="{{ $l.Coordinates }}" placeholder="51.5074, -0.1278" style="flex:1;min-width:0;">
               <button type="button" class="btn btn-sm" id="btn-open-gmaps" title="{{ t .Locale "ui.locations.open_maps" }}">🗺️ Maps</button>
@@ -126,7 +126,7 @@
           </div>
 
           <div class="form-group">
-            <label for="loc-w3w">{{ t .Locale "ui.locations.w3w_label" }}</label>
+            <label for="loc-w3w">{{ t .Locale "ui.locations.w3w_label" }}<span class="field-help"><button type="button" class="field-help-btn" aria-label="Help">?</button><span class="field-help-tip" role="tooltip"><strong>what3words</strong> divides the entire globe into 3 m × 3 m squares, each assigned a unique three-word address like <code>///filled.count.soap</code>—great for pinpointing parks, rural lanes, forest clearings, or exact doorways without a street address!</span></span></label>
             <div class="input-row">
               <input id="loc-w3w" type="text" name="what3words" value="{{ $l.What3Words }}" placeholder="///filled.count.soap" style="flex:1;min-width:0;">
               <button type="button" class="btn btn-sm" id="btn-open-w3w" title="{{ t .Locale "ui.locations.open_w3w" }}"><span style="color:var(--danger);font-weight:800;">///</span> w3w</button>

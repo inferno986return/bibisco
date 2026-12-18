@@ -1743,5 +1743,11 @@
   "ui.tips.tab_best_audible": "Најбоље на Audible",
   "ui.tips.tab_firearms": "Ватрено оружје",
   "ui.tips.tab_chemistry": "Хемија, NFPA и закони о дрогама",
-  "ui.tips.tab_crime": "Криминалистика, мистерије и Whydunit"
+  "ui.tips.tab_crime": "Криминалистика, мистерије и Whydunit",
+  "ui.tips.tab_nightlife": "Ноћни живот, барови, клубови и дајнери",
+  "ui.tips.tab_alcohol": "Алкохол, пића, прохибиција и закони",
+  "ui.tips.tab_politics": "Политика, идеологије и системи",
+  "ui.tips.tab_cults_religion": "Култови, секте и религија",
+  "ui.tips.tab_osint": "OSINT и отворени извори",
+  "ui.tips.tab_ip_copyright": "Интелектуална својина и ауторска права"
 }

@@ -26,7 +26,7 @@
     </div>
 
     <div class="form-group">
-      <label for="pov_type">{{ t .Locale "ui.analysis.pov" }}</label>
+      <label for="pov_type">{{ t .Locale "ui.analysis.pov" }}<span class="field-help"><button type="button" class="field-help-btn" aria-label="Help">?</button><span class="field-help-tip" role="tooltip"><strong>Point of View</strong>—the narrative lens for this scene (1st person, 3rd person limited, omniscient, etc.), tracked in Analysis charts.</span></span></label>
       <select id="pov_type" name="pov_type">
         <option value="">— {{ t .Locale "ui.size.none" }} —</option>
         {{ range .Data.POVTypes }}
@@ -49,7 +49,7 @@
     </div>
 
     <div class="form-group">
-      <label for="scene_time">{{ t .Locale "ui.scene.date_time" }}</label>
+      <label for="scene_time">{{ t .Locale "ui.scene.date_time" }}<span class="field-help"><button type="button" class="field-help-btn" aria-label="Help">?</button><span class="field-help-tip" role="tooltip">Pick <strong>Gregorian</strong> for real calendar dates or <strong>Free Text</strong> for fantasy eras, ship Stardates, or relative timelines (e.g. <em>Third Winter, Day 4</em>).</span></span></label>
       <div class="input-row">
         <select name="time_gregorian" style="width:140px;">
           <option value="1" {{ if $rev.TimeGregorian }}selected{{ end }}>{{ t .Locale "ui.scene.gregorian" }}</option>
@@ -78,7 +78,7 @@
     </div>
 
     <div class="form-group">
-      <label>{{ t .Locale "common_strands" }}</label>
+      <label>{{ t .Locale "common_strands" }}<span class="field-help"><button type="button" class="field-help-btn" aria-label="Help">?</button><span class="field-help-tip" role="tooltip"><strong>Narrative Strands</strong> are your storylines and subplots (main plot, romance B-story, mystery thread) weaving through this scene.</span></span></label>
       {{ range .Data.Strands }}
         <label class="checkbox-row">
           <input type="checkbox" name="strands" value="{{ .ID }}" {{ if hasInt64 $rev.StrandIDs .ID }}checked{{ end }}>

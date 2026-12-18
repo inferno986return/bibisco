@@ -686,5 +686,11 @@
   "ui.tips.tab_best_audible": "Plej bonaj ĉe Audible",
   "ui.tips.tab_firearms": "Pafiloj (Detala Gvidilo)",
   "ui.tips.tab_chemistry": "Kemio, NFPA kaj Drogleĝoj",
-  "ui.tips.tab_crime": "Krimo, misteroj kaj Whydunit"
+  "ui.tips.tab_crime": "Krimo, misteroj kaj Whydunit",
+  "ui.tips.tab_nightlife": "Nokta vivo, trinkejoj kaj manĝejoj",
+  "ui.tips.tab_alcohol": "Alkoholo, distilaĵoj kaj permesiloj",
+  "ui.tips.tab_politics": "Politiko, ideologioj kaj reĝimoj",
+  "ui.tips.tab_cults_religion": "Sektoj, kultoj kaj religio",
+  "ui.tips.tab_osint": "OSINT kaj malfermfonta esploro",
+  "ui.tips.tab_ip_copyright": "Intelekta proprieto kaj kopirajto"
 }
