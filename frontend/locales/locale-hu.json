@@ -1539,5 +1539,8 @@
   "ui.tips.tab_politics": "Politika, ideológiák és rendszerek",
   "ui.tips.tab_cults_religion": "Szekták, kultuszok és vallás",
   "ui.tips.tab_osint": "OSINT és nyílt forrású kutatás",
-  "ui.tips.tab_ip_copyright": "Szellemi tulajdon és szerzői jog"
+  "ui.tips.tab_ip_copyright": "Szellemi tulajdon és szerzői jog",
+  "ui.tips.tab_noir": "Noir, hardboiled és neo-noir",
+  "ui.tips.tab_postapoc": "Sugárzás, posztapokalipszis és zombik",
+  "ui.tips.tab_hiring_work": "Toborzás, ATS, szerződések és munka"
 }

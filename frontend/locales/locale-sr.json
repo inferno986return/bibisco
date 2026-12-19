@@ -1749,5 +1749,8 @@
   "ui.tips.tab_politics": "Политика, идеологије и системи",
   "ui.tips.tab_cults_religion": "Култови, секте и религија",
   "ui.tips.tab_osint": "OSINT и отворени извори",
-  "ui.tips.tab_ip_copyright": "Интелектуална својина и ауторска права"
+  "ui.tips.tab_ip_copyright": "Интелектуална својина и ауторска права",
+  "ui.tips.tab_noir": "Noar, tvrdi krimić i neo-noar",
+  "ui.tips.tab_postapoc": "Zračenje, postapokalipsa i zombiji",
+  "ui.tips.tab_hiring_work": "Zapošljavanje, ATS, ugovori i rad"
 }

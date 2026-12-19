@@ -1755,5 +1755,8 @@
   "ui.tips.tab_politics": "Siyaset, İdeolojiler ve Sistemler",
   "ui.tips.tab_cults_religion": "Tarikatlar, Kültler ve Din",
   "ui.tips.tab_osint": "OSINT ve Açık Kaynak İstihbaratı",
-  "ui.tips.tab_ip_copyright": "Fikri Mülkiyet ve Telif Hakkı"
+  "ui.tips.tab_ip_copyright": "Fikri Mülkiyet ve Telif Hakkı",
+  "ui.tips.tab_noir": "Noir, sert polisiye ve neo-noir",
+  "ui.tips.tab_postapoc": "Radyasyon, kıyamet sonrası ve zombiler",
+  "ui.tips.tab_hiring_work": "İşe alım, ATS, sözleşmeli çalışma"
 }

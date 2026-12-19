@@ -1809,5 +1809,8 @@
   "ui.tips.tab_politics": "Політика, ідеології та системи",
   "ui.tips.tab_cults_religion": "Культи, секти та релігія",
   "ui.tips.tab_osint": "OSINT та розвідка з відкритих джерел",
-  "ui.tips.tab_ip_copyright": "Інтелектуальна власність і авторське право"
+  "ui.tips.tab_ip_copyright": "Інтелектуальна власність і авторське право",
+  "ui.tips.tab_noir": "Нуар, крутий детектив і неонуар",
+  "ui.tips.tab_postapoc": "Радіація, постапокаліпсис і зомбі",
+  "ui.tips.tab_hiring_work": "Найм, ATS, контракти та робота"
 }

@@ -681,5 +681,8 @@
   "ui.tips.tab_politics": "سیاست، ایدئولوژی‌ها و نظام‌های حکومتی",
   "ui.tips.tab_cults_religion": "فرقه‌ها، کیش‌ها و ادیان",
   "ui.tips.tab_osint": "اوسینت (OSINT) و اطلاعات منبع‌باز",
-  "ui.tips.tab_ip_copyright": "مالکیت فکری و حق نشر"
+  "ui.tips.tab_ip_copyright": "مالکیت فکری و حق نشر",
+  "ui.tips.tab_noir": "نوآر، پلیسیِ خشن و نئونوآر",
+  "ui.tips.tab_postapoc": "تابش، پساآخرالزمان و زامبی‌ها",
+  "ui.tips.tab_hiring_work": "استخدام، ATS، پیمانکاری و کار"
 }

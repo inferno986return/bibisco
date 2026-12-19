@@ -692,5 +692,8 @@
   "ui.tips.tab_politics": "Politiko, ideologioj kaj reĝimoj",
   "ui.tips.tab_cults_religion": "Sektoj, kultoj kaj religio",
   "ui.tips.tab_osint": "OSINT kaj malfermfonta esploro",
-  "ui.tips.tab_ip_copyright": "Intelekta proprieto kaj kopirajto"
+  "ui.tips.tab_ip_copyright": "Intelekta proprieto kaj kopirajto",
+  "ui.tips.tab_noir": "Nigra filmo, kruda krimromano kaj neo-noir",
+  "ui.tips.tab_postapoc": "Radiado, postapokalipso kaj zombioj",
+  "ui.tips.tab_hiring_work": "Dungado, ATS, kontraktoj kaj laboro"
 }

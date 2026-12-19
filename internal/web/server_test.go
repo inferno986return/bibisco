@@ -813,6 +813,35 @@ func TestEndToEndHTTPAndHTMXWorkflow(t *testing.T) {
 		!strings.Contains(rec.Body.String(), "Writing Fiction For Dummies") ||
 		!strings.Contains(rec.Body.String(), "Philip Pullman") ||
 		!strings.Contains(rec.Body.String(), "Erich Auerbach") ||
+		!strings.Contains(rec.Body.String(), "Peter Turchin") ||
+		!strings.Contains(rec.Body.String(), "Cliodynamics") ||
+		!strings.Contains(rec.Body.String(), "Elite Overproduction") ||
+		!strings.Contains(rec.Body.String(), "Atlas Shrugged") ||
+		!strings.Contains(rec.Body.String(), "Galt’s Gulch") ||
+		!strings.Contains(rec.Body.String(), "Rearden Metal") ||
+		!strings.Contains(rec.Body.String(), "Circumstellar Habitable Zone") ||
+		!strings.Contains(rec.Body.String(), "Goldilocks Zone") ||
+		!strings.Contains(rec.Body.String(), "Iceberg Principle") ||
+		!strings.Contains(rec.Body.String(), `data-tips-panel="noir"`) ||
+		!strings.Contains(rec.Body.String(), "Nino Frank") ||
+		!strings.Contains(rec.Body.String(), "Raymond Chandler") ||
+		!strings.Contains(rec.Body.String(), "Dashiell Hammett") ||
+		!strings.Contains(rec.Body.String(), "Nordic Noir") ||
+		!strings.Contains(rec.Body.String(), `data-tips-panel="postapoc"`) ||
+		!strings.Contains(rec.Body.String(), "Becquerel (Bq)") ||
+		!strings.Contains(rec.Body.String(), "Sievert (Sv)") ||
+		!strings.Contains(rec.Body.String(), "Geiger-Müller") ||
+		!strings.Contains(rec.Body.String(), "Metro 2033") ||
+		!strings.Contains(rec.Body.String(), "Dmitry Glukhovsky") ||
+		!strings.Contains(rec.Body.String(), "Ophiocordyceps unilateralis") ||
+		!strings.Contains(rec.Body.String(), "Ampulex compressa") ||
+		!strings.Contains(rec.Body.String(), "Leucochloridium paradoxum") ||
+		!strings.Contains(rec.Body.String(), "Toxoplasma gondii") ||
+		!strings.Contains(rec.Body.String(), `data-tips-panel="hiring_work"`) ||
+		!strings.Contains(rec.Body.String(), "Applicant Tracking Systems") ||
+		!strings.Contains(rec.Body.String(), "IR35") ||
+		!strings.Contains(rec.Body.String(), "At-Will Employment") ||
+		!strings.Contains(rec.Body.String(), "Garden Leave") ||
 		!strings.Contains(rec.Body.String(), "Tarot Story-Situation Oracle") {
 		t.Fatalf("GET /writing-tips missing expected craft sections/attributions/store links: %d", rec.Code)
 	}

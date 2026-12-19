@@ -1768,5 +1768,8 @@
   "ui.tips.tab_politics": "Polityka, ideologie i ustroje",
   "ui.tips.tab_cults_religion": "Kulty, sekty i religia",
   "ui.tips.tab_osint": "OSINT i biały wywiad",
-  "ui.tips.tab_ip_copyright": "Własność intelektualna i prawa autorskie"
+  "ui.tips.tab_ip_copyright": "Własność intelektualna i prawa autorskie",
+  "ui.tips.tab_noir": "Noir, czarny kryminał i neo-noir",
+  "ui.tips.tab_postapoc": "Promieniowanie, postapokalipsa i zombie",
+  "ui.tips.tab_hiring_work": "Rekrutacja, ATS, kontrakty i praca"
 }

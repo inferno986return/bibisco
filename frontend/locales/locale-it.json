@@ -1786,5 +1786,8 @@
   "ui.tips.tab_politics": "Politica, ideologie e sistemi",
   "ui.tips.tab_cults_religion": "Sette, culti e religione",
   "ui.tips.tab_osint": "OSINT e fonti aperte",
-  "ui.tips.tab_ip_copyright": "Proprietà intellettuale e copyright"
+  "ui.tips.tab_ip_copyright": "Proprietà intellettuale e copyright",
+  "ui.tips.tab_noir": "Noir, hardboiled e neo-noir",
+  "ui.tips.tab_postapoc": "Radiazioni, post-apocalisse e zombie",
+  "ui.tips.tab_hiring_work": "Assunzioni, ATS, contratti e lavoro"
 }

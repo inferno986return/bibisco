@@ -1771,5 +1771,8 @@
   "ui.tips.tab_politics": "Politika, ideologie a systémy vlády",
   "ui.tips.tab_cults_religion": "Kulty, sekty a náboženství",
   "ui.tips.tab_osint": "OSINT a otevřené zdroje",
-  "ui.tips.tab_ip_copyright": "Duševní vlastnictví a autorské právo"
+  "ui.tips.tab_ip_copyright": "Duševní vlastnictví a autorské právo",
+  "ui.tips.tab_noir": "Noir, drsná škola a neo-noir",
+  "ui.tips.tab_postapoc": "Radiace, postapokalypsa a zombie",
+  "ui.tips.tab_hiring_work": "Nábor, ATS, kontrakty a zaměstnání"
 }

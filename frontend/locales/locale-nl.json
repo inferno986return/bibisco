@@ -1792,5 +1792,8 @@
   "ui.tips.tab_politics": "Politiek, ideologieën & systemen",
   "ui.tips.tab_cults_religion": "Sekten, culten & religie",
   "ui.tips.tab_osint": "OSINT & openbronnenonderzoek",
-  "ui.tips.tab_ip_copyright": "Intellectueel eigendom & auteursrecht"
+  "ui.tips.tab_ip_copyright": "Intellectueel eigendom & auteursrecht",
+  "ui.tips.tab_noir": "Noir, hardboiled en neo-noir",
+  "ui.tips.tab_postapoc": "Straling, post-apocalyps en zombies",
+  "ui.tips.tab_hiring_work": "Werving, ATS, contractwerk en arbeid"
 }

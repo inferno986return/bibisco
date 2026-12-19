@@ -681,5 +681,8 @@
   "ui.tips.tab_politics": "פוליטיקה, אידאולוגיות ומשטרים",
   "ui.tips.tab_cults_religion": "כתות, פלגים ודת",
   "ui.tips.tab_osint": "OSINT ומודיעין גלוי",
-  "ui.tips.tab_ip_copyright": "קניין רוחני וזכויות יוצרים"
+  "ui.tips.tab_ip_copyright": "קניין רוחני וזכויות יוצרים",
+  "ui.tips.tab_noir": "נואר, ספרות בלשית קשוחה ונאו-נואר",
+  "ui.tips.tab_postapoc": "קרינה, פוסט-אפוקליפסה וזומבים",
+  "ui.tips.tab_hiring_work": "גיוס, מערכות ATS, קבלנות ותעסוקה"
 }

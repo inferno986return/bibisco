@@ -1811,5 +1811,8 @@
   "ui.tips.tab_politics": "Politics, Ideologies & Systems",
   "ui.tips.tab_cults_religion": "Cults, Sects & Religion",
   "ui.tips.tab_osint": "OSINT & Open-Source Research",
-  "ui.tips.tab_ip_copyright": "Intellectual Property & Copyright"
+  "ui.tips.tab_ip_copyright": "Intellectual Property & Copyright",
+  "ui.tips.tab_noir": "Noir, Hardboiled & Neo-Noir",
+  "ui.tips.tab_postapoc": "Radiation, Post-Apocalypse & Zombies",
+  "ui.tips.tab_hiring_work": "Hiring, ATS, Contracting & Work"
 }
