@@ -1,0 +1,97 @@
+{{ define "content" }}
+<div class="page-header">
+  <div>
+    <h2>📂 {{ t .Locale "ui.sections.title" }}</h2>
+    <div class="breadcrumb">{{ t .Locale "ui.sections.subtitle" }}</div>
+  </div>
+  <div class="actions-row">
+    <a href="/chapters" class="btn">📑 {{ t .Locale "common_chapters" }}</a>
+  </div>
+</div>
+
+<div class="card" style="margin-bottom:1.4rem;">
+  <form method="POST" action="/sections">
+    <div class="form-grid-2" style="margin-bottom:0.65rem;">
+      <div class="form-group" style="margin:0;">
+        <label for="new-sec-title">{{ t .Locale "ui.sections.label" }}<span class="required-star" aria-hidden="true">*</span></label>
+        <input id="new-sec-title" type="text" name="title" placeholder="{{ t .Locale "ui.sections.new_title_ph" }}" dir="{{ .ProjectDir }}" required>
+      </div>
+      <div class="form-group" style="margin:0;">
+        <label for="new-sec-sub">{{ t .Locale "ui.sections.subtitle_ph" }}</label>
+        <input id="new-sec-sub" type="text" name="subtitle" placeholder="{{ t .Locale "ui.sections.subtitle_ph" }}" dir="{{ .ProjectDir }}">
+      </div>
+    </div>
+    <div class="actions-row" style="gap:0.65rem;flex-wrap:wrap;">
+      <input type="text" name="description" placeholder="{{ t .Locale "ui.sections.desc_ph" }}" dir="{{ .ProjectDir }}" style="flex:1;min-width:220px;">
+      <button type="submit" class="btn btn-primary">➕ {{ t .Locale "ui.sections.add_btn" }}</button>
+    </div>
+  </form>
+</div>
+
+<div class="card-grid" data-reorder-url="/sections/reorder" style="margin-bottom:1.5rem;">
+  {{ range .Data.Sections }}
+    <div class="entity-card" data-item-id="{{ .ID }}">
+      <form method="POST" action="/sections/{{ .ID }}" style="margin-bottom:0.65rem;">
+        <div class="entity-card-head" style="gap:0.5rem;align-items:center;">
+          <strong style="white-space:nowrap;">{{ .Position }}.</strong>
+          <input type="text" name="title" value="{{ .Title }}" dir="{{ $.ProjectDir }}" style="flex:1;font-weight:700;" required>
+          <span class="badge badge-muted">{{ len .Chapters }} {{ t $.Locale "ui.chapters.count_label" }} · {{ .TotalWords }} {{ t $.Locale "ui.stats.words_short" }}</span>
+        </div>
+        <div class="form-grid-2" style="margin-top:0.5rem;gap:0.45rem;">
+          <input type="text" name="subtitle" value="{{ .Subtitle }}" placeholder="{{ t $.Locale "ui.sections.subtitle_ph" }}" dir="{{ $.ProjectDir }}">
+          <input type="text" name="description" value="{{ .Description }}" placeholder="{{ t $.Locale "ui.sections.desc_ph" }}" dir="{{ $.ProjectDir }}">
+        </div>
+        <div class="actions-row" style="margin-top:0.55rem;justify-content:space-between;">
+          <button type="submit" class="btn btn-primary btn-sm">💾 {{ title (t $.Locale "jsp.common.button.save") }}</button>
+          <button type="submit" form="delete-sec-{{ .ID }}" class="btn btn-danger btn-sm">🗑️ {{ t $.Locale "ui.common.delete" }}</button>
+        </div>
+      </form>
+      <form id="delete-sec-{{ .ID }}" method="POST" action="/sections/{{ .ID }}/delete" style="display:none;" onsubmit="return confirm('{{ t $.Locale "ui.sections.confirm_delete" }}');"></form>
+
+      <div style="border-top:1px solid var(--border);padding-top:0.6rem;margin-top:0.4rem;">
+        <div style="font-size:0.78rem;font-weight:700;color:var(--text-muted);margin-bottom:0.35rem;">{{ t $.Locale "ui.sections.chapters_in_section" }}</div>
+        {{ if .Chapters }}
+          <div style="display:flex;flex-direction:column;gap:0.35rem;">
+            {{ range .Chapters }}
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;font-size:0.86rem;">
+                <a href="/chapters/{{ .ID }}" dir="{{ $.ProjectDir }}">📑 {{ .Position }}. {{ .Title }}</a>
+                <span style="font-size:0.78rem;color:var(--text-muted);">{{ .Words }} {{ t $.Locale "ui.stats.words_short" }}</span>
+              </div>
+            {{ end }}
+          </div>
+        {{ else }}
+          <div style="font-size:0.82rem;color:var(--text-muted);">{{ t $.Locale "ui.sections.none_assigned" }}</div>
+        {{ end }}
+      </div>
+    </div>
+  {{ else }}
+    <div class="card" style="color:var(--text-muted);">{{ t .Locale "ui.sections.empty" }}</div>
+  {{ end }}
+</div>
+
+{{ if .Data.Unassigned }}
+<div class="card">
+  <h3 style="margin-top:0;">📑 {{ t .Locale "ui.sections.unassigned_heading" }} ({{ len .Data.Unassigned }})</h3>
+  <p style="margin-top:0;font-size:0.86rem;color:var(--text-muted);">{{ t .Locale "ui.sections.unassigned_desc" }}</p>
+  <div style="display:flex;flex-direction:column;gap:0.55rem;">
+    {{ range .Data.Unassigned }}
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:0.75rem;flex-wrap:wrap;padding:0.45rem 0;border-bottom:1px solid var(--border);">
+        <a href="/chapters/{{ .ID }}" dir="{{ $.ProjectDir }}" style="font-weight:600;">{{ .Position }}. {{ .Title }}</a>
+        {{ if $.Data.Sections }}
+          <form method="POST" action="/chapters/{{ .ID }}/section" class="actions-row" style="margin:0;">
+            <input type="hidden" name="redirect" value="sections">
+            <select name="section_id" style="width:auto;min-width:190px;">
+              <option value="">— {{ t $.Locale "ui.sections.no_section" }} —</option>
+              {{ range $.Data.Sections }}
+                <option value="{{ .ID }}">{{ .Position }}. {{ .Title }}</option>
+              {{ end }}
+            </select>
+            <button type="submit" class="btn btn-sm">{{ t $.Locale "ui.sections.assign_btn" }}</button>
+          </form>
+        {{ end }}
+      </div>
+    {{ end }}
+  </div>
+</div>
+{{ end }}
+{{ end }}

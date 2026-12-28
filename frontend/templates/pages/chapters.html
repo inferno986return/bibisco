@@ -4,10 +4,21 @@
     <h2>{{ t .Locale "common_chapters" }}</h2>
     <div class="breadcrumb">{{ len .Data.Chapters }} {{ t .Locale "ui.chapters.count_label" }} · {{ .Data.TotalWords }} {{ t .Locale "ui.stats.words_short" }} · {{ t .Locale "ui.common.drag_reorder" }}</div>
   </div>
-  <form method="POST" action="/chapters" class="actions-row" style="margin:0;">
-    <input type="text" name="title" placeholder="{{ t .Locale "ui.chapters.new_title_ph" }}" style="width:230px;" required>
-    <button type="submit" class="btn btn-primary">➕ {{ t .Locale "ui.chapters.new_btn" }}</button>
-  </form>
+  <div class="actions-row" style="flex-wrap:wrap;">
+    <a href="/sections" class="btn">📂 {{ t .Locale "ui.sections.manage_btn" }}</a>
+    <form method="POST" action="/chapters" class="actions-row" style="margin:0;">
+      <input type="text" name="title" placeholder="{{ t .Locale "ui.chapters.new_title_ph" }}" style="width:210px;" required>
+      {{ if .Data.Sections }}
+        <select name="section_id" style="width:auto;max-width:190px;">
+          <option value="">— {{ t .Locale "ui.sections.no_section" }} —</option>
+          {{ range .Data.Sections }}
+            <option value="{{ .ID }}">{{ .Position }}. {{ .Title }}</option>
+          {{ end }}
+        </select>
+      {{ end }}
+      <button type="submit" class="btn btn-primary">➕ {{ t .Locale "ui.chapters.new_btn" }}</button>
+    </form>
+  </div>
 </div>
 
 <div class="card-grid" data-reorder-url="/chapters/reorder">
@@ -17,6 +28,9 @@
         <a href="/chapters/{{ .ID }}" class="entity-card-title" dir="{{ $.ProjectDir }}">{{ .Position }}. {{ .Title }}</a>
         <span class="badge {{ statusClass .Status }}">{{ statusLabel $.Locale .Status }}</span>
       </div>
+      {{ if .SectionTitle }}
+        <div style="margin-bottom:0.3rem;"><span class="badge badge-muted">📂 {{ .SectionTitle }}</span></div>
+      {{ end }}
       <div style="font-size:0.84rem;color:var(--text-muted);">
         {{ len .Scenes }} {{ t $.Locale "ui.chapters.scenes_label" }} · {{ .Words }} {{ t $.Locale "ui.stats.words_short" }}
       </div>

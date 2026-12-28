@@ -80,6 +80,7 @@ type ProjectMeta struct {
 
 type ProjectSummary struct {
 	Meta                 ProjectMeta
+	SectionsCount        int
 	ChaptersCount        int
 	ScenesCount          int
 	TotalWords           int
@@ -112,8 +113,23 @@ type Strand struct {
 	UpdatedAt   string `json:"updatedAt"`
 }
 
+type Section struct {
+	ID              int64     `json:"id"`
+	Title           string    `json:"title"`
+	Subtitle        string    `json:"subtitle"`
+	Description     string    `json:"description"`
+	Position        int       `json:"position"`
+	UpdatedAt       string    `json:"updatedAt"`
+	Chapters        []Chapter `json:"chapters,omitempty"`
+	TotalWords      int       `json:"totalWords"`
+	TotalCharacters int       `json:"totalCharacters"`
+}
+
 type Chapter struct {
 	ID               int64   `json:"id"`
+	SectionID        *int64  `json:"sectionId,omitempty"`
+	SectionTitle     string  `json:"sectionTitle,omitempty"`
+	SectionSubtitle  string  `json:"sectionSubtitle,omitempty"`
 	Title            string  `json:"title"`
 	Position         int     `json:"position"`
 	Status           string  `json:"status"`

@@ -114,13 +114,36 @@ func BuildNovelDocument(ctx context.Context, mgr *service.Manager, cfg Config, b
 		Config: cfg,
 	}
 
+	var lastSectionID int64
 	for ci, ch := range chapters {
+		emittedSection := false
+		if ch.SectionID != nil && *ch.SectionID != lastSectionID && ch.SectionTitle != "" {
+			lastSectionID = *ch.SectionID
+			emittedSection = true
+			doc.Blocks = append(doc.Blocks, Block{
+				Kind:      "heading",
+				Level:     1,
+				Align:     "center",
+				PageBreak: ci > 0,
+				Runs:      []Run{{Text: ch.SectionTitle, Bold: true}},
+			})
+			if strings.TrimSpace(ch.SectionSubtitle) != "" {
+				doc.Blocks = append(doc.Blocks, Block{
+					Kind:  "paragraph",
+					Align: "center",
+					Runs:  []Run{{Text: ch.SectionSubtitle, Italic: true}},
+				})
+			}
+		} else if ch.SectionID == nil {
+			lastSectionID = 0
+		}
+
 		heading := formatChapterTitle(ch.Position, ch.Title, chapterLabel, cfg.ChapterTitleFormat)
 		doc.Blocks = append(doc.Blocks, Block{
 			Kind:      "heading",
 			Level:     1,
 			Align:     cfg.ChapterTitlePosition,
-			PageBreak: ci > 0,
+			PageBreak: ci > 0 && !emittedSection,
 			Runs:      []Run{{Text: heading, Bold: true}},
 		})
 

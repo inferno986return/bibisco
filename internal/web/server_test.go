@@ -842,6 +842,54 @@ func TestEndToEndHTTPAndHTMXWorkflow(t *testing.T) {
 		!strings.Contains(rec.Body.String(), "IR35") ||
 		!strings.Contains(rec.Body.String(), "At-Will Employment") ||
 		!strings.Contains(rec.Body.String(), "Garden Leave") ||
+		!strings.Contains(rec.Body.String(), `data-tips-panel="prose_craft"`) ||
+		!strings.Contains(rec.Body.String(), "Elmore Leonard") ||
+		!strings.Contains(rec.Body.String(), "The Story Grid") ||
+		!strings.Contains(rec.Body.String(), "Foolscap Global Story Grid") ||
+		!strings.Contains(rec.Body.String(), "Rick Wood") ||
+		!strings.Contains(rec.Body.String(), "Shelley Weiner") ||
+		!strings.Contains(rec.Body.String(), "The Pope in the Pool") ||
+		!strings.Contains(rec.Body.String(), "Parody vs. Pastiche") ||
+		!strings.Contains(rec.Body.String(), "Asimov’s Laws of Robotics") ||
+		!strings.Contains(rec.Body.String(), "Turing Test") ||
+		!strings.Contains(rec.Body.String(), "Paperclip Maximiser") ||
+		!strings.Contains(rec.Body.String(), "Sir John Bagot Glubb") ||
+		!strings.Contains(rec.Body.String(), "The Fate of Empires") ||
+		!strings.Contains(rec.Body.String(), "Великобритания") ||
+		!strings.Contains(rec.Body.String(), "гопник") ||
+		!strings.Contains(rec.Body.String(), "блины") ||
+		!strings.Contains(rec.Body.String(), "Спартак") ||
+		!strings.Contains(rec.Body.String(), "пидор") ||
+		!strings.Contains(rec.Body.String(), "дедушка") ||
+		!strings.Contains(rec.Body.String(), "Novhaveno") ||
+		!strings.Contains(rec.Body.String(), "Eastern Orthodoxy") ||
+		!strings.Contains(rec.Body.String(), "The writing is on the wall") ||
+		!strings.Contains(rec.Body.String(), "God be with ye") ||
+		!strings.Contains(rec.Body.String(), "break bread") ||
+		!strings.Contains(rec.Body.String(), "Paul Couchman") ||
+		!strings.Contains(rec.Body.String(), "The Regency Chef") ||
+		!strings.Contains(rec.Body.String(), "TCAS") ||
+		!strings.Contains(rec.Body.String(), "Überlingen") ||
+		!strings.Contains(rec.Body.String(), "Ebookbuild Studio") ||
+		!strings.Contains(rec.Body.String(), "The Elements of Style") ||
+		!strings.Contains(rec.Body.String(), "Stanley Fish") ||
+		!strings.Contains(rec.Body.String(), "Constance Hale") ||
+		!strings.Contains(rec.Body.String(), "Dreyer’s English") ||
+		!strings.Contains(rec.Body.String(), "Verlyn Klinkenborg") ||
+		!strings.Contains(rec.Body.String(), "Lynne Truss") ||
+		!strings.Contains(rec.Body.String(), "Elizabeth Benedict") ||
+		!strings.Contains(rec.Body.String(), "Joseph M. Williams") ||
+		!strings.Contains(rec.Body.String(), "John Gardner") ||
+		!strings.Contains(rec.Body.String(), "Samuel R. Delany") ||
+		!strings.Contains(rec.Body.String(), "Penguin Guide to Punctuation") ||
+		!strings.Contains(rec.Body.String(), "actually disliked the 2003 Mike Myers film") ||
+		!strings.Contains(rec.Body.String(), "Philistine") ||
+		!strings.Contains(rec.Body.String(), "Shibboleth") ||
+		!strings.Contains(rec.Body.String(), "Go the extra mile") ||
+		!strings.Contains(rec.Body.String(), "Writing Craft &amp; Storytelling") ||
+		!strings.Contains(rec.Body.String(), "Fifty Shades of Grey") ||
+		!strings.Contains(rec.Body.String(), "Bulwer-Lytton") ||
+		!strings.Contains(rec.Body.String(), "I did it thirty-five minutes ago") ||
 		!strings.Contains(rec.Body.String(), "Tarot Story-Situation Oracle") {
 		t.Fatalf("GET /writing-tips missing expected craft sections/attributions/store links: %d", rec.Code)
 	}
@@ -864,6 +912,33 @@ func TestEndToEndHTTPAndHTMXWorkflow(t *testing.T) {
 		!strings.Contains(rec.Body.String(), "ZIP Code") ||
 		!strings.Contains(rec.Body.String(), "3 m × 3 m squares") {
 		t.Fatalf("GET /locations/1 missing inline (?) field help tooltips: %d", rec.Code)
+	}
+	// Sections Manager workflow + Ebookbuild Studio promo on Export
+	if rec := doReq("POST", "/sections", url.Values{
+		"title":       {"Part I: The Awakening"},
+		"subtitle":    {"Winter 1831"},
+		"description": {"Opening arc"},
+	}, false); rec.Code != http.StatusSeeOther {
+		t.Fatalf("POST /sections expected 303, got %d: %s", rec.Code, rec.Body.String())
+	}
+	if rec := doReq("POST", "/chapters/1/section", url.Values{
+		"section_id": {"1"},
+		"redirect":   {"sections"},
+	}, false); rec.Code != http.StatusSeeOther {
+		t.Fatalf("POST /chapters/1/section expected 303, got %d", rec.Code)
+	}
+	if rec := doReq("GET", "/sections", nil, true); rec.Code != http.StatusOK ||
+		!strings.Contains(rec.Body.String(), "Part I: The Awakening") ||
+		!strings.Contains(rec.Body.String(), "Winter 1831") {
+		t.Fatalf("GET /sections missing created section: %d", rec.Code)
+	}
+	if rec := doReq("GET", "/chapters", nil, true); rec.Code != http.StatusOK ||
+		!strings.Contains(rec.Body.String(), "Part I: The Awakening") {
+		t.Fatalf("GET /chapters missing section badge: %d", rec.Code)
+	}
+	if rec := doReq("GET", "/export", nil, true); rec.Code != http.StatusOK ||
+		!strings.Contains(rec.Body.String(), "Ebookbuild Studio") {
+		t.Fatalf("GET /export missing Ebookbuild Studio promotion: %d", rec.Code)
 	}
 	if rec := doReq("GET", "/settings", nil, false); rec.Code != http.StatusOK ||
 		!strings.Contains(rec.Body.String(), `value="solarized-light"`) ||

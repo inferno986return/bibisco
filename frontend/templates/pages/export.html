@@ -54,4 +54,13 @@
 
   <button type="submit" class="btn btn-primary">📤 {{ t .Locale "ui.export.run_btn" }}</button>
 </form>
+
+<div class="card" style="max-width:720px;margin-top:1.25rem;border-left:4px solid var(--accent);">
+  <h3 style="margin-top:0;">📘 {{ t .Locale "ui.export.epub_promo_title" }}</h3>
+  <p style="margin-top:0;font-size:0.9rem;">{{ t .Locale "ui.export.epub_promo_body" }}</p>
+  <div class="actions-row" style="flex-wrap:wrap;">
+    <a href="https://github.com/inferno986return/ebookbuild" onclick="window.BibisgoOpenExternal('https://github.com/inferno986return/ebookbuild');return false;" class="btn btn-primary btn-sm">📘 {{ t .Locale "ui.export.epub_promo_btn" }}</a>
+    <a href="/writing-tips#publishing" class="btn btn-sm">📖 {{ t .Locale "ui.tips.tab_publishing" }}</a>
+  </div>
+</div>
 {{ end }}

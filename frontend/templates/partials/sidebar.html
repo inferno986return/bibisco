@@ -13,6 +13,7 @@
     {{ if .Project }}
       <li><a href="/project" class="{{ if eq .ActiveNav "project" }}active{{ end }}">📖 {{ t .Locale "common_project" }}</a></li>
       <li><a href="/architecture" class="{{ if eq .ActiveNav "architecture" }}active{{ end }}">🏛️ {{ t .Locale "common_architecture" }}</a></li>
+      <li><a href="/sections" class="{{ if eq .ActiveNav "sections" }}active{{ end }}">📂 {{ t .Locale "ui.nav.sections" }}</a></li>
       <li><a href="/chapters" class="{{ if eq .ActiveNav "chapters" }}active{{ end }}">📑 {{ t .Locale "common_chapters" }}</a></li>
       <li><a href="/characters" class="{{ if eq .ActiveNav "characters" }}active{{ end }}">👤 {{ t .Locale "common_characters" }}</a></li>
       <li><a href="/locations" class="{{ if eq .ActiveNav "locations" }}active{{ end }}">📍 {{ t .Locale "common_locations" }}</a></li>

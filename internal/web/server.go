@@ -299,12 +299,20 @@ func (s *Server) registerRoutes() {
 	s.mux.HandleFunc("POST /strands/{id}/delete", s.handleStrandDelete)
 	s.mux.HandleFunc("POST /strands/reorder", s.handleStrandReorder)
 
+	// Sections (Parts / Acts / Books)
+	s.mux.HandleFunc("GET /sections", s.handleSectionsList)
+	s.mux.HandleFunc("POST /sections", s.handleSectionCreate)
+	s.mux.HandleFunc("POST /sections/reorder", s.handleSectionReorder)
+	s.mux.HandleFunc("POST /sections/{id}", s.handleSectionUpdate)
+	s.mux.HandleFunc("POST /sections/{id}/delete", s.handleSectionDelete)
+
 	// Chapters & Scenes
 	s.mux.HandleFunc("GET /chapters", s.handleChaptersList)
 	s.mux.HandleFunc("POST /chapters", s.handleChapterCreate)
 	s.mux.HandleFunc("POST /chapters/reorder", s.handleChapterReorder)
 	s.mux.HandleFunc("GET /chapters/{id}", s.handleChapterDetail)
 	s.mux.HandleFunc("POST /chapters/{id}/rename", s.handleChapterRename)
+	s.mux.HandleFunc("POST /chapters/{id}/section", s.handleChapterSetSection)
 	s.mux.HandleFunc("POST /chapters/{id}/delete", s.handleChapterDelete)
 	s.mux.HandleFunc("GET /chapters/{id}/reason", s.handleChapterReasonEdit)
 	s.mux.HandleFunc("POST /chapters/{id}/reason", s.handleChapterReasonSave)

@@ -10,6 +10,17 @@
       <input type="text" name="title" value="{{ $ch.Title }}" style="width:200px;" dir="{{ .ProjectDir }}" required>
       <button type="submit" class="btn btn-sm">{{ t .Locale "ui.common.rename" }}</button>
     </form>
+    {{ if .Data.Sections }}
+      <form method="POST" action="/chapters/{{ $ch.ID }}/section" class="actions-row" style="margin:0;">
+        <select name="section_id" style="width:auto;max-width:190px;" aria-label="{{ t .Locale "ui.sections.label" }}">
+          <option value="">— {{ t .Locale "ui.sections.no_section" }} —</option>
+          {{ range .Data.Sections }}
+            <option value="{{ .ID }}" {{ if eq (derefInt64 $ch.SectionID) .ID }}selected{{ end }}>📂 {{ .Position }}. {{ .Title }}</option>
+          {{ end }}
+        </select>
+        <button type="submit" class="btn btn-sm">{{ t .Locale "ui.sections.assign_btn" }}</button>
+      </form>
+    {{ end }}
     <form method="POST" action="/chapters/{{ $ch.ID }}/delete" style="margin:0;" onsubmit="return confirm('{{ t .Locale "ui.chapters.confirm_delete" }}');">
       <button type="submit" class="btn btn-danger btn-sm">🗑️ {{ t .Locale "ui.common.delete" }}</button>
     </form>

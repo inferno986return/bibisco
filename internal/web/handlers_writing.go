@@ -158,6 +158,82 @@ func (s *Server) handleStrandReorder(w http.ResponseWriter, r *http.Request) {
 	w.WriteHeader(http.StatusNoContent)
 }
 
+// --- Sections (Parts / Acts / Books) ---
+
+func (s *Server) handleSectionsList(w http.ResponseWriter, r *http.Request) {
+	if !s.requireProject(w, r) {
+		return
+	}
+	ctx := r.Context()
+	sections, _ := service.NewSectionService(s.mgr).List(ctx, true)
+	chapters, _ := service.NewChapterService(s.mgr).List(ctx, false)
+	var unassigned []model.Chapter
+	for _, ch := range chapters {
+		if ch.SectionID == nil {
+			unassigned = append(unassigned, ch)
+		}
+	}
+	vd := s.buildViewData(ctx, "Sections", "sections", map[string]any{
+		"Sections":   sections,
+		"Unassigned": unassigned,
+		"AllChapters": chapters,
+	})
+	s.renderPage(w, r, "sections", vd)
+}
+
+func (s *Server) handleSectionCreate(w http.ResponseWriter, r *http.Request) {
+	if !s.requireProject(w, r) {
+		return
+	}
+	ctx := r.Context()
+	_ = r.ParseForm()
+	_, err := service.NewSectionService(s.mgr).Create(ctx, r.FormValue("title"), r.FormValue("subtitle"), r.FormValue("description"))
+	if err != nil {
+		http.Error(w, err.Error(), http.StatusBadRequest)
+		return
+	}
+	http.Redirect(w, r, "/sections", http.StatusSeeOther)
+}
+
+func (s *Server) handleSectionUpdate(w http.ResponseWriter, r *http.Request) {
+	if !s.requireProject(w, r) {
+		return
+	}
+	ctx := r.Context()
+	_ = r.ParseForm()
+	id, err := parseInt64Param(r, "id")
+	if err != nil {
+		http.NotFound(w, r)
+		return
+	}
+	_, _ = service.NewSectionService(s.mgr).Update(ctx, id, r.FormValue("title"), r.FormValue("subtitle"), r.FormValue("description"))
+	http.Redirect(w, r, "/sections", http.StatusSeeOther)
+}
+
+func (s *Server) handleSectionDelete(w http.ResponseWriter, r *http.Request) {
+	if !s.requireProject(w, r) {
+		return
+	}
+	id, err := parseInt64Param(r, "id")
+	if err == nil {
+		_ = service.NewSectionService(s.mgr).Delete(r.Context(), id)
+	}
+	http.Redirect(w, r, "/sections", http.StatusSeeOther)
+}
+
+func (s *Server) handleSectionReorder(w http.ResponseWriter, r *http.Request) {
+	if !s.requireProject(w, r) {
+		return
+	}
+	ids, err := parseIDList(r)
+	if err != nil {
+		http.Error(w, err.Error(), http.StatusBadRequest)
+		return
+	}
+	_ = service.NewSectionService(s.mgr).Reorder(r.Context(), ids)
+	w.WriteHeader(http.StatusNoContent)
+}
+
 // --- Chapters & Scenes ---
 
 func (s *Server) handleChaptersList(w http.ResponseWriter, r *http.Request) {
@@ -166,12 +242,14 @@ func (s *Server) handleChaptersList(w http.ResponseWriter, r *http.Request) {
 	}
 	ctx := r.Context()
 	chapters, _ := service.NewChapterService(s.mgr).List(ctx, true)
+	sections, _ := service.NewSectionService(s.mgr).List(ctx, false)
 	totalWords := 0
 	for _, c := range chapters {
 		totalWords += c.Words
 	}
 	vd := s.buildViewData(ctx, "Chapters", "chapters", map[string]any{
 		"Chapters":   chapters,
+		"Sections":   sections,
 		"TotalWords": totalWords,
 	})
 	s.renderPage(w, r, "chapters", vd)
@@ -183,12 +261,44 @@ func (s *Server) handleChapterCreate(w http.ResponseWriter, r *http.Request) {
 	}
 	ctx := r.Context()
 	_ = r.ParseForm()
-	ch, err := service.NewChapterService(s.mgr).Create(ctx, r.FormValue("title"))
+	var secID *int64
+	if raw := strings.TrimSpace(r.FormValue("section_id")); raw != "" {
+		if parsed, err := strconv.ParseInt(raw, 10, 64); err == nil && parsed > 0 {
+			secID = &parsed
+		}
+	}
+	ch, err := service.NewChapterService(s.mgr).CreateWithSection(ctx, r.FormValue("title"), secID)
 	if err != nil {
 		http.Error(w, err.Error(), http.StatusBadRequest)
 		return
 	}
 	http.Redirect(w, r, fmt.Sprintf("/chapters/%d", ch.ID), http.StatusSeeOther)
+}
+
+func (s *Server) handleChapterSetSection(w http.ResponseWriter, r *http.Request) {
+	if !s.requireProject(w, r) {
+		return
+	}
+	ctx := r.Context()
+	_ = r.ParseForm()
+	id, err := parseInt64Param(r, "id")
+	if err != nil {
+		http.NotFound(w, r)
+		return
+	}
+	var secID *int64
+	if raw := strings.TrimSpace(r.FormValue("section_id")); raw != "" {
+		if parsed, err := strconv.ParseInt(raw, 10, 64); err == nil && parsed > 0 {
+			secID = &parsed
+		}
+	}
+	_, _ = service.NewChapterService(s.mgr).SetSection(ctx, id, secID)
+	redirect := r.FormValue("redirect")
+	if redirect == "sections" {
+		http.Redirect(w, r, "/sections", http.StatusSeeOther)
+		return
+	}
+	http.Redirect(w, r, fmt.Sprintf("/chapters/%d", id), http.StatusSeeOther)
 }
 
 func (s *Server) handleChapterReorder(w http.ResponseWriter, r *http.Request) {
@@ -219,8 +329,10 @@ func (s *Server) handleChapterDetail(w http.ResponseWriter, r *http.Request) {
 		http.NotFound(w, r)
 		return
 	}
+	sections, _ := service.NewSectionService(s.mgr).List(ctx, false)
 	vd := s.buildViewData(ctx, ch.Title, "chapters", map[string]any{
-		"Chapter": ch,
+		"Chapter":  ch,
+		"Sections": sections,
 	})
 	s.renderPage(w, r, "chapter_detail", vd)
 }

@@ -244,6 +244,7 @@ func (s *ProjectService) GetSummary(ctx context.Context) (*model.ProjectSummary,
 	}
 	sum := &model.ProjectSummary{Meta: *meta}
 	q := ps.DB()
+	_ = q.QueryRowContext(ctx, `SELECT COUNT(*) FROM sections`).Scan(&sum.SectionsCount)
 	_ = q.QueryRowContext(ctx, `SELECT COUNT(*), COALESCE(SUM(words),0), COALESCE(SUM(characters),0) FROM chapters`).
 		Scan(&sum.ChaptersCount, &sum.TotalWords, &sum.TotalCharacters)
 	_ = q.QueryRowContext(ctx, `SELECT COUNT(*) FROM scenes`).Scan(&sum.ScenesCount)

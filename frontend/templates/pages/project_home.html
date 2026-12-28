@@ -14,6 +14,7 @@
 <div class="stats-grid">
   <div class="stat-card"><div class="stat-label">{{ t .Locale "ui.stats.words" }}</div><div class="stat-value">{{ $sum.TotalWords }}</div></div>
   <div class="stat-card"><div class="stat-label">{{ t .Locale "ui.stats.text_characters" }}</div><div class="stat-value">{{ $sum.TotalCharacters }}</div></div>
+  <div class="stat-card"><div class="stat-label">{{ t .Locale "ui.nav.sections" }}</div><div class="stat-value">{{ $sum.SectionsCount }}</div></div>
   <div class="stat-card"><div class="stat-label">{{ t .Locale "common_chapters" }}</div><div class="stat-value">{{ $sum.ChaptersCount }}</div></div>
   <div class="stat-card"><div class="stat-label">{{ t .Locale "ui.stats.scenes" }}</div><div class="stat-value">{{ $sum.ScenesCount }}</div></div>
   <div class="stat-card"><div class="stat-label">{{ t .Locale "common_main_characters" }}</div><div class="stat-value">{{ $sum.MainCharactersCount }}</div></div>
