@@ -1804,5 +1804,6 @@
   "ui.sections.none_assigned": "В этом разделе пока нет глав.",
   "ui.export.epub_promo_title": "Нужен экспорт в EPUB? Попробуйте Ebookbuild Studio",
   "ui.export.epub_promo_body": "В Bibis-go намеренно нет встроенного экспорта EPUB, так как автосгенерированные EPUB часто раздуты и не проходят строгую проверку epubcheck. Экспортируйте чистый .docx или Markdown здесь, а безупречные EPUB 2.0.1 и 3.3 собирайте в нашем свободном проекте GPLv3 — Ebookbuild Studio.",
-  "ui.export.epub_promo_btn": "Начать с Ebookbuild Studio →"
+  "ui.export.epub_promo_btn": "Начать с Ebookbuild Studio →",
+  "ui.tips.tab_bureaucracy": "Корпоратизация и бюрократия"
 }

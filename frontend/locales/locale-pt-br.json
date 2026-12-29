@@ -1793,5 +1793,6 @@
   "ui.sections.none_assigned": "Nenhum capítulo atribuído a esta seção ainda.",
   "ui.export.epub_promo_title": "Procurando exportação EPUB? Conheça o Ebookbuild Studio",
   "ui.export.epub_promo_body": "O Bibis-go omite propositalmente a exportação nativa de EPUB porque EPUBs automáticos costumam gerar código inchado que falha no epubcheck. Exporte aqui um .docx ou Markdown limpo e produza EPUBs 2.0.1 e 3.3 perfeitos em nosso projeto irmão gratuito (GPLv3), o Ebookbuild Studio.",
-  "ui.export.epub_promo_btn": "Começar com o Ebookbuild Studio →"
+  "ui.export.epub_promo_btn": "Começar com o Ebookbuild Studio →",
+  "ui.tips.tab_bureaucracy": "Corporatização e burocracia"
 }

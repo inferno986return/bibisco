@@ -705,5 +705,6 @@
   "ui.sections.none_assigned": "لم يُعيَّن أي فصل لهذا القسم بعد.",
   "ui.export.epub_promo_title": "تبحث عن تصدير EPUB؟ جرّب Ebookbuild Studio",
   "ui.export.epub_promo_body": "لا يوفّر Bibis-go تصدير EPUB مدمجاً لأن ملفات EPUB المولّدة آلياً غالباً ما تكون متضخمة وتفشل في فحص epubcheck. صدّر مخطوطتك بصيغة .docx أو Markdown هنا، ثم اصنع ملفات EPUB 2.0.1 و3.3 احترافية ومتوافقة تماماً في مشروعنا المرافق المجاني Ebookbuild Studio.",
-  "ui.export.epub_promo_btn": "ابدأ مع Ebookbuild Studio ←"
+  "ui.export.epub_promo_btn": "ابدأ مع Ebookbuild Studio ←",
+  "ui.tips.tab_bureaucracy": "البيروقراطية وتضخّم الشركات"
 }

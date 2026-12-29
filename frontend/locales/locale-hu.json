@@ -1563,5 +1563,6 @@
   "ui.sections.none_assigned": "Még nincs fejezet hozzárendelve ehhez a részhez.",
   "ui.export.epub_promo_title": "EPUB-exportot keresel? Ismerd meg az Ebookbuild Studiót",
   "ui.export.epub_promo_body": "A Bibis-go szándékosan nem tartalmaz beépített EPUB-exportot, mert az automatikusan generált EPUB-ok gyakran hibásak az epubcheck ellenőrzésen. Exportálj itt tiszta .docx vagy Markdown kéziratot, majd készíts szabványos EPUB 2.0.1 és 3.3 e-könyvet ingyenes GPLv3 társprojektünkben, az Ebookbuild Studióban.",
-  "ui.export.epub_promo_btn": "Kezdés az Ebookbuild Studióval →"
+  "ui.export.epub_promo_btn": "Kezdés az Ebookbuild Studióval →",
+  "ui.tips.tab_bureaucracy": "Vállalatiasodás és bürokrácia"
 }

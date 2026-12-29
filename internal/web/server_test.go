@@ -890,6 +890,42 @@ func TestEndToEndHTTPAndHTMXWorkflow(t *testing.T) {
 		!strings.Contains(rec.Body.String(), "Fifty Shades of Grey") ||
 		!strings.Contains(rec.Body.String(), "Bulwer-Lytton") ||
 		!strings.Contains(rec.Body.String(), "I did it thirty-five minutes ago") ||
+		!strings.Contains(rec.Body.String(), "Allegory of the Cave") ||
+		!strings.Contains(rec.Body.String(), "Telos") ||
+		!strings.Contains(rec.Body.String(), "Eudaimonia") ||
+		!strings.Contains(rec.Body.String(), "Phronesis") ||
+		!strings.Contains(rec.Body.String(), "Ubuntu") ||
+		!strings.Contains(rec.Body.String(), "Ibn Sina") ||
+		!strings.Contains(rec.Body.String(), "Occam’s Razor") ||
+		!strings.Contains(rec.Body.String(), "George Boole") ||
+		!strings.Contains(rec.Body.String(), "Bertrand Russell") ||
+		!strings.Contains(rec.Body.String(), "тельняшка") ||
+		!strings.Contains(rec.Body.String(), "Cognitive Dissonance") ||
+		!strings.Contains(rec.Body.String(), "Antony Flew") ||
+		!strings.Contains(rec.Body.String(), "yourlogicalfallacyis.com/no-true-scotsman") ||
+		!strings.Contains(rec.Body.String(), "yourlogicalfallacyis.com/burden-of-proof") ||
+		!strings.Contains(rec.Body.String(), "yourbias.is/confirmation-bias") ||
+		!strings.Contains(rec.Body.String(), "yourbias.is/the-framing-effect") ||
+		!strings.Contains(rec.Body.String(), "Dunbar’s Number") ||
+		!strings.Contains(rec.Body.String(), "Zipf’s Law") ||
+		!strings.Contains(rec.Body.String(), "Benford’s Law") ||
+		!strings.Contains(rec.Body.String(), "Golden Ratio") ||
+		!strings.Contains(rec.Body.String(), "Silver Ratio") ||
+		!strings.Contains(rec.Body.String(), "ISO 216 Paper Sizes") ||
+		!strings.Contains(rec.Body.String(), "Lichtenberg Ratio") ||
+		!strings.Contains(rec.Body.String(), "Euler’s Identity") ||
+		!strings.Contains(rec.Body.String(), "Fine-Structure Constant") ||
+		!strings.Contains(rec.Body.String(), "Nuclear Magic Numbers") ||
+		!strings.Contains(rec.Body.String(), `data-tips-panel="bureaucracy"`) ||
+		!strings.Contains(rec.Body.String(), "Parkinson’s Law") ||
+		!strings.Contains(rec.Body.String(), "The Peter Principle") ||
+		!strings.Contains(rec.Body.String(), "Pournelle’s Iron Law of Bureaucracy") ||
+		!strings.Contains(rec.Body.String(), "Goodhart’s Law") ||
+		!strings.Contains(rec.Body.String(), "Enshittification") ||
+		!strings.Contains(rec.Body.String(), "Seeing Like a State") ||
+		!strings.Contains(rec.Body.String(), "Bullshit Jobs") ||
+		!strings.Contains(rec.Body.String(), "The Mythical Man-Month") ||
+		!strings.Contains(rec.Body.String(), "Max Weber") ||
 		!strings.Contains(rec.Body.String(), "Tarot Story-Situation Oracle") {
 		t.Fatalf("GET /writing-tips missing expected craft sections/attributions/store links: %d", rec.Code)
 	}

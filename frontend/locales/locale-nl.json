@@ -1816,5 +1816,6 @@
   "ui.sections.none_assigned": "Nog geen hoofdstukken aan deze sectie toegewezen.",
   "ui.export.epub_promo_title": "Op zoek naar EPUB-export? Ontdek Ebookbuild Studio",
   "ui.export.epub_promo_body": "Bibis-go ondersteunt bewust geen ingebouwde EPUB-export omdat automatisch gegenereerde EPUB’s vaak rommelig zijn en falen bij epubcheck. Exporteer hier een schone .docx of Markdown en bouw perfecte EPUB 2.0.1 & 3.3 e-books in ons gratis GPLv3-zusterproject Ebookbuild Studio.",
-  "ui.export.epub_promo_btn": "Aan de slag met Ebookbuild Studio →"
+  "ui.export.epub_promo_btn": "Aan de slag met Ebookbuild Studio →",
+  "ui.tips.tab_bureaucracy": "Verzakelijking & bureaucratie"
 }

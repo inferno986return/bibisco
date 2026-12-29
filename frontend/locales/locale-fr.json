@@ -1802,5 +1802,6 @@
   "ui.sections.none_assigned": "Aucun chapitre assigné à cette section pour le moment.",
   "ui.export.epub_promo_title": "Besoin d’un export EPUB ? Découvrez Ebookbuild Studio",
   "ui.export.epub_promo_body": "Bibis-go n’inclut pas volontairement d’export EPUB natif car les EPUB générés automatiquement sont souvent lourds et échouent à epubcheck. Exportez un manuscrit .docx ou Markdown propre ici, puis créez des EPUB 2.0.1 et 3.3 conformes aux normes dans notre outil libre GPLv3 compagnon, Ebookbuild Studio.",
-  "ui.export.epub_promo_btn": "Démarrer avec Ebookbuild Studio →"
+  "ui.export.epub_promo_btn": "Démarrer avec Ebookbuild Studio →",
+  "ui.tips.tab_bureaucracy": "Corporatisation et bureaucratie"
 }

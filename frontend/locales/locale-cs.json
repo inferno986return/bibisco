@@ -1795,5 +1795,6 @@
   "ui.sections.none_assigned": "Do této sekce zatím nejsou přiřazeny žádné kapitoly.",
   "ui.export.epub_promo_title": "Hledáte export do EPUB? Vyzkoušejte Ebookbuild Studio",
   "ui.export.epub_promo_body": "Bibis-go záměrně neobsahuje vestavěný export EPUB, protože automaticky generované e-knihy bývají zbytečně složité a často neprojdou validací epubcheck. Exportujte čistý rukopis .docx či .md a vytvořte bezchybný EPUB 2.0.1 / 3.3 v našem bezplatném projektu Ebookbuild Studio.",
-  "ui.export.epub_promo_btn": "Začít s Ebookbuild Studio →"
+  "ui.export.epub_promo_btn": "Začít s Ebookbuild Studio →",
+  "ui.tips.tab_bureaucracy": "Korporatizace a byrokracie"
 }

@@ -1795,5 +1795,6 @@
   "ui.sections.none_assigned": "Temu razdelku še ni dodeljeno nobeno poglavje.",
   "ui.export.epub_promo_title": "Iščete izvoz v EPUB? Spoznajte Ebookbuild Studio",
   "ui.export.epub_promo_body": "Bibis-go namenoma ne vključuje vgrajenega izvoza EPUB, saj samodejni EPUB-i pogosto ne prestanejo preverjanja epubcheck. Izvozite čist .docx ali Markdown tukaj in ustvarite standardne EPUB 2.0.1 in 3.3 e-knjige v našem brezplačnem projektu GPLv3, Ebookbuild Studio.",
-  "ui.export.epub_promo_btn": "Začnite z Ebookbuild Studio →"
+  "ui.export.epub_promo_btn": "Začnite z Ebookbuild Studio →",
+  "ui.tips.tab_bureaucracy": "Korporatizacija in birokracija"
 }

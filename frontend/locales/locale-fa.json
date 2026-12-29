@@ -705,5 +705,6 @@
   "ui.sections.none_assigned": "هنوز فصلی به این بخش اختصاص داده نشده است.",
   "ui.export.epub_promo_title": "به دنبال خروجی EPUB هستید؟ با Ebookbuild Studio آشنا شوید",
   "ui.export.epub_promo_body": "Bibis-go عمداً خروجی مستقیم EPUB ندارد، زیرا فایل‌های EPUB خودکار معمولاً کدهای سنگین دارند و در آزمون epubcheck رد می‌شوند. اینجا خروجی تمیز .docx یا Markdown بگیرید و کتاب EPUB 2.0.1 و 3.3 استاندارد خود را در پروژه آزاد همراه ما، Ebookbuild Studio، بسازید.",
-  "ui.export.epub_promo_btn": "شروع با Ebookbuild Studio ←"
+  "ui.export.epub_promo_btn": "شروع با Ebookbuild Studio ←",
+  "ui.tips.tab_bureaucracy": "شرکت‌سالاری و بوروکراسی"
 }

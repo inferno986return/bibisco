@@ -1779,5 +1779,6 @@
   "ui.sections.none_assigned": "Bu kısma henüz bölüm atanmadı.",
   "ui.export.epub_promo_title": "EPUB Dışa Aktarma mı Arıyorsunuz? Ebookbuild Studio ile Tanışın",
   "ui.export.epub_promo_body": "Otomatik oluşturulan EPUB dosyaları genellikle şişkin olup epubcheck doğrulamasından geçemediği için Bibis-go kasıtlı olarak yerleşik EPUB dışa aktarma sunmaz. Burada temiz bir .docx veya Markdown alın, ardından ücretsiz GPLv3 kardeş projemiz Ebookbuild Studio ile standartlara tam uyumlu EPUB 2.0.1 ve 3.3 e-kitaplar üretin.",
-  "ui.export.epub_promo_btn": "Ebookbuild Studio ile Başlayın →"
+  "ui.export.epub_promo_btn": "Ebookbuild Studio ile Başlayın →",
+  "ui.tips.tab_bureaucracy": "Kurumsallaşma ve Bürokrasi"
 }
